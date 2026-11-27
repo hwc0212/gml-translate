@@ -36,6 +36,8 @@ final class GML_Publication_Gate {
 
     public function enforce() {
         if ( is_admin() || wp_doing_ajax() || ! GML_Translation_State::multilingual_enabled() ) return;
+        // A native not-found request is not a private translation to redirect.
+        if ( is_404() ) return;
 
         $source = $this->provider->get_source_language();
         $current = $this->provider->get_current_language();
