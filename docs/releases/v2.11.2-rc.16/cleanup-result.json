@@ -1,0 +1,764 @@
+{
+  "checks": [
+    {
+      "pass_": true,
+      "label": "final cache-only cleanup leaves the AI queue empty"
+    }
+  ],
+  "events": [
+    {
+      "label": "cleanup-0",
+      "time": 1795759274.4045858,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-0-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759279,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759274,
+          "completed": 0,
+          "attempted_urls": 1,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759274,
+            "next_due": 1795759279,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "d4362d5a8e7c6704",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759279,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759274,
+                "next_due": 1795759279,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "d4362d5a8e7c6704"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-1",
+      "time": 1795759278.663719,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-1-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759284,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759279,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759279,
+            "next_due": 1795759284,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "3406c3b305ec1c70",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759284,
+            "offset": 1,
+            "providers": {
+              "1:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759279,
+                "next_due": 1795759284,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "3406c3b305ec1c70"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-2",
+      "time": 1795759282.9425023,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-2-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759288,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759283,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759283,
+            "next_due": 1795759288,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759288,
+            "offset": 2,
+            "providers": {
+              "2:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759283,
+                "next_due": 1795759288,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "a96dd9d9171139e6"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-3",
+      "time": 1795759287.1673925,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-3-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759292,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759287,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759287,
+            "next_due": 1795759292,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "11e60401986f3df9",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759292,
+            "offset": 3,
+            "providers": {
+              "3:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759287,
+                "next_due": 1795759292,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "11e60401986f3df9"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-4",
+      "time": 1795759291.382142,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-4-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759296,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759291,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759291,
+            "next_due": 1795759296,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "896d912234858345",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759296,
+            "offset": 4,
+            "providers": {
+              "4:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759291,
+                "next_due": 1795759296,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "896d912234858345"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-5",
+      "time": 1795759295.9232059,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-5-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759301,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759296,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759296,
+            "next_due": 1795759301,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "7d92188cdf62f5c3",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759301,
+            "offset": 5,
+            "providers": {
+              "5:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759296,
+                "next_due": 1795759301,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "7d92188cdf62f5c3"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-6",
+      "time": 1795759300.1330783,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-6-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759305,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759300,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759300,
+            "next_due": 1795759305,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "a9edd5c256a79556",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759305,
+            "offset": 6,
+            "providers": {
+              "6:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759300,
+                "next_due": 1795759305,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "a9edd5c256a79556"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-7",
+      "time": 1795759304.3762846,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-7-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1795759155,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1795759309,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1795759304,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1795759304,
+            "next_due": 1795759309,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "088326edf98fa35d",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "post:page:5",
+            "token": "81afe396-0043-426e-bbe8-980e016667d4",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1795759274,
+            "next_due": 1795759309,
+            "offset": 7,
+            "providers": {
+              "7:litespeed": {
+                "state": "requested",
+                "requested_at": 1795759304,
+                "next_due": 1795759309,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "088326edf98fa35d"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "queue": 0
+    },
+    {
+      "label": "cleanup-8",
+      "time": 1795759308.6205525,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "title": [],
+      "new": false,
+      "old": false,
+      "scheduled": false,
+      "variant_new": false,
+      "noindex": false,
+      "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-8-state",
+      "diagnostics": {
+        "providers": [],
+        "pending_count": 0,
+        "oldest_pending_at": null,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": false,
+        "recovery": false,
+        "last_run": {
+          "state": "verified",
+          "time": 1795759309,
+          "completed": 1,
+          "attempted_urls": 1,
+          "last_result": {
+            "state": "verified",
+            "requested_at": 1795759304,
+            "verified_at": 1795759308,
+            "scope": "anonymous_removed_url",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "088326edf98fa35d",
+            "resource_id": 1,
+            "token": "81afe396-0043-426e-bbe8-980e016667d4"
+          },
+          "last_error": {
+            "time": 1795756160,
+            "state": "retry",
+            "requested_at": 1795756147,
+            "next_due": 1795756220,
+            "scope": "anonymous_public_url_only",
+            "attempts": 2,
+            "provider": "litespeed",
+            "url_id": "a96dd9d9171139e6",
+            "error": "purge_delivery_failed",
+            "resource_id": 1,
+            "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+          }
+        },
+        "pending_sample": [],
+        "sample_limit": 20
+      },
+      "queue": 0
+    }
+  ],
+  "final": {
+    "diagnostics": {
+      "providers": [],
+      "pending_count": 0,
+      "oldest_pending_at": null,
+      "legacy_pending_without_timestamp": 0,
+      "scope": "anonymous_public_url_only",
+      "next_run": false,
+      "recovery": false,
+      "last_run": {
+        "state": "verified",
+        "time": 1795759309,
+        "completed": 1,
+        "attempted_urls": 1,
+        "last_result": {
+          "state": "verified",
+          "requested_at": 1795759304,
+          "verified_at": 1795759308,
+          "scope": "anonymous_removed_url",
+          "attempts": 0,
+          "provider": "litespeed",
+          "url_id": "088326edf98fa35d",
+          "resource_id": 1,
+          "token": "81afe396-0043-426e-bbe8-980e016667d4"
+        },
+        "last_error": {
+          "time": 1795756160,
+          "state": "retry",
+          "requested_at": 1795756147,
+          "next_due": 1795756220,
+          "scope": "anonymous_public_url_only",
+          "attempts": 2,
+          "provider": "litespeed",
+          "url_id": "a96dd9d9171139e6",
+          "error": "purge_delivery_failed",
+          "resource_id": 1,
+          "token": "ccb9c920-668a-4631-bf04-ee548fe4f0a4"
+        }
+      },
+      "pending_sample": [],
+      "sample_limit": 20
+    },
+    "tm_hash": "d8527697b2e537e23f7b8b8c392b51cdbff740cc659c714460be88099d9cb98f",
+    "queue": 0
+  },
+  "production_access": false,
+  "host_ports": []
+}

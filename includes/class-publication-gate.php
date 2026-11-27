@@ -19,9 +19,9 @@ final class GML_Publication_Gate {
     private static $preview_banner_printed = false;
     private static $progress_status = null;
 
-    public function __construct( GML_Translation_Provider $provider = null ) {
+    public function __construct( GML_Translation_Provider $provider = null, $register = true ) {
         $this->provider = $provider ?: new GML_Translation_Provider();
-
+        if ( ! $register ) return;
         add_action( 'template_redirect', [ $this, 'enforce' ], 0 );
         add_filter( 'gml_translation_resources_indexable', [ $this, 'filter_indexability_bulk' ], 10, 3 );
     }

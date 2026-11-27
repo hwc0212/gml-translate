@@ -2,6 +2,21 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.16 (2026-11-27, local candidate)
+
+- Register a built-in LiteSpeed adapter before the Cron early return. Reuse the existing resource outbox, lease, token-bound cursor and WordPress scheduler; no second queue or model calls.
+- Separate purge delivery from anonymous same-URL verification. A signed render proof stays with the cached HTML; original language, title, description, robots, canonical and current version must verify before acknowledgement.
+- Wake after successful commits, retain hourly recovery, rotate pending resources fairly and stop automatic retries after six failures. Read-only diagnostics retain historical observations; explicit retry requires capability, nonce and cache-effect acknowledgement.
+- Purge current/historical URLs and public resource tags, including functional variants newly tagged by this adapter. GML-owned dynamic sitemaps carry their own proof and no-cache policy. Private caches, all CDN edges, third-party SEO sitemap caches and old untagged/unrecorded pagination remain separate acceptance boundaries.
+- Keep missing-translation/noindex gates, stored manual translations and the inventory-only scheduling boundary. Normal public cache-check requests suppress optional frontend/gettext enqueue without bypassing routing, SEO or cache rules.
+- Bundle Core 0.9.26. Local isolated acceptance only; no push, merge, release publication or deployment.
+
+## 2.11.2-rc.15 (2026-11-27, separate CPT candidate)
+
+- Expand public CPT rewrite aliases using native WordPress query semantics and reject false static-home matches or unsupported non-home routes.
+- Preserve native 404 responses in publication gating and output buffering, including when an older GML cached 200 body exists at the same URI.
+- Preserve valid products, language navigation, previews and source permissions. Core remains 0.9.25; no readiness policy or translation-data migration.
+
 ## 2.11.2-rc.14 (2026-11-26)
 
 - Add a capability/nonce/snapshot-protected inventory-only action, separate from missing-text enqueue/priority, for one resource and its configured languages.

@@ -72,6 +72,27 @@ class GML_Sitemap {
             || is_plugin_active( 'gml-seo/gml-seo.php' );
     }
 
+    /** Only endpoints owned by this adapter, never another SEO product's cache. */
+    public static function owns_sitemaps() {
+        if ( defined( 'GML_SEO_VER' ) || ! GML_Translation_State::multilingual_enabled()
+            || count( GML_Language_Utils::configured_codes( true, true ) ) < 2 ) return false;
+        if ( defined( 'SEOPRESS_VERSION' ) || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) ) return false;
+        if ( ! function_exists( 'is_plugin_active' ) ) include_once ABSPATH . 'wp-admin/includes/plugin.php';
+        foreach ( [ 'wp-seopress/seopress.php', 'wp-seopress-pro/seopress-pro.php', 'wordpress-seo/wp-seo.php', 'wordpress-seo-premium/wp-seo-premium.php', 'seo-by-rank-math/rank-math.php', 'seo-by-rank-math-pro/rank-math.php', 'gml-seo/gml-seo.php' ] as $plugin ) if ( is_plugin_active( $plugin ) ) return false;
+        return true;
+    }
+    private static function xml_version() {
+        return hash( 'sha256', wp_json_encode( [ GML_VERSION, GML_Page_Cache::generation(),
+            get_option( 'gml_source_lang', 'en' ), get_option( 'gml_languages', [] ), get_option( 'blog_public' ) ] ) );
+    }
+    public static function verify_public_xml( $xml ) {
+        if ( ! preg_match( '~\n<!-- gml-sitemap-proof:v1:([a-f0-9]{64}):([a-f0-9]{64}) -->\s*$~D', $xml, $m, PREG_OFFSET_CAPTURE ) ) return false;
+        $body = substr( $xml, 0, $m[0][1] );
+        $version = $m[1][0];
+        return hash_equals( self::xml_version(), $version )
+            && hash_equals( hash_hmac( 'sha256', $version . '|' . $body, wp_salt( 'auth' ) ), $m[2][0] );
+    }
+
     public function filter_core_sitemaps_enabled( $enabled ) {
         return $this->seo_plugin_detected ? $enabled : false;
     }
@@ -137,9 +158,16 @@ class GML_Sitemap {
         if ( ! get_query_var( 'gml_sitemap' ) || $this->seo_plugin_detected ) return;
 
         $type = sanitize_key( get_query_var( 'gml_sitemap_type', '' ) );
+        // Eligibility changes independently of the source posts. Keep this
+        // owned dynamic index uncached; the adapter also purges old cached XML.
+        nocache_headers();
+        do_action( 'litespeed_control_set_nocache', 'GML dynamic publication sitemap' );
         header( 'Content-Type: application/xml; charset=UTF-8' );
         header( 'X-Robots-Tag: noindex' );
-        echo $type === '' ? $this->generate_sitemap_index() : $this->generate_sitemap( $type ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        $before = self::xml_version();
+        $xml = $type === '' ? $this->generate_sitemap_index() : $this->generate_sitemap( $type );
+        if ( hash_equals( $before, self::xml_version() ) ) $xml .= "\n<!-- gml-sitemap-proof:v1:" . $before . ':' . hash_hmac( 'sha256', $before . '|' . $xml, wp_salt( 'auth' ) ) . ' -->';
+        echo $xml; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         exit;
     }
 

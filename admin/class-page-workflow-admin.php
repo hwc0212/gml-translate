@@ -154,7 +154,8 @@ final class GML_Page_Workflow_Admin {
         echo '<h2>'.esc_html__('Page Translation and SEO Status','gml-translate').'</h2>';
         echo '<p>'.esc_html__('Translation item coverage describes a stored content inventory. Current-version SEO readiness is evaluated separately; 100% does not by itself establish index readiness.','gml-translate').'</p>';
         $cache=(array)get_option('gml_resource_cache_worker_status',[]);
-        if(($cache['state']??'adapter_required')==='adapter_required') echo '<p>'.esc_html__('GML page cache updates are active. External server/CDN cache needs an exact-URL adapter; external purge is not yet confirmed.','gml-translate').'</p>';
+        GML_External_Cache_Admin::render();
+        if(!apply_filters('gml_resource_cluster_cache_adapters',[])) echo '<p>'.esc_html__('GML page cache updates are active. External server/CDN cache needs an exact-URL adapter; external purge is not yet confirmed.','gml-translate').'</p>';
         $this->form_start('settings');
         echo '<table class="form-table"><tr><th><label for="gml-page-threshold">'.esc_html__('SEO readiness threshold (%)','gml-translate').'</label></th><td><input id="gml-page-threshold" name="threshold" type="number" min="1" max="100" value="'.esc_attr(GML_Page_Readiness_Policy::threshold()).'"></td></tr>';
         echo '<tr><th>'.esc_html__('First-party page demand','gml-translate').'</th><td><label><input type="checkbox" name="demand" value="1" '.checked(get_option('gml_page_demand_enabled',false),true,false).'> '.esc_html__('Enable anonymous aggregate counts after site consent','gml-translate').'</label> <input aria-label="Retention days" type="number" min="1" max="30" name="days" value="'.esc_attr(GML_Page_Demand::retention_days()).'"> '.esc_html__('days','gml-translate').'</td></tr>';
@@ -220,7 +221,7 @@ final class GML_Page_Workflow_Admin {
             if($resource && $manifest){
                 $inventory_forms[$row['resource_key']]=true;
                 $this->form_start('inventory',['resource'=>$row['resource_key'],'snapshot'=>$this->inventory_token($resource,$manifest)]);
-                echo '<p><label><input type="checkbox" name="cache_effects" value="1" required> '.esc_html__('Allow internal GML page-cache generation changes and resource URL cache outbox entries. Configured adapters may later purge current and historical URLs.','gml-translate').'</label></p>';
+                echo '<p><label><input type="checkbox" name="cache_effects" value="1" required> '.esc_html__('Allow internal GML page-cache generation changes and resource URL cache outbox entries. Configured adapters may later purge public resource tags and current/historical URLs.','gml-translate').'</label></p>';
                 echo '<button type="submit" class="button">'.esc_html__('Refresh inventory only — all configured languages','gml-translate').'</button><p>'.esc_html__('Reuses stored translations; does not queue missing translations or start retries. A failed refresh may need manual follow-up.','gml-translate').'</p></form>';
             }
             $this->form_start('priority',['resource'=>$row['resource_key'],'language'=>$row['target_lang']]);

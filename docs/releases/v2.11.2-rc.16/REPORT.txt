@@ -1,0 +1,67 @@
+GML Translate 外部缓存自动维护：本地候选与验收报告
+日期：2026-11-27（Asia/Shanghai）
+状态：CPT 已先单独交付 rc.15；缓存候选 rc.16 已在隔离环境通过本报告范围验收。未 push、更新 PR、合并、发布或部署，未处理生产页面11525。
+
+目标与交付顺序
+CPT 路由修复独立保留在本地提交3bdbb51、安装包2.11.2-rc.15；Core仍为0.9.25。原CPT报告写于该本地提交前，其中“未提交”是当时状态。CPT ZIP未被本轮缓存开发覆盖，SHA-256仍为f0b677b239fe0127af096aeb182c19b74bc3e6f43ff0489b6e51261521489631。
+本报告只新增缓存维护候选。rc.16包含rc.15修复，两个包都仅供审阅与隔离验收；没有安排客户站更新。
+
+源码与版本
+Translate正式仓库hwc0212/gml-translate，当前开发分支codex/2.11.2-rc.5-review，CPT前基线612a97c43b3114fadd895560847f1aaaf8443116；缓存diff以3bdbb51为基线。
+Core正式仓库hwc0212/gml-translation-core，分支codex/0.9.17-review，基线c439cb7f9a38d0e6eb30a953297e86b3319ec006（0.9.25）。本地Core0.9.26提交68258450b93da33ebc3d6e58658bfd99ef8a0eb4，产品lock与50个vendor文件逐个SHA校验通过。共享Core只从主仓库生成产品副本；未改停用的GML SEO宿主，后续正式发布仍须按该宿主自己的发布规则处理。
+完整最小候选diff：CORE.diff、TRANSLATE.diff。本地报告目录直接提供；仓库交付目录将这两份diff与HTTP样例收在SOURCE_HTTP_EVIDENCE.zip内（只含证据，不是插件安装包）。没有新增插件、MU、snippet、数据库表、平行队列或系统计划任务。TRANSLATE.diff含隔离夹具/测试和文档；运行改动详见下文。
+
+已证明的发现
+1. 现有产品缺少LiteSpeed adapter注册。仅保留内部generation/outbox不能证明外层HTML变化；缺少最近worker_status也不证明最近Cron已运行。附件中的生产现象仍是历史观察，本轮未重新访问生产验证因果。
+2. LiteSpeed清理API与动作只证明提交。实际隔离wp-cron.php会在后台回调之前结束HTTP响应，直接在该回调请求中发purge动作不能据此确认服务端已应用。因此采用同源签名AJAX投递清理，再用后续普通匿名URL回读核验，最后精确token确认。
+3. 初次升级保留的rc.15 HTML/XML热缓存不会凭代码升级自动变新。旧缓存内没有版本证明，必须保持待核验，不能用新响应头替旧HTML背书。旧版回退期间只推进dirty token时，新版也不能沿用残留旧epoch；该回退/再升级边界已做单元及真实热缓存测试。
+4. 一次渲染中资源变化时，不能把旧内容写入新GML transient命名空间。新增渲染前后版本栅栏；证明成功插入真实head且版本一致才可保存。复用原安全标签扫描器，保护脚本/注释内的head字面量。
+5. 资源撤回后不再有当前HTML身份，但其记录中的GML自有站点地图仍是有效端点。确认XML时使用当前XML内容和版本证明，不错误要求已撤回的资源仍具有当前HTML成员；过期XML仍拒绝。新增故障和真实撤回回归。
+6. 普通前台MISS原本可经正文和gettext两条路径补入缺译队列。缓存回读用固定公开User-Agent标识只读检查，两条可选enqueue路径均被阻断；不带Cookie、随机参数、X-GML-Crawl或绕缓存标头，不改变路由、正文、SEO或缓存规则。测试还覆盖API可用且未暂停情形；普通访客原有行为保留。
+以上是仓库和隔离环境结果，不等于已逐字验证所有生产运行文件、外部规则或现场唯一原因。
+
+实现与调用链
+译文/清单/就绪/审核/保留原文等现有提交路径 → 同事务资源outbox与派生epoch → COMMIT后共用唤醒 → 现有WordPress cache continue事件 → 租约下读取同token、URL、provider及产品版本绑定的游标 → 请求投递 → 后续正常匿名GET核验 → token仍相同时CAS确认。
+事务回滚不发外部请求；提交后的调度异常保留持久工作，不把已提交的译文伪报为回滚。显式inventory-only操作继续抑制本次新增唤醒，内部失效与outbox仍如实保留，后续原消费者仍可能清理；并非零缓存副作用。
+LiteSpeed产品adapter在Cron提前返回前注册，检查实际启用缓存、服务器和已注册API；插件/API/引擎不适用时不返回成功。同源签名投递不初始化GML安装器、发现/恢复或AI流程；验签、时效、token及当前/历史URL范围均验证。
+HTML中的签名证明与HTML一起缓存，核对资源版本、源文修订、同URL别名epoch、配置、语言、title、description、robots、canonical及正文文本摘要。正常HIT保留原证明。403/挑战/错误语言/外域跳转/超时/旧版本等保留outbox；旧路径仅在真实404/410，或跳往另行核验的当前成员时接受移除，不把当前译文回源降级当成功。
+每轮至多20次adapter尝试、约45秒、每次网络最多3秒，复用180秒租约并刷新；公平轮转每批至多5资源。每个URL/provider失败指数退避，最多6次自动失败尝试；之后保留failed并停止自动尝试，管理员明确重试或新资源版本才能重新武装。没有无限5秒重扫终止项；hourly恢复仍保留。旧bool adapter契约仍为adapter_confirmed，不冒充匿名HTML已核验。
+后台只读诊断显示provider、待处理数、最早有记录时间（旧记录缺时间则明说）、最近运行、下次计划、历史URL观察和错误。单资源重试独立校验manage_options、nonce和资源缓存副作用确认，不恢复AI。
+
+缓存与SEO范围
+覆盖资源当前源语言/全部本地配置语言及历史slug、移除语言URL。新匿名HTML加稳定资源标签，同一资源功能参数或分页变体可随资源标签清理；LiteSpeed URI标签本身按路径处理。真实功能查询参数热缓存已测。旧版尚未带标签、未记入历史范围的分页路径不能因此宣称全部覆盖；首次发布须在已知范围逐项核验，不使用purge_all兜底。
+GML自有XML站点地图进入同一资源URL计划，携带实际XML内容签名与当前版本并设置no-cache；旧外层XML也经URL清理。人工拒绝/缺译/源页noindex时目标链接退出，恢复后重新进入，HTML的canonical/hreflang与资格仍由现有政策决定。
+没有机械清理SEOPress/Yoast/Rank Math等第三方SEO缓存；本轮真实HTTP使用GML自有XML。第三方SEO sitemap缓存仍需按实际provider另行验收/补充集成，不能据本报告宣称已覆盖。
+资源标签清理会影响该资源已标记的公开变体；URL清理也可能影响LiteSpeed同路径的缓存变体。现有GML内部全局HTML generation轮换保持原行为，不是全局清单generation，也不是Redis/对象缓存或OPcache清空。
+特别边界：仅确认回读到的普通匿名响应。登录用户私有缓存、Enterprise/ESI、移动端/地区/UA vary、所有Cloudflare节点或HTML缓存规则、其他域、第三方SEO sitemap缓存均未在真实环境验收。私有缓存已开启的目标站，在明确其失效策略并完成单独验收前不能作为完整生产闭环。没有索取Token、启用Cloudflare插件或purge_everything。
+
+隔离环境与实际验收
+NAS Docker internal网络，无宿主端口，独立数据库/WordPress目录/合成页面/账号/译文；未连接生产DB、缓存、队列或SSH。真实HTTP/浏览器环境WordPress7.1.4、OpenLiteSpeed1.9.4/PHP8.3.37、LiteSpeed Cache7.9.4、MariaDB10.6，最小测试主题，无客户主题/PRO插件或生产登录会话。完整数据库回归使用缓存的WordPress7.1/PHP8.3.33镜像，不能把两套版本混为一套。
+固定最终运行源码完整回归：124场景/2395项PASS，终止标记通过；其中缓存专项45项断言。34个产品集成脚本、2个Core单元脚本通过；LiteSpeed故障专项26项，PHP语法153个文件通过，lock校验通过。
+真实热缓存主流程10项；SEO/原生noindex/站点地图19项；历史slug、移除语言、功能参数与撤回公开16项；API可用未暂停的只读MISS 6项；后台Chromium/权限/nonce/副作用确认17项；回退后再升级热缓存7项；隔离清理1项。各JSON记录实际断言及HTTP时间/状态/头摘要，events列表记录248次HTTP观察（另有只读MISS和浏览器验收，均未并入此列表计数；不含adapter内部回读与模拟请求，不作为总流量统计）。
+自然调度阶段未改due时间，主动请求原生wp-cron.php并观察，实际从该次手工保存到本次观察到outbox清空约129.5秒。这不是生产SLA或低流量站自动唤醒证明；同时初始回填/就绪作业也参与测试。其他阶段明确使用隔离due时间加速，只证明流程，不冒充自然时延。
+初始观察窗口过短、把清理后首个正确MISS误要求为HIT、把移除语言固定期待为404，以及浏览器权限请求最初误用JSON代替URL-encoded表单等测试假设均已纠正并保留记录，不列为新产品Bug。最终同时核对第一次响应已更新，以及下一次确实HIT仍正确。实际短时purge_delivery_failed记录被保留，最终有界恢复，没有删除错误冒充从未失败。首次未暂停API探测曾观察到新增AI计划；调试栈显示创建事件的请求是普通WordPress UA的空admin-ajax，非标识只读探测。LiteSpeed源码的CLI purge kick会发出这种请求，据此将夹具创建（AI仍关闭）与启用假API拆开，重新验证后前后均无AI事件且队列为0。该因果判断结合了调用栈、源码和对照实验；没有因此改写正常AI初始化或声称生产新增故障。隔离WordPress自身更新检查被禁止外联产生的警告与Fatal分开记录。曾在热复制测试依赖阶段出现一次LiteSpeed自有WPML类回调缺失的Fatal，未取得逐文件竞态追踪，不能断言为GML产品Bug。最终冻结前将官方依赖安装到独立目录，逐字节核对并重新验收；不热覆盖运行中的依赖。该失败的原历史测试不列为通过。最终历史网址轮次曾遇控制端连接终止，NAS同一任务仍运行；回收该任务标准输出并要求完整断言JSON，不靠重放动作拼接成功。分享结果去除了无关的完整LiteSpeed配置转储，不包含浏览器会话凭据。
+安装ZIP已在隔离目录实际解包加载，最终运行字节、Core主仓库、产品vendor、lock及冻结回归副本再次逐文件核对，见ENVIRONMENT.json。无邮件、真实provider、询盘、广告或安全规则操作；手工译文和TM状态在缓存步骤前后摘要一致，AI队列保持空。浏览器使用合成短时会话，结束销毁且不进入报告/Git/安装包。
+
+安全、性能与兼容影响
+签名只用于同源清理投递，不授予用户能力；公开证明只含公开渲染信息、摘要与随机版本token，不含凭据。诊断权限受控，错误代码有界，不持久化provider原始响应/秘密。没有降低索引门槛、强制index、覆盖manual/auto译文或改变URL政策。
+保存路径只写既有outbox/派生metadata及计划事件，网络在提交之后后台执行。新增HTML证明包含有界DOM解析/数据库只读核验和HTML体积开销，整页核验最多2MiB；共享主机CPU、真实大站规模、多层CDN、第三方优化/HTML重写性能尚未压测。第三方改写证明覆盖字段时会保守失败；故意缺少canonical或超大页面也可能无法签发/核验证明并保留待处理，不修改SEO拥有者输出，不降低安全配置来强行通过。
+升级rc.16沿用原有按插件版本区分的内部HTML键空间，会形成冷缓存；这不等于外层LiteSpeed已清理。原来没有epoch且outbox已被旧adapter消费的资源，不会由匿名读取编造版本或重建任务；需在另行批准的正常资源变化/单资源维护后建立证明，本候选不全站回填。新增epoch与带短头的JSON cursor均为派生option，无新表/业务数据迁移。保留旧cursor读取和bool适配契约。新候选未推送，因此未运行新一轮GitHub CI，既有远端CI不能替代本地候选验收。仅PHP8.3实际运行验证；声明的其他PHP/WordPress版本、多站点、真实客户主题/插件组合不凭本轮推定兼容。
+
+回退、生产前置与停止点
+如审阅后另获单独授权，先在同配置的隔离/预发布环境，选一资源及全部本地语言、历史/功能URL做同URL匿名热缓存双向测试。生产安装前核实当前版本、表的事务能力、真实缓存层、备份可恢复、私有缓存与SEO provider策略，并审阅既有outbox数量/URL及自动清理范围。当前候选启用后会按预算消费既有所有待处理资源；手动重试某个ID并不限制其他自动任务。若生产批准严格限定单资源，本候选还缺少受支持的投产范围开关，须先另行评审补齐，不能用临时snippet、清空outbox或停全站Cron伪装单页范围。核对真实响应与后台回执。先保存新译文，再撤销/保留/源页noindex，均需实际HTML及sitemap一致，不能只看100%或provider已注册。旧分页缓存范围和第三方XML须提前列清，不顺带全站purge。
+回退实验以覆盖ZIP切换宿主入口，保留旧入口不注册的新增文件，不等于真实WordPress安装器回退或生产备份恢复演练。代码可回退到独立rc.15包，保留译文/清单/订单/配置；旧宿主忽略新增派生metadata，旧dirty token优先级已测试。回退代码不会原子还原已更新的LiteSpeed/CDN HTML或已提交数据，也不保证私有缓存状态；需要保留现场证据并另行批准精确缓存处理。没有演练生产备份恢复，也不做全库还原或删除翻译来回退。
+本轮不处理11525，不修改产品或生产配置，不触发生产扫描/清单刷新/就绪重算/缓存清理，不安装、push、合并或上线。后续GitHub更新及生产试运行都需各自明确授权。
+
+安装包
+gml-translate-2.11.2-rc.16.zip，453629 bytes，107项，50个Core运行文件。
+SHA-256：52ef2624084b08124301e34baf9cc8830128f265f0af144af6ab4840ce42e0a1
+
+证据索引
+PACKAGE.json / RESULTS.json / ENVIRONMENT.json：版本、最终字节及范围。
+static.json / DATABASE_RESULTS.txt / WORKER_RESULTS.txt：静态与数据库原始结果。
+native-result.json / native-seo-result.json / native-history-result.json / native-probe-result.json / roundtrip-result.json / cleanup-result.json：真实HTTP与数据保护。
+browser-result.json、cache-diagnostic-1280.png、cache-diagnostic-390.png、cache-front-de.png：后台/前台效果与权限检查。
+migration-result.json：首次rc.15热HTML/XML升级试验（较早rc.16原型Core，作为设计复现证据，不冒充最终包全量验收）；最终包回退/再升级另见roundtrip-result.json。
+natural-initial-failure.json / natural-harness-observation.json：测试窗口和首个MISS假设的保留记录。
+官方LiteSpeed API说明：https://docs.litespeedtech.com/lscache/lscwp/api/ （清理动作/通知不是完成证明）；服务器镜像：https://hub.docker.com/r/litespeedtech/openlitespeed 。官方源码与本轮隔离结果共同用于判断，没有读取生产运行时逐请求日志。

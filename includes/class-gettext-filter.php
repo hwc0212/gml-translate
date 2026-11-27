@@ -276,7 +276,7 @@ class GML_Gettext_Filter {
      * Runs on shutdown so it doesn't slow down page rendering.
      */
     public function flush_pending() {
-        if ( $this->flushed || empty( $this->pending ) || ! GML_Translation_State::ai_available() ) {
+        if ( $this->flushed || empty( $this->pending ) || ! apply_filters( 'gml_translation_frontend_enqueue', true ) || ! GML_Translation_State::ai_available() ) {
             return;
         }
         $this->flushed = true;

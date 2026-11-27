@@ -3,7 +3,7 @@
  * Plugin Name: GML Translate
  * Plugin URI: https://huwencai.com/gml-translate
  * Description: AI multilingual translation for WordPress with stable language URLs, editable translations, glossary, queue controls, hreflang, and sitemap integration.
- * Version: 2.11.2-rc.15
+ * Version: 2.11.2-rc.16
  * Author: huwencai.com
  * Author URI: https://huwencai.com
  * License: GPL v2 or later
@@ -32,7 +32,7 @@ if ( defined( 'GML_TRANSLATION_HOST' ) && GML_TRANSLATION_HOST !== 'standalone' 
 }
 
 // Define plugin constants
-define('GML_VERSION', '2.11.2-rc.15');
+define('GML_VERSION', '2.11.2-rc.16');
 define('GML_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('GML_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('GML_PLUGIN_FILE', __FILE__);
@@ -134,6 +134,12 @@ class GML_Translate {
      * Initialize components
      */
     public function init_components() {
+        // The signed cache transport only delivers one pending purge request.
+        // It must not initialize AI, discovery, recovery or installer workflows.
+        if ( wp_doing_ajax() && ( $_POST['action'] ?? '' ) === 'gml_cache_dispatch' ) {
+            GML_LiteSpeed_Cache_Adapter::register_hooks();
+            return;
+        }
         // Explicit inventory maintenance must not repair/start unrelated GML
         // schedules during either the AJAX bootstrap or its signed source render.
         $inventory_ajax = wp_doing_ajax()
@@ -148,6 +154,7 @@ class GML_Translate {
         }
         // Only a permitted admin request may perform bounded database setup.
         GML_Installer::register_hooks();
+        GML_LiteSpeed_Cache_Adapter::register_hooks();
         GML_Resource_Cache_Worker::register_hooks();
         add_action('gml_page_demand_cleanup',['GML_Page_Demand','cleanup']);
         // Resource discovery is provider-free. Publication remains separately
@@ -163,6 +170,9 @@ class GML_Translate {
         // Language Switcher) to avoid unnecessary work and reduce the surface area
         // that triggers third-party plugin hooks (e.g. Elementor Pro Notes module).
         if ( defined( 'DOING_CRON' ) && DOING_CRON ) {
+            // Register only the read-only indexability filter used by cache
+            // verification; never run frontend route enforcement in Cron.
+            add_filter( 'gml_translation_resources_indexable', [ new GML_Publication_Gate( null, false ), 'filter_indexability_bulk' ], 10, 3 );
             if ( GML_Translation_State::work_enabled() || (GML_Translation_State::ai_available() && GML_Manual_Translation::pending_id()) ) {
                 new GML_Queue_Processor();
             }
@@ -174,6 +184,7 @@ class GML_Translate {
 
         // Always initialize admin (if in admin)
         if (is_admin()) {
+            new GML_External_Cache_Admin();
             new GML_Admin_Settings();
             new GML_Translation_Editor();
             new GML_Page_Workflow_Admin();
@@ -228,7 +239,7 @@ class GML_Translate {
 
         // AI workers are optional. Existing translations remain available when
         // credentials are removed, quota is exhausted, or AI is switched off.
-        if ( GML_Translation_State::work_enabled() ) {
+        if ( GML_Translation_State::work_enabled() && ! GML_LiteSpeed_Cache_Adapter::is_public_probe() ) {
             new GML_Queue_Processor();
         }
     }

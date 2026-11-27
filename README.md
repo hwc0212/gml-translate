@@ -1,5 +1,11 @@
 # GML Translate
 
+## 2.11.2-rc.16 Local Candidate
+
+Adds built-in LiteSpeed cache maintenance to the existing durable resource outbox. Purge submission and normal anonymous URL verification are separate states. Cached HTML carries a signed render version; current policy, language and SEO fields must match before the exact token is acknowledged. Failed work remains durable, automatic attempts stop after six failures, and an explicit cache-only retry requires administrator confirmation.
+
+Bundles Core 0.9.26 and retains the separately delivered rc.15 CPT/404 fix. The cache adapter covers observed anonymous local URLs, public resource tags and GML-owned dynamic sitemap endpoints. It does not establish private-cache, all-CDN-edge or third-party SEO sitemap freshness. Read the [isolated acceptance report](docs/releases/v2.11.2-rc.16/REPORT.txt) before any separately approved deployment. No production cache is cleared by this candidate handoff.
+
 ## 2.11.2-rc.14 Candidate
 
 Adds an explicit administrator-only **Refresh inventory only** action for one resource and all configured languages. It reuses stored manual/automatic translations and reports missing items without queueing AI work. Snapshot/nonce checks and a narrow signed render context preserve the existing publication gates and avoid repairing unrelated GML schedules inside this operation.
