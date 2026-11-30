@@ -278,6 +278,26 @@ final class GML_Page_Workflow_Admin {
         if($failure)echo '<p>'.esc_html__('Most recent recorded inventory failure (may be historical):','gml-translate').' '.esc_html($failure['error_code']??'unknown').' / '.esc_html($failure['phase']??'unknown').' / '.esc_html($this->recorded_time($failure['updated_at']??0)).'</p>';
         echo '<p>'.esc_html__('Recorded event and retry times are scheduling data, not completion estimates or proof that a task executed.','gml-translate').'</p></details>';
     }
+    private function inventory_items( $language, $resource, $page ) {
+        if ( ! $resource ) {
+            echo '<p>' . esc_html__( 'Choose a resource ID above, or open Needs Attention from Page Progress, to inspect manifest-only items. Translation queue results do not establish inventory completeness.', 'gml-translate' ) . '</p>';
+            return;
+        }
+        $result = GML_Resource_Manifest_Store::inventory_gaps( $language, $resource, $page );
+        if ( ! empty( $result['error'] ) ) { echo '<p class="notice notice-error">' . esc_html__( 'The inventory could not be read. This is not evidence that no items need attention.', 'gml-translate' ) . '</p>'; return; }
+        echo '<h3>' . esc_html__( 'Current inventory items — independent of the AI queue', 'gml-translate' ) . '</h3><p>' . esc_html__( 'Only current complete manifests are listed here. A pending or stale inventory must be checked in Page Progress. Missing source cannot be translated or resolved by guessing.', 'gml-translate' ) . '</p>';
+        echo '<p>' . esc_html( sprintf( __( '%d inventory-language items requiring source or translation review', 'gml-translate' ), $result['total'] ) ) . '</p><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Resource / language', 'gml-translate' ) . '</th><th>' . esc_html__( 'Source / metadata', 'gml-translate' ) . '</th><th>' . esc_html__( 'Queue / action', 'gml-translate' ) . '</th></tr></thead><tbody>';
+        foreach ( $result['rows'] as $row ) {
+            echo '<tr class="gml-inventory-item"><td><code>' . esc_html( $row->resource_key ) . '</code><br>' . esc_html( strtoupper( $row->target_lang ) ) . '</td><td>';
+            echo $row->source_text !== null ? esc_html( wp_html_excerpt( $row->source_text, 300, '…' ) ) : '<strong>' . esc_html__( 'Source unavailable; the original cannot be reviewed here. Do not guess. Review scope before refreshing the authoritative inventory.', 'gml-translate' ) . '</strong>';
+            echo '<p><code>' . esc_html( $row->source_hash ) . '</code> / ' . esc_html( $row->context_type ) . '</p></td><td>' . esc_html( $row->queue_id ? $row->queue_status : __( 'No translation queue entry', 'gml-translate' ) );
+            $url = add_query_arg( [ 'page'=>'gml-translate','tab'=>'review','resource'=>$row->resource_key,'lang'=>$row->target_lang ], admin_url( 'admin.php' ) );
+            echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Review current inventory', 'gml-translate' ) . '</a></p></td></tr>';
+        }
+        echo '</tbody></table>';
+        if ( $result['pages'] > 1 ) $this->pagination( $page, $result['pages'] );
+    }
+
     private function failures() {
         global $wpdb;
         $lang=sanitize_key($_GET['language']??'');
@@ -312,6 +332,7 @@ final class GML_Page_Workflow_Admin {
         echo '<h2>'.esc_html__('Failed / Needs Attention','gml-translate').'</h2><form method="get"><input type="hidden" name="page" value="gml-translate"><input type="hidden" name="tab" value="failures"><select name="scope">';
         foreach(['current'=>__('Current actionable','gml-translate'),'resolved'=>__('Kept source decisions','gml-translate'),'deferred'=>__('Deferred','gml-translate'),'history'=>__('History','gml-translate')] as $key=>$label) echo '<option value="'.esc_attr($key).'" '.selected($history?'history':($resolved?'resolved':($deferred?'deferred':'current')),$key,false).'>'.esc_html($label).'</option>';
         echo '</select> <input name="language" placeholder="'.esc_attr__('Language','gml-translate').'" value="'.esc_attr($lang).'"> <input name="resource" type="number" placeholder="'.esc_attr__('Resource ID','gml-translate').'" value="'.esc_attr($resource?:'').'"> <input name="reason" placeholder="'.esc_attr__('Error category','gml-translate').'" value="'.esc_attr($reason).'"> <button class="button">'.esc_html__('Filter','gml-translate').'</button></form>';
+        $this->inventory_items($lang,$resource,$page);
         echo '<table class="widefat striped"><thead><tr><th>'.esc_html__('Source / Context','gml-translate').'</th><th>'.esc_html__('Error','gml-translate').'</th><th>'.esc_html__('Translation / Actions','gml-translate').'</th></tr></thead><tbody>';
         foreach($rows as $row) {
             $snapshot=GML_Manual_Translation::snapshot($row->id);
@@ -371,7 +392,7 @@ final class GML_Page_Workflow_Admin {
             echo '</td></tr>';
         }
         echo '</tbody></table>';
-        if(!$rows) echo '<p>'.esc_html__('No matching current items. Historical failures are retained in History.','gml-translate').'</p>';
+        if(!$rows) echo '<p>'.esc_html__('No matching translation queue entries. This does not establish inventory completeness; see current inventory items above. Historical failures remain in History.','gml-translate').'</p>';
         $this->pagination($page,(int)ceil($total/20));
     }
     private function pagination($page,$pages) {

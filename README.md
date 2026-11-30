@@ -1,5 +1,13 @@
 # GML Translate
 
+## 2.11.2-rc.17 Local Candidate
+
+Inventory-only discovery now retains the verified original in the existing resource-string relation. Review, conservative byte coverage and resource-scoped inventory diagnostics can use this source even when no Translation Memory or AI queue row exists. Missing originals are reported explicitly; no hash is treated as original text.
+
+A focused manual entry saves only an absent translation after administrator/nonce/snapshot and shared/cache-effect confirmation. It never replaces an existing automatic, manual or held record. The existing persistent render epoch also rejects an old form after a manual create/delete cycle on an unreviewed resource.
+
+Bundles Core 0.9.27, schema 3.7.0. The nullable-column upgrade does not backfill all resources or schedule a global readiness rebuild. Explicit metadata repair retains existing internal cache namespace and resource-outbox effects. The rc.16 cache consumer is still present: production installation can process pre-existing outboxes, so strict single-resource scope needs a separate deployment decision. Read the [isolated acceptance and production limits](docs/releases/v2.11.2-rc.17/REPORT.txt). This candidate has not been pushed or deployed.
+
 ## 2.11.2-rc.16 Local Candidate
 
 Adds built-in LiteSpeed cache maintenance to the existing durable resource outbox. Purge submission and normal anonymous URL verification are separate states. Cached HTML carries a signed render version; current policy, language and SEO fields must match before the exact token is acknowledged. Failed work remains durable, automatic attempts stop after six failures, and an explicit cache-only retry requires administrator confirmation.

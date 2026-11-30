@@ -2,6 +2,14 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.17 (2026-11-30, local candidate)
+
+- Retain hash-verified authoritative source text on the existing resource-string relation (nullable schema 3.7.0). The 3.6 upgrade adds metadata only, without global backfill, readiness rebuild or translation jobs.
+- Reuse the same trusted original for byte-length coverage, Review and resource-scoped inventory diagnostics. Distinguish manifest-only missing items from an idle translation queue; unavailable originals remain explicitly blocked.
+- Add a focused manual entry for genuine missing inventory translations using the existing missing-only TM transaction. Require administrator capability, nonce and shared/cache-effect confirmation; protect every existing TM status and reject stale snapshots, including create/delete cycles.
+- Preserve content fingerprints, publication thresholds, Keep-source rules and existing cache consistency effects. Repeated identical metadata refresh is idempotent; actual metadata writes still invalidate the internal HTML namespace and resource outbox.
+- Bundle Core 0.9.27. Isolated WordPress/MariaDB, browser and WooCommerce acceptance only. No production resource processing, push, merge or deployment.
+
 ## 2.11.2-rc.16 (2026-11-27, local candidate)
 
 - Register a built-in LiteSpeed adapter before the Cron early return. Reuse the existing resource outbox, lease, token-bound cursor and WordPress scheduler; no second queue or model calls.

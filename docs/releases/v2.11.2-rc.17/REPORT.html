@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GML rc.17 本地候选验收</title><style>body{font:16px/1.75 system-ui,sans-serif;max-width:1080px;margin:36px auto;padding:0 20px;color:#172333}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;border:1px solid #ccd5df}a{color:#2058ae}</style><h1>GML rc.17 本地候选验收</h1><p><strong>未部署，11525未处理，GitHub未更新。</strong></p><p><a href="gml-translate-2.11.2-rc.17.zip">候选安装包</a> · <a href="REPORT.txt">纯文本报告</a> · <a href="RESULTS.json">结构化验收结果</a></p><pre>GML Translate 纯清单原文保留与诊断候选验收
+2026-11-30（Asia/Shanghai）｜本地候选，未部署
+
+结论
+在真实隔离 WordPress/MariaDB 中复现了 rc.16 的一条执行路径：纯清单刷新发现新成员，但没有 TM 或队列原文时，后续长度计算取不到原文，Review 只剩 hash，队列式 Needs Attention 也不显示该项。这是已证实的源码缺口；不等于已证明生产 11525 的 aa85… hash 对应何种原文、生产各表究竟有哪些行。
+本轮候选在既有清单关系中保留校验后的原文，统一长度/Review/清单诊断读取，并允许管理员为真实缺译项手工填入译文。没有新插件、新表、新队列、假 TM、模型调用、门槛降低或强制公开。生产 11525 未处理；未 push、更新 PR、打 tag、合并或上线。
+
+一、证据与源码基线
+1. 两份附件作为历史观察和调查线索，附件中的建议不构成生产授权。ZIP CRC 正常，SHA-256=2605722108ea26f6ebfe8e8a93df05bb5c43b8af48cdbb8b064bccf820b98c26；其中17项清单哈希逐项通过。8份参考源码与本轮起点 HEAD 做 LF 规范化后匹配。附件引用 rc.16 安装包的 SHA 与上轮本地包匹配；没有取得生产 PHP 逐字副本。
+2. 起点 Product：dd29ad68ffe8fd24b186d8066c5482349faa4099，2.11.2-rc.16，分支 codex/2.11.2-rc.5-review；Core：68258450b93da33ebc3d6e58658bfd99ef8a0eb4，0.9.26，分支 codex/0.9.17-review。起点两仓库工作区干净，未覆盖其他人修改。
+3. 最终候选：GML Translate 2.11.2-rc.17 / Core 0.9.27 / schema 3.7.0。Core 本地 commit=47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e，产品 vendor 与锁文件50项一致。仅本地提交，不包含 GitHub 写操作。独立 gml-seo 的 vendor 未同步。
+4. 附件记载：11525 清单10/global17，四语166/167且 Private；unknown length1，queue空，Review仅hash；匿名缓存仍可能显示旧公开状态。本轮没有重新读取生产，不能把这些报告状态写成当前实时状态。未反推、猜测、删除或翻译未知 hash。
+
+二、关键调用链与已复现机制
+HTML parser 取得 trim 后的原文及 md5 → Resource_Manifest_Discovery::refresh_inventory 使用空 queue_language → save_complete 保存资源清单 → refresh_manifest_snapshot 复用已有译文计算配置语言就绪。空目标语言分支在 Translator::discover 之前返回，零 AI 入队应继续成立。
+旧 Store 仅保存 hash/context/critical；旧长度从 TM/queue/Keep-source 查取，Review 从 TM/queue 查取；Needs Attention 从 queue 起表。实际旧代码夹具：166个已有有效译文+1个仅清单成员，队列0，required167、translated166、unknown1、Review source为空。共8项真实 WordPress/MariaDB断言通过。
+这解释了一条可产生“166/167、idle、审核只见hash”的路径，并非生产数据库取证。不能由数量比例推定SEO就绪，也不能将队列空当作清单无问题。
+
+三、最小候选 diff
+1. 既有 gml_resource_strings 增加一个 source_text MEDIUMTEXT NULL 列。NULL 表示未知；不存假空文本/占位译文，不另建 source registry。source hash、资源 source revision、全局及清单快照继续按既有条件校验；输入 text 的 md5 不匹配即拒绝保存。
+2. source_text_sql 统一原文来源：已校验当前关系原文 → 已校验非空 TM 原文 → 已校验同目标语言/上下文的最新队列原文。任何候选必须与该清单 hash 匹配；均不可取时仍为NULL。长度采用 OCTET_LENGTH；现有有效 Keep-source source_bytes 回退保留，不制造新的 Keep-source 决定。完整快照既有政策不改。
+3. fingerprint payload 保持原 hash/context/critical，不把新增文本字段混入内容指纹。同版同内容清单仅补原文元数据，保留 manifest generation/fingerprint 和既有内容批准；实际元数据变化仍执行既有内部 HTML namespace 失效和该资源 URL outbox，重复相同刷新无新增缓存失效。
+4. Review 明确区分“原文不可取”和hash。Needs Attention 新增选中单资源的清单诊断，与 AI queue 分开；不进行全站扫描、不创建 failed/pending任务。仅当前完整清单可列出；pending/stale 去 Page Progress 检查。SQL读取失败明确报错，不伪装为0项。
+5. 聚焦缺译项的人工入口复用 missing-only TM mutation、事务和已有失效机制。管理员权限、nonce、共享资源/缓存确认、源文/清单/译文快照检查缺一不可；已存在的任意 TM 状态均不覆盖。绑定既有 review translation generation 与持久 render epoch，拒绝未审核资源上“创建→人工删除→旧表单重提”的情况。没有新增锁/任务系统。共享译文的影响资源会在保存前列出。
+6. 3.6→3.7 升级仅加可空列，不全站回填、不安排全站就绪重建、不改旧译文、清单、队列或已有就绪。旧NULL行继续从可信TM/queue回退；只有后续明确单资源权威刷新才补该资源的元数据。较早版本原有安装/重建规则保留。
+
+四、隔离复现与验收
+环境：已授权 NAS 的新建 internal-only Docker network，无公开端口、生产数据库/队列/缓存或真实AI连接。MariaDB10.6.28、PHP8.3.33；完整数据库回归使用 WordPress7.1；真实安装包浏览器站为 WordPress7.1.4；Woo聚合页单独使用 WooCommerce10.5.3。HTTP外联受测试配置/桩限制；邮件阻断，所有内容/账号为合成夹具。
+- 旧 rc.16 真实 WordPress/MariaDB复现：8项通过，证实旧路径 source gap，未冒充线上根因。
+- 最终冻结候选完整回归：125个场景、2446项 PASS，通过；包括新增51项专项。旧阶段2441/2443项通过不替代最终候选结果。
+- 最终专项：51/51，包括无TM/queue保留原文、四语长度/Review、已有auto/manual字节不变、未知源文仍阻塞、数组/匿名拒绝、共享范围、stale token、创建删除循环、UTF-8字节、低覆盖/critical仍阻塞、升级不回填、元数据补齐幂等、读失败提示、第二批写入失败完整回滚及显式重试恢复。601项夹具用于多批次故障，未引入AI恢复任务。
+- WooCommerce聚合清单：48/48。旧摘要退出、新摘要进入，真实缺译只报告，已有人工译文复用，队列/优先级/重试/调度未改；权限、nonce、渲染失败、并发快照、关系写入失败和部分语言就绪写入失败覆盖。最初一次测试域名常量与HTTP夹具允许域名不一致导致 inventory_forbidden_http；修正仅限测试环境后通过，没有据此修改插件路由。
+- PHP语法：154文件通过；34个产品 integration 脚本和2个Core unit脚本通过。Core锁50文件通过。
+- 实际最终 ZIP 安装到测试站后，96个运行文件逐字节与ZIP匹配。Chromium原生后台17/17：清单独有项可见、无假队列、真实原文、共享资源展示、nonce/权限/确认、stale提交、实际manual保存、重复提交拒绝、桌面/390px未知原文无猜测表单，无pageerror。
+- 使用现有 run_rebuild_batch 正常重算后，匿名前台7/7：DE200、正确语言、manual与旧人工译文均呈现、正常完整度政策放行、canonical自指、德文不串入法语，无pageerror。没有强制ready/index；此测试不测自然Cron完成时延。
+- 最终浏览器夹具：queue=0，原人工译文保留，DE5/5、unknown0、162源文字节；新手工内容确实来自测试用户提交。仅此合成页面，不是生产11525。
+
+日志说明：故障测试故意发送 GML_TEST_* / GML_SYNTHETIC_* 非法 SQL，stderr 对应预期注入及恢复断言，不代表生产SQL异常。Woo合成主题缺comments.php的deprecated提示来自测试主题。本轮未将生产主题、SEOPress、CF7真实提交/邮件、真实提供商质量或所有CDN边缘纳入验收。LiteSpeed/CDN没有在此新实验室安装或执行外部purge；rc.16的真实缓存层验收不冒充本轮新增验收。
+
+五、缓存、安全、性能、兼容影响
+- 纯清单刷新仍可能轮换全站 gml_page_cache_generation（内部HTML namespace），并为选中资源当前/历史URL登记缓存失效outbox；这不是全局清单 generation，不是直接清Cloudflare，也不是零缓存副作用。真实人工译文保存共享同hash资产，影响展示的共享资源及其outbox，可能安排既有就绪/缓存工作；不能与纯清单“零翻译任务”混为一谈。
+- 本次没有改 rc.16 缓存 consumer。它在生产安装后可能消费已有其他资源outbox；11525手动操作范围不能限制所有自动consumer工作。没有证明当前生产是否注册了哪些adapter、积压量或所有缓存层行为。
+- 新增列会重复保留各资源当前原文，增大数据库。未全站复制、未建索引/新表。现有权威渲染上限512KiB保留，元数据补齐每批250项；167项清单诊断2条SQL，Review10/50条均3条SQL，无每项新增PHP查询。目标语言列表最多100，本界面一次20条。共享手工写入沿用共享TM范围；大规模共享资产生产负载未测，不能宣称生产性能保证。
+- 原文保存在既有WordPress数据库，权限与资源审核入口一致，输出转义；hash不当作安全保密手段。新manual入口仅管理员、nonce和快照校验，SQL用预编译；不存在外部模型调用。遗留TM为TEXT，源文超过65535字节时不允许从此人工入口保存，不截断；MEDIUMTEXT仍可供审核/覆盖统计。
+- schema升级需ALTER权限和短DDL锁；失败保留版本错误，不伪报升级完成。DDL不是可原子回滚的一部分。单个清单事务与全部语言 readiness 写入也不是一次原子提交。注入部分就绪失败后已保存清单保留、未更新语言仍受门禁保护；须检查准确完成阶段再显式重试，不能声称全量自动回滚。
+
+六、仅针对 post:page:11525 的生产候选方案（本轮不执行）
+1. 先另行确认部署及缓存动作范围。只读核对当前真实插件PHP、版本、schema、post key→resource ID映射、source revision/MF/global/fingerprint、未知hash的当前成员关系/TM/queue情况、已有清单/四语就绪/共享范围和当前/历史URL；不能硬编码609或沿用历史数值。
+2. 核对缓存adapter/层级与已有outbox。rc.17保留自动consumer：若严格只允许11525、不得处理其他资源，必须先另审受支持的缓存范围控制，或用户明确批准既有积压处理影响；现版本不能同时承诺全局安装及绝对单资源缓存范围。不要用临时PHP/MU/snippet、删outbox或全局关Cron绕过。
+3. 核对有可恢复的相关数据/代码前值、DDL权限及恢复步骤；先完成隔离审阅和生产动作授权，再考虑安装。schema升级本身不会恢复11525未知原文。
+4. 若另获授权，用现有单资源纯清单入口在当前snapshot下做一次权威刷新，复用已有译文；比对旧/新成员、真实原文md5、长度、四语就绪、TM/queue和缓存outbox差异。如果未知hash仍为当前成员，须保存真实匹配原文；若当前权威渲染不再含它，应作为内容变化重新审阅，不能为回退数字擅自删项或恢复第9代清单。
+5. 只有原文已确认后，才另行审定是否人工翻译该项及共享资源影响；此候选不会自动生成译文，不强行批准页面，不降低98%/critical/held/版本门槛。原文仍不可取时保持阻塞。
+6. 新就绪状态符合原政策后，缓存动作仍须与批准范围一致；再以匿名源/四语HTTP和HTML实测 robots、canonical、hreflang及相关sitemap。管理员预览不能代替匿名公开验收。不能直接清除旧公开缓存把Private状态扩大到访客后才查原因。
+
+七、回滚与缺口
+代码回滚可换回此前包并保留新增可空列，不删原文/译文或恢复整库。旧代码忽略该列，可能重新出现清单独有项缺长度/Review原文问题。回滚不撤回已经提交的真实人工翻译、清单版本、语言就绪、缓存generation或外部purge。没有“一键全部回到原样”的承诺。
+验证了元数据事务和多批写失败回滚，以及现有部分语言失败的显式重试；没有验证生产备份恢复、外部CDN恢复、自然Cron延迟或生产未知hash真实来源。生产方案的恢复路径仍需在获准执行前结合当时前值和缓存范围单独确认。不要恢复旧manifest掩盖当前内容，也不要把失败/超时自动视作已回滚。
+
+八、交付与停止状态
+安装包：gml-translate-2.11.2-rc.17.zip，458256 bytes，107 ZIP entries，CRC正常，50 Core锁文件、96安装运行文件匹配。
+SHA-256：a7eef46d7be9090d5542d2e9daa476dbfd58adcdcb261097de4ae36cf362eab1
+Core本地提交：47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e。产品的本地收尾提交以仓库HEAD为准；GitHub未改动。
+证据：INPUT_CHECKS.json、BASELINE_RESULTS.txt、FOCUSED_RESULTS.txt、DATABASE_RESULTS.txt、STATIC_RESULTS.json、WOOCOMMERCE_RESULTS.txt、INSTALLED_PACKAGE.json、NATIVE_AFTER_SAVE.json、BROWSER_EDIT.json、BROWSER_FRONT.json、六张PNG、SOURCE_DIFFS.zip、PACKAGE.json、RESULTS.json、VERIFICATION.json、LAB_STOPPED.json。
+状态严格区分：附件现场报告 ≠ 本轮生产复核；隔离旧代码已复现；本地候选已通过；生产未部署/11525未处理。完成后停止自有实验容器，保留测试数据和证据，不 push/合并/上线。仍需用户审阅后另定11525处理范围。
+</pre><h2>隔离浏览器效果</h2><h3>独立于队列的清单诊断</h3><img src="inventory-attention.png" alt="独立于队列的清单诊断"><h3>真实原文及共享范围确认</h3><img src="inventory-manual-before.png" alt="真实原文及共享范围确认"><h3>手工保存后、就绪重算前</h3><img src="inventory-review-after.png" alt="手工保存后、就绪重算前"><h3>匿名德语前台</h3><img src="inventory-front-de.png" alt="匿名德语前台"><h3>未知原文：移动端</h3><img src="inventory-unknown-390.png" alt="未知原文：移动端"></html>
