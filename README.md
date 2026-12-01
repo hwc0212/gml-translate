@@ -1,5 +1,13 @@
 # GML Translate
 
+## 2.11.2-rc.19 Local Candidate
+
+Read active SEOPress inherited taxonomy, global, singular-post-type and archive noindex settings using the resource identity, alongside existing per-object metadata. Diagnostics and publication checks share this read-only policy. No original SEO setting is changed.
+
+GML LiteSpeed requests use the native per-call quiet success path on compatible 7.9.4+ APIs, while preserving unrelated purge listeners, errors, warnings and manual purge notices. One bounded latest-worker-batch summary appears on GML admin pages with expandable paths; submitted requests and submission failures are separate from public verification. Older/unsupported APIs retain their original notice behavior. No global silence constant or CSS hiding is used.
+
+Core remains 0.9.28 / schema 3.7.0. No old inventory backfill, AI work, production change, push or deployment. See the [isolated report and screenshots](docs/releases/v2.11.2-rc.19/REPORT.html).
+
 ## 2.11.2-rc.18 Local Candidate
 
 Add explicit global read-only inventory filters and separate verified-but-unqueued assets from references whose original text is unavailable. Queue history and explicit Keep-source decisions remain distinct. Original source index policy and inventory/length/translation subreasons are displayed independently; Public/Private is explained as GML eligibility, not an HTTP status.

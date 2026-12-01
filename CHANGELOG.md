@@ -2,6 +2,13 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.19 (2026-12-01, local candidate)
+
+- Include active SEOPress inherited resource noindex settings in the existing read-only source policy; preserve object metadata and index gates.
+- Quiet only GML-owned LiteSpeed 7.9.4+ native URL success messages, retaining other listeners and all unrelated notices.
+- Show one bounded latest-worker request summary on GML admin screens, with expandable paths and separate submission failures; do not claim public freshness.
+- Retain Core 0.9.28 / schema 3.7.0 and existing purge scope, tokens, locks, verification, retry and AI pause. No production processing or GitHub update.
+
 ## 2.11.2-rc.18 (2026-12-01, local candidate)
 
 - Add global paged read-only inventory scopes for missing originals and verified-but-unqueued sources. Administrator counts distinguish unique assets from affected resource references, queue history and explicit Keep-source.

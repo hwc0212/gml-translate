@@ -2,7 +2,18 @@
 /** Read-only diagnostics with a separate, explicitly confirmed cache-only retry. */
 if ( ! defined( 'ABSPATH' ) ) exit;
 final class GML_External_Cache_Admin {
-    public function __construct() { add_action( 'admin_post_gml_cache_retry', [ $this, 'retry' ] ); }
+    public function __construct() { add_action( 'admin_post_gml_cache_retry', [ $this, 'retry' ] ); add_action( 'admin_notices', [ __CLASS__, 'request_notice' ] ); }
+    public static function request_notice() {
+        if ( ! current_user_can( 'manage_options' ) || ( $_GET['page'] ?? '' ) !== 'gml-translate' ) return;
+        $notice = get_option( 'gml_cache_request_notice', [] );
+        if ( ! is_array( $notice ) || empty( $notice['details'] ) ) return;
+        echo '<div class="notice ' . ( empty( $notice['failed'] ) ? 'notice-info' : 'notice-warning' ) . ' gml-cache-request-summary"><p>';
+        echo esc_html( sprintf( __( 'Latest GML cache request batch: %1$d URL requests submitted; %2$d submissions failed.', 'gml-translate' ), (int) $notice['requested'], (int) $notice['failed'] ) );
+        echo ' ' . esc_html( wp_date( 'Y-m-d H:i:s T', (int) $notice['time'] ) ) . '</p><details><summary>' . esc_html__( 'View details', 'gml-translate' ) . '</summary>';
+        echo '<p>' . esc_html__( 'This is the latest worker request, not the whole backlog. At most 20 URL details are shown; totals include all submissions. Submission is not public-cache verification. Other plugins’ notices, warnings and errors remain separate. URL query strings are omitted here.', 'gml-translate' ) . '</p><ul>';
+        foreach ( array_slice( (array) $notice['details'], 0, 20 ) as $item ) echo '<li><code>' . esc_html( $item['path'] ?? '' ) . '</code> — ' . esc_html( empty( $item['error'] ) ? __( 'Request submitted', 'gml-translate' ) : $item['error'] ) . '</li>';
+        echo '</ul></details></div>';
+    }
     public function retry() {
         if ( ! current_user_can( 'manage_options' ) ) wp_die( esc_html__( 'Permission denied.', 'gml-translate' ), '', [ 'response' => 403 ] );
         check_admin_referer( 'gml_cache_retry' );

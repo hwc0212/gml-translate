@@ -2,6 +2,7 @@
 /** Built-in exact-URL LiteSpeed integration, with separate public verification. */
 if ( ! defined( 'ABSPATH' ) ) exit;
 final class GML_LiteSpeed_Cache_Adapter {
+    private static $request_notice = null;
     const PUBLIC_AGENT = 'Mozilla/5.0 (compatible; GMLPublicCacheCheck/1.0)';
     public static function is_public_probe() {
         // Identification only, never authentication or a cache/SEO bypass.
@@ -81,8 +82,41 @@ final class GML_LiteSpeed_Cache_Adapter {
         // tags. Older untagged/unrecorded variants need separate first-rollout
         // validation; verification below still claims only the observed URLs.
         do_action( 'litespeed_purge', self::resource_tags( $manifest->resource_key, $resource ) );
-        do_action( 'litespeed_purge_url', $request['url'] );
+        if ( ! self::purge_url_quietly( $request['url'] ) ) wp_send_json_error( [ 'error' => 'purge_rejected' ], 503 );
         wp_send_json_success( [ 'state' => 'requested' ] );
+    }
+    /** Silence only the native success message for this exact GML call. */
+    private static function purge_url_quietly( $url ) {
+        if ( ! defined( 'LSCWP_V' ) || version_compare( LSCWP_V, '7.9.4', '<' )
+            || ! class_exists( 'LiteSpeed\API' ) || ! class_exists( 'LiteSpeed\Purge' )
+            || ! method_exists( 'LiteSpeed\Purge', 'purge_url' )
+            || ( new ReflectionMethod( 'LiteSpeed\Purge', 'purge_url' ) )->getNumberOfParameters() < 3 ) {
+            do_action( 'litespeed_purge_url', $url ); // Older APIs retain their notices.
+            return true;
+        }
+        $native = [ \LiteSpeed\API::cls(), 'purge_url' ];
+        $priority = has_action( 'litespeed_purge_url', $native );
+        if ( $priority === false ) { do_action( 'litespeed_purge_url', $url ); return true; }
+        $accepted = false;
+        $quiet = static function( $value ) use ( $url, $native, &$accepted ) {
+            if ( $value !== $url ) { call_user_func( $native, $value ); return; }
+            $accepted = \LiteSpeed\Purge::cls()->purge_url( $value, false, true );
+        };
+        remove_action( 'litespeed_purge_url', $native, $priority );
+        add_action( 'litespeed_purge_url', $quiet, $priority );
+        try { do_action( 'litespeed_purge_url', $url ); }
+        finally {
+            remove_action( 'litespeed_purge_url', $quiet, $priority );
+            add_action( 'litespeed_purge_url', $native, $priority );
+        }
+        return $accepted === true;
+    }
+    /** One bounded observation per PHP worker request, never a work queue. */
+    private static function record_submission( $url, $error = '' ) {
+        if ( self::$request_notice === null ) self::$request_notice = [ 'time' => time(), 'requested' => 0, 'failed' => 0, 'details' => [] ];
+        self::$request_notice[$error === '' ? 'requested' : 'failed']++;
+        if ( count( self::$request_notice['details'] ) < 20 ) self::$request_notice['details'][] = [ 'path' => (string) wp_parse_url( $url, PHP_URL_PATH ), 'error' => $error ];
+        update_option( 'gml_cache_request_notice', self::$request_notice, false );
     }
     public static function adapters( $adapters ) {
         if ( is_array( $adapters ) && self::available() ) $adapters['litespeed'] = [ __CLASS__, 'consume' ];
@@ -103,7 +137,11 @@ final class GML_LiteSpeed_Cache_Adapter {
                 'body' => [ 'action' => 'gml_cache_dispatch' ] + $request, 'limit_response_size' => 4096,
             ] );
             $result = is_wp_error( $response ) ? null : json_decode( wp_remote_retrieve_body( $response ), true );
-            if ( ! $result || empty( $result['success'] ) || ( $result['data']['state'] ?? '' ) !== 'requested' || wp_remote_retrieve_response_code( $response ) !== 200 ) return [ 'error' => 'purge_delivery_failed' ];
+            if ( ! $result || empty( $result['success'] ) || ( $result['data']['state'] ?? '' ) !== 'requested' || wp_remote_retrieve_response_code( $response ) !== 200 ) {
+                self::record_submission( $url, 'purge_delivery_failed' );
+                return [ 'error' => 'purge_delivery_failed' ];
+            }
+            self::record_submission( $url );
             // Void/API true/action hooks only prove submission. The HTTP cycle
             // must finish delivering LS purge headers before public verification.
             return [ 'state' => 'requested', 'requested_at' => time(), 'next_due' => time() + 5, 'scope' => 'anonymous_public_url_only' ];
