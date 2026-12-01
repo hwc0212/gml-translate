@@ -1053,7 +1053,10 @@ class GML_Admin_Settings {
             'stopped' => __( 'Stopped', 'gml-translate' ),
         ];
         $queue_status = GML_Translation_Controls::queue_status( '', $queue_pending );
-        $not_queued_total=$current_corpus_ready?array_sum(array_map(static function($row){return (int)($row['unqueued']??0);},$corpus_stats)):0;
+        $source_diagnostics = $uses_current_corpus ? GML_Resource_Manifest_Store::inventory_source_statistics() : [ 'languages'=>[] ];
+        $source_diagnostics_ok = $uses_current_corpus && empty($source_diagnostics['error']);
+        $source_diagnostic_rows = $source_diagnostics['languages'];
+        $not_queued_total = $source_diagnostics_ok ? array_sum(array_map(static function($row){return $row['translatable_unqueued']+$row['source_unavailable_unqueued'];},$source_diagnostic_rows)) : 0;
         $crawl_status = GML_Content_Crawler::get_status();
         $sample = GML_Translation_Controls::sample_status();
         $sample_running = $sample['active'];
@@ -1126,8 +1129,12 @@ class GML_Admin_Settings {
                     </button>
             </div>
         </div>
-        <?php if (!$queue_pending && $not_queued_total>0): ?>
-        <p role="status"><?php echo esc_html(sprintf(__('The current queue is empty; %d current text segments are not queued. Review Page Progress to select a page. Stopped scans and failed items are not restarted automatically.','gml-translate'),$not_queued_total)); ?></p>
+        <p><?php esc_html_e('Idle describes the AI translation queue only. Inventory integrity, current-version readiness, source noindex and external cache verification are separate. Start All Pending does not repair missing original text.','gml-translate'); ?></p>
+        <?php if ($uses_current_corpus && !$current_corpus_ready): ?><p class="notice notice-warning"><?php esc_html_e('Inventory diagnostics below cover only current complete stored manifests. The full inventory is not yet stable; these subset counts do not clear other resources or establish SEO readiness.','gml-translate'); ?></p><?php endif; ?>
+        <?php if ($uses_current_corpus && !$source_diagnostics_ok): ?>
+        <p class="notice notice-error"><?php esc_html_e('Inventory diagnostics could not be read. No zero-count or completeness conclusion is available.','gml-translate'); ?></p>
+        <?php elseif (!$queue_pending && $not_queued_total>0): ?>
+        <p role="status"><?php echo esc_html(sprintf(__('%d unresolved asset-language pairs have no active queue record. Verified original text and unavailable original text are counted separately below.','gml-translate'),$not_queued_total)); ?> <a href="<?php echo esc_url(admin_url('admin.php?page=gml-translate&tab=failures&scope=inventory')); ?>"><?php esc_html_e('Inspect current inventory issues (read only)','gml-translate'); ?></a></p>
         <?php endif; ?>
         <?php $last_run=(array)get_option('gml_translation_last_run',[]); if($last_run): ?>
         <p><?php echo esc_html(sprintf(__('Last worker: %1$d saved, %2$d skipped, %3$d failed. Exit: %4$s. Next due: %5$s.','gml-translate'),(int)($last_run['saved']??0),(int)($last_run['skipped']??0),(int)($last_run['failed']??0),sanitize_key($last_run['exit_reason']??'unknown'),!empty($last_run['next_due_at'])?wp_date('Y-m-d H:i:s',$last_run['next_due_at']):__('Not scheduled','gml-translate'))); ?></p>
@@ -1364,8 +1371,11 @@ class GML_Admin_Settings {
                         <?php if ($failed_count > 0): ?>
                             <br><span style="font-size:11px;color:#d63638;cursor:pointer;" class="gml-retry-lang" data-lang="<?php echo esc_attr($lang_code); ?>"><?php echo $failed_count; ?> <?php _e('failed', 'gml-translate'); ?> ↻</span>
                         <?php endif; ?>
-                        <?php if ($unqueued_count > 0): ?>
-                            <br><span style="font-size:11px;color:#996800;"><?php echo esc_html( number_format_i18n( $unqueued_count ) ); ?> <?php esc_html_e('not queued', 'gml-translate'); ?></span>
+                        <?php if ($source_diagnostics_ok && isset($source_diagnostic_rows[$lang_code])): $source_row=$source_diagnostic_rows[$lang_code]; ?>
+                            <?php foreach(['translatable_unqueued'=>['unqueued',__('verified source / unqueued assets','gml-translate')],'source_unavailable_unqueued'=>['source_unavailable',__('unqueued assets / source unavailable','gml-translate')],'source_unavailable_references'=>['source_unavailable',__('references / source unavailable','gml-translate')]] as $metric=>$description): if(!$source_row[$metric])continue; ?>
+                            <br><a style="font-size:11px" href="<?php echo esc_url(add_query_arg(['page'=>'gml-translate','tab'=>'failures','scope'=>$description[0],'language'=>$lang_code],admin_url('admin.php'))); ?>"><?php echo esc_html(number_format_i18n($source_row[$metric]).' '.$description[1]); ?></a>
+                            <?php endforeach; ?>
+                            <?php if($source_row['kept_references']): ?><br><span style="font-size:11px"><?php echo esc_html(number_format_i18n($source_row['kept_references']).' '.__('explicit Keep-source references','gml-translate')); ?></span><?php endif; ?>
                         <?php endif; ?>
                         <?php if ($historical_count > 0): ?>
                             <br><span style="font-size:11px;color:#646970;"><?php echo esc_html( number_format_i18n( $historical_count ) ); ?> <?php esc_html_e('stored history', 'gml-translate'); ?></span>

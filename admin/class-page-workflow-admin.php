@@ -14,6 +14,7 @@ final class GML_Page_Workflow_Admin {
         wp_enqueue_script('gml-page-workflow',GML_PLUGIN_URL.'assets/js/page-workflow.js',[],GML_VERSION,true);
         wp_enqueue_style('gml-page-workflow',GML_PLUGIN_URL.'assets/css/page-workflow.css',[],GML_VERSION);
         wp_localize_script('gml-page-workflow','gmlPageWorkflow',['url'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('gml_page_workflow'),'i18n'=>[
+            'snapshot'=>__('Read-only snapshot after this operation (UTC). Table rows remain the earlier view; anonymous cache freshness is separate.','gml-translate'),
             'failed'=>__('Request failed. Refresh and try again.','gml-translate'),
             'changed'=>__('The active task changed. Refresh to review.','gml-translate'),
             'task'=>__('Task','gml-translate'),'submitting'=>__('Submitting...','gml-translate'),
@@ -114,7 +115,7 @@ final class GML_Page_Workflow_Admin {
             if(($_POST['cache_effects']??'')!=='1') wp_send_json_error(['message'=>'Acknowledge the internal cache generation change and external cache outbox first.'],400);
             $result=(new GML_Resource_Manifest_Discovery())->refresh_inventory($resource,GML_Resource_Manifest_Store::snapshot_version($manifest),$resource->get_source_revision());
             if(is_wp_error($result)) wp_send_json_error(['message'=>$result->get_error_message().' The manifest or some language snapshots may already have changed; review current state before retrying.','code'=>$result->get_error_code()],409);
-            wp_send_json_success(['message'=>'Inventory refreshed for this resource and configured languages using stored translations. No AI translation was requested. Internal cache invalidation and an external cache outbox may have been recorded. The displayed rows still describe the snapshot loaded before this operation.','reload'=>false]);
+            wp_send_json_success(['message'=>'Inventory refreshed for this resource and configured languages using stored translations. No AI translation was requested. Internal cache invalidation and an external cache outbox may have been recorded. The displayed rows still describe the snapshot loaded before this operation.','reload'=>false,'inventory_snapshot'=>$this->inventory_result_snapshot($resource)]);
         }
         if($operation==='priority') {
             $key=sanitize_text_field(wp_unslash($_POST['resource']??''));
@@ -214,6 +215,7 @@ final class GML_Page_Workflow_Admin {
             echo esc_html__('Length coverage:','gml-translate').' '.esc_html($length_label).'<br>';
             echo esc_html__('Missing fields:','gml-translate').' '.esc_html($current?($critical?implode(', ',$critical):__('None','gml-translate')):__('Not evaluated for this version','gml-translate')).'<br>';
             echo esc_html__('Critical unresolved:','gml-translate').' '.esc_html($current?($policy['critical_unresolved_count']??$row['critical_missing_count']):__('Not evaluated for this version','gml-translate'));
+            self::render_status_diagnostics($status);
             $this->readiness_work($diagnostics,$record,$current);
             echo '</td><td>';
             $resource=empty($inventory_forms[$row['resource_key']])?GML_Resource_Identity::resolve($row['resource_key']):null;
@@ -278,20 +280,24 @@ final class GML_Page_Workflow_Admin {
         if($failure)echo '<p>'.esc_html__('Most recent recorded inventory failure (may be historical):','gml-translate').' '.esc_html($failure['error_code']??'unknown').' / '.esc_html($failure['phase']??'unknown').' / '.esc_html($this->recorded_time($failure['updated_at']??0)).'</p>';
         echo '<p>'.esc_html__('Recorded event and retry times are scheduling data, not completion estimates or proof that a task executed.','gml-translate').'</p></details>';
     }
-    private function inventory_items( $language, $resource, $page ) {
-        if ( ! $resource ) {
+    private function inventory_items( $language, $resource, $page, $scope = '' ) {
+        if ( ! $resource && $scope === '' ) {
             echo '<p>' . esc_html__( 'Choose a resource ID above, or open Needs Attention from Page Progress, to inspect manifest-only items. Translation queue results do not establish inventory completeness.', 'gml-translate' ) . '</p>';
             return;
         }
-        $result = GML_Resource_Manifest_Store::inventory_gaps( $language, $resource, $page );
+        $result = GML_Resource_Manifest_Store::inventory_gaps( $language, $resource, $page, $scope );
         if ( ! empty( $result['error'] ) ) { echo '<p class="notice notice-error">' . esc_html__( 'The inventory could not be read. This is not evidence that no items need attention.', 'gml-translate' ) . '</p>'; return; }
         echo '<h3>' . esc_html__( 'Current inventory items — independent of the AI queue', 'gml-translate' ) . '</h3><p>' . esc_html__( 'Only current complete manifests are listed here. A pending or stale inventory must be checked in Page Progress. Missing source cannot be translated or resolved by guessing.', 'gml-translate' ) . '</p>';
+        echo '<p>' . esc_html__( 'Counts below are resource-language references; shared assets may appear on several resources. This view performs no scan, refresh, enqueue or cache maintenance.', 'gml-translate' ) . '</p>';
         echo '<p>' . esc_html( sprintf( __( '%d inventory-language items requiring source or translation review', 'gml-translate' ), $result['total'] ) ) . '</p><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Resource / language', 'gml-translate' ) . '</th><th>' . esc_html__( 'Source / metadata', 'gml-translate' ) . '</th><th>' . esc_html__( 'Queue / action', 'gml-translate' ) . '</th></tr></thead><tbody>';
         foreach ( $result['rows'] as $row ) {
             echo '<tr class="gml-inventory-item"><td><code>' . esc_html( $row->resource_key ) . '</code><br>' . esc_html( strtoupper( $row->target_lang ) ) . '</td><td>';
             echo $row->source_text !== null ? esc_html( wp_html_excerpt( $row->source_text, 300, '…' ) ) : '<strong>' . esc_html__( 'Source unavailable; the original cannot be reviewed here. Do not guess. Review scope before refreshing the authoritative inventory.', 'gml-translate' ) . '</strong>';
+            $issue_labels = [ 'source_unavailable'=>__('Inventory anomaly: source unavailable; cannot translate or queue this reference.','gml-translate'), 'unqueued'=>__('Source verified; no active queue entry. Review permits a manual translation.','gml-translate'), 'held'=>__('Held translation: use the existing review controls.','gml-translate'), 'queued'=>__('A queue record already exists; this is not an unqueued source.','gml-translate') ];
+            echo '<p><strong>' . esc_html( $issue_labels[$row->issue_type] ?? $row->issue_type ) . '</strong></p>';
+            if ( !(int)$row->source_bytes ) echo '<p>' . esc_html__('Source length unavailable; no zero-length resolution was inferred.','gml-translate') . '</p>';
             echo '<p><code>' . esc_html( $row->source_hash ) . '</code> / ' . esc_html( $row->context_type ) . '</p></td><td>' . esc_html( $row->queue_id ? $row->queue_status : __( 'No translation queue entry', 'gml-translate' ) );
-            $url = add_query_arg( [ 'page'=>'gml-translate','tab'=>'review','resource'=>$row->resource_key,'lang'=>$row->target_lang ], admin_url( 'admin.php' ) );
+            $url = add_query_arg( [ 'page'=>'gml-translate','tab'=>'review','resource'=>$row->resource_key,'lang'=>$row->target_lang,'edit_hash'=>$row->source_hash ], admin_url( 'admin.php' ) );
             echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Review current inventory', 'gml-translate' ) . '</a></p></td></tr>';
         }
         echo '</tbody></table>';
@@ -301,6 +307,14 @@ final class GML_Page_Workflow_Admin {
     private function failures() {
         global $wpdb;
         $lang=sanitize_key($_GET['language']??'');
+        $inventory_scope = sanitize_key($_GET['scope']??'current');
+        if(in_array($inventory_scope,['inventory','unqueued','source_unavailable'],true)){
+            $resource=absint($_GET['resource']??0);$page=max(1,absint($_GET['workflow_page']??1));
+            echo '<h2>'.esc_html__('Inventory issues — read only','gml-translate').'</h2><form method="get"><input type="hidden" name="page" value="gml-translate"><input type="hidden" name="tab" value="failures"><select name="scope">';
+            foreach(['inventory'=>__('Current inventory issues','gml-translate'),'unqueued'=>__('Verified source / unqueued','gml-translate'),'source_unavailable'=>__('Source unavailable / inventory integrity','gml-translate'),'current'=>__('Current queue actions','gml-translate'),'history'=>__('Queue history','gml-translate')] as $key=>$label)echo '<option value="'.esc_attr($key).'" '.selected($inventory_scope,$key,false).'>'.esc_html($label).'</option>';
+            echo '</select> <input name="language" aria-label="Language" value="'.esc_attr($lang).'"> <input name="resource" aria-label="Resource ID" type="number" value="'.esc_attr($resource?:'').'"> <button class="button">'.esc_html__('Filter','gml-translate').'</button></form>';
+            $this->inventory_items($lang,$resource,$page,$inventory_scope==='inventory'?'all':$inventory_scope);return;
+        }
         $history=($_GET['scope']??'current')==='history';
         $resolved=($_GET['scope']??'current')==='resolved';
         $deferred=($_GET['scope']??'current')==='deferred';
@@ -330,7 +344,7 @@ final class GML_Page_Workflow_Admin {
         $total=(int)$wpdb->get_var("SELECT COUNT(*) FROM ($group) assets");
         $rows=$wpdb->get_results($wpdb->prepare("SELECT q.*,assets.failure_records FROM $table q INNER JOIN ($group) assets ON assets.id=q.id ORDER BY q.processed_at DESC,q.id DESC LIMIT 20 OFFSET %d",($page-1)*20));
         echo '<h2>'.esc_html__('Failed / Needs Attention','gml-translate').'</h2><form method="get"><input type="hidden" name="page" value="gml-translate"><input type="hidden" name="tab" value="failures"><select name="scope">';
-        foreach(['current'=>__('Current actionable','gml-translate'),'resolved'=>__('Kept source decisions','gml-translate'),'deferred'=>__('Deferred','gml-translate'),'history'=>__('History','gml-translate')] as $key=>$label) echo '<option value="'.esc_attr($key).'" '.selected($history?'history':($resolved?'resolved':($deferred?'deferred':'current')),$key,false).'>'.esc_html($label).'</option>';
+        foreach(['inventory'=>__('Current inventory issues','gml-translate'),'unqueued'=>__('Verified source / unqueued','gml-translate'),'source_unavailable'=>__('Source unavailable / inventory integrity','gml-translate'),'current'=>__('Current actionable','gml-translate'),'resolved'=>__('Kept source decisions','gml-translate'),'deferred'=>__('Deferred','gml-translate'),'history'=>__('History','gml-translate')] as $key=>$label) echo '<option value="'.esc_attr($key).'" '.selected($history?'history':($resolved?'resolved':($deferred?'deferred':'current')),$key,false).'>'.esc_html($label).'</option>';
         echo '</select> <input name="language" placeholder="'.esc_attr__('Language','gml-translate').'" value="'.esc_attr($lang).'"> <input name="resource" type="number" placeholder="'.esc_attr__('Resource ID','gml-translate').'" value="'.esc_attr($resource?:'').'"> <input name="reason" placeholder="'.esc_attr__('Error category','gml-translate').'" value="'.esc_attr($reason).'"> <button class="button">'.esc_html__('Filter','gml-translate').'</button></form>';
         $this->inventory_items($lang,$resource,$page);
         echo '<table class="widefat striped"><thead><tr><th>'.esc_html__('Source / Context','gml-translate').'</th><th>'.esc_html__('Error','gml-translate').'</th><th>'.esc_html__('Translation / Actions','gml-translate').'</th></tr></thead><tbody>';
@@ -401,6 +415,51 @@ final class GML_Page_Workflow_Admin {
         if($page<$pages) echo '<a class="button" href="'.esc_url(add_query_arg('workflow_page',$page+1)).'">'.esc_html__('Next','gml-translate').'</a>';
         echo '</p>';
     }
+    public static function render_status_diagnostics( array $status ) {
+        $labels = [
+            'inventory_not_current' => __( 'Inventory: current-version evaluation is required.', 'gml-translate' ),
+            'source_unavailable' => __( 'Inventory integrity: source text is unavailable; do not translate the hash or automatically Keep source.', 'gml-translate' ),
+            'source_length_unavailable' => __( 'Length measurement: some source lengths are unavailable.', 'gml-translate' ),
+            'translation_missing' => __( 'Translation completeness: unresolved items remain; inspect their sources first.', 'gml-translate' ),
+            'quality_hold' => __( 'Translation review: held content requires explicit review.', 'gml-translate' ),
+            'critical_missing' => __( 'Critical fields: unresolved content remains.', 'gml-translate' ),
+        ];
+        echo '<ul class="gml-status-diagnostics">';
+        if ( array_key_exists( 'source_indexable', $status ) ) echo '<li>' . esc_html( $status['source_indexable'] ? __( 'Source indexing policy: indexable under the current resource checks; search-engine indexing is not guaranteed.', 'gml-translate' ) : __( 'Source indexing policy: noindex or excluded. Completing translations does not override this policy.', 'gml-translate' ) ) . '</li>';
+        foreach ( $status['page_readiness']['diagnostic_reasons'] ?? [] as $code ) if ( isset( $labels[$code] ) ) echo '<li>' . esc_html( $labels[$code] ) . '</li>';
+        echo '<li>' . esc_html__( 'Public / Private is GML publication eligibility, not an HTTP status or a cache-freshness guarantee.', 'gml-translate' ) . '</li></ul>';
+    }
+
+    /** Read only the completed operation's current resource; no scheduler or adapter call. */
+    private function inventory_result_snapshot( $resource ) {
+        global $wpdb;
+        $manifest = GML_Resource_Manifest_Store::get_by_key( $resource->get_key() );
+        if ( ! $manifest ) return [ 'error' => 'manifest_unavailable' ];
+        // Inventory AJAX deliberately skips normal frontend initialization.
+        // Reuse only its read-only source-policy filter for this observation.
+        $indexability = [ new GML_Publication_Gate( null, false ), 'filter_indexability_bulk' ];
+        add_filter( 'gml_translation_resources_indexable', $indexability, 10, 3 );
+        try { $cluster = GML_Public_Eligibility::get_cluster( $resource ); }
+        finally { remove_filter( 'gml_translation_resources_indexable', $indexability, 10 ); }
+        $languages = [];
+        foreach ( $cluster['languages'] as $lang => $status ) {
+            if ( $lang === $cluster['source_lang'] ) continue;
+            $policy = $status['page_readiness'] ?? [];
+            $languages[$lang] = [ 'machine' => $status['machine_status'], 'public_eligible' => $status['public_eligible'], 'reason' => $status['reason'],
+                'diagnostic_reasons' => $policy['diagnostic_reasons'] ?? [], 'required' => $policy['required_count'] ?? null,
+                'translated' => $policy['translated_count'] ?? null, 'unknown_source_lengths' => $policy['unknown_source_count'] ?? null ];
+        }
+        $token = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name=%s", GML_Page_Cache::CLUSTER_PREFIX . (int) $manifest->id ) );
+        $read_failed = $wpdb->last_error !== ''; $cursor = GML_Resource_Cache_Worker::cursor( $manifest->id );
+        $read_failed = $read_failed || $wpdb->last_error !== '';
+        $current_observation = is_string( $token ) && $token !== '' && hash_equals( $token, (string) ( $cursor['token'] ?? '' ) );
+        return [ 'observed_at' => current_time( 'mysql', true ), 'resource_key' => $resource->get_key(), 'manifest_generation' => (int) $manifest->manifest_generation,
+            'global_generation' => (int) $manifest->global_generation, 'manifest_state' => $manifest->discovery_state, 'source_indexable' => $cluster['resource_indexable'], 'languages' => $languages,
+            'cache' => [ 'internal_generation' => GML_Page_Cache::generation(), 'outbox_pending' => $read_failed ? null : (bool) $token,
+                'recorded_state' => $read_failed ? 'read_failed' : ( $current_observation ? ( $cursor['state'] ?? 'pending' ) : ( $token ? 'pending_unobserved' : 'no_pending_record' ) ),
+                'observation_matches_pending_token' => $current_observation, 'observation_scope' => 'stored_record_only_host_and_config_not_revalidated', 'public_freshness' => 'not_established_by_inventory_refresh' ] ];
+    }
+
     public static function reason_label($reason) {
         $labels=['ready'=>__('SEO ready','gml-translate'),'eligible'=>__('SEO ready','gml-translate'),'eligible_partial'=>__('SEO ready under the page policy','gml-translate'),
             'critical_missing'=>__('Critical items still need a translation or an explicit source decision.','gml-translate'),

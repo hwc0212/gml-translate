@@ -1,5 +1,11 @@
 # GML Translate
 
+## 2.11.2-rc.18 Local Candidate
+
+Add explicit global read-only inventory filters and separate verified-but-unqueued assets from references whose original text is unavailable. Queue history and explicit Keep-source decisions remain distinct. Original source index policy and inventory/length/translation subreasons are displayed independently; Public/Private is explained as GML eligibility, not an HTTP status.
+
+Inventory-only refresh returns a read-only post-operation resource snapshot alongside the earlier table view. It reports internal invalidation and stored outbox observations without claiming anonymous cache freshness or invoking adapters. Bundles Core 0.9.28, still schema 3.7.0; no automatic source backfill, threshold change, new queue or AI retry. Existing rc.16 cache-consumer scope and rollback limits remain. Local isolated candidate only; no production processing or GitHub update in this round. See the [acceptance report and screenshots](docs/releases/v2.11.2-rc.18/REPORT.html).
+
 ## 2.11.2-rc.17 Local Candidate
 
 Inventory-only discovery now retains the verified original in the existing resource-string relation. Review, conservative byte coverage and resource-scoped inventory diagnostics can use this source even when no Translation Memory or AI queue row exists. Missing originals are reported explicitly; no hash is treated as original text.

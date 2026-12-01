@@ -44,6 +44,12 @@
                 form.closest('[data-queue-id]').querySelectorAll('[name="snapshot"]').forEach(function (field) { field.value = result.snapshot; });
             }
             show(result.message || task(result.id, result.state));
+            if (result.inventory_snapshot && status) {
+                var caption = document.createElement('p'); caption.textContent = i18n.snapshot;
+                var snapshot = document.createElement('pre'); snapshot.className = 'gml-operation-snapshot';
+                snapshot.textContent = JSON.stringify(result.inventory_snapshot, null, 2);
+                status.append(caption, snapshot);
+            }
             if (result.reload) { window.location.reload(); return; }
             if (data.get('operation') === 'ai') poll(result.id, 0);
         } catch (error) { show(error.message); }

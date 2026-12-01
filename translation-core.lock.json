@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.27",
+    "version": "0.9.28",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e"
+        "commit": "1cab46cf750b0f9dad5a90d8089c824699bd6390"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -24,16 +24,16 @@
         "src/class-output-buffer.php": "f2bdb0585fce0d2e450ee57257e83b72203f654557be15496eb3a4e15763bf96",
         "src/class-page-cache.php": "09ab736c65ad8f20e21b97b0e6e3cfa7f8b8d4fbe310392273b28836c83d6978",
         "src/class-page-demand.php": "c16f431476b29e263646d872bd347f55f9aad02595df853b56e2fa3b6a7e4c20",
-        "src/class-page-readiness-policy.php": "7fab6e364d767f40330556a845b9cd0c2ff83afb874b7c1a6a2633db36de2f85",
+        "src/class-page-readiness-policy.php": "db944783d85d216bc8b5223e45010d611928ea0c4b3b76b0b8f53a8e7386af28",
         "src/class-page-work-scheduler.php": "e551d941fc3942218a5a7f0969a59438230f39d8078dd32c95ee5922051ef353",
-        "src/class-public-eligibility.php": "ab21a731eac7bd85c1e99d69637e4fedd2666daa65a27aa8e888f605ef501b5e",
+        "src/class-public-eligibility.php": "cdb4a16b0faf06196e59c282602b8314a5337d8f895f5d04a7fa40861cb7e5ae",
         "src/class-resource-approval.php": "2f671e67893bceb0681e35463a1ea732f4c31b0777b0570357b0e66fcea7218e",
         "src/class-resource-backfill.php": "d134881107c18f08b3bfbdb80afa3af6437e03c023431a87dca71e00db030e7f",
         "src/class-resource-cache-worker.php": "d01c00d93fcf809802ac300e6bc2bfca982511108a6ef7e4600f15a0679809d5",
         "src/class-resource-identity.php": "f134f097741dbbb9690afbbad24ce0f1eae88eaf443fca4465b852a53ce0ad0e",
         "src/class-resource-manifest-discovery.php": "919d526707ea7847da7087f25b5cb2c80158a8683dfcc95921079e85b44ad226",
         "src/class-resource-manifest-manager.php": "c3469bf333ca1108dc4e0216c990d52834625cb44de3aa30a51b8a083168ac38",
-        "src/class-resource-manifest-store.php": "2e3c7e795d84b38c869662ac9bfc355c2ada8a5b728869e4abe3214b0b7b7816",
+        "src/class-resource-manifest-store.php": "e9b851fec953f51e09e54df2a10b07342870d81e94cfb6d276867189996fe8ec",
         "src/class-resource-readiness.php": "c756104a398c32562f86a38660206444f76787e3e38515e52c266672b2d69963",
         "src/class-translation-activity.php": "437cd283216c63cf6bfe9c68e7b52e7450ab84fda5e328d5e84ef593dcb425ce",
         "src/class-translation-ai-client.php": "34b8f54e38bf8b70a26562bc3fa3008b7d58aa62cbf26f2889d824ca914bf003",

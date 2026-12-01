@@ -107,9 +107,10 @@ final class GML_Resource_Review_Admin {
 
     private function render_inventory_editor( array $summary ) {
         $hash = sanitize_key( $_GET['edit_hash'] ?? '' );
-        if ( $hash === '' ) return;
+        if ( ! preg_match('/^[a-f0-9]{32}$/D', $hash) ) return;
         $snapshot = GML_Manual_Translation::inventory_snapshot( $summary['resource_key'], $hash, $summary['target_lang'] );
         echo '<section id="gml-inventory-manual"><h3>' . esc_html__( 'Manual translation from current inventory', 'gml-translate' ) . '</h3>';
+        echo '<p>' . esc_html__( 'Source hash (identifier only):', 'gml-translate' ) . ' <code>' . esc_html( $hash ) . '</code></p>';
         if ( ! $snapshot || ! empty( $snapshot['tm'] ) ) {
             echo '<p>' . esc_html__( 'The current source is unavailable, a related snapshot changed, or a translation already exists. Refresh and review; no replacement is permitted here.', 'gml-translate' ) . '</p></section>';
             return;
@@ -244,6 +245,7 @@ final class GML_Resource_Review_Admin {
             </div>
         </div>
         <div class="notice notice-info inline"><p><?php echo esc_html( sprintf( __( 'Approval is bound to this exact snapshot. Current publication reason: %s. Eligible content can remain accessible while its language page is marked noindex.', 'gml-translate' ), $public['reason'] ?? 'unavailable' ) ); ?></p></div>
+        <?php if(class_exists('GML_Page_Workflow_Admin')) GML_Page_Workflow_Admin::render_status_diagnostics($public); ?>
         <dl class="gml-review-metadata">
             <div><dt><?php esc_html_e( 'Target language', 'gml-translate' ); ?></dt><dd><?php echo esc_html( strtoupper( $summary['target_lang'] ) ); ?></dd></div>
             <div><dt><?php esc_html_e( 'Coverage', 'gml-translate' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $summary['translated_count'] ) . ' / ' . number_format_i18n( $summary['required_count'] ) ); ?></dd></div>

@@ -76,7 +76,7 @@ if($mode==='remove-script'){
     foreach($snapshot['languages'] as $state)gml_db_assert(!$state['seo_ready'],'old complete rows never authorize an edited current version');
     gml_state_dispatch(true);
     $snapshot=gml_state_snapshot('07-real-text-missing');
-    foreach($snapshot['languages'] as $state)gml_db_assert(!$state['seo_ready'] && $state['translated']===162 && $state['required']===163 && $state['reason']==='below_page_threshold','unrecorded source length keeps real untranslated text behind the original gate');
+    foreach($snapshot['languages'] as $state)gml_db_assert(!$state['seo_ready'] && $state['translated']===162 && $state['required']===163 && $state['reason']==='below_page_threshold','large untranslated text remains below the unchanged length-coverage gate');
 }elseif($mode==='critical'){
     wp_update_post(['ID'=>$f['id'],'post_title'=>'A new synthetic SEO title','post_content'=>str_replace($f['script'],'',$f['original_content'])]);
     gml_state_dispatch(true);

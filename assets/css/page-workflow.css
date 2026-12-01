@@ -19,3 +19,5 @@
 .gml-readiness-work { margin-top: 10px; max-width: 460px; }
 .gml-readiness-work summary { cursor: pointer; }
 .gml-readiness-work p { margin: 8px 0; overflow-wrap: anywhere; }
+
+.gml-operation-snapshot{white-space:pre-wrap;overflow-wrap:anywhere;max-height:28em;overflow:auto}.gml-status-diagnostics{margin-left:1.2em;list-style:disc}

@@ -2,6 +2,14 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.18 (2026-12-01, local candidate)
+
+- Add global paged read-only inventory scopes for missing originals and verified-but-unqueued sources. Administrator counts distinguish unique assets from affected resource references, queue history and explicit Keep-source.
+- Display source index policy and diagnostic subreasons independently of the existing publication gate; clarify that Public/Private is not an HTTP status.
+- Return a post-operation read-only inventory/readiness/cache snapshot after inventory-only refresh without reloading ordinary initialization or claiming public cache freshness.
+- Bundle Core 0.9.28. Retain schema 3.7.0, source preservation, manual protection, publication thresholds, provider/queue behavior and cache consistency effects.
+- Local isolated acceptance only; no push, merge, deployment or production resource repair.
+
 ## 2.11.2-rc.17 (2026-11-30, local candidate)
 
 - Retain hash-verified authoritative source text on the existing resource-string relation (nullable schema 3.7.0). The 3.6 upgrade adds metadata only, without global backfill, readiness rebuild or translation jobs.

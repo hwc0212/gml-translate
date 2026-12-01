@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-01",
+  "status": "LOCAL_CANDIDATE_NOT_DEPLOYED",
+  "product_version": "2.11.2-rc.18",
+  "core_version": "0.9.28",
+  "schema": "3.7.0",
+  "starting_product": "37184033329a177c00d79422e7bdb0edc063ac64",
+  "starting_core": "47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e",
+  "core_commit": "1cab46cf750b0f9dad5a90d8089c824699bd6390",
+  "production_access": false,
+  "production_11525_processed": false,
+  "production_36_tags_processed": false,
+  "push_or_pr_update": false,
+  "merge_or_deploy": false,
+  "acceptance": {
+    "baseline_assertions": 11,
+    "taxonomy_assertions": 49,
+    "database_scenarios": 126,
+    "database_assertions": 2495,
+    "state_scenarios": 12,
+    "state_extra_scenarios": 2,
+    "state_assertions": 106,
+    "woocommerce_assertions": 48,
+    "php_lint_files": 155,
+    "product_integration_scripts": 34,
+    "core_unit_scripts": 2,
+    "browser_edit_checks": 17,
+    "browser_front_checks": 18,
+    "core_files": 50,
+    "installed_runtime_files": 96
+  },
+  "package": {
+    "version": "2.11.2-rc.18",
+    "file": "gml-translate-2.11.2-rc.18.zip",
+    "sha256": "9971d6f7566631581ad030b6bc8541de36390c47337bad508a1fccb89cb5d281",
+    "bytes": 461893,
+    "entries": 107,
+    "core_files": 50,
+    "core_version": "0.9.28",
+    "core_commit": "1cab46cf750b0f9dad5a90d8089c824699bd6390"
+  },
+  "limits": [
+    "production current installed version and raw evidence unavailable",
+    "36 taxonomy resources and 108 associations are synthetic reproductions, not a production repair",
+    "no paid AI or provider-quality testing",
+    "no production cache or CDN verification",
+    "no code changes to long-text provider or retry strategy",
+    "global statistics describe only current complete stored manifests when overall corpus is incomplete"
+  ]
+}
