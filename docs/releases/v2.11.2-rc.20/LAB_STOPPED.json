@@ -1,0 +1,10 @@
+{
+  "all_owned_test_containers_stopped": true,
+  "containers": [
+    "gmlsvg1202-ols",
+    "gmlsvg1202-db"
+  ],
+  "data_preserved": true,
+  "other_services_touched": false,
+  "production_access": false
+}

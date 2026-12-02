@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-02",
+  "status": "LOCAL_CANDIDATE_NOT_DEPLOYED",
+  "version": "2.11.2-rc.20",
+  "core_version": "0.9.29",
+  "core_commit": "5efec5c979879868119361d3b644dbf08cf27cd3",
+  "starting_product": "0d310ab97b9164f649628583a4b4590dc4ee84c1",
+  "starting_core": "1cab46cf750b0f9dad5a90d8089c824699bd6390",
+  "schema": "3.7.0",
+  "package": {
+    "version": "2.11.2-rc.20",
+    "file": "gml-translate-2.11.2-rc.20.zip",
+    "sha256": "ea7531b013dc7d7d8867981946c5d12072f899741f0ed41c3a227d2d5330adf3",
+    "bytes": 463314,
+    "entries": 107,
+    "core_files": 50,
+    "core_version": "0.9.29",
+    "core_commit": "5efec5c979879868119361d3b644dbf08cf27cd3"
+  },
+  "acceptance": {
+    "offline_fields": 21,
+    "signed_cache_and_worker": 55,
+    "native_old_package_checks": 8,
+    "native_candidate_checks": 16,
+    "browser_checks": 24,
+    "database_scenarios": 126,
+    "database_assertions": 2526,
+    "php_lint_files": 164,
+    "product_integration_scripts": 35,
+    "core_unit_scripts": 3,
+    "runtime_files": 96,
+    "core_files": 50
+  },
+  "production_access": false,
+  "production_60_processed": false,
+  "paid_ai_calls": false,
+  "push_or_pr_update": false,
+  "merge_or_deploy": false,
+  "limits": [
+    "Production PHP 8.4.27 and the real Oxygen installation were not independently exercised.",
+    "The 60-resource production backlog was not run, inspected item by item or cleared.",
+    "Noindex pages without canonical remain unverified under the existing contract.",
+    "Native verification covers known ordinary anonymous URLs on the isolated LS instance, not private cache or all CDN edges."
+  ]
+}

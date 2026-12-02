@@ -2,6 +2,13 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.20 (2026-12-02, local candidate)
+
+- Bundle Core 0.9.29: scope cache-proof title, description, robots and canonical to the HTML head, preserving original SVG markup and the body digest.
+- Keep exact head-title/canonical cardinality, global proof uniqueness, signatures, snapshot/epoch, language, robots and token/lease checks.
+- Retain schema 3.7.0, manual translations, AI pause, retry limits and the prior noindex/no-canonical proof restriction.
+- Local isolated acceptance only; no production processing, push, merge or deployment.
+
 ## 2.11.2-rc.19 (2026-12-01, local candidate)
 
 - Include active SEOPress inherited resource noindex settings in the existing read-only source policy; preserve object metadata and index gates.

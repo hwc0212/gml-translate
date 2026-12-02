@@ -1,0 +1,50 @@
+{
+  "home": {
+    "backfill": {
+      "status": "pending",
+      "phase": "roles",
+      "cursor": 0,
+      "updated_at": 1796173919,
+      "reason": "theme_mods_svg-fixture"
+    },
+    "dirty_count": 2,
+    "resource_pending": true,
+    "manifest_state": "complete",
+    "manifest_global_generation": 2,
+    "current_global_generation": 3,
+    "manifest_updated_at": "2026-12-02 01:12:00",
+    "manifest_discovered_at": "2026-12-02 01:12:00",
+    "lock_active": false,
+    "lock_expires_at": 0,
+    "next_inventory_recovery": 1796177807,
+    "next_inventory_page": false,
+    "resource_retry_after": 0,
+    "next_dirty_run": 1796174147,
+    "next_backfill_run": 1796173949,
+    "last_failure": []
+  },
+  "contact": {
+    "backfill": {
+      "status": "pending",
+      "phase": "roles",
+      "cursor": 0,
+      "updated_at": 1796173919,
+      "reason": "theme_mods_svg-fixture"
+    },
+    "dirty_count": 2,
+    "resource_pending": true,
+    "manifest_state": "complete",
+    "manifest_global_generation": 2,
+    "current_global_generation": 3,
+    "manifest_updated_at": "2026-12-02 01:12:00",
+    "manifest_discovered_at": "2026-12-02 01:12:00",
+    "lock_active": false,
+    "lock_expires_at": 0,
+    "next_inventory_recovery": 1796177807,
+    "next_inventory_page": false,
+    "resource_retry_after": 0,
+    "next_dirty_run": 1796174147,
+    "next_backfill_run": 1796173949,
+    "last_failure": []
+  }
+}

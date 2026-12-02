@@ -1,5 +1,9 @@
 # GML Translate
 
+## 2.11.2-rc.20 Local Candidate
+
+Bundle Core 0.9.29 to extract cache-proof title and SEO metadata from the real document head. Legitimate SVG icon titles no longer block signing, and SVG-only titles cannot satisfy a missing web-page title. Foreign/body metadata cannot override the head. Preserve SVG bytes, body digest, duplicate-title rejection, signed version/language/robots/canonical checks and the existing token-bound worker. No schema, AI, retry-policy or source-index-policy change. No production queue operation or deployment. See the [isolated SVG/cache acceptance report](docs/releases/v2.11.2-rc.20/REPORT.html).
+
 ## 2.11.2-rc.19 Local Candidate
 
 Read active SEOPress inherited taxonomy, global, singular-post-type and archive noindex settings using the resource identity, alongside existing per-object metadata. Diagnostics and publication checks share this read-only policy. No original SEO setting is changed.
