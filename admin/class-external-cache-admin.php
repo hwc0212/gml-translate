@@ -39,6 +39,7 @@ final class GML_External_Cache_Admin {
         echo '<dt>' . esc_html__( 'Last URL observation (may be historical)', 'gml-translate' ) . '</dt><dd>' . esc_html( $date( $observation['verified_at'] ?? $observation['requested_at'] ?? 0 ) . ' / ' . ( $observation['state'] ?? 'uninitialized' ) ) . '</dd>';
         $error = (array) ( $last['last_error'] ?? [] );
         echo '<dt>' . esc_html__( 'Last error observation (may be historical)', 'gml-translate' ) . '</dt><dd>' . esc_html( $error ? $date( $error['time'] ?? 0 ) . ' / ' . ( $error['error'] ?? '' ) : __( 'None recorded', 'gml-translate' ) ) . '</dd></dl>';
+        echo '<p>' . esc_html__( 'Verification differences name the changed fields and SHA-256 digests only. Rendered/observed times are recorded when available; no page text is stored. A historical error does not describe every pending URL.', 'gml-translate' ) . '</p>';
         echo '<details><summary>' . esc_html__( 'Resource evidence (up to 20 pending resources)', 'gml-translate' ) . '</summary><pre style="max-height:24em;overflow:auto;white-space:pre-wrap">' . esc_html( wp_json_encode( $diagnostic, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ) . '</pre></details>';
         if ( ! $diagnostic['pending_count'] ) { echo '</details>'; return; }
         echo '<form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="gml_cache_retry">';

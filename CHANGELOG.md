@@ -2,6 +2,15 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.21 (2026-12-03, local candidate)
+
+- Bundle Core 0.9.30; protect registered shortcode control markers without executing them or discarding rendered/enclosed text.
+- Require a read-only shared-asset impact preview and explicit confirmation before existing editor save/delete; compare translation and stored-reference/configuration snapshots in the existing transaction.
+- Record bounded signed/observed field difference digests and timestamps in the existing cache outbox diagnostics; never record raw page HTML.
+- Normalize an unassigned blog-home alias to the actual front-page proof identity on static homes while retaining all alias epoch fences and separate assigned blog identities.
+- Show separate readiness rebuild scheduling. Keep schema 3.7.0, global TM keys, index gates, retry bounds, signatures and AI pause.
+- Local isolated candidate only; no production, push, merge or deployment.
+
 ## 2.11.2-rc.20 (2026-12-02, local candidate)
 
 - Bundle Core 0.9.29: scope cache-proof title, description, robots and canonical to the HTML head, preserving original SVG markup and the body digest.

@@ -190,10 +190,11 @@ final class GML_LiteSpeed_Cache_Adapter {
         }
         if ( ! $expected || ! in_array( $url, $current_urls, true ) ) return [ 'error' => 'historical_url_unverified' ];
         if ( stripos( wp_remote_retrieve_header( $response, 'content-type' ), 'text/html' ) === false ) return [ 'error' => 'public_not_html' ];
-        $error = GML_Cache_Proof::verify( $body, $expected, wp_remote_retrieve_header( $response, 'x-robots-tag' ) );
+        $diagnostic = [];
+        $error = GML_Cache_Proof::verify( $body, $expected, wp_remote_retrieve_header( $response, 'x-robots-tag' ), $diagnostic );
         // A mutation while the public request was in flight invalidates its proof.
         if ( ! $error && GML_Cache_Proof::snapshot( $resource, $lang, $url ) !== $expected ) $error = 'version_changed_during_verification';
-        if ( $error ) return [ 'error' => $error ];
+        if ( $error ) return [ 'error' => $error, 'diagnostic' => $diagnostic ?? [] ];
         return [ 'state' => 'verified', 'requested_at' => $previous['requested_at'], 'verified_at' => time(), 'scope' => 'anonymous_public_url_only' ];
     }
 }

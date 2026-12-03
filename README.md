@@ -1,5 +1,9 @@
 # GML Translate
 
+## 2.11.2-rc.21 Local Candidate
+
+Bundle Core 0.9.30 for shortcode control protection, confirmed shared-edit impact previews and bounded cache verification evidence. Resolve the static-home/unassigned-blog proof alias without weakening signed versions or changing routing. Existing translations and schema remain unchanged. The preview covers current stored resource references (up to 1000); stale inventories cannot describe unknown live/future references. No real AI, production queue, push or deployment. See the [isolated acceptance report](docs/releases/v2.11.2-rc.21/REPORT.html).
+
 ## 2.11.2-rc.20 Local Candidate
 
 Bundle Core 0.9.29 to extract cache-proof title and SEO metadata from the real document head. Legitimate SVG icon titles no longer block signing, and SVG-only titles cannot satisfy a missing web-page title. Foreign/body metadata cannot override the head. Preserve SVG bytes, body digest, duplicate-title rejection, signed version/language/robots/canonical checks and the existing token-bound worker. No schema, AI, retry-policy or source-index-policy change. No production queue operation or deployment. See the [isolated SVG/cache acceptance report](docs/releases/v2.11.2-rc.20/REPORT.html).

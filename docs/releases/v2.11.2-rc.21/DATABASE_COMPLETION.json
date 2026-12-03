@@ -1,0 +1,18 @@
+{
+  "exit": 0,
+  "assertions": 2602,
+  "colon_passes": 2584,
+  "scenarios": [
+    "MARKER required_scenarios_ran=129"
+  ],
+  "tail": [
+    "PASS: complete removal drops current review decisions",
+    "PASS: complete removal drops review audit history",
+    "PASS: complete removal deletes translation settings",
+    "PASS: complete removal deletes its own retention preference",
+    "PASS: translation cleanup preserves GML SEO options",
+    "PASS: translation cleanup preserves the SEO IndexNow key",
+    "MARKER required_scenarios_ran=129",
+    "OK real WordPress / MariaDB regressions for /work/gml-translate"
+  ]
+}

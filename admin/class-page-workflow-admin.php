@@ -275,6 +275,9 @@ final class GML_Page_Workflow_Admin {
         echo '<p>'.esc_html__('A pending-list entry, claimed readiness row or site-wide lock does not confirm this page is currently running. Absence from the list does not prove completion.','gml-translate').'</p>';
         $events=array_filter(array_map('intval',array_intersect_key($diagnostics,array_flip(['next_dirty_run','next_inventory_recovery','next_inventory_page','next_backfill_run']))));
         echo '<p>'.esc_html__('Next recorded site-wide inventory event:','gml-translate').' '.esc_html($this->recorded_time($events?min($events):0)).'</p>';
+        $drain = wp_next_scheduled( GML_Resource_Readiness::REBUILD_HOOK, [ 'drain' ] );
+        $recovery = wp_next_scheduled( GML_Resource_Readiness::REBUILD_HOOK, [ 'recovery' ] );
+        echo '<p>' . esc_html__( 'Separate readiness rebuild: next drain / hourly recovery:', 'gml-translate' ) . ' ' . esc_html( $this->recorded_time( $drain ) . ' / ' . $this->recorded_time( $recovery ) ) . '</p>';
         if(!empty($diagnostics['resource_retry_after']))echo '<p>'.esc_html__('Recorded page retry time:','gml-translate').' '.esc_html($this->recorded_time($diagnostics['resource_retry_after'])).'</p>';
         $failure=$diagnostics['last_failure']??[];
         if($failure)echo '<p>'.esc_html__('Most recent recorded inventory failure (may be historical):','gml-translate').' '.esc_html($failure['error_code']??'unknown').' / '.esc_html($failure['phase']??'unknown').' / '.esc_html($this->recorded_time($failure['updated_at']??0)).'</p>';

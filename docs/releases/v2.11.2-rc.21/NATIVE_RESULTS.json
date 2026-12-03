@@ -1,0 +1,3523 @@
+{
+  "checks": {
+    "candidate_version": true,
+    "initial_current_ready_snapshots": true,
+    "initial_seeded_resources_drain": true,
+    "offset_advances": true,
+    "verified_not_submission_ack": true,
+    "upgrade_preserves_translations_and_pause": true,
+    "six_normal_language_urls": true,
+    "svg_document_title_counts": true,
+    "svg_bytes_preserved_across_languages": true,
+    "ready_languages_stay_indexable": true,
+    "normal_tm_save_wakes_cache": true,
+    "old_hot_html_exists_until_worker": true,
+    "natural_scheduled_save_drains": true,
+    "new_manual_text_on_same_url_hit": true,
+    "contact_svg_and_status_unchanged": true,
+    "no_translation_work_or_pause_change": true
+  },
+  "before": {
+    "version": "2.11.2-rc.21",
+    "resources": {
+      "home": {
+        "key": "role:front_page:5",
+        "id": 1,
+        "cluster": {
+          "resource_key": "role:front_page:5",
+          "resource": {},
+          "source_lang": "en",
+          "source_url": "http://gml-reliability.test:8088/",
+          "resource_indexable": true,
+          "languages": {
+            "en": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "en",
+              "url": "http://gml-reliability.test:8088/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "approved",
+              "snapshot_matches": true,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "source",
+              "review_revision": 0,
+              "manifest_generation": 0,
+              "global_generation": 0,
+              "translation_generation": 0,
+              "source_indexable": true
+            },
+            "de": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "de",
+              "url": "http://gml-reliability.test:8088/de/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "fr": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "fr",
+              "url": "http://gml-reliability.test:8088/fr/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "es": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "es",
+              "url": "http://gml-reliability.test:8088/es/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "it": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "it",
+              "url": "http://gml-reliability.test:8088/it/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "ru": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "ru",
+              "url": "http://gml-reliability.test:8088/ru/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            }
+          },
+          "eligible_urls": {
+            "en": "http://gml-reliability.test:8088/",
+            "de": "http://gml-reliability.test:8088/de/",
+            "fr": "http://gml-reliability.test:8088/fr/",
+            "es": "http://gml-reliability.test:8088/es/",
+            "it": "http://gml-reliability.test:8088/it/",
+            "ru": "http://gml-reliability.test:8088/ru/"
+          }
+        }
+      },
+      "contact": {
+        "key": "post:page:6",
+        "id": 2,
+        "cluster": {
+          "resource_key": "post:page:6",
+          "resource": {},
+          "source_lang": "en",
+          "source_url": "http://gml-reliability.test:8088/contact/",
+          "resource_indexable": true,
+          "languages": {
+            "en": {
+              "resource_key": "post:page:6",
+              "target_lang": "en",
+              "url": "http://gml-reliability.test:8088/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "approved",
+              "snapshot_matches": true,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "source",
+              "review_revision": 0,
+              "manifest_generation": 0,
+              "global_generation": 0,
+              "translation_generation": 0,
+              "source_indexable": true
+            },
+            "de": {
+              "resource_key": "post:page:6",
+              "target_lang": "de",
+              "url": "http://gml-reliability.test:8088/de/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "fr": {
+              "resource_key": "post:page:6",
+              "target_lang": "fr",
+              "url": "http://gml-reliability.test:8088/fr/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "es": {
+              "resource_key": "post:page:6",
+              "target_lang": "es",
+              "url": "http://gml-reliability.test:8088/es/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "it": {
+              "resource_key": "post:page:6",
+              "target_lang": "it",
+              "url": "http://gml-reliability.test:8088/it/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "ru": {
+              "resource_key": "post:page:6",
+              "target_lang": "ru",
+              "url": "http://gml-reliability.test:8088/ru/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            }
+          },
+          "eligible_urls": {
+            "en": "http://gml-reliability.test:8088/contact/",
+            "de": "http://gml-reliability.test:8088/de/contact/",
+            "fr": "http://gml-reliability.test:8088/fr/contact/",
+            "es": "http://gml-reliability.test:8088/es/contact/",
+            "it": "http://gml-reliability.test:8088/it/contact/",
+            "ru": "http://gml-reliability.test:8088/ru/contact/"
+          }
+        }
+      }
+    },
+    "cache": {
+      "providers": [],
+      "pending_count": 2,
+      "oldest_pending_at": 1796279883,
+      "legacy_pending_without_timestamp": 0,
+      "scope": "anonymous_public_url_only",
+      "next_run": 1796279858,
+      "recovery": false,
+      "last_run": {
+        "state": "pending",
+        "time": 1796279738,
+        "completed": 0,
+        "attempted_urls": 1,
+        "last_result": {
+          "state": "retry",
+          "requested_at": 1796279730,
+          "next_due": 1796279858,
+          "scope": "anonymous_public_url_only",
+          "attempts": 3,
+          "provider": "litespeed",
+          "url_id": "bafa43deddd7ed7d",
+          "error": "old_render_version",
+          "diagnostic": {
+            "rendered_at": 1796279738,
+            "observed_at": 1796279738,
+            "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+            "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+          },
+          "resource_id": 3,
+          "token": "338669d0-280c-45ac-adb1-021977750c00"
+        },
+        "last_error": {
+          "time": 1796279738,
+          "state": "retry",
+          "requested_at": 1796279730,
+          "next_due": 1796279858,
+          "scope": "anonymous_public_url_only",
+          "attempts": 3,
+          "provider": "litespeed",
+          "url_id": "bafa43deddd7ed7d",
+          "error": "old_render_version",
+          "diagnostic": {
+            "rendered_at": 1796279738,
+            "observed_at": 1796279738,
+            "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+            "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+          },
+          "resource_id": 3,
+          "token": "338669d0-280c-45ac-adb1-021977750c00"
+        }
+      },
+      "pending_sample": [
+        {
+          "resource_id": 3,
+          "resource_key": "role:posts_page:0",
+          "token": "3fca6acd-fd34-4bd3-a5d8-0a635fa81002",
+          "urls": 8,
+          "state": "retry",
+          "first_seen": 1796279618,
+          "next_due": 1796279858,
+          "offset": 0,
+          "providers": {
+            "0:litespeed": {
+              "state": "retry",
+              "requested_at": 1796279730,
+              "next_due": 1796279858,
+              "scope": "anonymous_public_url_only",
+              "attempts": 3,
+              "provider": "litespeed",
+              "url_id": "bafa43deddd7ed7d",
+              "error": "old_render_version",
+              "diagnostic": {
+                "rendered_at": 1796279738,
+                "observed_at": 1796279738,
+                "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+                "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+              }
+            }
+          }
+        },
+        {
+          "resource_id": 1,
+          "resource_key": "role:front_page:5",
+          "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+          "urls": 6,
+          "state": "pending",
+          "first_seen": null,
+          "next_due": null,
+          "offset": 0,
+          "providers": []
+        }
+      ],
+      "sample_limit": 20
+    },
+    "tm_digest": "7d937ade9fd87592499a17d4da7db0c171c04d53d864924e17206c17be83dc30",
+    "queue_count": 0,
+    "paused": true,
+    "ai_enabled": false,
+    "next_cache": 1796279858,
+    "schema": "3.7.0"
+  },
+  "events": [
+    {
+      "label": "upgrade-0",
+      "path": "/wp-cron.php",
+      "time": 1796279887.5923743,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-0-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279883,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279892,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279887,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279887,
+            "next_due": 1796279892,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "resource_id": 3,
+            "token": "3fca6acd-fd34-4bd3-a5d8-0a635fa81002"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "3fca6acd-fd34-4bd3-a5d8-0a635fa81002",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279892,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279887,
+                "next_due": 1796279892,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "bafa43deddd7ed7d"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279892,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279887,
+                "next_due": 1796279892,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "bafa43deddd7ed7d"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279890.171483
+    },
+    {
+      "label": "upgrade-1",
+      "path": "/wp-cron.php",
+      "time": 1796279891.1118183,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-1-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279885,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279896,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279891,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279891,
+            "next_due": 1796279896,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "2a0677c5a6482af6",
+            "resource_id": 3,
+            "token": "3fca6acd-fd34-4bd3-a5d8-0a635fa81002"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279896,
+            "offset": 1,
+            "providers": {
+              "1:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279891,
+                "next_due": 1796279896,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "2a0677c5a6482af6"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279896,
+            "offset": 1,
+            "providers": {
+              "1:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279891,
+                "next_due": 1796279896,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "2a0677c5a6482af6"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279893.683437
+    },
+    {
+      "label": "upgrade-2",
+      "path": "/wp-cron.php",
+      "time": 1796279894.6231747,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-2-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279885,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279900,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279895,
+          "completed": 0,
+          "attempted_urls": 3,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279895,
+            "next_due": 1796279900,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279900,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279895,
+                "next_due": 1796279900,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "bafa43deddd7ed7d"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279900,
+            "offset": 2,
+            "providers": {
+              "2:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279895,
+                "next_due": 1796279900,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5a0eb9084a81cf28"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279897.179164
+    },
+    {
+      "label": "upgrade-3",
+      "path": "/wp-cron.php",
+      "time": 1796279898.1080263,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-3-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279885,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279904,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279898,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279898,
+            "next_due": 1796279903,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "2a0677c5a6482af6",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279903,
+            "offset": 1,
+            "providers": {
+              "1:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279898,
+                "next_due": 1796279903,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "2a0677c5a6482af6"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279903,
+            "offset": 3,
+            "providers": {
+              "3:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279898,
+                "next_due": 1796279903,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5d387e084171862a"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279900.6948016
+    },
+    {
+      "label": "upgrade-4",
+      "path": "/wp-cron.php",
+      "time": 1796279901.6216772,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-4-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279885,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279907,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279902,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279902,
+            "next_due": 1796279907,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "5a0eb9084a81cf28",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279907,
+            "offset": 2,
+            "providers": {
+              "2:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279902,
+                "next_due": 1796279907,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5a0eb9084a81cf28"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279907,
+            "offset": 4,
+            "providers": {
+              "4:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279902,
+                "next_due": 1796279907,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "4cf80976cb3dcec1"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279904.312834
+    },
+    {
+      "label": "upgrade-5",
+      "path": "/wp-cron.php",
+      "time": 1796279905.2589178,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-5-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279885,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279911,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279906,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279906,
+            "next_due": 1796279911,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "5d387e084171862a",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279911,
+            "offset": 3,
+            "providers": {
+              "3:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279906,
+                "next_due": 1796279911,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5d387e084171862a"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279910,
+            "offset": 5,
+            "providers": {
+              "5:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279905,
+                "next_due": 1796279910,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "78810121e79bbabc"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279907.8357527
+    },
+    {
+      "label": "upgrade-6",
+      "path": "/wp-cron.php",
+      "time": 1796279908.781668,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-6-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279885,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279914,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279909,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279909,
+            "next_due": 1796279914,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "4cf80976cb3dcec1",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279914,
+            "offset": 4,
+            "providers": {
+              "4:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279909,
+                "next_due": 1796279914,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "4cf80976cb3dcec1"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279914,
+            "offset": 6,
+            "providers": {
+              "6:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279909,
+                "next_due": 1796279914,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "58e8b40ab44db09b"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279911.3449814
+    },
+    {
+      "label": "upgrade-7",
+      "path": "/wp-cron.php",
+      "time": 1796279912.2996845,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-7-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279885,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279918,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279913,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279913,
+            "next_due": 1796279918,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "78810121e79bbabc",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279918,
+            "offset": 5,
+            "providers": {
+              "5:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279913,
+                "next_due": 1796279918,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "78810121e79bbabc"
+              }
+            }
+          },
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "e2135bbb-b11f-4870-8f83-75cafd3ff15e",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279887,
+            "next_due": 1796279917,
+            "offset": 7,
+            "providers": {
+              "7:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279912,
+                "next_due": 1796279917,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "65f2fd0d36068df5"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279915.0881474
+    },
+    {
+      "label": "upgrade-8",
+      "path": "/wp-cron.php",
+      "time": 1796279916.1142764,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-8-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1796279892,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279922,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279917,
+          "completed": 1,
+          "attempted_urls": 3,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279917,
+            "next_due": 1796279922,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "58e8b40ab44db09b",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279922,
+            "offset": 6,
+            "providers": {
+              "6:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279917,
+                "next_due": 1796279922,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "58e8b40ab44db09b"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279918.91731
+    },
+    {
+      "label": "upgrade-9",
+      "path": "/wp-cron.php",
+      "time": 1796279919.994523,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-9-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 1,
+        "oldest_pending_at": 1796279892,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279925,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279920,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279920,
+            "next_due": 1796279925,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "d3e0f1096977ff0a",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279895,
+            "next_due": 1796279925,
+            "offset": 7,
+            "providers": {
+              "7:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279920,
+                "next_due": 1796279925,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "d3e0f1096977ff0a"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279923.0818417
+    },
+    {
+      "label": "upgrade-10",
+      "path": "/wp-cron.php",
+      "time": 1796279924.0826256,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "upgrade-10-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 0,
+        "oldest_pending_at": null,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": false,
+        "recovery": false,
+        "last_run": {
+          "state": "verified",
+          "time": 1796279924,
+          "completed": 1,
+          "attempted_urls": 1,
+          "last_result": {
+            "state": "verified",
+            "requested_at": 1796279920,
+            "verified_at": 1796279924,
+            "scope": "anonymous_dynamic_sitemap",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "d3e0f1096977ff0a",
+            "resource_id": 3,
+            "token": "7c41bd5c-0ca3-429b-95c3-5e6cc0ad2d0e"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [],
+        "sample_limit": 20
+      },
+      "time": 1796279926.714578
+    },
+    {
+      "label": "ready-en-first",
+      "path": "/",
+      "time": 1796279926.953822,
+      "status": 200,
+      "cache": "miss",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-en-hit",
+      "path": "/",
+      "time": 1796279927.0406153,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-de-first",
+      "path": "/de/",
+      "time": 1796279927.352158,
+      "status": 200,
+      "cache": "miss",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": true,
+      "noindex": false
+    },
+    {
+      "label": "ready-de-hit",
+      "path": "/de/",
+      "time": 1796279927.4461904,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": true,
+      "noindex": false
+    },
+    {
+      "label": "ready-fr-first",
+      "path": "/fr/",
+      "time": 1796279927.775183,
+      "status": 200,
+      "cache": "miss",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-fr-hit",
+      "path": "/fr/",
+      "time": 1796279927.8680527,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-es-first",
+      "path": "/es/",
+      "time": 1796279928.2261682,
+      "status": 200,
+      "cache": "miss",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-es-hit",
+      "path": "/es/",
+      "time": 1796279928.326639,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-it-first",
+      "path": "/it/",
+      "time": 1796279928.6689062,
+      "status": 200,
+      "cache": "miss",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-it-hit",
+      "path": "/it/",
+      "time": 1796279928.7609935,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-ru-first",
+      "path": "/ru/",
+      "time": 1796279929.0764098,
+      "status": 200,
+      "cache": "miss",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "ready-ru-hit",
+      "path": "/ru/",
+      "time": 1796279929.1619775,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "contact-before-edit",
+      "path": "/de/contact/",
+      "time": 1796279929.255965,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "saved-before-worker",
+      "path": "/de/",
+      "time": 1796279930.2025375,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": true,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-0",
+      "path": "/wp-cron.php",
+      "time": 1796279935.5042691,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-0-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279940,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279935,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279935,
+            "next_due": 1796279940,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "resource_id": 3,
+            "token": "92a1dc1d-026e-413c-adc3-92481e79c158"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279935,
+            "next_due": 1796279940,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279935,
+                "next_due": 1796279940,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "bafa43deddd7ed7d"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279935,
+            "next_due": 1796279940,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279935,
+                "next_due": 1796279940,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "bafa43deddd7ed7d"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279938.3907733
+    },
+    {
+      "label": "natural-save-1",
+      "path": "/wp-cron.php",
+      "time": 1796279943.7224905,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-1-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279949,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279944,
+          "completed": 0,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279944,
+            "next_due": 1796279949,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796279949,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279943,
+                "next_due": 1796279948,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "bafa43deddd7ed7d"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796279949,
+            "offset": 0,
+            "providers": {
+              "0:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279944,
+                "next_due": 1796279949,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "bafa43deddd7ed7d"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279946.619888
+    },
+    {
+      "label": "natural-save-2",
+      "path": "/wp-cron.php",
+      "time": 1796279951.9457624,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-2-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279958,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279953,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279953,
+            "next_due": 1796279958,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "2a0677c5a6482af6",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796279957,
+            "offset": 1,
+            "providers": {
+              "1:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279952,
+                "next_due": 1796279957,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "2a0677c5a6482af6"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796279958,
+            "offset": 1,
+            "providers": {
+              "1:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279953,
+                "next_due": 1796279958,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "2a0677c5a6482af6"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279955.5469542
+    },
+    {
+      "label": "natural-save-3",
+      "path": "/wp-cron.php",
+      "time": 1796279960.848295,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-3-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279966,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279961,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279961,
+            "next_due": 1796279966,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "5a0eb9084a81cf28",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796279966,
+            "offset": 2,
+            "providers": {
+              "2:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279961,
+                "next_due": 1796279966,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5a0eb9084a81cf28"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796279966,
+            "offset": 2,
+            "providers": {
+              "2:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279961,
+                "next_due": 1796279966,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5a0eb9084a81cf28"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279963.4355848
+    },
+    {
+      "label": "natural-save-4",
+      "path": "/wp-cron.php",
+      "time": 1796279968.7240608,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-4-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279974,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279969,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279969,
+            "next_due": 1796279974,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "5d387e084171862a",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796279974,
+            "offset": 3,
+            "providers": {
+              "3:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279969,
+                "next_due": 1796279974,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5d387e084171862a"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796279974,
+            "offset": 3,
+            "providers": {
+              "3:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279969,
+                "next_due": 1796279974,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "5d387e084171862a"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279972.2903972
+    },
+    {
+      "label": "natural-save-5",
+      "path": "/wp-cron.php",
+      "time": 1796279977.595117,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-5-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279983,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279978,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279978,
+            "next_due": 1796279983,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "4cf80976cb3dcec1",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796279983,
+            "offset": 4,
+            "providers": {
+              "4:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279978,
+                "next_due": 1796279983,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "4cf80976cb3dcec1"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796279983,
+            "offset": 4,
+            "providers": {
+              "4:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279978,
+                "next_due": 1796279983,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "4cf80976cb3dcec1"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279980.1660323
+    },
+    {
+      "label": "natural-save-6",
+      "path": "/wp-cron.php",
+      "time": 1796279985.4881494,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-6-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279991,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279986,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279986,
+            "next_due": 1796279991,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "78810121e79bbabc",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796279990,
+            "offset": 5,
+            "providers": {
+              "5:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279985,
+                "next_due": 1796279990,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "78810121e79bbabc"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796279991,
+            "offset": 5,
+            "providers": {
+              "5:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279986,
+                "next_due": 1796279991,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "78810121e79bbabc"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279988.0388365
+    },
+    {
+      "label": "natural-save-7",
+      "path": "/wp-cron.php",
+      "time": 1796279993.3258343,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-7-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796279999,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796279994,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796279994,
+            "next_due": 1796279999,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "58e8b40ab44db09b",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796279998,
+            "offset": 6,
+            "providers": {
+              "6:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279993,
+                "next_due": 1796279998,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "58e8b40ab44db09b"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796279999,
+            "offset": 6,
+            "providers": {
+              "6:litespeed": {
+                "state": "requested",
+                "requested_at": 1796279994,
+                "next_due": 1796279999,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "58e8b40ab44db09b"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796279996.7604527
+    },
+    {
+      "label": "natural-save-8",
+      "path": "/wp-cron.php",
+      "time": 1796280002.0566337,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-8-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 2,
+        "oldest_pending_at": 1796279935,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": 1796280007,
+        "recovery": false,
+        "last_run": {
+          "state": "pending",
+          "time": 1796280002,
+          "completed": 0,
+          "attempted_urls": 4,
+          "last_result": {
+            "state": "requested",
+            "requested_at": 1796280002,
+            "next_due": 1796280007,
+            "scope": "anonymous_public_url_only",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "d3e0f1096977ff0a",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [
+          {
+            "resource_id": 1,
+            "resource_key": "role:front_page:5",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 6,
+            "state": "requested",
+            "first_seen": 1796279943,
+            "next_due": 1796280007,
+            "offset": 7,
+            "providers": {
+              "7:litespeed": {
+                "state": "requested",
+                "requested_at": 1796280002,
+                "next_due": 1796280007,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "65f2fd0d36068df5"
+              }
+            }
+          },
+          {
+            "resource_id": 3,
+            "resource_key": "role:posts_page:0",
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0",
+            "urls": 8,
+            "state": "requested",
+            "first_seen": 1796279944,
+            "next_due": 1796280007,
+            "offset": 7,
+            "providers": {
+              "7:litespeed": {
+                "state": "requested",
+                "requested_at": 1796280002,
+                "next_due": 1796280007,
+                "scope": "anonymous_public_url_only",
+                "attempts": 0,
+                "provider": "litespeed",
+                "url_id": "d3e0f1096977ff0a"
+              }
+            }
+          }
+        ],
+        "sample_limit": 20
+      },
+      "time": 1796280004.7446723
+    },
+    {
+      "label": "natural-save-9",
+      "path": "/wp-cron.php",
+      "time": 1796280010.0381527,
+      "status": 200,
+      "cache": null,
+      "proofs": 0,
+      "head_titles": 0,
+      "all_titles": 0,
+      "svg_hash": null,
+      "new": false,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "natural-save-9-state",
+      "cache": {
+        "providers": [],
+        "pending_count": 0,
+        "oldest_pending_at": null,
+        "legacy_pending_without_timestamp": 0,
+        "scope": "anonymous_public_url_only",
+        "next_run": false,
+        "recovery": false,
+        "last_run": {
+          "state": "verified",
+          "time": 1796280010,
+          "completed": 2,
+          "attempted_urls": 2,
+          "last_result": {
+            "state": "verified",
+            "requested_at": 1796280002,
+            "verified_at": 1796280010,
+            "scope": "anonymous_dynamic_sitemap",
+            "attempts": 0,
+            "provider": "litespeed",
+            "url_id": "d3e0f1096977ff0a",
+            "resource_id": 3,
+            "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+          },
+          "last_error": {
+            "time": 1796279738,
+            "state": "retry",
+            "requested_at": 1796279730,
+            "next_due": 1796279858,
+            "scope": "anonymous_public_url_only",
+            "attempts": 3,
+            "provider": "litespeed",
+            "url_id": "bafa43deddd7ed7d",
+            "error": "old_render_version",
+            "diagnostic": {
+              "rendered_at": 1796279738,
+              "observed_at": 1796279738,
+              "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+              "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+            },
+            "resource_id": 3,
+            "token": "338669d0-280c-45ac-adb1-021977750c00"
+          }
+        },
+        "pending_sample": [],
+        "sample_limit": 20
+      },
+      "time": 1796280012.6261797
+    },
+    {
+      "label": "updated-first",
+      "path": "/de/",
+      "time": 1796280012.9209936,
+      "status": 200,
+      "cache": "miss",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": true,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "updated-next-hit",
+      "path": "/de/",
+      "time": 1796280012.9987476,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": true,
+      "old": false,
+      "noindex": false
+    },
+    {
+      "label": "contact-after-edit",
+      "path": "/de/contact/",
+      "time": 1796280013.1024334,
+      "status": 200,
+      "cache": "hit",
+      "proofs": 1,
+      "head_titles": 1,
+      "all_titles": 6,
+      "svg_hash": "9c3d2d94ed6c301a55c810e9e8654e33584ed4ead51fb50d169f5a0bb4c5414f",
+      "new": false,
+      "old": false,
+      "noindex": false
+    }
+  ],
+  "edit": {
+    "saved": true,
+    "other_tm_unchanged": true,
+    "wake": 1796279935,
+    "now": 1796279930
+  },
+  "final": {
+    "version": "2.11.2-rc.21",
+    "resources": {
+      "home": {
+        "key": "role:front_page:5",
+        "id": 1,
+        "cluster": {
+          "resource_key": "role:front_page:5",
+          "resource": {},
+          "source_lang": "en",
+          "source_url": "http://gml-reliability.test:8088/",
+          "resource_indexable": true,
+          "languages": {
+            "en": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "en",
+              "url": "http://gml-reliability.test:8088/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "approved",
+              "snapshot_matches": true,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "source",
+              "review_revision": 0,
+              "manifest_generation": 0,
+              "global_generation": 0,
+              "translation_generation": 0,
+              "source_indexable": true
+            },
+            "de": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "de",
+              "url": "http://gml-reliability.test:8088/de/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "fr": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "fr",
+              "url": "http://gml-reliability.test:8088/fr/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "es": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "es",
+              "url": "http://gml-reliability.test:8088/es/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "it": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "it",
+              "url": "http://gml-reliability.test:8088/it/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "ru": {
+              "resource_key": "role:front_page:5",
+              "target_lang": "ru",
+              "url": "http://gml-reliability.test:8088/ru/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 110,
+                "translated_bytes": 110,
+                "resolved_bytes": 110,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            }
+          },
+          "eligible_urls": {
+            "en": "http://gml-reliability.test:8088/",
+            "de": "http://gml-reliability.test:8088/de/",
+            "fr": "http://gml-reliability.test:8088/fr/",
+            "es": "http://gml-reliability.test:8088/es/",
+            "it": "http://gml-reliability.test:8088/it/",
+            "ru": "http://gml-reliability.test:8088/ru/"
+          }
+        }
+      },
+      "contact": {
+        "key": "post:page:6",
+        "id": 2,
+        "cluster": {
+          "resource_key": "post:page:6",
+          "resource": {},
+          "source_lang": "en",
+          "source_url": "http://gml-reliability.test:8088/contact/",
+          "resource_indexable": true,
+          "languages": {
+            "en": {
+              "resource_key": "post:page:6",
+              "target_lang": "en",
+              "url": "http://gml-reliability.test:8088/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "approved",
+              "snapshot_matches": true,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "source",
+              "review_revision": 0,
+              "manifest_generation": 0,
+              "global_generation": 0,
+              "translation_generation": 0,
+              "source_indexable": true
+            },
+            "de": {
+              "resource_key": "post:page:6",
+              "target_lang": "de",
+              "url": "http://gml-reliability.test:8088/de/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "fr": {
+              "resource_key": "post:page:6",
+              "target_lang": "fr",
+              "url": "http://gml-reliability.test:8088/fr/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "es": {
+              "resource_key": "post:page:6",
+              "target_lang": "es",
+              "url": "http://gml-reliability.test:8088/es/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "it": {
+              "resource_key": "post:page:6",
+              "target_lang": "it",
+              "url": "http://gml-reliability.test:8088/it/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            },
+            "ru": {
+              "resource_key": "post:page:6",
+              "target_lang": "ru",
+              "url": "http://gml-reliability.test:8088/ru/contact/",
+              "route_valid": true,
+              "machine_status": "complete",
+              "review_status": "unreviewed",
+              "snapshot_matches": false,
+              "review_required": false,
+              "public_eligible": true,
+              "reason": "eligible",
+              "review_revision": 0,
+              "manifest_generation": 1,
+              "global_generation": 2,
+              "translation_generation": 1,
+              "page_readiness": {
+                "ready": true,
+                "threshold": 98,
+                "diagnostic_reasons": [],
+                "required_count": 7,
+                "translated_count": 7,
+                "resolved_count": 7,
+                "keep_source_count": 0,
+                "unresolved_count": 0,
+                "auto_count": 0,
+                "manual_count": 7,
+                "resolved_percent": 100,
+                "critical_unresolved_count": 0,
+                "critical_fields": [],
+                "percent": 100,
+                "critical_missing_count": 0,
+                "held_count": 0,
+                "unknown_source_count": 0,
+                "source_bytes": 138,
+                "translated_bytes": 138,
+                "resolved_bytes": 138,
+                "reason": "ready"
+              },
+              "source_indexable": true
+            }
+          },
+          "eligible_urls": {
+            "en": "http://gml-reliability.test:8088/contact/",
+            "de": "http://gml-reliability.test:8088/de/contact/",
+            "fr": "http://gml-reliability.test:8088/fr/contact/",
+            "es": "http://gml-reliability.test:8088/es/contact/",
+            "it": "http://gml-reliability.test:8088/it/contact/",
+            "ru": "http://gml-reliability.test:8088/ru/contact/"
+          }
+        }
+      }
+    },
+    "cache": {
+      "providers": [],
+      "pending_count": 0,
+      "oldest_pending_at": null,
+      "legacy_pending_without_timestamp": 0,
+      "scope": "anonymous_public_url_only",
+      "next_run": false,
+      "recovery": false,
+      "last_run": {
+        "state": "verified",
+        "time": 1796280010,
+        "completed": 2,
+        "attempted_urls": 2,
+        "last_result": {
+          "state": "verified",
+          "requested_at": 1796280002,
+          "verified_at": 1796280010,
+          "scope": "anonymous_dynamic_sitemap",
+          "attempts": 0,
+          "provider": "litespeed",
+          "url_id": "d3e0f1096977ff0a",
+          "resource_id": 3,
+          "token": "009a8eca-d600-4c0a-9e6a-d6575615ffd0"
+        },
+        "last_error": {
+          "time": 1796279738,
+          "state": "retry",
+          "requested_at": 1796279730,
+          "next_due": 1796279858,
+          "scope": "anonymous_public_url_only",
+          "attempts": 3,
+          "provider": "litespeed",
+          "url_id": "bafa43deddd7ed7d",
+          "error": "old_render_version",
+          "diagnostic": {
+            "rendered_at": 1796279738,
+            "observed_at": 1796279738,
+            "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+            "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+          },
+          "resource_id": 3,
+          "token": "338669d0-280c-45ac-adb1-021977750c00"
+        }
+      },
+      "pending_sample": [],
+      "sample_limit": 20
+    },
+    "tm_digest": "b173e6b3ee7e89d0f295a761e61c61c30152bae385185722a4a5032ca153444e",
+    "queue_count": 0,
+    "paused": true,
+    "ai_enabled": false,
+    "next_cache": false,
+    "schema": "3.7.0"
+  },
+  "production_access": false,
+  "urls_have_random_parameters_or_auth": false
+}

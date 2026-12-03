@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-03",
+  "status": "LOCAL_CANDIDATE_NOT_DEPLOYED",
+  "version": "2.11.2-rc.21",
+  "core_version": "0.9.30",
+  "core_commit": "af8649279ab0e5b8f1ce518992cc3ee1afa942a2",
+  "package": {
+    "version": "2.11.2-rc.21",
+    "file": "gml-translate-2.11.2-rc.21.zip",
+    "sha256": "f3417b133c89e9776d7f5468eff7a00bfee351835d71e4766c22484b6680db9a",
+    "bytes": 466512,
+    "entries": 107,
+    "core_files": 50,
+    "core_version": "0.9.30",
+    "core_commit": "af8649279ab0e5b8f1ce518992cc3ee1afa942a2"
+  },
+  "database_scenarios": 129,
+  "database_assertions": 2584,
+  "additional_policy_checks": 18,
+  "focused_assertions": 113,
+  "browser_checks": 55,
+  "php_lint_files": 295,
+  "native_checks": 16,
+  "template_checks": 6,
+  "browser_save_cache_checks": 5,
+  "production_access": false,
+  "real_ai_calls": false,
+  "push_or_pr_update": false,
+  "merge_or_deploy": false
+}
