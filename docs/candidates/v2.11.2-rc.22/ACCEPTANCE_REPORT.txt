@@ -1,0 +1,58 @@
+GML Translate 2.11.2-rc.22 / Core 0.9.31 本地候选验收
+日期：2026-12-07（Asia/Shanghai）
+结论：WooCommerce缩略图alt缺陷已隔离复现并修复；交付为本地候选，不是生产修复或正式发布。
+未进行：生产访问/SSH、插件安装、缓存处理、AI调用、询盘、push、PR更新、合并或上线。
+
+1. 源码基线及根因
+Translate分支codex/2.11.2-rc.5-review，起点59ec9140cb280767f8032f538565dd23c7bbaf36，rc.21。
+Core分支codex/0.9.17-review，起点af8649279ab0e5b8f1ce518992cc3ee1afa942a2，0.9.30。开始时两仓库干净。
+原rc.21安装ZIP SHA256 f3417b133c89e9776d7f5468eff7a00bfee351835d71e4766c22484b6680db9a。
+候选Core commit e264ba26983d661e82f693f1ebff94e58d7b49f9，锁文件及50个vendor文件一致。
+
+已确认调用链：WooCommerce wc_get_gallery_image_html输出div.woocommerce-product-gallery__image的data-thumb-alt；原生FlexSlider setupPaging读取它生成缩略图img.alt。GML原属性白名单遗漏data-thumb-alt，故大图已译而缩略图仍英文。
+证据：DEPENDENCY_SOURCE.txt记录实际缓存的WooCommerce10.5.3源码哈希及相关行。旧ZIP解析器63项专项有23项断言失败（非23个独立Bug）；实际旧ZIP在隔离WordPress商品页初始化图库后，三语12个缩略图仍英文而大图已译，29项浏览器基线断言确认旧行为。
+未读取生产PHP，未做历史版本二分，不能宣称已取得生产逐字节根因或最早引入版本。
+
+2. 最小变更
+Core解析器仅两行运行时代码：发现和回填两处，仅div且class完整token为woocommerce-product-gallery__image时允许data-thumb-alt。复用现有hash、资产、排除和转义；不泛化data-*，不加JS/helper或第二套队列。
+Page Progress与Review复用已有diagnostic_reasons，区分源文不可用、长度未测量与一般门槛不足；只是文案，不改公开资格/索引政策。
+版本rc.22/Core0.9.31，schema仍3.7.0。详见CORE_DIFF.patch、RUNTIME_DIFF.patch。
+
+3. 隔离环境及实际结果
+已授权NAS独立internal容器网络，无宿主发布端口。WordPress7.1.4 / PHP8.3.37 / libxml2.15.2 / MariaDB10.6 / WooCommerce10.5.3 / OpenLiteSpeed1.9.4 / LiteSpeed Cache7.9.4。
+专用极简测试主题调用原生Woo商品模板和原版图库JS；不是GeneratePress现场副本。仅合成商品/图片和手工测试译文；AI关闭且暂停、外部HTTP和邮件受阻、普通Cron关闭。
+
+- PHP语法303文件通过；37个Translate集成脚本与3个Core单元脚本退出0。属性专项63/63，诊断文案7/7。
+- 真实WordPress/MariaDB完整回归131场景，2642条PASS，含现有竞态、重试、readiness、路由、proof、人工译文及卸载保留数据。
+- 新/相关专项158条PASS：原生Woo输出、旧source/length元数据、纯清单刷新、36标签×3语诊断、故障注入等；与全套重叠，不相加。
+- 实际新版ZIP安装：2商品×en/es/de/ru×1440/390视口×首次/重复访问，32次普通匿名导航，401项浏览器断言通过。
+- 大图alt、父data-thumb-alt及原生可见缩略图alt逐图一致；三语12标签正确，英文4图保留。检查图片解码、实际尺寸、图库opacity>=0.99及真实内容宽度。
+- 原生滑动到第3图（currentSlide==2）、zoom图片加载、灯箱打开/关闭、同URL服务端HTML重新创建图库并原生初始化通过。
+- 每张原图直接请求HTTP200 image/jpeg；src/srcset/href/data-thumb等不增加语言前缀。canonical自指、5条hreflang集合及index政策正确。
+- primary与rc.21基线逐语言比较H1/lang/canonical/hreflang/robots/media/JSON-LD，112项相等；英文尺寸90*45*30mm与20/40/60 g/h保持，未提交订单或询盘。
+- 更新前后及浏览器测试后TM digest、媒体英文alt不变，queue=0、AI关闭、暂停保留。
+- ZIP96个运行时文件与实际安装/本地/冻结数据库测试源码一致，50个Core文件匹配上述独立提交，ZIP CRC通过。
+
+4. 缓存、测试纠正与未覆盖
+首次桌面8个URL为LiteSpeed MISS，重复及手机访问HIT，alt一致。回放缓存头不能证明PHP重跑。
+GML内部整页HIT未覆盖：被动观察MISS时Set-Cookie存在；当前Language Detector每次语言前缀访问设置偏好cookie，整页安全规则因此不保存响应，实验室gml_page_ transient为0。没有移除cookie、放宽安全规则或强制塞缓存。此为独立性能协调待评估点，不冒充内部HIT通过。
+多批外层维护始终只针对2个合成商品8个URL、通过现有LS adapter；没有全站LS purge。原生invalidate_resources在实验室也轮换全站内部page-cache namespace并登记outbox，不能说零缓存副作用。只确认清理请求提交，不宣称outbox核验/出队新增端到端通过。
+早期fixture的Woo源码权限、主题模板归属、重建后淡入未完成的截图均排除。只修测试fixture，未放宽真正标题或proof校验。最终401项及截图来自收紧实际可见性后的重跑。
+未覆盖生产URL、生产确切PHP/Woo/GeneratePress版本、图库扩展/变体切图、真实移动设备/读屏软件、真实Cloudflare/Nginx、GML内部HIT及真实询盘。
+
+5. 最新跟进状态（用户回传，不是本轮生产读取）
+11525一次获准原生Refresh inventory only已成功：源文EN、未知长度归零、166/167、长度99.9%、eligible_partial。不再按旧的仍未修复报告处理，不重复刷新。合成167成员的真实数据库测试支持同fingerprint补元数据、重算而不必增加manifest代际；并非生产SQL跟踪。
+11358两项真实源文已找出但未刷新，仍不能说修好。现行语言切换器已有translate=no；回归保留控件EN排除而普通业务EN正常提取。历史EN何时进入旧清单未知，不做全局EN/uppercase排除。
+Cloudflare匿名旧HTML及Nginx/backlog另见FOLLOWUP_STATUS.txt；本包不接新adapter、不重试生产outbox。法律inline语义、旧术语与其他现场未知项未标为已修。
+
+6. 副作用、性能、安全与回滚
+rc.21→rc.22不增加schema迁移、自动全站清单重建、AI恢复或全站purge。GML_VERSION参与内部key，版本升级会换内部缓存key；外层已有HTML不会因此证明新鲜。既有pending outbox/worker保留原行为，不声称停掉所有既有维护。
+标准图库与大图同源值复用原译文；自定义图库独有data-thumb-alt在后续正常发现时可能成为真实缺译，应沿用原门禁，不置空或伪造完整。
+性能仅div多一次class-token检查，无新DB查询、模型或JS；诊断复用policy。未做大站负载压测。权限/nonce、英文媒体源、产品参数/URL、SEO owner及询盘逻辑不变。
+回滚仅换回rc.21代码/锁，不恢复生产DB或改译文。未来若获准安装先保存前值和旧ZIP；外层旧HTML按另批精确授权处理，不承诺全部语言快照和缓存可一次性原子回滚。
+
+7. 安装包
+gml-translate-2.11.2-rc.22.zip，466715字节
+SHA256 c3d3e16d8261a83f410bc73d9161ba20d7694c69b3425a8db53c5199666cc32c
+测试主题、固定数据、报告及脚本不装入ZIP。候选已完成上述本地验收；生产安装/精确缓存维护/匿名原URL验收另行授权。
+材料存于临时候选报告目录；自动审批拒绝docs/releases写入，因此没有进入正式发布目录。
