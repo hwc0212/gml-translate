@@ -208,7 +208,7 @@ final class GML_Page_Workflow_Admin {
                 echo '<p>'.esc_html__('Stored inventory figures are not a measurement of the edited version. Current counts, missing fields and length coverage await evaluation.','gml-translate').'</p>';
             }
             echo '<p>'.esc_html__('AI translation queue:','gml-translate').' '.esc_html($schedule['state']??'unknown').'</p></td><td>';
-            $reason=self::reason_label($status['reason']??'unknown');
+            $reason=self::reason_label($status['reason']??'unknown', $policy);
             if(!$current && in_array($status['reason']??'unknown',['ready','eligible','eligible_partial','stale','unknown','rebuilding','render_error'],true))$reason=__('Current-version readiness needs evaluation.','gml-translate');
             echo '<strong>'.esc_html($reason).'</strong><br>';
             $length_label=!$current?__('Pending current-version evaluation','gml-translate'):(!empty($policy['unknown_source_count'])?sprintf(__('Incomplete measurement: %d source lengths are not recorded.','gml-translate'),(int)$policy['unknown_source_count']):($length===null?__('Not measured','gml-translate'):$length.'%'));
@@ -463,7 +463,12 @@ final class GML_Page_Workflow_Admin {
                 'observation_matches_pending_token' => $current_observation, 'observation_scope' => 'stored_record_only_host_and_config_not_revalidated', 'public_freshness' => 'not_established_by_inventory_refresh' ] ];
     }
 
-    public static function reason_label($reason) {
+    public static function reason_label($reason, array $policy = []) {
+        if ( $reason === 'below_page_threshold' ) {
+            $diagnostics = $policy['diagnostic_reasons'] ?? [];
+            if ( in_array( 'source_unavailable', $diagnostics, true ) ) return __( 'Inventory source text is unavailable. Refresh authoritative inventory before translating; do not translate the hash.', 'gml-translate' );
+            if ( in_array( 'source_length_unavailable', $diagnostics, true ) ) return __( 'Source length measurement is incomplete. Verify the current inventory before assessing coverage.', 'gml-translate' );
+        }
         $labels=['ready'=>__('SEO ready','gml-translate'),'eligible'=>__('SEO ready','gml-translate'),'eligible_partial'=>__('SEO ready under the page policy','gml-translate'),
             'critical_missing'=>__('Critical items still need a translation or an explicit source decision.','gml-translate'),
             'below_page_threshold'=>__('Resolved count or length coverage is below the page threshold.','gml-translate'),

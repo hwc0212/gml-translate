@@ -245,6 +245,7 @@ final class GML_Resource_Review_Admin {
             </div>
         </div>
         <div class="notice notice-info inline"><p><?php echo esc_html( sprintf( __( 'Approval is bound to this exact snapshot. Current publication reason: %s. Eligible content can remain accessible while its language page is marked noindex.', 'gml-translate' ), $public['reason'] ?? 'unavailable' ) ); ?></p></div>
+        <p><strong><?php esc_html_e( 'Readiness detail:', 'gml-translate' ); ?></strong> <?php echo esc_html( GML_Page_Workflow_Admin::reason_label( $public['reason'] ?? 'unknown', $public['page_readiness'] ?? [] ) ); ?></p>
         <?php if(class_exists('GML_Page_Workflow_Admin')) GML_Page_Workflow_Admin::render_status_diagnostics($public); ?>
         <dl class="gml-review-metadata">
             <div><dt><?php esc_html_e( 'Target language', 'gml-translate' ); ?></dt><dd><?php echo esc_html( strtoupper( $summary['target_lang'] ) ); ?></dd></div>

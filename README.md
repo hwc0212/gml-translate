@@ -1,5 +1,9 @@
 # GML Translate
 
+## 2.11.2-rc.22 Local Candidate
+
+Bundle Core 0.9.31 to translate the WooCommerce gallery's natural-language data-thumb-alt before native thumbnails are created. Scope the attribute to the gallery image div and reuse existing image-alt Translation Memory. Preserve all URL/control attributes and missing-translation fallbacks. Clarify source-integrity blockers without changing readiness policy. Schema 3.7.0 and scheduling stay unchanged; no new full scan, AI work or global purge. See the [isolated acceptance and followup report](docs/releases/v2.11.2-rc.22/REPORT.html).
+
 ## 2.11.2-rc.21 Local Candidate
 
 Bundle Core 0.9.30 for shortcode control protection, confirmed shared-edit impact previews and bounded cache verification evidence. Resolve the static-home/unassigned-blog proof alias without weakening signed versions or changing routing. Existing translations and schema remain unchanged. The preview covers current stored resource references (up to 1000); stale inventories cannot describe unknown live/future references. No real AI, production queue, push or deployment. See the [isolated acceptance report](docs/releases/v2.11.2-rc.21/REPORT.html).

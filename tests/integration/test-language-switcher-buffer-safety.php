@@ -59,3 +59,8 @@ $automatic = ob_get_clean();
 gml_test_assert( strpos( $automatic, 'gml-auto-switcher' ) !== false && strpos( $automatic, 'gml-language-switcher' ) !== false, 'automatic positioning output remains intact' );
 
 echo "OK test-language-switcher-buffer-safety\n";
+
+require_once __DIR__ . '/../../includes/vendor/gml-translation-core/src/class-html-parser.php';
+$inventory_parser = new GML_HTML_Parser();
+gml_test_assert( $inventory_parser->parse( $ordinary )['nodes'] === [], 'native language control is excluded from business inventory by its translate=no boundary' );
+gml_test_assert( in_array( 'EN', array_column( $inventory_parser->parse( '<p>EN</p>' )['nodes'], 'text' ), true ), 'ordinary business EN is not globally excluded' );

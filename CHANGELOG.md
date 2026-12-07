@@ -2,6 +2,14 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.22 (2026-12-07, local candidate)
+
+- Bundle Core 0.9.31: discover and rewrite data-thumb-alt only on WooCommerce gallery image divs, reusing the image-alt translation asset before native thumbnail initialization.
+- Preserve image URLs, src/srcset, IDs, control data, English media metadata, manual translations and original fallbacks; add no front-end repair script.
+- Show source/length-unavailable blockers before a generic threshold message in Page Progress and Review; publication reasons and all SEO gates stay unchanged.
+- Retain schema 3.7.0. No automatic inventory rebuild, backfill restart, AI resume or global purge is introduced. Existing versioned internal cache keys and pending cache consumers retain their prior behavior; old public HTML still needs separately authorized cache handling.
+- Local isolated candidate only; no production processing, push, merge or deployment.
+
 ## 2.11.2-rc.21 (2026-12-03, local candidate)
 
 - Bundle Core 0.9.30; protect registered shortcode control markers without executing them or discarding rendered/enclosed text.
