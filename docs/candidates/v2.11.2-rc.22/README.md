@@ -12,3 +12,7 @@ This directory is review evidence on a development branch, not a GitHub Release 
 131 local WordPress/MariaDB scenarios / 2642 assertions; 401 native browser assertions; 303 PHP syntax checks. Local PHP 8.3.37, WooCommerce 10.5.3 and a minimal fixture theme. GeneratePress, production, real screen readers and GML internal-cache HIT remain outside this acceptance. The same installed ZIP was tested; the package does not contain tests or evidence.
 
 SHA-256: `c3d3e16d8261a83f410bc73d9161ba20d7694c69b3425a8db53c5199666cc32c`.
+
+## GitHub email-privacy correction
+
+GitHub rejected unpublished commits with GH007. Only unpublished author/committer email metadata was changed to the authenticated account's noreply address; previously published ancestry is unchanged and no force push is required. Core source trees and all ZIP/runtime bytes are identical to the tested candidate. Translate locks now reference the corresponding reidentified Core commits. Frozen acceptance reports retain the original local SHA values; [NOREPLY_MAPPING.json](NOREPLY_MAPPING.json) and [SOURCE_IDENTITY.json](SOURCE_IDENTITY.json) establish their exact correspondence. Original local commits are preserved on local-only backup refs.

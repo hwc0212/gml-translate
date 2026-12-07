@@ -1,0 +1,14 @@
+{
+  "version": "2.11.2-rc.22",
+  "core_version": "0.9.31",
+  "core_commit": "45c18e83d6c92b7c52e3db239c368af3e9dc0545",
+  "tested_local_core_commit": "e264ba26983d661e82f693f1ebff94e58d7b49f9",
+  "core_tree_unchanged": true,
+  "translate_runtime_unchanged": true,
+  "lock_reference_only_changed": true,
+  "core_files": 50,
+  "package_sha256": "c3d3e16d8261a83f410bc73d9161ba20d7694c69b3425a8db53c5199666cc32c",
+  "runtime_files": 96,
+  "formal_release_created": false,
+  "deployment": false
+}
