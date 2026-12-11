@@ -1,5 +1,11 @@
 # GML Translate
 
+## 2.11.2-rc.23-local.3 Review Candidate
+
+Prepare missing human translations before publishing new source text through the native Manual Publishing screen. Keep global AI enabled, explicitly choose declared/new-asset or full-page protection, preserve old active guards, and refuse unsafe or incomplete Finish actions. Shared write review is bounded to the declared text and differentiates storage failures from real limits; current-generation and locked-state checks preserve concurrency safety.
+
+Bundles committed Core 0.9.32 with runtime bytes identical to the accepted local.3 ZIP, including earlier caption/readiness prerequisites. See the [installation package, screenshots, isolated results and safety limits](docs/candidates/v2.11.2-rc.23-local.3/README.md). This is a development-review candidate, not a production deployment.
+
 ## 2.11.2-rc.22 Local Candidate
 
 Bundle Core 0.9.31 to translate the WooCommerce gallery's natural-language data-thumb-alt before native thumbnails are created. Scope the attribute to the gallery image div and reuse existing image-alt Translation Memory. Preserve all URL/control attributes and missing-translation fallbacks. Clarify source-integrity blockers without changing readiness policy. Schema 3.7.0 and scheduling stay unchanged; no new full scan, AI work or global purge. See the [isolated acceptance and followup report](docs/releases/v2.11.2-rc.22/REPORT.html).

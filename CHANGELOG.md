@@ -2,6 +2,15 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.23-local.3 (2026-12-11, review candidate)
+
+- Add native missing-only human translation preparation before source publication, reusing Core 0.9.32 and its existing worker lease, TM mutation and version checks. Global AI flags remain enabled; existing rows are not overwritten.
+- Explicitly choose declared/new assets or full selected pages. Keep legacy active local.2 guards full-page; remember newly observed identities and fail closed on storage/limit errors.
+- Separate declared-text shared-write impact from old navigation fanout, and distinguish a database read error from the true 1000-reference write limit. Keep active protection visible when details cannot be read.
+- Fence concurrent changes with the locking read's current value and a private current-source confirmation digest. Ignore retired historical manifest relations for Finish, while preserving required live/unfinished queue tuples and all index gates.
+- Retain the already accepted gallery-caption and durable-readiness prerequisites in separate Core history. No schema migration, automatic AI resume, forced release, new queue or production change.
+- Preserve the tested local.3 ZIP bytes; map the original pre-commit build provenance to the committed Core lock. Native new/upgrade and browser results remain frozen. No merge, tag, Release or deployment.
+
 ## 2.11.2-rc.22 (2026-12-07, local candidate)
 
 - Bundle Core 0.9.31: discover and rewrite data-thumb-alt only on WooCommerce gallery image divs, reusing the image-alt translation asset before native thumbnail initialization.

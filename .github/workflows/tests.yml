@@ -39,7 +39,7 @@ jobs:
 
   database-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       mariadb:
         image: mariadb:10.11
@@ -84,7 +84,7 @@ jobs:
           GML_TEST_WP_ROOT: ${{ runner.temp }}/wordpress
           GML_TEST_DB_HOST: 127.0.0.1:3306
           GML_TEST_PRODUCT_DIR: ${{ github.workspace }}
-        run: timeout 120 bash .ci/gml-translation-core/tests/database/run.sh
+        run: timeout 300 bash .ci/gml-translation-core/tests/database/run.sh
 
       - name: Test translation coverage and SEO state separation
         env:

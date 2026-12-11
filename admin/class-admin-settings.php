@@ -90,6 +90,7 @@ class GML_Admin_Settings {
             'translations' => __('Translations',        'gml-translate'),
             'pages'        => __('Page Progress',       'gml-translate'),
             'failures'     => __('Needs Attention',     'gml-translate'),
+            'manual'       => __('Manual Publishing',   'gml-translate'),
             'review'       => __('Review',              'gml-translate'),
             'exclusions'   => __('Exclusion Rules',     'gml-translate'),
             'glossary'     => __('Glossary',            'gml-translate'),
@@ -110,6 +111,7 @@ class GML_Admin_Settings {
             <?php
             if ($tab === 'settings')     $this->render_settings_tab();
             elseif ($tab === 'switcher') $this->render_switcher_tab();
+            elseif ($tab === 'manual') (new GML_Manual_Publish_Admin())->render();
             elseif ($tab === 'review') $this->resource_review->render();
             elseif ($tab === 'pages' || $tab === 'failures') (new GML_Page_Workflow_Admin())->render($tab);
             elseif ($tab === 'exclusions') $this->render_exclusions_tab();
