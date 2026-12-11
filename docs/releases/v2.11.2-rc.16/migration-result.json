@@ -1,0 +1,60 @@
+{
+  "previous_version": "2.11.2-rc.15",
+  "candidate": "2.11.2-rc.16",
+  "old_hot_html_and_xml": [
+    {
+      "path": "/de/fixture-one/",
+      "status": 200,
+      "cache": "hit",
+      "proof": 0,
+      "xml_proof": 0,
+      "sha": "592e179a0ee8fe7b6f1f598bf637ae85ac729e536da7725bf71c4f4c182b34ea"
+    },
+    {
+      "path": "/fixture-one/",
+      "status": 200,
+      "cache": "hit",
+      "proof": 0,
+      "xml_proof": 0,
+      "sha": "74a28a00a8a429e6d3d4d85734cf68def138bc67892ceafd9f2a25b34e9562f1"
+    },
+    {
+      "path": "/gml-sitemap-page.xml",
+      "status": 200,
+      "cache": "hit",
+      "proof": 0,
+      "xml_proof": 0,
+      "sha": "912dd0464b634c7d11cd741fe688b156969abaa86552bccf21200d5f513d86fb"
+    }
+  ],
+  "after_upgrade": [
+    {
+      "path": "/de/fixture-one/",
+      "status": 200,
+      "cache": "hit",
+      "proof": 0,
+      "xml_proof": 0,
+      "sha": "592e179a0ee8fe7b6f1f598bf637ae85ac729e536da7725bf71c4f4c182b34ea"
+    },
+    {
+      "path": "/fixture-one/",
+      "status": 200,
+      "cache": "hit",
+      "proof": 0,
+      "xml_proof": 0,
+      "sha": "74a28a00a8a429e6d3d4d85734cf68def138bc67892ceafd9f2a25b34e9562f1"
+    },
+    {
+      "path": "/gml-sitemap-page.xml",
+      "status": 200,
+      "cache": "hit",
+      "proof": 0,
+      "xml_proof": 0,
+      "sha": "912dd0464b634c7d11cd741fe688b156969abaa86552bccf21200d5f513d86fb"
+    }
+  ],
+  "server_restart_between_warm_and_update": false,
+  "cache_flush": false,
+  "opcache_flush": false,
+  "code_dispatch_status": 403
+}

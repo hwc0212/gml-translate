@@ -1,0 +1,5 @@
+{
+  "exit": 255,
+  "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"prepare_error\":null,\"guard_created\":true,\"callback_while_protected\":{\"calls\":[],\"http\":0},\"persisted_job_state\":\"waiting\",\"unrelated_work_still_pending\":1,\"finish_error\":\"gml_manual_busy\"}\n",
+  "stderr": "[11-Dec-2026 04:01:40 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL pending manual request blocks activation after lease acquisition even with a warm cache in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(104): check_path(false, 'pending manual ...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+}

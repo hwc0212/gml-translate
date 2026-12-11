@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-30",
+  "status": "LOCAL_CANDIDATE_NOT_DEPLOYED",
+  "production_access": false,
+  "push_or_pr_update": false,
+  "merge_or_deploy": false,
+  "versions": {
+    "product": "2.11.2-rc.17",
+    "core": "0.9.27",
+    "schema": "3.7.0"
+  },
+  "commits": {
+    "starting_product": "dd29ad68ffe8fd24b186d8066c5482349faa4099",
+    "starting_core": "68258450b93da33ebc3d6e58658bfd99ef8a0eb4",
+    "core": "47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e",
+    "product_branch": "codex/2.11.2-rc.5-review",
+    "core_branch": "codex/0.9.17-review"
+  },
+  "acceptance": {
+    "baseline_actual_wordpress_assertions": 8,
+    "database_scenarios": 125,
+    "database_assertions": 2446,
+    "focused_assertions": 51,
+    "woocommerce_assertions": 48,
+    "php_lint_files": 154,
+    "product_integration_scripts": 34,
+    "core_unit_scripts": 2,
+    "browser_edit_checks": 17,
+    "browser_front_checks": 7,
+    "installed_package_files": 96,
+    "core_lock_files": 50
+  },
+  "package": {
+    "version": "2.11.2-rc.17",
+    "file": "gml-translate-2.11.2-rc.17.zip",
+    "sha256": "a7eef46d7be9090d5542d2e9daa476dbfd58adcdcb261097de4ae36cf362eab1",
+    "bytes": 458256,
+    "entries": 107,
+    "core_files": 50,
+    "core_version": "0.9.27",
+    "core_commit": "47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e"
+  },
+  "limitations": [
+    "production unknown source not recovered or verified",
+    "no production PHP/database byte comparison",
+    "no live CDN/LiteSpeed or real theme/SEO/CF7 test in this round",
+    "manual translation shared by referenced resources",
+    "schema DDL, manifest and all language readiness are not one atomic rollback",
+    "existing cache consumer can process pre-existing unrelated outboxes after any separately approved installation"
+  ]
+}

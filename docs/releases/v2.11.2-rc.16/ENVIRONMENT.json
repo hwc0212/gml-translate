@@ -1,0 +1,40 @@
+{
+  "versions": {
+    "wordpress": "7.1.4",
+    "php": "8.3.37",
+    "litespeed_plugin": "7.9.4",
+    "gml": "2.11.2-rc.16",
+    "queue": 0,
+    "outbox": 0
+  },
+  "install_files": 96,
+  "zip_sha256": "52ef2624084b08124301e34baf9cc8830128f265f0af144af6ab4840ce42e0a1",
+  "installed_mismatches": [],
+  "frozen_database_source_mismatches": [],
+  "pinned_dependency_mismatches": [],
+  "internal_network": true,
+  "host_ports": [],
+  "server_image": "litespeedtech/openlitespeed:1.9.4-lsphp83",
+  "server_image_digests": [
+    "litespeedtech/openlitespeed@sha256:628ae67acd413213d28bfa553bd333e1bd2f655aad0919a2f000eb16103dda83"
+  ],
+  "production_data": false,
+  "production_access": false,
+  "final_native_logs": {
+    "since_utc_epoch": 1795757189.6821475,
+    "fatal_parse_count": 0,
+    "blocked_wordpress_update_warnings": 472
+  },
+  "sample_files": [
+    "updated-second.response",
+    "rejected-hit.response",
+    "approved-hit-next.response",
+    "missing-hit-next.response",
+    "index-ready.response",
+    "variant-new-second.response",
+    "removed-language.response",
+    "draft--de-fixture-two-.response",
+    "roundtrip-retained-hit.response",
+    "roundtrip-current-next.response"
+  ]
+}

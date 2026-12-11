@@ -1,0 +1,789 @@
+{
+  "checks": [
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "en",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "en",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "en",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "en",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "en",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "en",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "en",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "en",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "en",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "en",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "en",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "en",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "en",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "en",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "es",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "es",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "es",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "es",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "es",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "es",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "es",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "es",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "es",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "es",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "es",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "es",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "es",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "es",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "de",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "de",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "de",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "de",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "de",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "de",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "de",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "de",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "de",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "de",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "de",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "de",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "de",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "de",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "ru",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "ru",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "ru",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "ru",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "ru",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "ru",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "ru",
+      "width": 1440,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "ru",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "ru",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "ru",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "ru",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "ru",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "ru",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "ru",
+      "width": 1440,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "en",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "en",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "en",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "en",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "en",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "en",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "en",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "en",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "en",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "en",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "en",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "en",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "en",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "en",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "es",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "es",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "es",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "es",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "es",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "es",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "es",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "es",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "es",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "es",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "es",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "es",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "es",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "es",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "de",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "de",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "de",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "de",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "de",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "de",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "de",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "de",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "de",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "de",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "de",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "de",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "de",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "de",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "ru",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "ru",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "ru",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "ru",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "ru",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "ru",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "ru",
+      "width": 390,
+      "visit": "first"
+    },
+    {
+      "pass": true,
+      "field": "h1",
+      "language": "ru",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "lang",
+      "language": "ru",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "canonical",
+      "language": "ru",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "hreflang",
+      "language": "ru",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "robots",
+      "language": "ru",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "media",
+      "language": "ru",
+      "width": 390,
+      "visit": "repeat"
+    },
+    {
+      "pass": true,
+      "field": "breadcrumbs",
+      "language": "ru",
+      "width": 390,
+      "visit": "repeat"
+    }
+  ],
+  "visual_wait_enforced": true
+}

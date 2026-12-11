@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-30",
+  "zip_sha256": "2605722108ea26f6ebfe8e8a93df05bb5c43b8af48cdbb8b064bccf820b98c26",
+  "zip_crc_ok": true,
+  "manifest_files_verified": 17,
+  "reference_files": [
+    {
+      "file": "class-html-parser.php",
+      "matches_starting_HEAD": true
+    },
+    {
+      "file": "class-installer.php",
+      "matches_starting_HEAD": true
+    },
+    {
+      "file": "class-page-readiness-policy.php",
+      "matches_starting_HEAD": true
+    },
+    {
+      "file": "class-page-workflow-admin.php",
+      "matches_starting_HEAD": true
+    },
+    {
+      "file": "class-resource-approval.php",
+      "matches_starting_HEAD": true
+    },
+    {
+      "file": "class-resource-manifest-discovery.php",
+      "matches_starting_HEAD": true
+    },
+    {
+      "file": "class-resource-manifest-store.php",
+      "matches_starting_HEAD": true
+    },
+    {
+      "file": "class-resource-review-admin.php",
+      "matches_starting_HEAD": true
+    }
+  ],
+  "production_php_match": "not_verified",
+  "production_access": false
+}

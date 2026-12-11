@@ -1,0 +1,9 @@
+{
+  "exit": 1,
+  "stdout": "PASS: one real head title is accepted\nFAIL: one SVG title cannot replace or duplicate the head title\nPASS: two actual head titles remain rejected\nFAIL: SVG-only title cannot satisfy a missing document title\nFAIL: five symbol titles are legitimate body content\nPASS: missing head and SVG title is rejected\nPASS: HTML case and title entities retain their meaning\nFAIL: SVG accessible labels remain part of the body digest\nFAIL: SVG text changes still change the body digest\nFAIL: description is taken from head, not SVG or body metadata\nFAIL: robots cannot come from SVG or body metadata\nFAIL: body canonical cannot override or duplicate the document canonical\nFAIL: body-only description and robots are not invented as document metadata\nFAIL: body canonical cannot satisfy a missing head canonical\nPASS: duplicate head descriptions remain rejected\nPASS: duplicate head canonicals remain rejected\nPASS: all existing document robots authorities remain recorded\nPASS: pre-existing head proof blocks a new seal\nPASS: pre-existing body proof still blocks a new seal\nPASS: oversize input remains rejected\nFAIL: document root still supplies normalized language\nRESULT cache_proof_fields total=21 failed=11\n",
+  "stderr": "",
+  "images": [
+    "litespeedtech/openlitespeed:1.9.4-lsphp83 83d8abd90408"
+  ],
+  "version": "8.3.37 / 2.15.2"
+}

@@ -1,0 +1,263 @@
+{
+  "phase": "source overlay, not final installer",
+  "scenarios": 51,
+  "checks": 620,
+  "all_passed": true,
+  "results": {
+    "cached-job-prepare": {
+      "exit": 0,
+      "checks": 9,
+      "http": 0
+    },
+    "job-between-check-and-lease": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "cached-job-finish": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "worker-job-between-check-and-lease": {
+      "exit": 0,
+      "checks": 9,
+      "http": 0
+    },
+    "worker-pending-read-error": {
+      "exit": 0,
+      "checks": 7,
+      "http": 0
+    },
+    "worker-pending-malformed": {
+      "exit": 0,
+      "checks": 7,
+      "http": 0
+    },
+    "pending-read-error": {
+      "exit": 0,
+      "checks": 9,
+      "http": 0
+    },
+    "pending-read-error-finish": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "pending-malformed": {
+      "exit": 0,
+      "checks": 9,
+      "http": 0
+    },
+    "expired-pending": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "legacy-pending-recovery": {
+      "exit": 0,
+      "checks": 14,
+      "http": 0
+    },
+    "four-language-workers": {
+      "exit": 0,
+      "checks": 28,
+      "http": 0
+    },
+    "four-language-fill": {
+      "exit": 0,
+      "checks": 27,
+      "http": 0
+    },
+    "fill-form-conflict": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "fill-form-other-editor": {
+      "exit": 0,
+      "checks": 11,
+      "http": 0
+    },
+    "fill-form-escape": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "fill-form-new-guard": {
+      "exit": 0,
+      "checks": 17,
+      "http": 0
+    },
+    "prepare-form-context": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "prepare-form-other-guard": {
+      "exit": 0,
+      "checks": 9,
+      "http": 0
+    },
+    "flow": {
+      "exit": 0,
+      "checks": 24,
+      "http": 0
+    },
+    "queued-retry": {
+      "exit": 0,
+      "checks": 18,
+      "http": 0
+    },
+    "unexpected-shared": {
+      "exit": 0,
+      "checks": 16,
+      "http": 0
+    },
+    "cancel": {
+      "exit": 0,
+      "checks": 14,
+      "http": 0
+    },
+    "conflicts-failure": {
+      "exit": 0,
+      "checks": 14,
+      "http": 0
+    },
+    "busy": {
+      "exit": 0,
+      "checks": 11,
+      "http": 0
+    },
+    "inflight": {
+      "exit": 0,
+      "checks": 14,
+      "http": 0
+    },
+    "concurrent-prepare": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "admin-provider": {
+      "exit": 0,
+      "checks": 16,
+      "http": 0
+    },
+    "identity-effects": {
+      "exit": 0,
+      "checks": 21,
+      "http": 0
+    },
+    "multi-resource": {
+      "exit": 0,
+      "checks": 17,
+      "http": 0
+    },
+    "configuration-storage": {
+      "exit": 0,
+      "checks": 15,
+      "http": 0
+    },
+    "large-new": {
+      "exit": 0,
+      "checks": 13,
+      "http": 0
+    },
+    "large-full": {
+      "exit": 0,
+      "checks": 11,
+      "http": 0
+    },
+    "declared-limit": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "read-fail": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "old-generation": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "growth-unused": {
+      "exit": 0,
+      "checks": 9,
+      "http": 0
+    },
+    "growth-declared": {
+      "exit": 0,
+      "checks": 11,
+      "http": 0
+    },
+    "active-read-fail": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "cas-new-ref": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "history-finish": {
+      "exit": 0,
+      "checks": 15,
+      "http": 0
+    },
+    "history-queued": {
+      "exit": 0,
+      "checks": 15,
+      "http": 0
+    },
+    "finish-gap": {
+      "exit": 0,
+      "checks": 12,
+      "http": 0
+    },
+    "durable-discovery": {
+      "exit": 0,
+      "checks": 12,
+      "http": 0
+    },
+    "manifest-rollback": {
+      "exit": 0,
+      "checks": 13,
+      "http": 0
+    },
+    "observe-concurrency": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "finish-observe-race": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    },
+    "same-second-source": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "late-source-cas": {
+      "exit": 0,
+      "checks": 8,
+      "http": 0
+    },
+    "observe-write-fail": {
+      "exit": 0,
+      "checks": 9,
+      "http": 0
+    },
+    "identity-limit": {
+      "exit": 0,
+      "checks": 10,
+      "http": 0
+    }
+  }
+}

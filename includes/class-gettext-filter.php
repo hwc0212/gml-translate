@@ -276,7 +276,7 @@ class GML_Gettext_Filter {
      * Runs on shutdown so it doesn't slow down page rendering.
      */
     public function flush_pending() {
-        if ( $this->flushed || empty( $this->pending ) || ! GML_Translation_State::ai_available() ) {
+        if ( $this->flushed || empty( $this->pending ) || ! apply_filters( 'gml_translation_frontend_enqueue', true ) || ! GML_Translation_State::ai_available() ) {
             return;
         }
         $this->flushed = true;
@@ -285,6 +285,10 @@ class GML_Gettext_Filter {
         $queue_table = $wpdb->prefix . 'gml_queue';
         $source_lang = $this->source_lang;
         $target_lang = $this->target_lang;
+        if ( is_wp_error( GML_Manual_Publish::observe_resource( GML_Resource_Identity::current_public(), array_keys( $this->pending ) ) ) ) return;
+        $blocked = GML_Manual_Publish::blocked_hashes( array_keys( $this->pending ), GML_Resource_Identity::current_public() );
+        $this->pending = array_diff_key( $this->pending, array_fill_keys( $blocked, true ) );
+        if ( ! $this->pending ) return;
 
         // Check which hashes are already in the queue
         $hashes      = array_keys( $this->pending );

@@ -1,0 +1,10 @@
+{
+  "version": "2.11.2-rc.20",
+  "file": "gml-translate-2.11.2-rc.20.zip",
+  "sha256": "ea7531b013dc7d7d8867981946c5d12072f899741f0ed41c3a227d2d5330adf3",
+  "bytes": 463314,
+  "entries": 107,
+  "core_files": 50,
+  "core_version": "0.9.29",
+  "core_commit": "5efec5c979879868119361d3b644dbf08cf27cd3"
+}

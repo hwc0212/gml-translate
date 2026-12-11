@@ -1,0 +1,13 @@
+{
+  "version": "2.11.2-rc.15",
+  "core": "0.9.25",
+  "core_commit": "c439cb7f9a38d0e6eb30a953297e86b3319ec006",
+  "bytes": 440714,
+  "entries": 104,
+  "sha256": "f0b677b239fe0127af096aeb182c19b74bc3e6f43ff0489b6e51261521489631",
+  "core_files": 49,
+  "crc": true,
+  "runtime_bytes_match": true,
+  "production_deployed": false,
+  "pushed": false
+}

@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GML rc.20 SVG字段修复</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:1100px;margin:36px auto;padding:0 20px;color:#172536}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;border:1px solid #ddd}.capture{max-height:1000px;overflow:auto}</style><h1>GML rc.20 / Core0.9.29 本地候选</h1><p><strong>SVG字段误判已本地修复；生产60项未操作，未push或上线。</strong></p><p><a href="gml-translate-2.11.2-rc.20.zip">安装包</a> · <a href="RESULTS.json">验收结果</a> · <a href="SOURCE_DIFFS.zip">最小源码diff</a></p><pre>GML SVG标题误判修复与隔离验收
+2026-12-02（Asia/Shanghai）｜GML Translate 2.11.2-rc.20 / Core0.9.29
+状态：本地候选通过；生产未部署、60项生产任务未处理；没有push、更新PR或合并。
+
+1. 已确认原因与证据边界
+已读取用户提供的问题单。当前本地起点为Translate 0d310ab97b9164f649628583a4b4590dc4ee84c1（rc.19），Core1cab46cf750b0f9dad5a90d8089c824699bd6390（0.9.28），两仓库起点干净。现场完整原始HTML、源码逐字副本与任务日志未随本轮问题单提供，本轮未访问生产；不将本地源码说成全部生产PHP的逐字副本。
+原fields()全局getElementsByTagName(&#x27;title&#x27;)会把SVG symbol/title计入文档标题。这条因果链已独立复现，属于真实执行缺陷：合法页面返回null→seal不插入签名凭据→匿名verify报missing_render_proof→不能成功ack。
+四个核心输入的结果：
+- 一个head/title，无SVG：旧版/候选均接受。
+- 一个head/title，加SVG/title：旧版拒绝，候选接受并读取head/title。
+- 两个真正head/title：旧版/候选均拒绝。
+- 无head/title，只有一个SVG/title：旧fields错误接受，候选拒绝。
+扩展离线21项在旧源码有11项失败，其中包括依赖前面null结果的断言，不是11个独立Bug。另确认同一全局提取范围也会读到正文/foreignObject中的description、robots、canonical，因此一并限定其文档作用范围。
+
+2. 最小实现与源码交接
+Core src/class-cache-proof.php::fields是唯一运行逻辑修改：
+- title改为现有DOMXPath的/html/head/title；仍须真实文档标题恰好一个。
+- description/robots从/html/head/meta，canonical从/html/head/link读取；真正重复描述/规范链接仍拒绝。
+- 新签发前仍全局检查已有proof，verify的全局唯一proof及HMAC/快照/版本/语言/canonical/robots/header/token/lease路径不变。
+- 不序列化重写页面；原SVG及布局字节保留。正文摘要仍包括SVG可访问标题文本，修改这些文字会被签名校验拒绝。未移除SVG来迁就核验器。
+Core本地提交：5efec5c979879868119361d3b644dbf08cf27cd3。tests/test-cache-proof-fields.php新增21项；既有cache-worker-verification.php新增10项签名正反例，并接入现有数据库runner；无新插件或平行队列。
+产品更新到rc.20，锁定Core0.9.29。schema仍3.7.0，gml-seo独立vendor未同步。Core源提交后按既有manifest/复制规则同步50文件与锁；宿主无PHP、容器无Git，未声称执行sync子命令。现有PHP verify通过，另逐字节核对Core提交、锁、vendor、ZIP、实际安装及冻结数据库源码。
+本轮差异包SOURCE_DIFFS.zip含Core和Translate分别对起点的diff，可独立审阅。
+
+3. 实际隔离验收
+环境：新建已授权NAS internal-only网络、无公开端口；无生产数据、真实AI Key或外部模型连接，邮件阻断。原生站WordPress7.1.4、PHP8.3.37/libxml2.15.2、真实OpenLiteSpeed镜像1.9.4-lsphp83、LiteSpeed Cache7.9.4。完整数据库环境WordPress7.1、PHP8.3.33/libxml2.9.14、MariaDB10.6。用户报告PHP8.4.27的四例复现未冒充本轮独立PHP8.4测试。
+- 21/21离线DOM字段用例通过：五个symbol/title、SVG-only、重复真实标题、头部/正文/foreignObject元数据作用域、body digest变化、既有proof与2MB限制。
+- 55/55真实WP数据库签名/worker专项通过，含本轮新增10项：合法SVG签发/verify、SVG原始字节保留、修改SVG文字拒绝、缺少/重复head title不签发、签名破坏、错误语言/robots、响应头noindex、重复body proof；既有版本、CAS、丢失租约、退避六次、历史别名与只读probe入队保护保持有效。
+- 最终冻结源码完整数据库：126场景、2526项PASS、exit0及终止marker确认。新增21项离线与10项签名断言已包含在该总数，不能再相加当成独立总验收量。
+- 164个产品PHP文件语法、35个产品integration脚本、3个Core unit脚本通过。最终测试夹具4个PHP另行语法检查通过。没有修改JS，也未借用旧GitHub CI结论。
+- rc.19真实安装包原生基线8项通过：两个合成资源、每页1个head/title+5个SVG/title，canonical/description各1；已存人工译文五语就绪。原worker实际提交请求后报missing_render_proof，两个outbox仍在。其一在真实失败后模拟为六次终止状态（不是实际执行六次失败）。
+- 最终rc.20安装包原生16项通过：旧retry与模拟terminal两资源完成requested→verified，offset推进，pending从2归零；升级/缓存处理前后TM整行摘要、翻译队列0、暂停状态一致。
+- 英文及DE/FR/ES/IT/RU五个目标语言的正常首页URL均取得真实无登录Cookie LS HIT：各1个head/title、5个SVG/title、1个proof，SVG原始字节摘要一致，原索引策略不变。普通Contact页面也保留原SVG及缓存响应。
+- 保存后自动更新：通过既有TM保存API明确修改一条合成DE人工译文（不是生产或后台编辑器UI提交），其他TM整行摘要不变。保存自动唤醒现有缓存任务，清理前仍观察到旧内容HIT；随后按原生调度时间触发wp-cron，未再次retry、未强制next_due、未手工重算就绪，最终同一/de/ URL及下一次HIT为新内容+有效proof、pending归零、五语仍就绪且可索引。此阶段只允许测试主题中的既有cache/readiness Cron hooks，未验收全部WordPress后台任务调度。
+- 浏览器24/24：六种语言正常匿名200、DOM中真实标题与五个SVG标题分开、唯一proof、自指canonical、DE新译文、SVG DOM一致、后台pending0/verified、历史错误说明、无JS异常。浏览器首个变体响应的HIT/MISS如实记录在BROWSER_EDIT.json，不要求每个浏览器首次请求就是HIT；无Cookie worker/curl的真实HIT证据单独在NATIVE_RESULTS.json。
+- 最终ZIP CRC及96个运行文件、50个Core文件一致，详见VERIFICATION.json。GitHub CI本轮未运行。
+
+4. 测试准备纠正与审计保留
+初轮主题首次渲染写入theme_mods，使当前global generation从2到3，而合成manifest仍是2；被限制为cache/readiness的测试Cron不会替代inventory重建。因此初轮五语stale、自然更新不出队不属于有效的“初始就绪”验收，也不能归给本次SVG修复。
+已保留FIXTURE_INITIAL_FAILURE.json和FIXTURE_DIAGNOSIS.json，按先稳定主题、再建立当前清单的正确顺序重跑，并在baseline和候选入口断言五语complete/public eligible。没有改代际、索引门槛或强制ready。报告通过数量只取修正后最终运行。配置脚本及README已固化这个前置条件。
+已完成任务仍可保留旧missing_render_proof历史观察。最终后台pending=0、当前last result=verified；未清空旧错误记录来美化验收。
+
+5. 安全、性能、数据与兼容性
+只改纯DOM字段提取，不改HTML内容/图标/Oxygen文件、TM、数据表、指纹算法、发布门槛、source noindex、URL重写、缓存范围、退避与任务队列。新XPath只访问头部；仍按原上限读取最多2MB，body digest及DOM解析本来就存在，无新增SQL或前台网络请求。
+原签名版本v1与token/CAS/lease继续强制；GML版本变化进入既有proof配置签名，不允许旧版本HTML伪装为新版本。没有固定true、隐藏错误或跳过校验。
+没有清生产缓存或触发付费翻译。隔离环境确实执行了资源tag/逐URL清理及内部generation变化；不是零缓存副作用。候选安装后现有消费者可能处理同站其他积压outbox，不保证仅一个资源。
+
+6. 未覆盖与保留限制
+没有生产部署/逐项跑60个资源，没有真实Oxygen安装验收、Hostinger Enterprise/PHP8.4.27反向验证、所有历史URL/模板/别名的原生矩阵或每个CDN边缘/私有缓存证明。既有mock/数据库回归不冒充这些生产范围。
+noindex且SEO owner抑制canonical时，fields仍拒绝无head canonical，自动证明仍不可得；本轮没有放松这条已知门禁或强行补canonical。标题错误只是一个已证明的阻塞原因，不保证60项其余数据全部符合签名规则。原源页面noindex/排除不应为消除队列而取消。
+
+7. 回滚及另行获准的生产验收方法
+代码回滚rc.19无需schema回退，保留已有译文/清单和历史记录；会恢复SVG误判。回滚不能撤销已提交purge、缓存世代或任务进度。生产备份恢复及全部外层缓存逆向恢复本轮未演练。
+生产后续需另行确认安装及队列范围：核对实际rc.20/Core0.9.29文件、缓存适配器和当前资源key→ID；不要硬编码历史ID1。先正常匿名首页及目标语言验证head title/proof/robots/canonical、SVG仍在、requested→verified和实际出队，再逐项查看其余资源的当前token、offset及失败原因。
+保持正常URL，无随机参数、登录Cookie或内部crawl标头；不全站Purge、不重译、不降低阈值。再单独获准保存一条测试译文，验收自动唤醒与新内容HIT。生产队列可因安装/一次唤醒继续处理其他积压资源，不能把单次Retry称为严格单页范围。
+候选：gml-translate-2.11.2-rc.20.zip，463314 bytes。
+SHA-256：ea7531b013dc7d7d8867981946c5d12072f899741f0ed41c3a227d2d5330adf3
+本轮状态：字段缺陷已复现；本地候选、冻结包和隔离队列通过；生产未修复/未部署；未push、更新PR或合并；自有测试容器已停止，保留隔离数据和证据。
+</pre><h2>合成DE人工译文更新后的正常页面</h2><p><a href="svg-front-de.png">原始截图</a></p><div class="capture"><img src="svg-front-de.png" alt="合成DE人工译文更新后的正常页面"></div><h2>隔离后台pending0、verified及历史错误保留</h2><p><a href="svg-admin-drained.png">原始截图</a></p><div class="capture"><img src="svg-admin-drained.png" alt="隔离后台pending0、verified及历史错误保留"></div></html>

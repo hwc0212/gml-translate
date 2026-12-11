@@ -1,0 +1,250 @@
+{
+  "version": "2.11.2-rc.18",
+  "schema": "3.7.0",
+  "sample": {
+    "term": 51,
+    "key": "term:product_tag:51",
+    "source": "Distinct synthetic archive source 36.",
+    "resource": 37,
+    "url": "http://gml-integrity.test:8080/product-tag/integrity-tag-36/",
+    "hash": "a00dc5f743c48e552d5f533ac4a504a5"
+  },
+  "policy": {
+    "de": {
+      "resource_key": "term:product_tag:51",
+      "target_lang": "de",
+      "url": "http://gml-integrity.test:8080/de/product-tag/integrity-tag-36/",
+      "route_valid": true,
+      "machine_status": "incomplete",
+      "review_status": "blocked",
+      "snapshot_matches": false,
+      "review_required": false,
+      "public_eligible": false,
+      "reason": "resource_noindex",
+      "review_revision": 0,
+      "manifest_generation": 2,
+      "global_generation": 2,
+      "translation_generation": 1,
+      "page_readiness": {
+        "ready": false,
+        "threshold": 98,
+        "diagnostic_reasons": [
+          "source_unavailable",
+          "source_length_unavailable",
+          "translation_missing"
+        ],
+        "required_count": 56,
+        "translated_count": 55,
+        "resolved_count": 55,
+        "keep_source_count": 0,
+        "unresolved_count": 1,
+        "auto_count": 0,
+        "manual_count": 55,
+        "resolved_percent": 98.2,
+        "critical_unresolved_count": 0,
+        "critical_fields": [],
+        "percent": 98.2,
+        "critical_missing_count": 0,
+        "held_count": 0,
+        "unknown_source_count": 1,
+        "source_bytes": 2004,
+        "translated_bytes": 2004,
+        "resolved_bytes": 2004,
+        "reason": "below_page_threshold"
+      },
+      "source_indexable": false
+    },
+    "es": {
+      "resource_key": "term:product_tag:51",
+      "target_lang": "es",
+      "url": "http://gml-integrity.test:8080/es/product-tag/integrity-tag-36/",
+      "route_valid": true,
+      "machine_status": "incomplete",
+      "review_status": "blocked",
+      "snapshot_matches": false,
+      "review_required": false,
+      "public_eligible": false,
+      "reason": "resource_noindex",
+      "review_revision": 0,
+      "manifest_generation": 2,
+      "global_generation": 2,
+      "translation_generation": 1,
+      "page_readiness": {
+        "ready": false,
+        "threshold": 98,
+        "diagnostic_reasons": [
+          "source_unavailable",
+          "source_length_unavailable",
+          "translation_missing"
+        ],
+        "required_count": 56,
+        "translated_count": 55,
+        "resolved_count": 55,
+        "keep_source_count": 0,
+        "unresolved_count": 1,
+        "auto_count": 0,
+        "manual_count": 55,
+        "resolved_percent": 98.2,
+        "critical_unresolved_count": 0,
+        "critical_fields": [],
+        "percent": 98.2,
+        "critical_missing_count": 0,
+        "held_count": 0,
+        "unknown_source_count": 1,
+        "source_bytes": 2004,
+        "translated_bytes": 2004,
+        "resolved_bytes": 2004,
+        "reason": "below_page_threshold"
+      },
+      "source_indexable": false
+    },
+    "ru": {
+      "resource_key": "term:product_tag:51",
+      "target_lang": "ru",
+      "url": "http://gml-integrity.test:8080/ru/product-tag/integrity-tag-36/",
+      "route_valid": true,
+      "machine_status": "incomplete",
+      "review_status": "blocked",
+      "snapshot_matches": false,
+      "review_required": false,
+      "public_eligible": false,
+      "reason": "resource_noindex",
+      "review_revision": 0,
+      "manifest_generation": 2,
+      "global_generation": 2,
+      "translation_generation": 1,
+      "page_readiness": {
+        "ready": false,
+        "threshold": 98,
+        "diagnostic_reasons": [
+          "source_unavailable",
+          "source_length_unavailable",
+          "translation_missing"
+        ],
+        "required_count": 56,
+        "translated_count": 55,
+        "resolved_count": 55,
+        "keep_source_count": 0,
+        "unresolved_count": 1,
+        "auto_count": 0,
+        "manual_count": 55,
+        "resolved_percent": 98.2,
+        "critical_unresolved_count": 0,
+        "critical_fields": [],
+        "percent": 98.2,
+        "critical_missing_count": 0,
+        "held_count": 0,
+        "unknown_source_count": 1,
+        "source_bytes": 2004,
+        "translated_bytes": 2004,
+        "resolved_bytes": 2004,
+        "reason": "below_page_threshold"
+      },
+      "source_indexable": false
+    }
+  },
+  "source_counts": {
+    "languages": {
+      "de": {
+        "translatable_unqueued": 0,
+        "source_unavailable_unqueued": 36,
+        "source_unavailable_references": 36,
+        "unknown_length_references": 36,
+        "kept_references": 0
+      },
+      "es": {
+        "translatable_unqueued": 0,
+        "source_unavailable_unqueued": 36,
+        "source_unavailable_references": 36,
+        "unknown_length_references": 36,
+        "kept_references": 0
+      },
+      "ru": {
+        "translatable_unqueued": 0,
+        "source_unavailable_unqueued": 36,
+        "source_unavailable_references": 36,
+        "unknown_length_references": 36,
+        "kept_references": 0
+      }
+    }
+  },
+  "all_noindex": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "queue_rows": [
+    {
+      "id": "1",
+      "status": "failed",
+      "source_hash": "877521f6b024acbb59908aedd15f474f",
+      "error_message": "[network_error] synthetic historical failure"
+    },
+    {
+      "id": "2",
+      "status": "failed",
+      "source_hash": "4e4029103f182a6bf972f0cd74722811",
+      "error_message": "[network_error] synthetic historical failure"
+    },
+    {
+      "id": "3",
+      "status": "failed",
+      "source_hash": "3b853be9e4ebae65147d5251cac0e8cf",
+      "error_message": "[network_error] synthetic historical failure"
+    },
+    {
+      "id": "4",
+      "status": "failed",
+      "source_hash": "ccccd16786958b4fcb3f425a20043263",
+      "error_message": "[network_error] synthetic historical failure"
+    },
+    {
+      "id": "5",
+      "status": "failed",
+      "source_hash": "866ff9ca3af4ddb76aad2f5394bce523",
+      "error_message": "[network_error] synthetic historical failure"
+    },
+    {
+      "id": "6",
+      "status": "failed",
+      "source_hash": "7609c4ed39894dce3033a6ca88bb1991",
+      "error_message": "[network_error] synthetic historical failure"
+    }
+  ],
+  "tm_digest_except_sample": "e2b79dfcaff2a6be63e78c3530628c6d319b8d5a5f83d1dec3f4f5f38542c9cf",
+  "manual": [],
+  "seopress_version": "9.7.4"
+}

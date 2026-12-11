@@ -1,0 +1,165 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: isolated fixture tables initialized
+PASS: synthetic page inventory discovered
+SOURCE_COUNT {"count":163,"contexts":{"seo_title":1,"seo_meta":1,"text":159,"attribute":2}}
+PASS: synthetic page has 163 distinct translatable items
+PASS: synthetic manual translation seed committed
+PASS: synthetic page inventory discovered
+PASS: synthetic manual translation seed committed
+STATE {"stage":"01-ready","elapsed_ms":80,"manifest":"complete","fr":{"machine":"complete","reason":"eligible","seo_ready":true,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":0,"length_percent":100},"queue":"idle"}
+PASS: all languages start ready at 100 percent
+PASS: all languages start ready at 100 percent
+PASS: all languages start ready at 100 percent
+PASS: all languages start ready at 100 percent
+PASS: AI idle and complete hreflang are recorded
+OK state clarity prepare
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: only the synthetic nontranslatable script is removed; shortcode retained
+PASS: script-only edit leaves the complete source text set unchanged
+STATE {"stage":"02-saved-stale","elapsed_ms":182,"manifest":"stale","fr":{"machine":"stale","reason":"stale","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: stored 100 percent coexists with pending current-version readiness
+PASS: stored 100 percent coexists with pending current-version readiness
+PASS: stored 100 percent coexists with pending current-version readiness
+PASS: stored 100 percent coexists with pending current-version readiness
+PASS: AI translation queue is idle while inventory work is pending
+PASS: save has durable pending work and a scheduled inventory event
+PASS: source/target SEO fixture matches the reported temporary state
+OK state clarity remove-script
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+STATE {"stage":"03-due-dispatcher-held","elapsed_ms":32956,"manifest":"stale","fr":{"machine":"stale","reason":"stale","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: an intentionally held due event leaves the current version gated
+OK state clarity delayed
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106289,"actual_unix":1796106292.801321,"early_fixture_dispatch":false}
+STATE {"stage":"04-worker-rendering","elapsed_ms":33810,"manifest":"stale","fr":{"machine":"stale","reason":"stale","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+STATE {"stage":"05-recovered","elapsed_ms":34343,"manifest":"complete","fr":{"machine":"complete","reason":"eligible","seo_ready":true,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":0,"length_percent":100},"queue":"idle"}
+PASS: all languages recover without changing translations
+PASS: all languages recover without changing translations
+PASS: all languages recover without changing translations
+PASS: all languages recover without changing translations
+PASS: target alternates and index policy recover
+OK state clarity recover
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+STATE {"stage":"06-real-text-stale","elapsed_ms":35572,"manifest":"stale","fr":{"machine":"stale","reason":"stale","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: old complete rows never authorize an edited current version
+PASS: old complete rows never authorize an edited current version
+PASS: old complete rows never authorize an edited current version
+PASS: old complete rows never authorize an edited current version
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106322,"actual_unix":1796106294.85025,"early_fixture_dispatch":true}
+STATE {"stage":"07-real-text-missing","elapsed_ms":36121,"manifest":"complete","fr":{"machine":"incomplete","reason":"below_page_threshold","seo_ready":false,"translation_percent":99.3,"translated":162,"required":163,"unresolved":1,"critical_unresolved":0,"unknown_source_count":0,"length_percent":71.1},"queue":"idle"}
+PASS: large untranslated text remains below the unchanged length-coverage gate
+PASS: large untranslated text remains below the unchanged length-coverage gate
+PASS: large untranslated text remains below the unchanged length-coverage gate
+PASS: large untranslated text remains below the unchanged length-coverage gate
+OK state clarity text-edit
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106324,"actual_unix":1796106296.416147,"early_fixture_dispatch":true}
+STATE {"stage":"07b-critical-missing","elapsed_ms":37673,"manifest":"complete","fr":{"machine":"incomplete","reason":"critical_missing","seo_ready":false,"translation_percent":99.3,"translated":162,"required":163,"unresolved":1,"critical_unresolved":1,"unknown_source_count":0,"length_percent":99.4},"queue":"idle"}
+PASS: a missing current SEO title remains behind the critical gate
+PASS: a missing current SEO title remains behind the critical gate
+PASS: a missing current SEO title remains behind the critical gate
+PASS: a missing current SEO title remains behind the critical gate
+OK state clarity critical
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106326,"actual_unix":1796106297.996616,"early_fixture_dispatch":true}
+STATE {"stage":"08-render-failed","elapsed_ms":39064,"manifest":"render_error","fr":{"machine":"render_error","reason":"render_error","seo_ready":false,"translation_percent":99.3,"translated":162,"required":163,"unresolved":1,"critical_unresolved":1,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: renderer failure remains pending with a recorded reason
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106328,"actual_unix":1796106298.304308,"early_fixture_dispatch":true}
+STATE {"stage":"09-retry-wait","elapsed_ms":39320,"manifest":"render_error","fr":{"machine":"render_error","reason":"render_error","seo_ready":false,"translation_percent":99.3,"translated":162,"required":163,"unresolved":1,"critical_unresolved":1,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: unchanged repeated failure records a retry delay
+OK state clarity failure
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106328,"actual_unix":1796106299.183936,"early_fixture_dispatch":true}
+STATE {"stage":"10-failure-recovered","elapsed_ms":40554,"manifest":"complete","fr":{"machine":"complete","reason":"eligible","seo_ready":true,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":0,"length_percent":100},"queue":"idle"}
+PASS: recorded failure recovers through the original worker
+PASS: recorded failure recovers through the original worker
+PASS: recorded failure recovers through the original worker
+PASS: recorded failure recovers through the original worker
+OK state clarity failure-recover
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: test-only fault removes the recorded event
+PASS: existing wp_loaded scheduling callback restores a missing event
+STATE {"stage":"11-event-restored","elapsed_ms":41820,"manifest":"stale","fr":{"machine":"stale","reason":"stale","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: scheduling callback alone does not mark readiness complete
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106315,"actual_unix":1796106301.064774,"early_fixture_dispatch":true}
+STATE {"stage":"12-event-recovered","elapsed_ms":42374,"manifest":"complete","fr":{"machine":"complete","reason":"eligible","seo_ready":true,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":0,"length_percent":100},"queue":"idle"}
+PASS: restored event recovers through the original worker
+OK state clarity reschedule
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: a save during admin rendering cannot reuse its earlier ready label
+STATE {"stage":"13-ui-race-pending","elapsed_ms":43686,"manifest":"stale","fr":{"machine":"stale","reason":"stale","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: concurrent admin save retains the original SEO gate
+PASS: inventory event is recorded
+PASS: normal fixture dispatch waits until the scheduled time
+DISPATCH {"hook":"gml_resource_manifest_dirty","scheduled_unix":1796106331,"actual_unix":1796106302.925696,"early_fixture_dispatch":true}
+STATE {"stage":"14-ui-race-recovered","elapsed_ms":44215,"manifest":"complete","fr":{"machine":"complete","reason":"eligible","seo_ready":true,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":0,"length_percent":100},"queue":"idle"}
+OK state clarity ui-race
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+STATE {"stage":"15-tm-invalidated","elapsed_ms":45413,"manifest":"complete","fr":{"machine":"stale","reason":"stale","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+PASS: TM invalidation uses the existing durable stale path
+STATE {"stage":"16-readiness-claimed","elapsed_ms":45907,"manifest":"complete","fr":{"machine":"rebuilding","reason":"rebuilding","seo_ready":false,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":null,"length_percent":null},"queue":"idle"}
+STATE {"stage":"17-tm-ready","elapsed_ms":46491,"manifest":"complete","fr":{"machine":"complete","reason":"eligible","seo_ready":true,"translation_percent":100,"translated":163,"required":163,"unresolved":0,"critical_unresolved":0,"unknown_source_count":0,"length_percent":100},"queue":"idle"}
+PASS: the original claimed readiness batch restores the unchanged TM snapshot
+PASS: one target-language invalidation preserves other language rows
+OK state clarity tm-signal
+MARKER wordpress_bootstrap_loaded
+PASS: synthetic fixture mapping loaded
+PASS: every existing TM field remains unchanged
+PASS: every translation queue row remains unchanged
+PASS: unrelated resource manifest remains byte-for-byte unchanged
+PASS: unrelated multilingual readiness rows remain unchanged
+PASS: no external or provider HTTP was attempted
+PASS: source tests never activate or install the plugin
+OK state clarity verify
+MARKER state_clarity_scenarios_ran=12
+MARKER wordpress_bootstrap_loaded
+PASS: no active plugins in source-only fixture
+PASS: synthetic fixture mapping loaded
+PASS: synthetic title translation exists
+PASS: fixture starts eligible
+{"interleaving_ran":true,"latest_reason":"critical_missing","latest_eligible":false,"ui_pending":true,"ui_says_ready":false}
+PASS: critical missing remains behind the original public gate
+PASS: admin cannot display old ready result after a newer TM snapshot was recalculated
+OK admin snapshot race
+MARKER wordpress_bootstrap_loaded
+PASS: no active plugins in source-only fixture
+PASS: synthetic fixture mapping loaded
+PASS: existing synthetic manual TM value loaded
+PASS: excluded body and attributes preserved in real output buffer: translate="no"
+PASS: same text outside excluded region uses existing manual TM: translate="no"
+PASS: excluded body and attributes preserved in real output buffer: class="notranslate"
+PASS: same text outside excluded region uses existing manual TM: class="notranslate"
+PASS: excluded body and attributes preserved in real output buffer: class="test-exclude"
+PASS: same text outside excluded region uses existing manual TM: class="test-exclude"
+PASS: excluded body and attributes preserved in real output buffer: id="skip-region"
+PASS: same text outside excluded region uses existing manual TM: id="skip-region"
+PASS: real output checks preserve every TM field
+PASS: real output checks preserve translation queue
+PASS: no provider or external HTTP attempted
+OK parser exclusions
+MARKER state_clarity_extra_scenarios_ran=2

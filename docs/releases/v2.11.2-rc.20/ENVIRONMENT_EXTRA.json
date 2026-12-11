@@ -1,0 +1,9 @@
+{
+  "fixture_lint_exit": 0,
+  "fixture_lint": "No syntax errors detected in /work/gml-translate/tests/svg-proof/configure.php\nNo syntax errors detected in /work/gml-translate/tests/svg-proof/control.php\nNo syntax errors detected in /work/gml-translate/tests/svg-proof/functions.php\nNo syntax errors detected in /work/gml-translate/tests/svg-proof/theme.php\n",
+  "database_php": {
+    "php": "8.3.33",
+    "libxml": "2.9.14"
+  },
+  "native_php": "8.3.37"
+}

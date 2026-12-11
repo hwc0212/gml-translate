@@ -19,9 +19,9 @@ final class GML_Publication_Gate {
     private static $preview_banner_printed = false;
     private static $progress_status = null;
 
-    public function __construct( GML_Translation_Provider $provider = null ) {
+    public function __construct( GML_Translation_Provider $provider = null, $register = true ) {
         $this->provider = $provider ?: new GML_Translation_Provider();
-
+        if ( ! $register ) return;
         add_action( 'template_redirect', [ $this, 'enforce' ], 0 );
         add_filter( 'gml_translation_resources_indexable', [ $this, 'filter_indexability_bulk' ], 10, 3 );
     }
@@ -36,6 +36,8 @@ final class GML_Publication_Gate {
 
     public function enforce() {
         if ( is_admin() || wp_doing_ajax() || ! GML_Translation_State::multilingual_enabled() ) return;
+        // A native not-found request is not a private translation to redirect.
+        if ( is_404() ) return;
 
         $source = $this->provider->get_source_language();
         $current = $this->provider->get_current_language();
@@ -147,7 +149,25 @@ final class GML_Publication_Gate {
             $indexable = false;
         }
 
-        return $indexable;
+        return $indexable && ! $this->seopress_policy_is_noindex( $resource );
+    }
+
+    /** Read effective inherited settings without borrowing the current admin query. */
+    private function seopress_policy_is_noindex( GML_Resource_Identity $resource ) {
+        if ( ! function_exists( 'seopress_get_service' ) || ! function_exists( 'seopress_get_toggle_option' )
+            || (string) seopress_get_toggle_option( 'titles' ) !== '1' ) return false;
+        $service = seopress_get_service( 'TitleOption' );
+        if ( ! is_object( $service ) || ! method_exists( $service, 'getOption' ) ) return false;
+        $options = $service->getOption();
+        if ( ! is_array( $options ) ) return false;
+        if ( ! empty( $options['seopress_titles_noindex'] ) ) return true;
+        $type = $resource->get_type();
+        if ( $type === 'term' ) return ! empty( $options['seopress_titles_tax_titles'][$resource->get_taxonomy()]['noindex'] );
+        if ( $type === 'post' || ( $type === 'role' && $resource->get_variant() === 'front_page' && $resource->get_object_id() > 0 ) ) {
+            return ! empty( $options['seopress_titles_single_titles'][get_post_type( $resource->get_object_id() )]['noindex'] );
+        }
+        if ( $type === 'archive' ) return ! empty( $options['seopress_titles_archive_titles'][$resource->get_variant()]['noindex'] );
+        return false;
     }
 
     private function metadata_is_noindex( $type, $id ) {

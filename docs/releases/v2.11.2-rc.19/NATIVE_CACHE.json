@@ -1,0 +1,514 @@
+{
+  "checks": {
+    "initial_real_hit": true,
+    "old_hit_reproduced": true,
+    "only_intended_test_manual_edit": true,
+    "quiet_purge_delivers_native_headers": true,
+    "requests_not_verification": true,
+    "missing_proof_is_not_acknowledged": true,
+    "existing_worker_has_one_bounded_summary": true,
+    "no_per_url_notice": true,
+    "source_policy_and_pause_preserved": true,
+    "noindex_on_old_and_new_html": true
+  },
+  "events": [
+    {
+      "label": "warm",
+      "status": 200,
+      "cache": "miss",
+      "old": true,
+      "new": false,
+      "noindex": true,
+      "proof": 0
+    },
+    {
+      "label": "warm-hit",
+      "status": 200,
+      "cache": "hit",
+      "old": true,
+      "new": false,
+      "noindex": true,
+      "proof": 0
+    },
+    {
+      "label": "after-edit-before-purge",
+      "status": 200,
+      "cache": "hit",
+      "old": true,
+      "new": false,
+      "noindex": true,
+      "proof": 0
+    },
+    {
+      "label": "after-quiet-purge",
+      "status": 200,
+      "cache": "miss",
+      "old": false,
+      "new": true,
+      "noindex": true,
+      "proof": 0
+    },
+    {
+      "label": "new-hit",
+      "status": 200,
+      "cache": "hit",
+      "old": false,
+      "new": true,
+      "noindex": true,
+      "proof": 0
+    }
+  ],
+  "edit": {
+    "saved": true,
+    "other_tm_unchanged": true
+  },
+  "submissions": {
+    "responses": [
+      {
+        "url": "http://gml-notice.test:8088/product-tag/notice-a/",
+        "result": {
+          "state": "requested",
+          "requested_at": 1796111669,
+          "next_due": 1796111674,
+          "scope": "anonymous_public_url_only"
+        }
+      },
+      {
+        "url": "http://gml-notice.test:8088/de/product-tag/notice-a/",
+        "result": {
+          "state": "requested",
+          "requested_at": 1796111669,
+          "next_due": 1796111674,
+          "scope": "anonymous_public_url_only"
+        }
+      },
+      {
+        "url": "http://gml-notice.test:8088/es/product-tag/notice-a/",
+        "result": {
+          "state": "requested",
+          "requested_at": 1796111669,
+          "next_due": 1796111674,
+          "scope": "anonymous_public_url_only"
+        }
+      },
+      {
+        "url": "http://gml-notice.test:8088/ru/product-tag/notice-a/",
+        "result": {
+          "state": "requested",
+          "requested_at": 1796111670,
+          "next_due": 1796111675,
+          "scope": "anonymous_public_url_only"
+        }
+      },
+      {
+        "url": "http://gml-notice.test:8088/product-tag/notice-b/",
+        "result": {
+          "state": "requested",
+          "requested_at": 1796111670,
+          "next_due": 1796111675,
+          "scope": "anonymous_public_url_only"
+        }
+      }
+    ]
+  },
+  "verified": {
+    "error": "missing_render_proof"
+  },
+  "worker": {
+    "summary": {
+      "time": 1796111674,
+      "requested": 5,
+      "failed": 0,
+      "details": [
+        {
+          "path": "/product/temporary-isolated-policy-product/",
+          "error": ""
+        },
+        {
+          "path": "/notice-positive/",
+          "error": ""
+        },
+        {
+          "path": "/product/temporary-isolated-policy-product/",
+          "error": ""
+        },
+        {
+          "path": "/product-tag/notice-a/",
+          "error": ""
+        },
+        {
+          "path": "/product-tag/notice-b/",
+          "error": ""
+        }
+      ]
+    },
+    "status": {
+      "state": "pending",
+      "time": 1796111675,
+      "completed": 0,
+      "attempted_urls": 5,
+      "last_result": {
+        "state": "requested",
+        "requested_at": 1796111675,
+        "next_due": 1796111680,
+        "scope": "anonymous_public_url_only",
+        "attempts": 0,
+        "provider": "litespeed",
+        "url_id": "393406f580a1a1ff",
+        "resource_id": 2,
+        "token": "f94606fa-5641-45ac-80bb-8048a02d6315"
+      },
+      "last_error": []
+    }
+  },
+  "after": {
+    "version": "2.11.2-rc.19",
+    "policy": {
+      "16": {
+        "resource_key": "term:product_tag:16",
+        "resource": {},
+        "source_lang": "en",
+        "source_url": "http://gml-notice.test:8088/product-tag/notice-a/",
+        "resource_indexable": false,
+        "languages": {
+          "en": {
+            "resource_key": "term:product_tag:16",
+            "target_lang": "en",
+            "url": "http://gml-notice.test:8088/product-tag/notice-a/",
+            "route_valid": true,
+            "machine_status": "complete",
+            "review_status": "approved",
+            "snapshot_matches": true,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 0,
+            "global_generation": 0,
+            "translation_generation": 0,
+            "source_indexable": false
+          },
+          "de": {
+            "resource_key": "term:product_tag:16",
+            "target_lang": "de",
+            "url": "http://gml-notice.test:8088/de/product-tag/notice-a/",
+            "route_valid": true,
+            "machine_status": "complete",
+            "review_status": "unreviewed",
+            "snapshot_matches": false,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 2,
+            "global_generation": 3,
+            "translation_generation": 1,
+            "page_readiness": {
+              "ready": true,
+              "threshold": 98,
+              "diagnostic_reasons": [],
+              "required_count": 5,
+              "translated_count": 5,
+              "resolved_count": 5,
+              "keep_source_count": 0,
+              "unresolved_count": 0,
+              "auto_count": 0,
+              "manual_count": 5,
+              "resolved_percent": 100,
+              "critical_unresolved_count": 0,
+              "critical_fields": [],
+              "percent": 100,
+              "critical_missing_count": 0,
+              "held_count": 0,
+              "unknown_source_count": 0,
+              "source_bytes": 181,
+              "translated_bytes": 181,
+              "resolved_bytes": 181,
+              "reason": "ready"
+            },
+            "source_indexable": false
+          },
+          "es": {
+            "resource_key": "term:product_tag:16",
+            "target_lang": "es",
+            "url": "http://gml-notice.test:8088/es/product-tag/notice-a/",
+            "route_valid": true,
+            "machine_status": "complete",
+            "review_status": "unreviewed",
+            "snapshot_matches": false,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 2,
+            "global_generation": 3,
+            "translation_generation": 1,
+            "page_readiness": {
+              "ready": true,
+              "threshold": 98,
+              "diagnostic_reasons": [],
+              "required_count": 5,
+              "translated_count": 5,
+              "resolved_count": 5,
+              "keep_source_count": 0,
+              "unresolved_count": 0,
+              "auto_count": 0,
+              "manual_count": 5,
+              "resolved_percent": 100,
+              "critical_unresolved_count": 0,
+              "critical_fields": [],
+              "percent": 100,
+              "critical_missing_count": 0,
+              "held_count": 0,
+              "unknown_source_count": 0,
+              "source_bytes": 181,
+              "translated_bytes": 181,
+              "resolved_bytes": 181,
+              "reason": "ready"
+            },
+            "source_indexable": false
+          },
+          "ru": {
+            "resource_key": "term:product_tag:16",
+            "target_lang": "ru",
+            "url": "http://gml-notice.test:8088/ru/product-tag/notice-a/",
+            "route_valid": true,
+            "machine_status": "complete",
+            "review_status": "unreviewed",
+            "snapshot_matches": false,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 2,
+            "global_generation": 3,
+            "translation_generation": 1,
+            "page_readiness": {
+              "ready": true,
+              "threshold": 98,
+              "diagnostic_reasons": [],
+              "required_count": 5,
+              "translated_count": 5,
+              "resolved_count": 5,
+              "keep_source_count": 0,
+              "unresolved_count": 0,
+              "auto_count": 0,
+              "manual_count": 5,
+              "resolved_percent": 100,
+              "critical_unresolved_count": 0,
+              "critical_fields": [],
+              "percent": 100,
+              "critical_missing_count": 0,
+              "held_count": 0,
+              "unknown_source_count": 0,
+              "source_bytes": 181,
+              "translated_bytes": 181,
+              "resolved_bytes": 181,
+              "reason": "ready"
+            },
+            "source_indexable": false
+          }
+        },
+        "eligible_urls": []
+      },
+      "17": {
+        "resource_key": "term:product_tag:17",
+        "resource": {},
+        "source_lang": "en",
+        "source_url": "http://gml-notice.test:8088/product-tag/notice-b/",
+        "resource_indexable": false,
+        "languages": {
+          "en": {
+            "resource_key": "term:product_tag:17",
+            "target_lang": "en",
+            "url": "http://gml-notice.test:8088/product-tag/notice-b/",
+            "route_valid": true,
+            "machine_status": "complete",
+            "review_status": "approved",
+            "snapshot_matches": true,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 0,
+            "global_generation": 0,
+            "translation_generation": 0,
+            "source_indexable": false
+          },
+          "de": {
+            "resource_key": "term:product_tag:17",
+            "target_lang": "de",
+            "url": "http://gml-notice.test:8088/de/product-tag/notice-b/",
+            "route_valid": true,
+            "machine_status": "stale",
+            "review_status": "blocked",
+            "snapshot_matches": false,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 1,
+            "global_generation": 2,
+            "translation_generation": 1,
+            "page_readiness": {
+              "ready": false,
+              "threshold": 98,
+              "diagnostic_reasons": [
+                "inventory_not_current",
+                "critical_missing"
+              ],
+              "required_count": 5,
+              "translated_count": 0,
+              "resolved_count": 0,
+              "keep_source_count": 0,
+              "unresolved_count": 5,
+              "auto_count": 0,
+              "manual_count": 0,
+              "resolved_percent": 0,
+              "critical_unresolved_count": 3,
+              "critical_fields": [],
+              "percent": 0,
+              "critical_missing_count": 3,
+              "held_count": 0,
+              "unknown_source_count": null,
+              "source_bytes": 0,
+              "translated_bytes": 0,
+              "resolved_bytes": 0,
+              "reason": "stale"
+            },
+            "source_indexable": false
+          },
+          "es": {
+            "resource_key": "term:product_tag:17",
+            "target_lang": "es",
+            "url": "http://gml-notice.test:8088/es/product-tag/notice-b/",
+            "route_valid": true,
+            "machine_status": "stale",
+            "review_status": "blocked",
+            "snapshot_matches": false,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 1,
+            "global_generation": 2,
+            "translation_generation": 1,
+            "page_readiness": {
+              "ready": false,
+              "threshold": 98,
+              "diagnostic_reasons": [
+                "inventory_not_current",
+                "critical_missing"
+              ],
+              "required_count": 5,
+              "translated_count": 0,
+              "resolved_count": 0,
+              "keep_source_count": 0,
+              "unresolved_count": 5,
+              "auto_count": 0,
+              "manual_count": 0,
+              "resolved_percent": 0,
+              "critical_unresolved_count": 3,
+              "critical_fields": [],
+              "percent": 0,
+              "critical_missing_count": 3,
+              "held_count": 0,
+              "unknown_source_count": null,
+              "source_bytes": 0,
+              "translated_bytes": 0,
+              "resolved_bytes": 0,
+              "reason": "stale"
+            },
+            "source_indexable": false
+          },
+          "ru": {
+            "resource_key": "term:product_tag:17",
+            "target_lang": "ru",
+            "url": "http://gml-notice.test:8088/ru/product-tag/notice-b/",
+            "route_valid": true,
+            "machine_status": "stale",
+            "review_status": "blocked",
+            "snapshot_matches": false,
+            "review_required": false,
+            "public_eligible": false,
+            "reason": "resource_noindex",
+            "review_revision": 0,
+            "manifest_generation": 1,
+            "global_generation": 2,
+            "translation_generation": 1,
+            "page_readiness": {
+              "ready": false,
+              "threshold": 98,
+              "diagnostic_reasons": [
+                "inventory_not_current",
+                "critical_missing"
+              ],
+              "required_count": 5,
+              "translated_count": 0,
+              "resolved_count": 0,
+              "keep_source_count": 0,
+              "unresolved_count": 5,
+              "auto_count": 0,
+              "manual_count": 0,
+              "resolved_percent": 0,
+              "critical_unresolved_count": 3,
+              "critical_fields": [],
+              "percent": 0,
+              "critical_missing_count": 3,
+              "held_count": 0,
+              "unknown_source_count": null,
+              "source_bytes": 0,
+              "translated_bytes": 0,
+              "resolved_bytes": 0,
+              "reason": "stale"
+            },
+            "source_indexable": false
+          }
+        },
+        "eligible_urls": []
+      }
+    },
+    "term_meta": [
+      "",
+      ""
+    ],
+    "seopress_titles": {
+      "seopress_titles_tax_titles": {
+        "product_tag": {
+          "noindex": "1"
+        }
+      }
+    },
+    "messages": [],
+    "summary": {
+      "time": 1796111674,
+      "requested": 5,
+      "failed": 0,
+      "details": [
+        {
+          "path": "/product/temporary-isolated-policy-product/",
+          "error": ""
+        },
+        {
+          "path": "/notice-positive/",
+          "error": ""
+        },
+        {
+          "path": "/product/temporary-isolated-policy-product/",
+          "error": ""
+        },
+        {
+          "path": "/product-tag/notice-a/",
+          "error": ""
+        },
+        {
+          "path": "/product-tag/notice-b/",
+          "error": ""
+        }
+      ]
+    },
+    "tm_digest": "20b349b42e7e8b1c00af6a90db0514e54423fb83697712979bc8db03584f12e8",
+    "queue_count": 0,
+    "paused": "1"
+  }
+}
