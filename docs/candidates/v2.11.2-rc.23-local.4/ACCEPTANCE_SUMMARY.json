@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11 Asia/Shanghai",
+  "version": "2.11.2-rc.23-local.4",
+  "core_version": "0.9.33",
+  "runtime_commit": "a8a2c06b6d7d0a0cee27e0a50586fdbf1ee466f2",
+  "core_commit": "5a9001abf6774349dbbcab07a31ce98f74ffdff0",
+  "zip_sha256": "596c5ea3b6ff7a55af4a89e91ce8a0a67378eed994faa1b20b850d67964ad9a8",
+  "database_scenarios": 182,
+  "manual_publish_scenarios": 51,
+  "manual_publish_checks": 620,
+  "browser_checks": 32,
+  "offline_scripts": 41,
+  "php_lint_files": 312,
+  "native_install_paths": [
+    "fresh",
+    "rc22",
+    "active-local2",
+    "accepted-conflict-local3"
+  ],
+  "provider_http_attempts": 0,
+  "production_deployed": false,
+  "real_provider_tested": false,
+  "all_passed": true
+}

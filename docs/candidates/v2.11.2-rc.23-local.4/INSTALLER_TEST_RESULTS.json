@@ -1,0 +1,123 @@
+{
+  "exit": 0,
+  "steps": {
+    "setup-upgrade": {
+      "exit": 0,
+      "stdout": "WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready\n",
+      "stderr": ""
+    },
+    "install-rc22": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"old\",\"header_version\":\"2.11.2-rc.22\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "seed-rc22": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"old_version\":\"2.11.2-rc.22\",\"manual_rows\":45,\"global_AI\":true}\n",
+      "stderr": ""
+    },
+    "upgrade-from-rc22": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.4\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "verify-upgrade": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.4\",\"verified_package_files\":98,\"verified_core_files\":51,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\"},\"upgrade_retained_data\":true,\"woocommerce_installed\":false}\n",
+      "stderr": ""
+    },
+    "setup-legacy": {
+      "exit": 0,
+      "stdout": "WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready\n",
+      "stderr": ""
+    },
+    "install-local2": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"local2\",\"header_version\":\"2.11.2-rc.23-local.2\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "seed-active-legacy": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"old_version\":\"2.11.2-rc.23-local.2\",\"legacy_guard_has_scope\":false,\"old_review_error\":\"gml_manual_limit\",\"old_shared_refs\":1001}\n",
+      "stderr": ""
+    },
+    "upgrade-active-legacy": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.4\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "verify-legacy-business": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.4\",\"verified_package_files\":98,\"verified_core_files\":51,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\"},\"upgrade_retained_data\":true,\"woocommerce_installed\":false}\n",
+      "stderr": ""
+    },
+    "verify-legacy-scope": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"legacy_scope_unchanged_on_upgrade\":true,\"review_works_with_1001_old_refs\":true,\"old_gap_preserved\":true,\"completed_guard_finished_safely\":true,\"manual_library_retained\":true}\n",
+      "stderr": ""
+    },
+    "setup-local3": {
+      "exit": 0,
+      "stdout": "WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready\n",
+      "stderr": ""
+    },
+    "install-local3": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"local3\",\"header_version\":\"2.11.2-rc.23-local.3\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "seed-local3-race": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"old_package\":\"2.11.2-rc.23-local.3\",\"native_racing_job_accepted\":true,\"guard_created_before_source_publication\":true,\"provider_http\":0}\n",
+      "stderr": ""
+    },
+    "upgrade-from-local3": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.4\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "verify-local3-files": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.4\",\"verified_package_files\":98,\"verified_core_files\":51,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\"},\"upgrade_retained_data\":false,\"woocommerce_installed\":false}\n",
+      "stderr": ""
+    },
+    "verify-local3-recovery": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"upgrade_from_actual_local3_preserved_all_data\":true,\"active_full_page_guard_unchanged\":true,\"accepted_job_rejected_locally_by_existing_worker\":true,\"queue_attempts_priority_preserved\":true,\"unrelated_mock_control_progressed\":true,\"native_finish_safe\":true,\"late_callback_provider_calls\":0,\"real_http\":0}\n",
+      "stderr": ""
+    },
+    "setup-fresh": {
+      "exit": 0,
+      "stdout": "WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready\n",
+      "stderr": ""
+    },
+    "install-fresh": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.4\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "verify-fresh": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.4\",\"verified_package_files\":98,\"verified_core_files\":51,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\"},\"upgrade_retained_data\":false,\"woocommerce_installed\":false}\n",
+      "stderr": ""
+    },
+    "ui-setup": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\nUI fixtures ready; global AI on, no WooCommerce required\n",
+      "stderr": ""
+    },
+    "browser": {
+      "exit": 0,
+      "stdout": "{\"checks\": [{\"pass\": true, \"label\": \"native plugin list shows exact installed local.4 version\"}, {\"pass\": true, \"label\": \"native administrator page renders the preparation form\"}, {\"pass\": true, \"label\": \"new preparation explicitly defaults to new-assets protection\"}, {\"pass\": true, \"label\": \"configured four languages have editable inputs\"}, {\"pass\": true, \"label\": \"preview leads to separate activation confirmation\"}, {\"pass\": true, \"label\": \"browser activation persists protection\"}, {\"pass\": true, \"label\": \"existing French human text becomes read-only\"}, {\"pass\": true, \"label\": \"saved human text is visible exactly\"}, {\"pass\": true, \"label\": \"SQL detail read failure keeps active protection visible\"}, {\"pass\": true, \"label\": \"read error offers no unsafe forms and leaks no SQL\"}, {\"pass\": true, \"label\": \"restoring storage access keeps prepared human text\"}, {\"pass\": true, \"label\": \"four completed manual translations are kept read-only\"}, {\"pass\": true, \"label\": \"protection survives a fresh administrator request\"}, {\"pass\": true, \"label\": \"explicit safe finish returns to preparation without starting AI\"}, {\"pass\": true, \"label\": \"native browser has no JavaScript exceptions\"}], \"errors\": []}\n",
+      "stderr": ""
+    },
+    "package-lint": {
+      "exit": 0,
+      "stdout": "No syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/views/settings-page.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/views/translation-activity.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/class-admin-settings-registration.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/class-admin-settings.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/class-external-cache-admin.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/class-manual-publish-admin.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/class-page-workflow-admin.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/admin/class-resource-review-admin.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-ai-http-transport.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-atomic-option-lock.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-authoritative-renderer.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-breadcrumb-jsonld.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-cache-proof.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-exclusion-rules.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-gemini-response.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-glossary.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-html-parser.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-installer.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-item-resolution.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-language-utils.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-manual-publish.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-manual-translation.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-output-buffer.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-page-cache.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-page-demand.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-page-readiness-policy.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-page-work-scheduler.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-public-eligibility.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-approval.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-backfill.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-cache-worker.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-identity.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-manifest-discovery.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-manifest-manager.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-manifest-store.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-resource-readiness.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-activity.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-ai-client.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-budget.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-content-crawler.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-controls.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-credentials.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-editor.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-error.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-memory.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-provider.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-queue-processor.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-queue-scope.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-readiness.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-rewrite.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-state.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-text.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translation-uninstaller.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-translator.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/class-url-helper.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/interface-ai-provider.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/interface-resource-translation-provider.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/interface-translation-ai-provider.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/vendor/gml-translation-core/src/interface-translation-provider.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-autoloader.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-content-crawler.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-gemini-api.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-gettext-filter.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-language-detector.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-language-switcher.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-litespeed-cache-adapter.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-nav-menu-switcher.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-output-buffer.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-page-cache.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-page-demand-tracker.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-publication-gate.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-queue-processor.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-seo-hreflang.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-seo-router.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-sitemap-publication-transformer.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-sitemap.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-translation-editor.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/includes/class-translator.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/gml-translate.php\nNo syntax errors detected in /var/www/html/wp-content/plugins/gml-translate/uninstall.php\n",
+      "stderr": ""
+    }
+  },
+  "provider_http_attempts": 0,
+  "runtime_source_overlay": false,
+  "installer": "WordPress Plugin_Upgrader::install"
+}

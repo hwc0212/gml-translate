@@ -1,0 +1,17 @@
+{
+  "worker-job-between-check-and-lease": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"first_queue_status\":\"completed\",\"first_calls\":[],\"next_calls\":[],\"job_state\":\"waiting\"}\n",
+    "stderr": "[11-Dec-2026 04:12:19 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL normal worker yields before touching a newly accepted explicit request queue row in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(127): check_path(false, 'normal worker y...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "worker-pending-read-error": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n",
+    "stderr": "[11-Dec-2026 04:12:23 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL unreadable manual request state yields without queue mutation or provider work in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(139): check_path(false, 'unreadable manu...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "worker-pending-malformed": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n",
+    "stderr": "[11-Dec-2026 04:12:28 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL unreadable manual request state yields without queue mutation or provider work in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(139): check_path(false, 'unreadable manu...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  }
+}
