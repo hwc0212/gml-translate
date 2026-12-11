@@ -1,5 +1,11 @@
 # GML Translate
 
+## 2.11.2-rc.23-local.4 Review Candidate
+
+Bundle Core 0.9.33 to recheck accepted explicit AI jobs directly from storage under the existing provider lease, yield safely during worker/manual handoffs, and reject protected legacy requests without submitting them. Keep missing-only human writes, four-language protection, index gates and global AI configuration unchanged. Failed administrator forms retain bounded escaped recovery copies and the selected context; drafts are never replayed into another editor's row or a different source.
+
+See the [review findings, final ZIP acceptance, screenshots and boundaries](docs/candidates/v2.11.2-rc.23-local.4/README.md). This candidate is for review; no merge or production deployment is included.
+
 ## 2.11.2-rc.23-local.3 Review Candidate
 
 Prepare missing human translations before publishing new source text through the native Manual Publishing screen. Keep global AI enabled, explicitly choose declared/new-asset or full-page protection, preserve old active guards, and refuse unsafe or incomplete Finish actions. Shared write review is bounded to the declared text and differentiates storage failures from real limits; current-generation and locked-state checks preserve concurrency safety.

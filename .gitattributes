@@ -2,3 +2,4 @@
 
 # Frozen unified diffs retain their required space-prefixed context lines.
 docs/candidates/v2.11.2-rc.23-local.3/*.patch -whitespace
+docs/candidates/v2.11.2-rc.23-local.4/*.patch -whitespace

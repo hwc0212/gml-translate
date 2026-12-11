@@ -26,6 +26,21 @@ final class GML_Manual_Publish_Admin {
         return new WP_Error( 'confirmation', __( 'Preview and confirm the exact source, manual texts and shared impact first.', 'gml-translate' ) );
     }
 
+    /** Keep rejected input copyable without applying it to a changed guard or tuple. */
+    private function recovery_copy( array $post ) {
+        if ( ! in_array( $post['manual_action'] ?? '', [ 'preview', 'prepare', 'fill' ], true ) || ! is_array( $post['manual_text'] ?? null ) ) return;
+        $values = array_filter( wp_unslash( $post['manual_text'] ), static function( $value ) { return is_string( $value ) && trim( $value ) !== ''; } );
+        if ( ! $values ) return;
+        echo '<details class="gml-manual-unsaved" open><summary>' . esc_html__( 'Submitted translations — recovery copy', 'gml-translate' ) . '</summary><p>' . esc_html__( 'Check the current stored translations below. These submitted values are copy-only and are not filled into or submitted with the new confirmation.', 'gml-translate' ) . '</p>';
+        foreach ( array_slice( $values, 0, 12, true ) as $language => $text ) {
+            $limit = GML_Manual_Publish::MAX_TEXT_BYTES * 4;
+            $copy = function_exists( 'mb_strcut' ) ? mb_strcut( $text, 0, $limit, 'UTF-8' ) : substr( $text, 0, $limit );
+            echo '<p><label>' . esc_html( (string) $language ) . '<textarea class="large-text" rows="3" readonly>' . esc_textarea( $copy ) . '</textarea></label></p>';
+            if ( strlen( $text ) > $limit ) echo '<p>' . esc_html__( 'This oversized recovery display is truncated. The original form input limit still applies.', 'gml-translate' ) . '</p>';
+        }
+        echo '</details>';
+    }
+
     private function start( $action, $token = '' ) {
         echo '<form method="post">'; wp_nonce_field( 'gml_manual_publish', 'gml_manual_nonce' );
         echo '<input type="hidden" name="manual_action" value="' . esc_attr( $action ) . '"><input type="hidden" name="manual_snapshot" value="' . esc_attr( $token ) . '">';
@@ -75,7 +90,7 @@ final class GML_Manual_Publish_Admin {
         $preview = null; $shown_error = '';
         if ( isset( $_POST['manual_action'] ) ) {
             $result = $this->request( $_POST );
-            if ( is_wp_error( $result ) ) { $shown_error = $result->get_error_code(); echo '<div class="notice notice-error"><p><code>' . esc_html( $shown_error ) . '</code>: ' . esc_html( $result->get_error_message() ) . '</p></div>'; }
+            if ( is_wp_error( $result ) ) { $shown_error = $result->get_error_code(); echo '<div class="notice notice-error"><p><code>' . esc_html( $shown_error ) . '</code>: ' . esc_html( $result->get_error_message() ) . '</p></div>'; $this->recovery_copy( $_POST ); }
             elseif ( ( $_POST['manual_action'] ?? '' ) === 'preview' ) $preview = $result;
             else echo '<div class="notice notice-success"><p>' . esc_html__( 'Confirmed. No AI was started or retried; existing manual and automatic text was kept. Review current protection and readiness below.', 'gml-translate' ) . '</p></div>';
         }
@@ -107,7 +122,8 @@ final class GML_Manual_Publish_Admin {
         }
         $this->start( 'preview' );
         echo '<p><label>' . esc_html__( 'Published resource keys, one per line (maximum 10)', 'gml-translate' ) . '<textarea name="manual_resources" class="large-text" rows="3" required>' . esc_textarea( is_string( $_POST['manual_resources'] ?? null ) ? wp_unslash( $_POST['manual_resources'] ) : '' ) . '</textarea></label></p><p><label>' . esc_html__( 'Exact new source text (plain text, maximum 8192 bytes)', 'gml-translate' ) . '<textarea name="manual_source" class="large-text" rows="4" required maxlength="8192">' . esc_textarea( is_string( $_POST['manual_source'] ?? null ) ? wp_unslash( $_POST['manual_source'] ) : '' ) . '</textarea></label></p><p><label>' . esc_html__( 'Context', 'gml-translate' ) . ' <select name="manual_context">';
-        foreach ( [ 'text', 'attribute', 'seo_title', 'seo_meta' ] as $context ) echo '<option value="' . esc_attr( $context ) . '">' . esc_html( $context ) . '</option>';
+        $selected_context = is_string( $_POST['manual_context'] ?? null ) ? sanitize_key( $_POST['manual_context'] ) : 'text';
+        foreach ( [ 'text', 'attribute', 'seo_title', 'seo_meta' ] as $context ) echo '<option value="' . esc_attr( $context ) . '" ' . selected( $selected_context, $context, false ) . '>' . esc_html( $context ) . '</option>';
         echo '</select></label></p>';
         // Reuse configured local language options without writing any settings.
         foreach ( GML_Language_Utils::enabled_local_target_codes() as $lang ) echo '<p><label>' . esc_html( $lang ) . '<textarea name="manual_text[' . esc_attr( $lang ) . ']" class="large-text" rows="3" maxlength="8192">' . esc_textarea( $values[$lang] ?? '' ) . '</textarea></label></p>';

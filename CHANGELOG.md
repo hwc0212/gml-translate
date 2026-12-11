@@ -2,6 +2,14 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.23-local.4 (2026-12-11, review candidate)
+
+- Bundle Core 0.9.33. Recheck explicit-job storage after acquiring the existing provider lease, then rerun the existing worker guard before queue recovery or selection. On unreadable state, yield without rewriting a stale manual job.
+- Resolve an old accepted-job/protection overlap through the existing worker: fail that explicit request locally, retain protection and queue attempt/priority, and submit no protected provider request. Do not add a queue, lease, schema migration or automatic release.
+- Retain rejected Prepare/Fill human drafts in a bounded escaped copy-only area, preserve selected context, and never auto-fill into changed protection or overwrite another editor's stored text.
+- Preserve global AI settings, missing-only writes, live/four-language Finish checks, version/CAS fences, manual translations and indexing policy. Existing source/TM cache and readiness side effects remain.
+- Exclude repository .gitattributes from install packages. No merge, deployment, global AI pause or production processing.
+
 ## 2.11.2-rc.23-local.3 (2026-12-11, review candidate)
 
 - Add native missing-only human translation preparation before source publication, reusing Core 0.9.32 and its existing worker lease, TM mutation and version checks. Global AI flags remain enabled; existing rows are not overwritten.
