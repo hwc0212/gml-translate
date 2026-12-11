@@ -1,0 +1,10 @@
+{
+  "php": "8.3.33",
+  "wordpress": "7.1",
+  "mariadb": "10.6.28-MariaDB-ubu2204",
+  "woocommerce_full_regression": "10.5.3",
+  "network_internal": true,
+  "production_data": false,
+  "real_provider_http_blocked": true,
+  "host_ports": []
+}

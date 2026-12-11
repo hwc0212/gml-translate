@@ -1,0 +1,202 @@
+{
+  "feature_scenarios": 32,
+  "feature_assertions": 398,
+  "native_browser_checks": 15,
+  "browser_errors": [],
+  "provider_http_attempts": 0,
+  "cases": [
+    {
+      "case": "case-flow",
+      "checks": 24,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-queued-retry",
+      "checks": 18,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-unexpected-shared",
+      "checks": 16,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-cancel",
+      "checks": 14,
+      "http": 0,
+      "mock_provider_requests": 3
+    },
+    {
+      "case": "case-conflicts-failure",
+      "checks": 14,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-busy",
+      "checks": 11,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-inflight",
+      "checks": 14,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-concurrent-prepare",
+      "checks": 10,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-admin-provider",
+      "checks": 16,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-identity-effects",
+      "checks": 21,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "case-multi-resource",
+      "checks": 17,
+      "http": 0,
+      "mock_provider_requests": 1
+    },
+    {
+      "case": "case-configuration-storage",
+      "checks": 15,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-large-new",
+      "checks": 13,
+      "http": 0,
+      "mock_provider_requests": 1
+    },
+    {
+      "case": "refine-large-full",
+      "checks": 11,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-declared-limit",
+      "checks": 8,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-read-fail",
+      "checks": 8,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-old-generation",
+      "checks": 8,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-growth-unused",
+      "checks": 9,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-growth-declared",
+      "checks": 11,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-active-read-fail",
+      "checks": 10,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-cas-new-ref",
+      "checks": 8,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-history-finish",
+      "checks": 15,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-history-queued",
+      "checks": 15,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-finish-gap",
+      "checks": 12,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-durable-discovery",
+      "checks": 12,
+      "http": 0,
+      "mock_provider_requests": 1
+    },
+    {
+      "case": "refine-manifest-rollback",
+      "checks": 13,
+      "http": 0,
+      "mock_provider_requests": 1
+    },
+    {
+      "case": "refine-observe-concurrency",
+      "checks": 10,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-finish-observe-race",
+      "checks": 10,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-same-second-source",
+      "checks": 8,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-late-source-cas",
+      "checks": 8,
+      "http": 0,
+      "mock_provider_requests": 0
+    },
+    {
+      "case": "refine-observe-write-fail",
+      "checks": 9,
+      "http": 0,
+      "mock_provider_requests": 1
+    },
+    {
+      "case": "refine-identity-limit",
+      "checks": 10,
+      "http": 0,
+      "mock_provider_requests": 0
+    }
+  ],
+  "package_sha256": "d3f17342bdb2ce18bd16248af8e0c5a463ee7f2844fadd59b2fd89ecbe0f0dd2"
+}

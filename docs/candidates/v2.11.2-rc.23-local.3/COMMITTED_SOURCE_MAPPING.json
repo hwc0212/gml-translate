@@ -1,0 +1,11 @@
+{
+  "core_commit": "d5a1a3eb077b362e921b43c99800f183c49287ec",
+  "core_version": "0.9.32",
+  "installer": "gml-translate-2.11.2-rc.23-local.3.zip",
+  "sha256": "d3f17342bdb2ce18bd16248af8e0c5a463ee7f2844fadd59b2fd89ecbe0f0dd2",
+  "matched_runtime_files": 98,
+  "matched_core_files": 51,
+  "only_installer_extra": "LOCAL-BUILD.json (frozen pre-commit provenance)",
+  "lock_points_to_committed_source": true,
+  "runtime_unchanged_since_native_acceptance": true
+}
