@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"mode\": \"arm\", \"checks\": [{\"pass\": true, \"label\": \"native plugin list confirms exact local.7 package\"}, {\"pass\": true, \"label\": \"native preview identifies existing Alpha and Beta resources\"}, {\"pass\": true, \"label\": \"native protection active with global AI ON\"}, {\"pass\": true, \"label\": \"no browser JavaScript exceptions\"}], \"errors\": [], \"anonymous\": []}\n",
+  "stderr": ""
+}

@@ -1,0 +1,19 @@
+{
+  "version": "2.11.2-rc.23-local.7",
+  "core": "0.9.36",
+  "sha256": "78392388b03e3ac9725141c64271b9d2f542fb59a2fd87ca966ed8d477189ed3",
+  "database_scenarios": 212,
+  "taxonomy_scenarios": 17,
+  "taxonomy_assertions": 914,
+  "browser_assertions": 152,
+  "browser_scenarios": 5,
+  "php_syntax_files": 317,
+  "offline_scripts": 42,
+  "native_resource_language_pairs": 20,
+  "native_target_queue_after_finish": 0,
+  "mock_background_calls": 4,
+  "real_provider_transport": 0,
+  "screenshots": 12,
+  "pushed": false,
+  "production_deployed": false
+}
