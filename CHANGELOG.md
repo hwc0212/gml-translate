@@ -2,6 +2,13 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.23-local.5 (2026-12-14, local review candidate)
+
+- Bundle Core 0.9.34. Protect real saved post/page drafts and pre-register a new public category before first publication, using the existing guard, provider lease, missing-only inventory editor and all-language Finish checks.
+- Record native title/body/excerpt/SEO/alt and term changes, bind the planned category before ordinary discovery, and protect early anonymous/render/crawl paths without changing public-resource identity or global AI settings.
+- Fence source saves, concurrent workers and Finish. Keep an older read request protected after Finish; new requests and future source edits resume ordinary rules. Preserve existing active version-1 guards and all manual translations.
+- No new schema, queue, force release, AI call, production operation or index-policy bypass. Cache proof/caption/layout followups remain separate; normal source/TM cache side effects still apply.
+
 ## 2.11.2-rc.23-local.4 (2026-12-11, review candidate)
 
 - Bundle Core 0.9.33. Recheck explicit-job storage after acquiring the existing provider lease, then rerun the existing worker guard before queue recovery or selection. On unreadable state, yield without rewriting a stale manual job.
