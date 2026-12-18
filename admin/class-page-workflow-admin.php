@@ -153,7 +153,7 @@ final class GML_Page_Workflow_Admin {
     private function pages() {
         global $wpdb;
         echo '<h2>'.esc_html__('Page Translation and SEO Status','gml-translate').'</h2>';
-        echo '<p>'.esc_html__('Translation item coverage describes a stored content inventory. Current-version SEO readiness is evaluated separately; 100% does not by itself establish index readiness.','gml-translate').'</p>';
+        echo '<p>'.esc_html__('Translation item coverage describes a stored content inventory. Current-version SEO readiness is evaluated separately; 100% does not by itself establish index readiness. Language-level AI queue state is shared across resources and does not mean this page or its protected text is being processed.','gml-translate').'</p>';
         $cache=(array)get_option('gml_resource_cache_worker_status',[]);
         GML_External_Cache_Admin::render();
         if(!apply_filters('gml_resource_cluster_cache_adapters',[])) echo '<p>'.esc_html__('GML page cache updates are active. External server/CDN cache needs an exact-URL adapter; external purge is not yet confirmed.','gml-translate').'</p>';
@@ -207,7 +207,7 @@ final class GML_Page_Workflow_Admin {
             }else{
                 echo '<p>'.esc_html__('Stored inventory figures are not a measurement of the edited version. Current counts, missing fields and length coverage await evaluation.','gml-translate').'</p>';
             }
-            echo '<p>'.esc_html__('AI translation queue:','gml-translate').' '.esc_html($schedule['state']??'unknown').'</p></td><td>';
+            echo '<p>'.esc_html__('Language-level AI queue:','gml-translate').' '.esc_html($schedule['state']??'unknown').'</p></td><td>';
             $reason=self::reason_label($status['reason']??'unknown', $policy);
             if(!$current && in_array($status['reason']??'unknown',['ready','eligible','eligible_partial','stale','unknown','rebuilding','render_error'],true))$reason=__('Current-version readiness needs evaluation.','gml-translate');
             echo '<strong>'.esc_html($reason).'</strong><br>';

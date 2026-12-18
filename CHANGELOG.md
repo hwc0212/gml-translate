@@ -2,6 +2,15 @@
 
 All notable changes to GML Translate will be documented in this file.
 
+## 2.11.2-rc.23-local.6 (2026-12-18, local review candidate)
+
+- Bundle Core 0.9.35 and proof protocol 2. Normalize HTML block formatting without double-decoding entities or discarding inline word boundaries and preformatted spacing; retain signatures, resource versions, language and robots checks.
+- Permit a missing canonical only for an authoritative non-indexable snapshot. Keep duplicate or mismatched canonicals rejected and all indexable requirements unchanged.
+- Keep gettext dictionary/manual reuse, but discover missing strings through the rendered HTML parser instead of enqueuing unrendered WordPress registration metadata at shutdown. A read-only cache probe cannot cache incomplete HTML internally or in LiteSpeed and suppress later normal discovery. Public verification reads existing LiteSpeed HITs but does not populate server cache on a MISS; ordinary visitors retain normal discovery and caching.
+- Label Page Progress queue status as language-level; a scheduled language queue does not claim that this resource or protected text is being processed.
+- Record bounded failed cache URL/redirect paths, status and absent/duplicate proof categories without queries, foreign destinations or page bodies. Preserve old queue records and all active guards; do not automatically delete historical gettext work or force Finish.
+- Local candidate only; no production handling, AI pause, push, merge or deployment.
+
 ## 2.11.2-rc.23-local.5 (2026-12-14, local review candidate)
 
 - Bundle Core 0.9.34. Protect real saved post/page drafts and pre-register a new public category before first publication, using the existing guard, provider lease, missing-only inventory editor and all-language Finish checks.

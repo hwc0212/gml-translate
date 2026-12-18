@@ -20,10 +20,17 @@ final class GML_LiteSpeed_Cache_Adapter {
         add_filter( 'gml_resource_cluster_cache_adapters', [ __CLASS__, 'adapters' ] );
         add_action( 'wp_ajax_nopriv_gml_cache_dispatch', [ __CLASS__, 'dispatch' ] );
         add_action( 'wp_ajax_gml_cache_dispatch', [ __CLASS__, 'dispatch' ] );
+        add_action( 'wp', [ __CLASS__, 'prevent_probe_storage' ], 0 );
         add_action( 'wp', [ __CLASS__, 'tag_public_response' ], 20 );
         if ( self::available() ) {
             GML_Cache_Proof::register_hooks();
             add_filter( 'gml_resource_cluster_extra_urls', [ __CLASS__, 'index_urls' ], 10, 2 );
+        }
+    }
+    /** Decide before LiteSpeed finalizes headers. Existing HITs remain ordinary reads. */
+    public static function prevent_probe_storage() {
+        if ( self::is_public_probe() && self::available() ) {
+            do_action( 'litespeed_control_set_nocache', 'GML read-only cache verification' );
         }
     }
     public static function index_urls( $urls, $resource ) {
@@ -122,6 +129,21 @@ final class GML_LiteSpeed_Cache_Adapter {
         if ( is_array( $adapters ) && self::available() ) $adapters['litespeed'] = [ __CLASS__, 'consume' ];
         return $adapters;
     }
+    /** Paths only: never query strings, fragments, foreign hosts or response bodies. */
+    private static function public_context( $url, array $current_urls, $response ) {
+        $out = [ 'url_kind' => in_array( $url, $current_urls, true ) ? 'current' : 'historical', 'http_status' => (int) wp_remote_retrieve_response_code( $response ) ];
+        $path = wp_parse_url( $url, PHP_URL_PATH );
+        if ( is_string( $path ) && strlen( $path ) <= 240 ) $out['path'] = $path;
+        $location = wp_remote_retrieve_header( $response, 'location' );
+        if ( is_string( $location ) && $location !== '' ) {
+            $target = WP_Http::make_absolute_url( $location, $url );
+            $local = GML_URL_Helper::internal_absolute_path( $target ) !== null;
+            $out['redirect_kind'] = $local ? 'local' : 'foreign';
+            $path = $local ? wp_parse_url( $target, PHP_URL_PATH ) : null;
+            if ( is_string( $path ) && strlen( $path ) <= 240 ) $out['redirect_path'] = $path;
+        }
+        return GML_Cache_Proof::safe_diagnostic( $out );
+    }
     public static function consume( $url, array $cluster, array $previous = [] ) {
         if ( ! self::available() ) return [ 'error' => 'litespeed_api_or_cache_unavailable' ];
         if ( GML_URL_Helper::internal_absolute_path( $url ) === null ) return [ 'error' => 'foreign_url' ];
@@ -180,7 +202,7 @@ final class GML_LiteSpeed_Cache_Adapter {
                     return [ 'state' => 'verified', 'requested_at' => $previous['requested_at'], 'verified_at' => time(), 'scope' => 'anonymous_redirect_to_cluster_member' ];
                 }
             }
-            return [ 'error' => 'public_http_' . $code ];
+            return [ 'error' => 'public_http_' . $code, 'diagnostic' => self::public_context( $url, $current_urls, $response ) ];
         }
         if ( $index ) {
             // A retired/deleted resource no longer resolves to current HTML URLs.
@@ -194,7 +216,7 @@ final class GML_LiteSpeed_Cache_Adapter {
         $error = GML_Cache_Proof::verify( $body, $expected, wp_remote_retrieve_header( $response, 'x-robots-tag' ), $diagnostic );
         // A mutation while the public request was in flight invalidates its proof.
         if ( ! $error && GML_Cache_Proof::snapshot( $resource, $lang, $url ) !== $expected ) $error = 'version_changed_during_verification';
-        if ( $error ) return [ 'error' => $error, 'diagnostic' => $diagnostic ?? [] ];
+        if ( $error ) return [ 'error' => $error, 'diagnostic' => array_merge( self::public_context( $url, $current_urls, $response ), $diagnostic ?? [] ) ];
         return [ 'state' => 'verified', 'requested_at' => $previous['requested_at'], 'verified_at' => time(), 'scope' => 'anonymous_public_url_only' ];
     }
 }

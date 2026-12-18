@@ -3,6 +3,7 @@
 require __DIR__.'/../bootstrap-mock.php';
 define('LSCWP_V','7.9.4');define('LITESPEED_ON',true);define('LITESPEED_SERVER_TYPE','LITESPEED_SERVER_OLS');
 $_SERVER['LSWS_EDITION']='Openlitespeed fixture';
+function do_action($hook,...$args){foreach(GML_Translate_Test_State::$actions[$hook]??[]as$cb)call_user_func_array($cb,$args);}
 function has_action($hook){return $GLOBALS['cache_api']??true;}
 function wp_remote_post($url,$args){return wp_safe_remote_post($url,$args);}
 function wp_remote_get($url,$args){if(!empty($GLOBALS['cache_race']))GML_Cache_Proof::$version++;return wp_safe_remote_get($url,$args);}
@@ -13,6 +14,7 @@ class GML_Cache_Proof{
  public static $error='';public static $version=1;
  public static function snapshot($r,$lang,$url){return ['version'=>self::$version];}
  public static function verify($html,$expected,$robots){return self::$error;}
+ public static function safe_diagnostic($value){return $value;} // Sanitization is exercised against the real Core class separately.
 }
 class WP_Http{public static function make_absolute_url($url,$base){return strpos($url,'/')===0?'https://example.com'.$url:$url;}}
 require __DIR__.'/../../includes/vendor/gml-translation-core/src/class-language-utils.php';
@@ -56,4 +58,16 @@ $GLOBALS['cache_api']=false;$before=count(GML_Translate_Test_State::$http_reques
 $GLOBALS['cache_api']=true;$GLOBALS['cache_retired']=true;$xml='https://example.com/gml-sitemap-page.xml';$c['urls'][]=$xml;
 $r=cache_consume_fixture(cache_response(200,'signed-current-xml',['content-type'=>'application/xml']),$previous,$xml);gml_test_assert(($r['scope']??'')==='anonymous_dynamic_sitemap','retired resource retains verification of its live owned sitemap');
 $r=cache_consume_fixture(cache_response(200,'stale-xml',['content-type'=>'application/xml']),$previous,$xml);gml_test_assert(($r['error']??'')==='sitemap_version_unverified','retired resource never accepts stale sitemap XML');
-echo "OK LiteSpeed adapter fault regression (26 checks)\n";
+$GLOBALS['cache_retired']=false;
+$r=cache_consume_fixture(cache_response(301,'',['location'=>'https://example.com/destination/?secret=redacted']),$previous);
+gml_test_assert($r['error']==='public_http_301'&&$r['diagnostic']['url_kind']==='current'&&$r['diagnostic']['path']==='/de/page/'&&$r['diagnostic']['redirect_path']==='/destination/','current redirect remains rejected with bounded paths and no query');
+$r=cache_consume_fixture(cache_response(302,'',['location'=>'https://foreign.example/private/?secret=redacted']),$previous,'https://example.com/old-page/');
+gml_test_assert($r['diagnostic']['url_kind']==='historical'&&$r['diagnostic']['redirect_kind']==='foreign'&&!isset($r['diagnostic']['redirect_path']),'foreign redirect diagnostics expose neither target host nor query');
+$GLOBALS['probe_nocache']=0;add_action('litespeed_control_set_nocache',static function(){$GLOBALS['probe_nocache']++;});
+$_SERVER['HTTP_USER_AGENT']=GML_LiteSpeed_Cache_Adapter::PUBLIC_AGENT;GML_LiteSpeed_Cache_Adapter::prevent_probe_storage();
+gml_test_assert($GLOBALS['probe_nocache']===1,'cold public verification asks LiteSpeed not to store a discovery-free response');
+$_SERVER['HTTP_USER_AGENT']='Mozilla/5.0 SyntheticVisitor';GML_LiteSpeed_Cache_Adapter::prevent_probe_storage();
+gml_test_assert($GLOBALS['probe_nocache']===1,'ordinary visitors retain the existing cache/discovery behavior');
+$GLOBALS['cache_api']=false;$_SERVER['HTTP_USER_AGENT']=GML_LiteSpeed_Cache_Adapter::PUBLIC_AGENT;GML_LiteSpeed_Cache_Adapter::prevent_probe_storage();
+gml_test_assert($GLOBALS['probe_nocache']===1,'unavailable adapters do not issue cache API calls');
+echo "OK LiteSpeed adapter fault regression (31 checks)\n";
