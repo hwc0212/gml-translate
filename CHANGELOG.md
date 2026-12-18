@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.7 — local candidate, 2026-12-18
+
+- Synchronize known public taxonomy inventories after published post changes, relationship edits, hierarchy route changes and deferred term-count flushes.
+- Reuse the existing stale/CAS, dirty recovery and cache invalidation mechanisms; fence old taxonomy renders and preserve manual translations and global AI configuration.
+- Core 0.9.36; no schema or source-hash migration. No release or production deployment implied.
+
 # Changelog
 
 All notable changes to GML Translate will be documented in this file.
