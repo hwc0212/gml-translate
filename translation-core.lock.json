@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.36",
+    "version": "0.9.37",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "d3a892fa058a6b84ef1c7664ad7d9226fef726fb"
+        "commit": "41d7b94326810022cc9b0e42fd0a717f774710a7"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -34,7 +34,7 @@
         "src/class-resource-cache-worker.php": "2dfec21e7c8bdc134b67c338e4c682c3dbdd7be99a0677adeb3f08408d52eeb0",
         "src/class-resource-identity.php": "f134f097741dbbb9690afbbad24ce0f1eae88eaf443fca4465b852a53ce0ad0e",
         "src/class-resource-manifest-discovery.php": "ff8a6587307f05461549f8f47bf9b160f3ba349a7e7fb4be4d3a0dcb7b8683ac",
-        "src/class-resource-manifest-manager.php": "f2ff17be7e0c91831829d3510c51842f43adc8b3faa356bc4ed2ec88de9b74dc",
+        "src/class-resource-manifest-manager.php": "004824d95498c2d65f10fff96662406e79df47b8e4403f6eb6a6008ff292ba40",
         "src/class-resource-manifest-store.php": "6d31c37d82f8b7c383fdd704914e1cefd23d84e9d38b1ee584b08fcde2d33d81",
         "src/class-resource-readiness.php": "28f4a02a873cb71088cdc41486a4e8b35b3cf84d65bfc24921e3485bf37bb997",
         "src/class-translation-activity.php": "437cd283216c63cf6bfe9c68e7b52e7450ab84fda5e328d5e84ef593dcb425ce",

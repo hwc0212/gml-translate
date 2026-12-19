@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.8 — local review candidate, 2026-12-19
+
+- Fence prospective category ancestors before a hierarchy move, and validate ancestry before recording canonical cache URLs. Retain normal recovery on a post-write lookup failure.
+- Bind early dependency/identity failures to their pre-attempt manifest tuple so persistent failures back off without delaying a new source version.
+- Core 0.9.37. Candidate only; the prior local.7 PR head and its CI remain unchanged until a separately authorized push.
+
 ## 2.11.2-rc.23-local.7 — local candidate, 2026-12-18
 
 - Synchronize known public taxonomy inventories after published post changes, relationship edits, hierarchy route changes and deferred term-count flushes.
