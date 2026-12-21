@@ -1,0 +1,12 @@
+{
+  "gml-translate": {
+    "head": "b21643756a1c2f3c3809a5183f427b1334e62d91",
+    "status": "",
+    "branch": "codex/2.11.2-rc.5-review"
+  },
+  "gml-translation-core": {
+    "head": "bfc5812c7578c9508430f7a429356595d75d5970",
+    "status": "",
+    "branch": "codex/0.9.17-review"
+  }
+}

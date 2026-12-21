@@ -1,0 +1,25 @@
+{
+  "results": {
+    "parallel-readiness:setup": {
+      "exit": 0,
+      "stdout": "WordPress 7.1.4 / MariaDB 10.6.28-MariaDB-ubu2204 ready\n",
+      "stderr": ""
+    },
+    "parallel-readiness:native-install": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.9\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "parallel-readiness:identity": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.9\",\"verified_package_files\":99,\"verified_core_files\":52,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Manual_Resource_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-resource-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\",\"GML_Cache_Proof\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-cache-proof.php\",\"GML_LiteSpeed_Cache_Adapter\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-litespeed-cache-adapter.php\"},\"upgrade_retained_data\":false,\"woocommerce_installed\":false}\n",
+      "stderr": ""
+    },
+    "parallel-readiness:audit": {
+      "exit": 0,
+      "stdout": "A081_OBSERVATION {\"case\":\"parallel-readiness\",\"changed_fields\":[\"resources.0.render_epoch\"],\"source_before_sha256\":\"22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203\",\"source_after_sha256\":\"22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203\",\"target_empty_after\":true,\"refs_before\":1,\"refs_after\":1,\"token_equal\":false,\"controller_result\":\"gml_inventory_conflict\"}\nA081_RESULT {\"observations\":{\"case\":\"parallel-readiness\",\"changed_fields\":[\"resources.0.render_epoch\"],\"source_before_sha256\":\"22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203\",\"source_after_sha256\":\"22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203\",\"target_empty_after\":true,\"refs_before\":1,\"refs_after\":1,\"token_equal\":false,\"controller_result\":\"gml_inventory_conflict\"},\"checks\":[{\"pass\":true,\"label\":\"native draft resource protection preview\"},{\"pass\":true,\"label\":\"native v2 first-publication protection active with AI ON\"},{\"pass\":true,\"label\":\"selected source stays protected in all configured languages\"},{\"pass\":true,\"label\":\"prior other-language manual save commits\"},{\"pass\":true,\"label\":\"GET snapshot has readable source and empty ES target\"},{\"pass\":true,\"label\":\"independent readiness worker commits between GET and POST\"},{\"pass\":true,\"label\":\"changed review snapshot is conservatively rejected\"},{\"pass\":true,\"label\":\"rejected save leaves target empty\"},{\"pass\":true,\"label\":\"local protection never released\"},{\"pass\":true,\"label\":\"no AI queue\"},{\"pass\":true,\"label\":\"global AI remains ON\"}],\"controller_direct_invocation_not_browser\":true,\"production_access\":false}\n",
+      "stderr": ""
+    }
+  },
+  "running": false
+}

@@ -1,0 +1,4922 @@
+[
+  {
+    "case": "valid",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent en target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent es target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent de target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent ru target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent fr target"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "valid308",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent en target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent es target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent de target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent ru target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent fr target"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "chain",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent en target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent es target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent de target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent ru target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent fr target"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 20,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "missing-relation",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies missing-relation en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies missing-relation es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies missing-relation de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies missing-relation ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies missing-relation fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 5,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "bad-chain",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-chain en"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-chain es"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-chain de"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-chain ru"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-chain fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 0,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "source-generation",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source-generation en"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source-generation es"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source-generation de"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source-generation ru"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source-generation fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 0,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "target-generation",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target-generation en"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target-generation es"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target-generation de"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target-generation ru"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target-generation fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 0,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "stale-source",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-source en"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-source es"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-source de"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-source ru"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-source fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 0,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "stale-target",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-target en"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-target es"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-target de"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-target ru"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies stale-target fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 0,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "wrong-destination",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-destination en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-destination es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-destination de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-destination ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-destination fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 5,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "foreign",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies foreign en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies foreign es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies foreign de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies foreign ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies foreign fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 5,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "loop",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies loop en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies loop es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies loop de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies loop ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies loop fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 5,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "temporary",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies temporary en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies temporary es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies temporary de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies temporary ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies temporary fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 5,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "source200",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source200 en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source200 es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source200 de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source200 ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies source200 fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 5,
+    "target_calls": 0,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "extra-hop",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies extra-hop en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies extra-hop es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies extra-hop de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies extra-hop ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies extra-hop fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "target404",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target404 en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target404 es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target404 de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target404 ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target404 fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "target500",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target500 en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target500 es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target500 de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target500 ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies target500 fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "wrong-language",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-language en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-language es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-language de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-language ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-language fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "wrong-canonical",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-canonical en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-canonical es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-canonical de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-canonical ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-canonical fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "wrong-robots",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-robots en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-robots es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-robots de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-robots ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies wrong-robots fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "no-proof",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies no-proof en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies no-proof es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies no-proof de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies no-proof ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies no-proof fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "bad-signature",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-signature en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-signature es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-signature de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-signature ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies bad-signature fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "old-proof",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies old-proof en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies old-proof es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies old-proof de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies old-proof ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies old-proof fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "body-change",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies body-change en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies body-change es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies body-change de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies body-change ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies body-change fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "header-robots",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies header-robots en"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies header-robots es"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies header-robots de"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies header-robots ru"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies header-robots fr"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "noindex-target",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent en target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent es target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent de target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent ru target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent fr target"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "flight-target",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies flight-target en"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 2,
+    "target_calls": 1,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "flight-source",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies flight-source en"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 2,
+    "target_calls": 1,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "flight-relation",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "invalid migration/proof/version never verifies flight-relation en"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 2,
+    "target_calls": 1,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "worker-flow",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "purge submission remains pending before public verification"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "all configured target languages finish via existing worker and exact-token acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 15,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "progress-target",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "purge submission remains pending before public verification"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "all configured target languages finish via existing worker and exact-token acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "target changes after one language has verified"
+      },
+      {
+        "pass": true,
+        "label": "target version change discards old language progress and rechecks source URL"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 20,
+    "target_calls": 6,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "guard-target",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "purge submission remains pending before public verification"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "independent target update commits before confirmation locks"
+      },
+      {
+        "pass": true,
+        "label": "changed target cannot acknowledge prior-language progress"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "all configured target languages finish via existing worker and exact-token acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 31,
+    "target_calls": 10,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "guard-sql",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "purge submission remains pending before public verification"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "confirmation SQL/commit faults stop after existing six-attempt bound"
+      },
+      {
+        "pass": true,
+        "label": "failed confirmation transaction retains the source outbox"
+      },
+      {
+        "pass": true,
+        "label": "terminal confirmation failure does not silently resume"
+      },
+      {
+        "pass": true,
+        "label": "native cache-only retry rearms confirmation"
+      },
+      {
+        "pass": true,
+        "label": "all configured target languages finish via existing worker and exact-token acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 15,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "guard-commit",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "purge submission remains pending before public verification"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "confirmation SQL/commit faults stop after existing six-attempt bound"
+      },
+      {
+        "pass": true,
+        "label": "failed confirmation transaction retains the source outbox"
+      },
+      {
+        "pass": true,
+        "label": "terminal confirmation failure does not silently resume"
+      },
+      {
+        "pass": true,
+        "label": "native cache-only retry rearms confirmation"
+      },
+      {
+        "pass": true,
+        "label": "all configured target languages finish via existing worker and exact-token acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 15,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "guard-lease",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "purge submission remains pending before public verification"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "independent process removes lease before final confirmation"
+      },
+      {
+        "pass": true,
+        "label": "lost final lease prevents acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "all configured target languages finish via existing worker and exact-token acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 15,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "guard-blocker",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "purge submission remains pending before public verification"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "independent target writer holds lock before confirmation SELECT"
+      },
+      {
+        "pass": true,
+        "label": "independent target mutation commits while confirmation waits"
+      },
+      {
+        "pass": true,
+        "label": "changed target cannot acknowledge prior-language progress"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "all configured target languages finish via existing worker and exact-token acknowledgement"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 31,
+    "target_calls": 10,
+    "real_provider_transport": 0
+  },
+  {
+    "case": "manual-preserved",
+    "checks": [
+      {
+        "pass": true,
+        "label": "schema available"
+      },
+      {
+        "pass": true,
+        "label": "target inventory stored"
+      },
+      {
+        "pass": true,
+        "label": "existing manifest records explicit fixture migration"
+      },
+      {
+        "pass": true,
+        "label": "native manual preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local AI protection remains active during cache work"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent en target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent es target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent de target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent ru target"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "transport remains cookie-free and never auto-follows"
+      },
+      {
+        "pass": true,
+        "label": "known migration verifies independent fr target"
+      },
+      {
+        "pass": true,
+        "label": "direct adapter observation never acknowledges the resource"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "no foreign redirect target is ever fetched"
+      },
+      {
+        "pass": true,
+        "label": "all stored manual and auto translation rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no translation queue mutation"
+      },
+      {
+        "pass": true,
+        "label": "cache verification neither changes nor releases local manual protection"
+      },
+      {
+        "pass": true,
+        "label": "global AI and all four target languages remain enabled"
+      }
+    ],
+    "http_calls": 10,
+    "target_calls": 5,
+    "real_provider_transport": 0
+  }
+]

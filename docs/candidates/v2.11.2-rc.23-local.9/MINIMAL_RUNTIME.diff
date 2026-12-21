@@ -1,0 +1,253 @@
+# Core authoritative source
+diff --git a/src/class-page-cache.php b/src/class-page-cache.php
+index a3b1191..9797e1d 100644
+--- a/src/class-page-cache.php
++++ b/src/class-page-cache.php
+@@ -179,9 +179,23 @@ class GML_Page_Cache {
+     }
+ 
+     /** Call only after every exact URL succeeded at every configured external layer. */
+-    public static function acknowledge_cluster( $name, $token, $worker = false ) {
++    public static function acknowledge_cluster( $name, $token, $worker = false, $guard = null ) {
+         global $wpdb;
+         if ( ( ! current_user_can( 'manage_options' ) && ! ( $worker && wp_doing_cron() ) ) || ! preg_match( '/^' . self::CLUSTER_PREFIX . '[1-9][0-9]*$/D', $name ) || ! wp_is_uuid( $token ) ) return false;
++        // Cross-resource consumers recheck their dependency version under locks.
++        // Never join or commit a caller-owned transaction, or hold locks over HTTP.
++        if ( $guard !== null ) {
++            if ( ! is_callable( $guard ) || (string) $wpdb->get_var( 'SELECT @@in_transaction' ) !== '0'
++                || $wpdb->last_error !== '' || false === $wpdb->query( 'START TRANSACTION' ) ) return false;
++            try {
++                if ( call_user_func( $guard ) !== true || $wpdb->last_error !== ''
++                    || ! self::acknowledge_cluster( $name, $token, $worker ) ) {
++                    $wpdb->query( 'ROLLBACK' ); return false;
++                }
++                if ( false === $wpdb->query( 'COMMIT' ) ) { $wpdb->query( 'ROLLBACK' ); return false; }
++                return true;
++            } catch ( Throwable $error ) { $wpdb->query( 'ROLLBACK' ); return false; }
++        }
+         // Preserve the verified legacy token as render metadata before its
+         // exact-token deletion. A concurrent new mutation still wins the CAS.
+         // No queue time is invented for older tokens without a matching epoch.
+diff --git a/src/class-resource-cache-worker.php b/src/class-resource-cache-worker.php
+index a2126b3..75ee3e2 100644
+--- a/src/class-resource-cache-worker.php
++++ b/src/class-resource-cache-worker.php
+@@ -98,7 +98,7 @@ final class GML_Resource_Cache_Worker {
+         if ( ! $lease ) return false;
+         try {
+             $cursor = self::cursor( $id );
+-            $cursor['next_due'] = 0; $cursor['state'] = 'pending';
++            $cursor['next_due'] = 0; $cursor['state'] = 'pending'; unset( $cursor['ack_attempts'] );
+             foreach ( (array) ( $cursor['providers'] ?? [] ) as $key => $state ) {
+                 $cursor['providers'][$key]['next_due'] = 0;
+                 $cursor['providers'][$key]['error'] = 'explicit_retry';
+@@ -132,7 +132,11 @@ final class GML_Resource_Cache_Worker {
+                 update_option( 'gml_resource_cache_rotation', $cluster['option_id'], false );
+                 $cursor_id = self::cursor_id( $cluster );
+                 $name = self::CURSOR_PREFIX . $cursor_id;
+-                $signature = hash( 'sha256', wp_json_encode( [ $cluster['name'], $cluster['token'], $cluster['urls'], array_keys( $adapters ), defined( 'GML_VERSION' ) ? GML_VERSION : '' ] ) );
++                $version = apply_filters( 'gml_resource_cluster_cache_version', null, $cluster, false );
++                if ( $version !== null && ! is_wp_error( $version ) && ( ! is_string( $version ) || strlen( $version ) > 128 ) ) $version = new WP_Error( 'cache_version_unavailable' );
++                $identity = [ $cluster['name'], $cluster['token'], $cluster['urls'], array_keys( $adapters ), defined( 'GML_VERSION' ) ? GML_VERSION : '' ];
++                if ( $version !== null ) $identity[] = is_wp_error( $version ) ? [ 'error', $version->get_error_code() ] : $version;
++                $signature = hash( 'sha256', wp_json_encode( $identity ) );
+                 $cursor = self::cursor( $cursor_id );
+                 if ( ( $cursor['signature'] ?? '' ) !== $signature ) $cursor = [ 'signature' => $signature, 'token' => $cluster['token'], 'offset' => 0, 'providers' => [], 'first_seen' => time() ];
+                 if ( in_array( $cursor['state'] ?? '', [ 'failed', 'blocked_urls', 'blocked_origin' ], true ) ) {
+@@ -152,10 +156,11 @@ final class GML_Resource_Cache_Worker {
+                         if ( ! GML_Atomic_Option_Lock::refresh( self::LOCK, $lease, 180 ) ) return;
+                         $processed++;
+                         $cluster['timeout'] = max( 1, min( 3, 44 - ( microtime( true ) - $start ) ) );
+-                        try { $result = call_user_func( $adapter, $url, $cluster, $previous ); }
++                        try { $result = is_wp_error( $version ) ? [ 'error' => $version->get_error_code() ] : call_user_func( $adapter, $url, $cluster, $previous ); }
+                         catch ( Throwable $error ) { $result = false; }
+                         if ( ! GML_Atomic_Option_Lock::refresh( self::LOCK, $lease, 180 ) ) return;
+                         if ( ! GML_Page_Cache::token_matches( $cluster['name'], $cluster['token'] ) ) { $ok = false; $cursor = []; break; }
++                        if ( ! is_wp_error( $version ) && apply_filters( 'gml_resource_cluster_cache_version', null, $cluster, false ) !== $version ) { $ok = false; $cursor = []; break; }
+                         // Legacy true retains its historical contract, never claims public proof.
+                         if ( $result === true ) $result = [ 'state' => 'adapter_confirmed', 'verified_at' => time(), 'scope' => 'adapter_contract_only' ];
+                         if ( ! is_array( $result ) || ! in_array( $result['state'] ?? '', [ 'requested', 'verified', 'adapter_confirmed' ], true ) ) {
+@@ -185,10 +190,21 @@ final class GML_Resource_Cache_Worker {
+                     if ( ! $ok ) break;
+                     $offset++; $cursor['offset'] = $offset; $cursor['providers'] = []; $cursor['next_due'] = 0;
+                 }
++                $guard = $version === null ? null : static function() use ( $cluster, $version, $lease ) {
++                    return ! is_wp_error( $version ) && apply_filters( 'gml_resource_cluster_cache_version', null, $cluster, true ) === $version
++                        && GML_Atomic_Option_Lock::refresh( self::LOCK, $lease, 180 );
++                };
+                 if ( $ok && GML_Atomic_Option_Lock::refresh( self::LOCK, $lease, 180 )
+-                    && GML_Page_Cache::acknowledge_cluster( $cluster['name'], $cluster['token'], true ) ) {
++                    && GML_Page_Cache::acknowledge_cluster( $cluster['name'], $cluster['token'], true, $guard ) ) {
+                     $completed++; delete_option( $name );
+                 } elseif ( $cursor && GML_Page_Cache::token_matches( $cluster['name'], $cluster['token'] ) ) {
++                    if ( $ok && $guard !== null ) {
++                        $attempts = (int) ( $cursor['ack_attempts'] ?? 0 ) + 1;
++                        $cursor['ack_attempts'] = $attempts;
++                        $cursor['state'] = $attempts >= self::MAX_ATTEMPTS ? 'failed' : 'retry';
++                        $cursor['next_due'] = $cursor['state'] === 'failed' ? null : time() + min( 3600, 30 * ( 2 ** min( 7, $attempts - 1 ) ) );
++                        $last_error = [ 'time' => time(), 'resource_id' => $cluster['resource_id'], 'error' => 'cache_confirmation_failed', 'attempts' => $attempts ];
++                    }
+                     if ( in_array( $cursor['state'] ?? '', [ 'failed', 'blocked_urls', 'blocked_origin' ], true ) ) $cursor['next_due'] = null;
+                     elseif ( empty( $cursor['next_due'] ) ) $cursor['next_due'] = time() + 5;
+                     if ( ! self::save_cursor( $cursor_id, $cursor ) ) $write_failed = true;
+
+# Translate product adapter
+diff --git a/includes/class-litespeed-cache-adapter.php b/includes/class-litespeed-cache-adapter.php
+index 0cd18bc..7d032a8 100644
+--- a/includes/class-litespeed-cache-adapter.php
++++ b/includes/class-litespeed-cache-adapter.php
+@@ -24,6 +24,7 @@ final class GML_LiteSpeed_Cache_Adapter {
+         add_action( 'wp', [ __CLASS__, 'tag_public_response' ], 20 );
+         if ( self::available() ) {
+             GML_Cache_Proof::register_hooks();
++            add_filter( 'gml_resource_cluster_cache_version', [ __CLASS__, 'cache_version' ], 10, 3 );
+             add_filter( 'gml_resource_cluster_extra_urls', [ __CLASS__, 'index_urls' ], 10, 2 );
+         }
+     }
+@@ -144,6 +145,119 @@ final class GML_LiteSpeed_Cache_Adapter {
+         }
+         return GML_Cache_Proof::safe_diagnostic( $out );
+     }
++    /** Version of the already-discovered migration, not permission inferred from Location. */
++    public static function cache_version( $version, array $cluster, $lock = false ) {
++        if ( is_wp_error( $version ) ) return $version;
++        $migration = self::migration( $cluster, $lock );
++        if ( is_wp_error( $migration ) ) return $migration;
++        return $migration ? hash( 'sha256', wp_json_encode( [ $version, $migration['version'] ] ) ) : $version;
++    }
++    private static function same_public_url( $left, $right ) {
++        $path = GML_URL_Helper::internal_absolute_path( $left );
++        return $path !== null && $path === GML_URL_Helper::internal_absolute_path( $right );
++    }
++    /** Read the existing current manifest relationship. No writes or new URL registry. */
++    private static function migration( array $cluster, $lock = false ) {
++        global $wpdb;
++        if ( $lock ) {
++            // These are the first table reads in acknowledge's transaction:
++            // current locking reads precede the repeatable-read snapshot.
++            $table = GML_Resource_Manifest_Store::manifest_table();
++            $ids = $wpdb->get_col( $wpdb->prepare(
++                "SELECT m.id FROM $table m INNER JOIN $table s ON s.resource_key=%s
++                 WHERE m.source_url_hash IN (s.source_url_hash,SHA2(s.redirect_destination,256)) ORDER BY m.id FOR UPDATE",
++                $cluster['resource_key']
++            ) );
++            if ( $wpdb->last_error !== '' || ! $ids ) return new WP_Error( 'redirect_version_unavailable' );
++            $names = [ GML_Resource_Manifest_Manager::GLOBAL_OPTION, 'gml_languages', 'gml_source_lang', 'gml_multilingual_enabled', 'gml_seo', 'blog_public' ];
++            foreach ( $ids as $id ) foreach ( [ GML_Page_Cache::EPOCH_PREFIX, GML_Page_Cache::CLUSTER_PREFIX ] as $prefix ) $names[] = $prefix . $id;
++            $placeholders = implode( ',', array_fill( 0, count( $names ), '%s' ) );
++            $wpdb->get_results( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name IN ($placeholders) ORDER BY option_name FOR UPDATE", $names ) );
++            if ( $wpdb->last_error !== '' ) return new WP_Error( 'redirect_version_unavailable' );
++            $current = self::migration( $cluster );
++            if ( is_array( $current ) && array_diff( $current['ids'], array_map( 'intval', $ids ) ) ) return new WP_Error( 'redirect_version_unavailable' );
++            return $current;
++        }
++        $source = GML_Resource_Manifest_Store::get_by_key( $cluster['resource_key'] );
++        if ( $wpdb->last_error !== '' ) return new WP_Error( 'redirect_inventory_unavailable' );
++        if ( ! $source || empty( $source->redirect_destination ) ) return null;
++        $resource = GML_Resource_Identity::resolve( $cluster['resource_key'] );
++        $generation = GML_Resource_Manifest_Manager::global_generation();
++        if ( $wpdb->last_error !== '' || ! $resource || ! $resource->is_eligible()
++            || (int) $source->id !== (int) $cluster['resource_id'] || $source->discovery_state !== 'permanent_redirect'
++            || (int) $source->global_generation !== $generation || $source->source_revision !== $resource->get_source_revision()
++            || $source->source_url_hash !== $resource->get_source_url_hash() ) return new WP_Error( 'redirect_inventory_unverified' );
++        $chain = json_decode( (string) $source->redirect_chain, true );
++        if ( ! is_array( $chain ) || count( $chain ) < 2 || count( $chain ) > 4 || array_values( $chain ) !== $chain ) return new WP_Error( 'redirect_inventory_unverified' );
++        if ( $source->manifest_fingerprint !== hash( 'sha256', wp_json_encode( [ 'destination' => $source->redirect_destination, 'chain' => $chain ] ) ) ) return new WP_Error( 'redirect_inventory_unverified' );
++        $paths = [];
++        foreach ( $chain as $member ) {
++            $path = is_string( $member ) ? GML_URL_Helper::internal_absolute_path( $member ) : null;
++            if ( $path === null || isset( $paths[$path] ) ) return new WP_Error( 'redirect_inventory_unverified' );
++            $paths[$path] = true;
++        }
++        if ( ! self::same_public_url( $chain[0], $resource->get_source_url() )
++            || ! self::same_public_url( end( $chain ), $source->redirect_destination ) ) return new WP_Error( 'redirect_inventory_unverified' );
++        $resolved = GML_Resource_Identity::resolve_urls( [ $source->redirect_destination ] );
++        $target = $resolved[$source->redirect_destination] ?? null;
++        if ( $wpdb->last_error !== '' || ! $target || ! $target->is_eligible() || $target->get_key() === $resource->get_key()
++            || ! self::same_public_url( $source->redirect_destination, $target->get_source_url() ) ) return new WP_Error( 'redirect_target_unresolved' );
++        // The recorded destination must name its canonical indexed identity.
++        if ( hash( 'sha256', $source->redirect_destination ) !== $target->get_source_url_hash() ) return new WP_Error( 'redirect_target_unresolved' );
++        $destination = GML_Resource_Manifest_Store::get_by_key( $target->get_key() );
++        if ( $wpdb->last_error !== '' || ! $destination || $destination->discovery_state !== 'complete'
++            || (int) $destination->global_generation !== $generation || $destination->source_revision !== $target->get_source_revision()
++            || $destination->source_url_hash !== $target->get_source_url_hash() ) return new WP_Error( 'redirect_target_unverified' );
++        $lang = get_option( 'gml_source_lang', 'en' );
++        $before = GML_Cache_Proof::snapshot( $resource, $lang, $resource->get_source_url() );
++        $after = GML_Cache_Proof::snapshot( $target, $lang, $target->get_source_url() );
++        if ( $wpdb->last_error !== '' || ! $before || ! $after ) return new WP_Error( 'redirect_version_unavailable' );
++        $config_names = [ GML_Resource_Manifest_Manager::GLOBAL_OPTION, 'gml_languages', 'gml_source_lang', 'gml_multilingual_enabled', 'gml_seo', 'blog_public' ];
++        $marks = implode( ',', array_fill( 0, count( $config_names ), '%s' ) );
++        $config = $wpdb->get_results( $wpdb->prepare( "SELECT option_name,option_value FROM {$wpdb->options} WHERE option_name IN ($marks) ORDER BY option_name", $config_names ), ARRAY_A );
++        if ( $wpdb->last_error !== '' ) return new WP_Error( 'redirect_version_unavailable' );
++        $version = hash( 'sha256', wp_json_encode( [
++            GML_Resource_Manifest_Store::snapshot_version( $source ), $source->manifest_fingerprint, $chain,
++            GML_Resource_Manifest_Store::snapshot_version( $destination ), $destination->manifest_fingerprint, $before, $after, $config,
++        ] ) );
++        return [ 'source' => $resource, 'target' => $target, 'chain' => $chain, 'version' => $version, 'ids' => [ (int) $source->id, (int) $destination->id ] ];
++    }
++    private static function public_get( $url, $deadline ) {
++        $remaining = $deadline - microtime( true );
++        if ( $remaining <= 0 ) return new WP_Error( 'cache_probe_timeout' );
++        return wp_remote_get( $url, [ 'timeout' => max( 0.1, min( 3, $remaining ) ), 'redirection' => 0,
++            'user-agent' => self::PUBLIC_AGENT, 'cookies' => [], 'headers' => [], 'limit_response_size' => 2097153 ] );
++    }
++    private static function verify_migration( $url, $response, array $cluster, array $migration, $lang, array $previous, $deadline ) {
++        $source = get_option( 'gml_source_lang', 'en' ); $languages = get_option( 'gml_languages', [] );
++        $chain = array_map( static function( $member ) use ( $lang, $source, $languages ) {
++            return GML_URL_Helper::get_language_url( $member, $lang, $source, $languages );
++        }, $migration['chain'] );
++        if ( ! self::same_public_url( $url, $chain[0] ) ) return [ 'error' => 'redirect_source_mismatch' ];
++        $expected = GML_Cache_Proof::snapshot( $migration['target'], $lang, end( $chain ) );
++        if ( ! $expected ) return [ 'error' => 'redirect_target_unverified' ];
++        foreach ( array_slice( $chain, 1 ) as $next ) {
++            $code = (int) wp_remote_retrieve_response_code( $response );
++            if ( ! in_array( $code, [ 301, 308 ], true ) ) return [ 'error' => $code === 200 ? 'redirect_expected' : 'public_http_' . $code, 'diagnostic' => self::public_context( $url, $chain, $response ) ];
++            $location = wp_remote_retrieve_header( $response, 'location' );
++            $location = is_string( $location ) && $location !== '' ? WP_Http::make_absolute_url( $location, $url ) : '';
++            if ( ! self::same_public_url( $location, $next ) ) return [ 'error' => 'redirect_destination_mismatch', 'diagnostic' => self::public_context( $url, $chain, $response ) ];
++            $url = $next; $response = self::public_get( $url, $deadline );
++            if ( is_wp_error( $response ) ) return [ 'error' => 'public_fetch_failed' ];
++            if ( wp_remote_retrieve_header( $response, 'cf-mitigated' ) !== '' || preg_match( '/(?:cf-chl-|challenge-platform)/i', wp_remote_retrieve_body( $response ) ) ) return [ 'error' => 'public_challenge' ];
++        }
++        $code = (int) wp_remote_retrieve_response_code( $response );
++        if ( $code !== 200 ) return [ 'error' => 'public_http_' . $code, 'diagnostic' => self::public_context( $url, $chain, $response ) ];
++        if ( stripos( wp_remote_retrieve_header( $response, 'content-type' ), 'text/html' ) === false ) return [ 'error' => 'public_not_html' ];
++        $diagnostic = [];
++        $error = GML_Cache_Proof::verify( wp_remote_retrieve_body( $response ), $expected, wp_remote_retrieve_header( $response, 'x-robots-tag' ), $diagnostic );
++        $current = self::migration( $cluster );
++        if ( ! $error && ( ! is_array( $current ) || $current['version'] !== $migration['version']
++            || GML_Cache_Proof::snapshot( $migration['target'], $lang, $url ) !== $expected ) ) $error = 'version_changed_during_verification';
++        if ( $error ) return [ 'error' => $error, 'diagnostic' => array_merge( self::public_context( $url, $chain, $response ), $diagnostic ) ];
++        return [ 'state' => 'verified', 'requested_at' => $previous['requested_at'], 'verified_at' => time(), 'scope' => 'anonymous_permanent_redirect_to_resource' ];
++    }
++
+     public static function consume( $url, array $cluster, array $previous = [] ) {
+         if ( ! self::available() ) return [ 'error' => 'litespeed_api_or_cache_unavailable' ];
+         if ( GML_URL_Helper::internal_absolute_path( $url ) === null ) return [ 'error' => 'foreign_url' ];
+@@ -175,19 +289,19 @@ final class GML_LiteSpeed_Cache_Adapter {
+         $lang = GML_URL_Helper::detect_language( GML_URL_Helper::strip_home_path( wp_parse_url( $url, PHP_URL_PATH ) ), $languages ) ?: $source;
+         $index = self::owned_index_url( $url );
+         $expected = $resource && ! $index ? GML_Cache_Proof::snapshot( $resource, $lang, $url ) : null;
+-        $response = wp_remote_get( $url, [
+-            'timeout' => min( 3, max( 1, (float) ( $cluster['timeout'] ?? 3 ) ) ), 'redirection' => 0,
+-            // Same public URL, route, content, SEO and cache rules. Only the
+-            // render's optional enqueue side effect is disabled in this probe.
+-            'user-agent' => self::PUBLIC_AGENT,
+-            'cookies' => [], 'headers' => [], 'limit_response_size' => 2097153,
+-        ] );
++        $migration = self::migration( $cluster );
++        if ( is_wp_error( $migration ) ) return [ 'error' => $migration->get_error_code() ];
++        $deadline = microtime( true ) + min( 3, max( 1, (float) ( $cluster['timeout'] ?? 3 ) ) );
++        $response = self::public_get( $url, $deadline );
+         if ( is_wp_error( $response ) ) return [ 'error' => 'public_fetch_failed' ];
+         $code = wp_remote_retrieve_response_code( $response );
+         $body = wp_remote_retrieve_body( $response );
+         if ( wp_remote_retrieve_header( $response, 'cf-mitigated' ) !== '' || preg_match( '/(?:cf-chl-|challenge-platform)/i', $body ) ) return [ 'error' => 'public_challenge' ];
+         // Retired local URLs may be gone or redirect to a separately verified
+         // current member. Current target fallbacks never count as successful.
++        if ( $migration && ! $index && in_array( $url, $current_urls, true ) ) {
++            return self::verify_migration( $url, $response, $cluster, $migration, $lang, $previous, $deadline );
++        }
+         if ( $code !== 200 ) {
+             $retired = ! in_array( $url, $current_urls, true );
+             // WordPress native 404 does not always add a robots meta noindex.

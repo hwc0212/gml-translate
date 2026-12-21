@@ -4,3 +4,4 @@
 docs/candidates/v2.11.2-rc.23-local.3/*.patch -whitespace
 docs/candidates/v2.11.2-rc.23-local.4/*.patch -whitespace
 docs/candidates/v2.11.2-rc.23-local.7/*.diff -whitespace
+docs/candidates/v2.11.2-rc.23-local.9/*.diff -whitespace
