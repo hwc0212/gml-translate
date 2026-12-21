@@ -2,7 +2,7 @@
 /** Read-only diagnostics with a separate, explicitly confirmed cache-only retry. */
 if ( ! defined( 'ABSPATH' ) ) exit;
 final class GML_External_Cache_Admin {
-    public function __construct() { add_action( 'admin_post_gml_cache_retry', [ $this, 'retry' ] ); add_action( 'admin_notices', [ __CLASS__, 'request_notice' ] ); }
+    public function __construct() { add_action( 'admin_post_gml_cache_capture', [ $this, 'capture' ] ); add_action( 'admin_post_gml_cache_retry', [ $this, 'retry' ] ); add_action( 'admin_notices', [ __CLASS__, 'request_notice' ] ); }
     public static function request_notice() {
         if ( ! current_user_can( 'manage_options' ) || ( $_GET['page'] ?? '' ) !== 'gml-translate' ) return;
         $notice = get_option( 'gml_cache_request_notice', [] );
@@ -13,6 +13,34 @@ final class GML_External_Cache_Admin {
         echo '<p>' . esc_html__( 'This is the latest worker request, not the whole backlog. At most 20 URL details are shown; totals include all submissions. Submission is not public-cache verification. Other plugins’ notices, warnings and errors remain separate. URL query strings are omitted here.', 'gml-translate' ) . '</p><ul>';
         foreach ( array_slice( (array) $notice['details'], 0, 20 ) as $item ) echo '<li><code>' . esc_html( $item['path'] ?? '' ) . '</code> — ' . esc_html( empty( $item['error'] ) ? __( 'Request submitted', 'gml-translate' ) : $item['error'] ) . '</li>';
         echo '</ul></details></div>';
+    }
+    public function capture() {
+        if ( ! current_user_can( 'manage_options' ) ) wp_die( 'Permission denied.', '', [ 'response' => 403 ] );
+        check_admin_referer( 'gml_cache_capture' );
+        if ( ( $_POST['capture_text'] ?? '' ) !== '1' ) wp_die( 'Confirm private body-fragment inspection first.', '', [ 'response' => 400 ] );
+        $key = sanitize_text_field( wp_unslash( $_POST['resource'] ?? '' ) );
+        $lang = sanitize_key( $_POST['language'] ?? '' );
+        $resource = GML_Resource_Identity::resolve( $key );
+        $result = $resource ? GML_Cache_Proof_Capture::run( $resource, $lang ) : new WP_Error( 'invalid_resource' );
+        if ( is_wp_error( $result ) ) $result = [ 'paired' => false, 'code' => $result->get_error_code(), 'message' => $result->get_error_message() ];
+        nocache_headers();
+        header( 'Content-Type: application/json; charset=UTF-8' );
+        header( 'X-Content-Type-Options: nosniff' );
+        header( 'Content-Disposition: attachment; filename="gml-body-inspection.json"' );
+        echo wp_json_encode( $result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+        exit;
+    }
+    private static function capture_form() {
+        echo '<details><summary>' . esc_html__( 'Inspect one response: first body-fragment difference', 'gml-translate' ) . '</summary>';
+        echo '<p>' . esc_html__( 'Explicit diagnostic read, not cache maintenance. Reads one current resource/language URL without login cookies or redirects. A cache HIT may prevent capture; no purge or second request is made. Private fragments expire after 20 seconds and are removed on normal completion; abnormal termination can leave expired storage for WordPress cleanup. The download contains public page text near the first difference; review and redact it before sharing. Captured HTML, form attributes and credentials are not added to public proof or normal logs. Queue state is not changed.', 'gml-translate' ) . '</p>';
+        echo '<form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="gml_cache_capture">';
+        wp_nonce_field( 'gml_cache_capture' );
+        echo '<label>' . esc_html__( 'Current resource key', 'gml-translate' ) . ' <input name="resource" required placeholder="post:page:123"></label> ';
+        echo '<label>' . esc_html__( 'Language', 'gml-translate' ) . ' <select name="language">';
+        foreach ( GML_Language_Utils::configured_codes( true, true ) as $lang ) echo '<option value="' . esc_attr( $lang ) . '">' . esc_html( $lang ) . '</option>';
+        echo '</select></label><p><label><input type="checkbox" name="capture_text" value="1" required> ' . esc_html__( 'Allow one private, short-lived capture of public body fragments and download its report.', 'gml-translate' ) . '</label></p>';
+        submit_button( __( 'Capture and download inspection', 'gml-translate' ), 'secondary', 'submit', false );
+        echo '</form></details>';
     }
     public function retry() {
         if ( ! current_user_can( 'manage_options' ) ) wp_die( esc_html__( 'Permission denied.', 'gml-translate' ), '', [ 'response' => 403 ] );
@@ -41,6 +69,7 @@ final class GML_External_Cache_Admin {
         echo '<dt>' . esc_html__( 'Last error observation (may be historical)', 'gml-translate' ) . '</dt><dd>' . esc_html( $error ? $date( $error['time'] ?? 0 ) . ' / ' . ( $error['error'] ?? '' ) : __( 'None recorded', 'gml-translate' ) ) . '</dd></dl>';
         echo '<p>' . esc_html__( 'Verification differences name the changed fields and SHA-256 digests only. Rendered/observed times are recorded when available; no page text is stored. A historical error does not describe every pending URL.', 'gml-translate' ) . '</p>';
         echo '<details><summary>' . esc_html__( 'Resource evidence (up to 20 pending resources)', 'gml-translate' ) . '</summary><pre style="max-height:24em;overflow:auto;white-space:pre-wrap">' . esc_html( wp_json_encode( $diagnostic, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ) . '</pre></details>';
+        self::capture_form();
         if ( ! $diagnostic['pending_count'] ) { echo '</details>'; return; }
         echo '<form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="gml_cache_retry">';
         wp_nonce_field( 'gml_cache_retry' );

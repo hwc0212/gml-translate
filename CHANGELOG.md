@@ -1,3 +1,10 @@
+## 2.11.2-rc.23-local.11-capture.2 — private inspection candidate, 2026-12-21
+
+- Add an explicit administrator-only, same-response body-fragment inspection. Correlate signing input, marker output, available LiteSpeed buffer observations and the single anonymous readback with the exact authenticated proof. A unique render ID prevents identical same-second seals from being confused. Core 0.9.40; proof protocol remains 2 and old protocol-2 proofs remain structurally supported.
+- Report the first normalized fragment difference, DOM start path, neighbours, byte lengths and Unicode windows. Capture is off by default, bounded, cookie-free, short-lived and removed after the request; it neither purges nor retries/acknowledges cache work. Cached responses without a matching seal input are explicitly unpaired.
+- Keep the existing body digest algorithm, all proof/SEO/version checks and source-to-target migration acknowledgement guards. This is evidence collection, not a proven fix for the production body-digest mismatch; the six resources and 60 pending items have not passed production acceptance.
+- Local candidate only. No push, merge or production deployment.
+
 ## 2.11.2-rc.23-local.10 — local candidate, 2026-12-21
 
 - Keep native manual inventory forms valid across derived readiness recomputation by separating edit and render UUIDs within existing epoch metadata; retain real source/translation/shared-impact, ABA and locking checks. Core 0.9.39.

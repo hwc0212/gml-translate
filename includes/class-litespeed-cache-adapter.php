@@ -24,6 +24,7 @@ final class GML_LiteSpeed_Cache_Adapter {
         add_action( 'wp', [ __CLASS__, 'tag_public_response' ], 20 );
         if ( self::available() ) {
             GML_Cache_Proof::register_hooks();
+            GML_Cache_Proof_Capture::register_hooks();
             add_filter( 'gml_resource_cluster_cache_version', [ __CLASS__, 'cache_version' ], 10, 3 );
             add_filter( 'gml_resource_cluster_extra_urls', [ __CLASS__, 'index_urls' ], 10, 2 );
         }
