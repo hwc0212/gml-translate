@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.9 — 2026-12-21
+
+- Verify already-recorded permanent cross-resource migrations against independently current target HTML, language, canonical, robots and render proof; reject unknown or changed redirect destinations.
+- Bind multi-language cache progress to source/target versions and recheck them under locks before exact-token acknowledgement; retain bounded confirmation retry and manual translations. Core 0.9.38.
+- The separate production body-digest mismatch remains pending paired HTML evidence; no digest normalization or indexing threshold changes.
+
 ## 2.11.2-rc.23-local.8 — local review candidate, 2026-12-19
 
 - Fence prospective category ancestors before a hierarchy move, and validate ancestry before recording canonical cache URLs. Retain normal recovery on a post-write lookup failure.

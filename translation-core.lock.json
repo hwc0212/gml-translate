@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.37",
+    "version": "0.9.38",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "41d7b94326810022cc9b0e42fd0a717f774710a7"
+        "commit": "bfc5812c7578c9508430f7a429356595d75d5970"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -24,14 +24,14 @@
         "src/class-manual-resource-publish.php": "ab2dd7fe2814ad64f4f10479f9aa3921714a591cb6deb9236590f656ba6fcf0d",
         "src/class-manual-translation.php": "7dce7e3355788dbfb6199af0b8ec03977141f0152ddd777243dc8527ee5d297e",
         "src/class-output-buffer.php": "abc67169766edc7e9468213ead23afad52a4602807259a858cdf219654a702f3",
-        "src/class-page-cache.php": "09ab736c65ad8f20e21b97b0e6e3cfa7f8b8d4fbe310392273b28836c83d6978",
+        "src/class-page-cache.php": "02b77d593cdc3207228c31c900a6be2a50ca03effd0d6ec4ab0bac90623a984f",
         "src/class-page-demand.php": "c16f431476b29e263646d872bd347f55f9aad02595df853b56e2fa3b6a7e4c20",
         "src/class-page-readiness-policy.php": "db944783d85d216bc8b5223e45010d611928ea0c4b3b76b0b8f53a8e7386af28",
         "src/class-page-work-scheduler.php": "e551d941fc3942218a5a7f0969a59438230f39d8078dd32c95ee5922051ef353",
         "src/class-public-eligibility.php": "cdb4a16b0faf06196e59c282602b8314a5337d8f895f5d04a7fa40861cb7e5ae",
         "src/class-resource-approval.php": "2f671e67893bceb0681e35463a1ea732f4c31b0777b0570357b0e66fcea7218e",
         "src/class-resource-backfill.php": "d134881107c18f08b3bfbdb80afa3af6437e03c023431a87dca71e00db030e7f",
-        "src/class-resource-cache-worker.php": "2dfec21e7c8bdc134b67c338e4c682c3dbdd7be99a0677adeb3f08408d52eeb0",
+        "src/class-resource-cache-worker.php": "c30cbd93eb91b26ca253265a2f62e933697c1f178266b4a7dcfceb7050eed95f",
         "src/class-resource-identity.php": "f134f097741dbbb9690afbbad24ce0f1eae88eaf443fca4465b852a53ce0ad0e",
         "src/class-resource-manifest-discovery.php": "ff8a6587307f05461549f8f47bf9b160f3ba349a7e7fb4be4d3a0dcb7b8683ac",
         "src/class-resource-manifest-manager.php": "004824d95498c2d65f10fff96662406e79df47b8e4403f6eb6a6008ff292ba40",

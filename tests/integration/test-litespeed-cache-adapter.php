@@ -7,6 +7,7 @@ function do_action($hook,...$args){foreach(GML_Translate_Test_State::$actions[$h
 function has_action($hook){return $GLOBALS['cache_api']??true;}
 function wp_remote_post($url,$args){return wp_safe_remote_post($url,$args);}
 function wp_remote_get($url,$args){if(!empty($GLOBALS['cache_race']))GML_Cache_Proof::$version++;return wp_safe_remote_get($url,$args);}
+class GML_Resource_Manifest_Store {public static function get_by_key($key){global$wpdb;if(!is_object($wpdb))$wpdb=new stdClass();$wpdb->last_error='';return null;}}
 class GML_Resource_Identity{public static function resolve($key){return empty($GLOBALS['cache_retired']) ? new self() : null;}}
 class GML_Sitemap{public static function owns_sitemaps(){return true;}public static function verify_public_xml($body){return $body==='signed-current-xml';}}
 class GML_Page_Cache{public static function cluster_urls($resource){return ['https://example.com/page/','https://example.com/de/page/'];}}
