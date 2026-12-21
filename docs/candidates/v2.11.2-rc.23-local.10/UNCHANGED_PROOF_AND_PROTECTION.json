@@ -1,0 +1,34 @@
+{
+  "gml-translation-core/src/class-cache-proof.php": {
+    "unchanged": true,
+    "sha256": "a32164fa3b6d6184c785ac179ba6b46d2eca0f1b99f091630a148cd37af80974"
+  },
+  "gml-translation-core/src/class-html-parser.php": {
+    "unchanged": true,
+    "sha256": "f0482ec1ef2765cfeaefbcc57daefae26c5cfd030724fc43b463e7097175332e"
+  },
+  "gml-translation-core/src/class-manual-publish.php": {
+    "unchanged": true,
+    "sha256": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7"
+  },
+  "gml-translation-core/src/class-manual-resource-publish.php": {
+    "unchanged": true,
+    "sha256": "ab2dd7fe2814ad64f4f10479f9aa3921714a591cb6deb9236590f656ba6fcf0d"
+  },
+  "gml-translation-core/src/class-translation-memory.php": {
+    "unchanged": true,
+    "sha256": "77d52f4cb2cadf3bd6c47287a7e1fa4ddf6ab0f868cdb7a6844816b5d277633c"
+  },
+  "gml-translation-core/src/class-resource-cache-worker.php": {
+    "unchanged": true,
+    "sha256": "c30cbd93eb91b26ca253265a2f62e933697c1f178266b4a7dcfceb7050eed95f"
+  },
+  "gml-translate/admin/class-resource-review-admin.php": {
+    "unchanged": true,
+    "sha256": "684b4dcdcfe72d7fdf76797eff6dd900fd9a46cea324ec297fa8ea58b5ce5e24"
+  },
+  "gml-translate/includes/class-litespeed-cache-adapter.php": {
+    "unchanged": true,
+    "sha256": "56072ea0593729cd67e86059477976d9361c6d54064276a6aa879aca555b3bfe"
+  }
+}

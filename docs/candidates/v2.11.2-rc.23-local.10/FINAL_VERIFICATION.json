@@ -1,0 +1,15 @@
+{
+  "zip_sha256": "4d22be3950774355ac8d83c1cc9e1c0ac9295e7c2689fd7214c9dd2d26b52d46",
+  "zip_crc": "passed",
+  "package_files": 99,
+  "core_files": 52,
+  "exact_core_commit": "fb5789cdf90786180e295659b0e4386fc646f16d",
+  "source_and_package_match": true,
+  "git_worktrees_clean": true,
+  "report_links_resolve": true,
+  "authentication_files_excluded": true,
+  "test_cleanup_complete": true,
+  "pushed": false,
+  "deployed": false,
+  "production_access": false
+}
