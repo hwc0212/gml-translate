@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.38",
+    "version": "0.9.39",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "bfc5812c7578c9508430f7a429356595d75d5970"
+        "commit": "fb5789cdf90786180e295659b0e4386fc646f16d"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -22,9 +22,9 @@
         "src/class-language-utils.php": "686c593e130abe1d2fc75abdeed439c888b7113990fc353f5e9cb1caf9a4cdab",
         "src/class-manual-publish.php": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7",
         "src/class-manual-resource-publish.php": "ab2dd7fe2814ad64f4f10479f9aa3921714a591cb6deb9236590f656ba6fcf0d",
-        "src/class-manual-translation.php": "7dce7e3355788dbfb6199af0b8ec03977141f0152ddd777243dc8527ee5d297e",
+        "src/class-manual-translation.php": "f5d745501b6d027493db03699a121f2dc2f7ce906117fe68c6d539b308850cbe",
         "src/class-output-buffer.php": "abc67169766edc7e9468213ead23afad52a4602807259a858cdf219654a702f3",
-        "src/class-page-cache.php": "02b77d593cdc3207228c31c900a6be2a50ca03effd0d6ec4ab0bac90623a984f",
+        "src/class-page-cache.php": "1f87456f1b0e3d9643a015deb66b3eeabaffb79eb05349fd30137af0fa44feae",
         "src/class-page-demand.php": "c16f431476b29e263646d872bd347f55f9aad02595df853b56e2fa3b6a7e4c20",
         "src/class-page-readiness-policy.php": "db944783d85d216bc8b5223e45010d611928ea0c4b3b76b0b8f53a8e7386af28",
         "src/class-page-work-scheduler.php": "e551d941fc3942218a5a7f0969a59438230f39d8078dd32c95ee5922051ef353",
@@ -36,7 +36,7 @@
         "src/class-resource-manifest-discovery.php": "ff8a6587307f05461549f8f47bf9b160f3ba349a7e7fb4be4d3a0dcb7b8683ac",
         "src/class-resource-manifest-manager.php": "004824d95498c2d65f10fff96662406e79df47b8e4403f6eb6a6008ff292ba40",
         "src/class-resource-manifest-store.php": "6d31c37d82f8b7c383fdd704914e1cefd23d84e9d38b1ee584b08fcde2d33d81",
-        "src/class-resource-readiness.php": "28f4a02a873cb71088cdc41486a4e8b35b3cf84d65bfc24921e3485bf37bb997",
+        "src/class-resource-readiness.php": "c06601a5422561df83972eb91e50e86b2fb1ddf204a30a3067632a82d9480e13",
         "src/class-translation-activity.php": "437cd283216c63cf6bfe9c68e7b52e7450ab84fda5e328d5e84ef593dcb425ce",
         "src/class-translation-ai-client.php": "032f86d336999176a1f0fbd1f18c61f8ba9b23a8bfb37c42fa36d31aa51fad93",
         "src/class-translation-budget.php": "5335d11da98d0afcdc09023272b7b06c19aada8cdc7afb3c4746cf0bdc6c8c8b",

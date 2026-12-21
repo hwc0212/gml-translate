@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.10 — local candidate, 2026-12-21
+
+- Keep native manual inventory forms valid across derived readiness recomputation by separating edit and render UUIDs within existing epoch metadata; retain real source/translation/shared-impact, ABA and locking checks. Core 0.9.39.
+- Public render versions, cache outboxes and indexing rules still update normally. No automatic resubmission, AI task, protection release or new schema/queue.
+- The separate production body-digest mismatch remains unresolved pending paired inputs; proof signatures and normalization are unchanged. No push or production deployment.
+
 ## 2.11.2-rc.23-local.9 — 2026-12-21
 
 - Verify already-recorded permanent cross-resource migrations against independently current target HTML, language, canonical, robots and render proof; reject unknown or changed redirect destinations.
