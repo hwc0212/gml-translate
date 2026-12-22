@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.44",
+    "version": "0.9.45",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "b73cf390c0439e658e48326765d601ea8e266400"
+        "commit": "165ac68b4da83d6c50e5f5f21b8646c15be7d304"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -13,7 +13,7 @@
         "src/class-authoritative-renderer.php": "35a828a0132e9db1510dc1a8973aa8aecaabd04c7b4234ccddb9fc00cee8366e",
         "src/class-breadcrumb-jsonld.php": "bbaefabe9d3d448e1db1524b6692c858621cc958b1d54c23e1512e3a487d2046",
         "src/class-cache-proof-inspection.php": "e16379c87fc090f3e2dc3a540654ec9765344ccf1ffc806dc62bb7f95bc4085d",
-        "src/class-cache-proof.php": "4df0854737c7831c1e893b7f25dac4dc87385dd73f26f8db3ab320a1f39eb2f0",
+        "src/class-cache-proof.php": "ac4ff921a8a245cb619630f5762662156c941777beecd052cf02bae82ba890df",
         "src/class-exclusion-rules.php": "efed3399e6da52c8b4321f0da8491eac045b905234c8925e5d99df8cf06bbbdb",
         "src/class-gemini-response.php": "40e0c208831ad0aa31f2c2cc309138d6e64db43b9632a876cf6230ccb8fca3af",
         "src/class-glossary.php": "e7eb427ec70b21777dc918d04717235da56423f1390630df167e9cb933eeab34",
@@ -35,7 +35,7 @@
         "src/class-resource-cache-worker.php": "c30cbd93eb91b26ca253265a2f62e933697c1f178266b4a7dcfceb7050eed95f",
         "src/class-resource-identity.php": "f134f097741dbbb9690afbbad24ce0f1eae88eaf443fca4465b852a53ce0ad0e",
         "src/class-resource-manifest-discovery.php": "ff8a6587307f05461549f8f47bf9b160f3ba349a7e7fb4be4d3a0dcb7b8683ac",
-        "src/class-resource-manifest-manager.php": "3348db1f097c88bbc9a63840cdf52259bc5bccb23e8007f51bc1f6d96dc7a74b",
+        "src/class-resource-manifest-manager.php": "a40800827c4555d0e2000b670dcedb72c3d069dd3eaa8c2ae9ae2413ceaac315",
         "src/class-resource-manifest-store.php": "6d31c37d82f8b7c383fdd704914e1cefd23d84e9d38b1ee584b08fcde2d33d81",
         "src/class-resource-readiness.php": "c06601a5422561df83972eb91e50e86b2fb1ddf204a30a3067632a82d9480e13",
         "src/class-translation-activity.php": "437cd283216c63cf6bfe9c68e7b52e7450ab84fda5e328d5e84ef593dcb425ce",
