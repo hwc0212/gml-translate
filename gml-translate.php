@@ -3,7 +3,7 @@
  * Plugin Name: GML Translate
  * Plugin URI: https://huwencai.com/gml-translate
  * Description: AI multilingual translation for WordPress with stable language URLs, editable translations, glossary, queue controls, hreflang, and sitemap integration.
- * Version: 2.11.2-rc.23-local.12-css.1
+ * Version: 2.11.2-rc.23-local.12-inspect.1
  * Author: huwencai.com
  * Author URI: https://huwencai.com
  * License: GPL v2 or later
@@ -32,7 +32,7 @@ if ( defined( 'GML_TRANSLATION_HOST' ) && GML_TRANSLATION_HOST !== 'standalone' 
 }
 
 // Define plugin constants
-define('GML_VERSION', '2.11.2-rc.23-local.12-css.1');
+define('GML_VERSION', '2.11.2-rc.23-local.12-inspect.1');
 define('GML_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('GML_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('GML_PLUGIN_FILE', __FILE__);
@@ -134,6 +134,17 @@ class GML_Translate {
      * Initialize components
      */
     public function init_components() {
+        // The dedicated read-only view must not repair a missing worker schedule,
+        // run an upgrade or flush rewrites as a side effect of opening the report.
+        if ( is_admin() && ! wp_doing_ajax() && ( $GLOBALS['pagenow'] ?? '' ) === 'admin.php'
+            && ( $_SERVER['REQUEST_METHOD'] ?? '' ) === 'GET' && ! $_POST
+            && ( $_GET['page'] ?? '' ) === 'gml-translate' && ( $_GET['tab'] ?? '' ) === 'manual'
+            && isset( $_GET['manual_remaining'] )
+            && ! array_diff( array_keys( $_GET ), [ 'page', 'tab', 'manual_mode', 'manual_remaining' ] ) ) {
+            remove_action( 'admin_init', [ $this, 'maybe_flush_rewrite_rules' ] );
+            new GML_Admin_Settings();
+            return;
+        }
         // The signed cache transport only delivers one pending purge request.
         // It must not initialize AI, discovery, recovery or installer workflows.
         if ( wp_doing_ajax() && ( $_POST['action'] ?? '' ) === 'gml_cache_dispatch' ) {

@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.43",
+    "version": "0.9.44",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "8282e52f83a117f4c1dad2e84757418ae04f0511"
+        "commit": "b73cf390c0439e658e48326765d601ea8e266400"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -22,7 +22,7 @@
         "src/class-item-resolution.php": "47e80d1f7329f3cd05ebacba738e30d31616427ea77566c85e224f5c47362a36",
         "src/class-language-utils.php": "686c593e130abe1d2fc75abdeed439c888b7113990fc353f5e9cb1caf9a4cdab",
         "src/class-manual-publish.php": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7",
-        "src/class-manual-resource-publish.php": "ab2dd7fe2814ad64f4f10479f9aa3921714a591cb6deb9236590f656ba6fcf0d",
+        "src/class-manual-resource-publish.php": "335526d064f67e762dccc61b82ec44b6ac0393dcf05c9befebe852008d4f4c98",
         "src/class-manual-translation.php": "f5d745501b6d027493db03699a121f2dc2f7ce906117fe68c6d539b308850cbe",
         "src/class-output-buffer.php": "7a47fd7cbb6d14ce2d1fa112df80f9ada28b0f5bc15afacd2b48deb85a7b7f2e",
         "src/class-page-cache.php": "1f87456f1b0e3d9643a015deb66b3eeabaffb79eb05349fd30137af0fa44feae",

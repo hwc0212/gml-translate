@@ -98,8 +98,80 @@ final class GML_Manual_Publish_Admin {
         }
         echo '</tbody></table>';
     }
+    private function remaining_url( $page = 0 ) {
+        $args = [ 'page' => 'gml-translate', 'tab' => 'manual', 'manual_mode' => 'resources' ];
+        if ( $page ) $args['manual_remaining'] = $page;
+        return add_query_arg( $args, admin_url( 'admin.php' ) );
+    }
+
+    private function evidence_code( $value ) {
+        if ( $value === null || $value === '' ) return __( 'missing', 'gml-translate' );
+        return preg_match( '/^[a-z0-9_.:-]{1,64}$/iD', $value ) ? $value : __( 'withheld', 'gml-translate' );
+    }
+
+    /** Dedicated GET view. Do not render the guard token, write controls or recovery form. */
+    private function render_remaining() {
+        echo '<h2>' . esc_html__( 'Remaining protected translations (read only)', 'gml-translate' ) . '</h2>';
+        echo '<p><a href="' . esc_url( $this->remaining_url() ) . '">' . esc_html__( 'Back to Manual Publishing', 'gml-translate' ) . '</a></p>';
+        $raw = $_GET['manual_remaining'];
+        if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'GET' || $_POST || ! is_string( $raw ) || ! preg_match( '/^[1-9][0-9]{0,3}$/D', $raw ) ) {
+            echo '<p>' . esc_html__( 'Use the read-only link from the active resource batch.', 'gml-translate' ) . '</p>';
+            return;
+        }
+        $data = GML_Manual_Resource_Publish::inspect_remaining( (int) $raw );
+        if ( is_wp_error( $data ) ) {
+            echo '<p role="alert">' . esc_html( $data->get_error_message() ) . '</p>';
+            return;
+        }
+        $counts = [];
+        foreach ( $data['counts'] as $lang => $count ) $counts[] = $lang . ' ' . $count;
+        echo '<p><strong>' . esc_html( sprintf( __( '%d remaining', 'gml-translate' ), $data['total'] ) ) . '</strong> ' . esc_html( implode( ' · ', $counts ) ) . '</p>';
+        echo '<p>' . esc_html__( 'Current local configuration', 'gml-translate' ) . ' <code>' . esc_html( $data['source_lang'] . ' → ' . implode( ', ', $data['languages'] ) ) . '</code></p>';
+        echo '<p>' . esc_html__( 'Live means a matching manifest generation anywhere on this site, including shared or stale resources. It does not confirm public visibility. Queued includes pending, processing and failed records even outside current languages. Both origins can apply to one tuple. History alone does not block.', 'gml-translate' ) . '</p>';
+        echo '<p>' . esc_html__( 'Each page is a fresh snapshot. Up to 20 tuples per page, 20 references per source and 240 characters per verified preview. Unavailable means no verified text within the inspected records. This view does not certify that protection can end.', 'gml-translate' ) . '</p>';
+        if ( ! $data['items'] ) return;
+        echo '<table class="widefat striped"><thead><tr>';
+        foreach ( [ __( 'Hash | source | target', 'gml-translate' ), __( 'Source and references', 'gml-translate' ), __( 'Translation memory and queue', 'gml-translate' ) ] as $title ) echo '<th>' . esc_html( $title ) . '</th>';
+        echo '</tr></thead><tbody>';
+        foreach ( $data['items'] as $key => $row ) {
+            $shared = $data['shared'][explode( '|', $key )[0]];
+            $source = $shared['source'];
+            echo '<tr><td><code style="overflow-wrap:anywhere">' . esc_html( $key ) . '</code><p>' . esc_html( implode( ' + ', $row['origins'] ) ) . '</p>';
+            echo esc_html( $row['target_current'] ? __( 'Current target', 'gml-translate' ) : __( 'Non-current target', 'gml-translate' ) );
+            if ( ! $row['source_current'] ) echo '<br>' . esc_html__( 'Non-current source', 'gml-translate' );
+            echo '</td><td><strong>' . esc_html( trim( $source['state'] . ' ' . $source['from'] ) ) . '</strong>';
+            if ( $source['text'] !== '' ) echo '<p style="white-space:pre-wrap;overflow-wrap:anywhere">' . esc_html( $source['text'] ) . '</p>';
+            if ( $shared['refs'] ) {
+                echo '<details><summary>' . esc_html( $shared['truncated'] ? __( 'References truncated (first 20)', 'gml-translate' ) : sprintf( __( 'All %d references', 'gml-translate' ), count( $shared['refs'] ) ) ) . '</summary><ul>';
+                foreach ( $shared['refs'] as $ref ) {
+                    echo '<li>' . esc_html( '#' . $ref['id'] . ' ' . $this->evidence_code( $ref['resource_key'] ) . ' · g' . $ref['manifest_generation'] . ' · ' . $this->evidence_code( $ref['discovery_state'] ) . ' · ' . $this->evidence_code( $ref['context_type'] ) ) . '</li>';
+                }
+                echo '</ul></details>';
+            } else echo '<p>' . esc_html__( 'No matching manifest references', 'gml-translate' ) . '</p>';
+            echo '</td><td>';
+            if ( ! $row['tm'] ) echo '<p>' . esc_html__( 'TM missing', 'gml-translate' ) . '</p>';
+            foreach ( $row['tm'] as $tm ) {
+                echo '<p>' . esc_html( 'TM #' . $tm['id'] . ' ' . $tm['status'] . ' · ' . ( $tm['nonempty'] ? __( 'non-empty', 'gml-translate' ) : __( 'empty', 'gml-translate' ) ) ) . '</p>';
+            }
+            if ( ! $row['queue'] ) echo '<p>' . esc_html__( 'No queue row', 'gml-translate' ) . '</p>';
+            foreach ( $row['queue'] as $q ) {
+                $scope = $q['blocking'] ? __( 'blocking', 'gml-translate' ) : __( 'history only', 'gml-translate' );
+                echo '<p>' . esc_html( sprintf( __( 'Queue #%1$d · %2$s (%3$s) · context %4$s · priority %5$s · attempts %6$s', 'gml-translate' ),
+                    $q['id'], $q['status'], $scope, $this->evidence_code( $q['context'] ), $this->evidence_code( $q['priority'] ), $this->evidence_code( $q['attempts'] ) ) ) . '</p>';
+            }
+            echo '</td></tr>';
+        }
+        echo '</tbody></table><p>' . esc_html( sprintf( __( 'Page %1$d of %2$d', 'gml-translate' ), $data['page'], $data['pages'] ) );
+        foreach ( [ -1 => __( 'Previous', 'gml-translate' ), 1 => __( 'Next', 'gml-translate' ) ] as $offset => $label ) {
+            $page = $data['page'] + $offset;
+            if ( $page >= 1 && $page <= $data['pages'] ) echo ' <a href="' . esc_url( $this->remaining_url( $page ) ) . '">' . esc_html( $label ) . '</a>';
+        }
+        echo '</p>';
+    }
+
     public function render() {
         if ( ! current_user_can( 'manage_options' ) ) return;
+        if ( isset( $_GET['manual_remaining'] ) ) { $this->render_remaining(); return; }
         $active = GML_Manual_Publish::state();
         $mode = $_GET['manual_mode'] ?? ( $_POST['manual_mode'] ?? '' );
         if ( ( is_array( $active ) && ( $active['version'] ?? 0 ) === 2 ) || ( $mode === 'resources' && ! ( is_array( $active ) && ( $active['version'] ?? 0 ) === 1 ) ) ) { $this->render_resources(); return; }
@@ -189,6 +261,9 @@ final class GML_Manual_Publish_Admin {
             $review=GML_Manual_Publish::review();
             if(is_wp_error($review)){echo '<div class="notice notice-error"><p>'.esc_html($review->get_error_message()).'</p></div>';return;}
             $this->resource_summary($review);
+            if ( $review['remaining'] ) {
+                echo '<p><a class="button" href="' . esc_url( $this->remaining_url( 1 ) ) . '">' . esc_html__( 'Inspect remaining translations (read only)', 'gml-translate' ) . '</a></p>';
+            }
             echo '<p>'.esc_html__('Publish through normal WordPress editing while protection stays active, then use the current inventory editor for each title, paragraph, summary, SEO and image-alt item. Only missing translations may be created there. Completing only French does not finish a four-language batch. Protection has no automatic expiry.','gml-translate').'</p>';
             $this->resource_start('finish',$review['token']);
             echo '<h3>'.esc_html__('Finish or cancel safely','gml-translate').'</h3><p>'.esc_html__('Every used resource needs its current complete inventory and valid live/queued translations. Unused drafts/category plans may be cancelled only before entering publication/creation and without unresolved shared work. Do not publish a cancelled draft without preparing it again. Future source edits after Finish follow normal AI rules.','gml-translate').'</p><label>'.esc_html__('Type FINISH','gml-translate').' <input name="finish_word" pattern="FINISH" required autocomplete="off"></label>';
