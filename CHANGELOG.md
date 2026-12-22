@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.11-capture.3 — private inspection diagnostics, 2026-12-22
+
+- Distinguish explicit cache hits, skipped or incomplete sealing, storage errors, missing records and expiry. Leave inconclusive probes unclassified.
+- Keep observations in a private, short-lived receipt and export only allowlisted status values. No public diagnostics, cache purge, retry or change to verification policy.
+- Core 0.9.41 adds observation hooks at seal entry and on translated page cache hits.
+
 ## 2.11.2-rc.23-local.11-capture.2 — private inspection candidate, 2026-12-21
 
 - Add an explicit administrator-only, same-response body-fragment inspection. Correlate signing input, marker output, available LiteSpeed buffer observations and the single anonymous readback with the exact authenticated proof. A unique render ID prevents identical same-second seals from being confused. Core 0.9.40; proof protocol remains 2 and old protocol-2 proofs remain structurally supported.

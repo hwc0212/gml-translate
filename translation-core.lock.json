@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.40",
+    "version": "0.9.41",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "68b2bbd3c56ca8bca9365c8136af7cc56f3b3f62"
+        "commit": "0a9ad2e09ee9c29f703d22cd5d68034ab2a8ca9f"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -13,7 +13,7 @@
         "src/class-authoritative-renderer.php": "35a828a0132e9db1510dc1a8973aa8aecaabd04c7b4234ccddb9fc00cee8366e",
         "src/class-breadcrumb-jsonld.php": "bbaefabe9d3d448e1db1524b6692c858621cc958b1d54c23e1512e3a487d2046",
         "src/class-cache-proof-inspection.php": "e16379c87fc090f3e2dc3a540654ec9765344ccf1ffc806dc62bb7f95bc4085d",
-        "src/class-cache-proof.php": "0c4a704aaea9b44e0bf1ee50ed4ffa622e7600bd9c91987ca5ea0abc890181dc",
+        "src/class-cache-proof.php": "474ff888f1b2948ea00843f662c96a6fbe995f202cf306b15c29bbb48220d433",
         "src/class-exclusion-rules.php": "efed3399e6da52c8b4321f0da8491eac045b905234c8925e5d99df8cf06bbbdb",
         "src/class-gemini-response.php": "40e0c208831ad0aa31f2c2cc309138d6e64db43b9632a876cf6230ccb8fca3af",
         "src/class-glossary.php": "e7eb427ec70b21777dc918d04717235da56423f1390630df167e9cb933eeab34",
@@ -24,7 +24,7 @@
         "src/class-manual-publish.php": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7",
         "src/class-manual-resource-publish.php": "ab2dd7fe2814ad64f4f10479f9aa3921714a591cb6deb9236590f656ba6fcf0d",
         "src/class-manual-translation.php": "f5d745501b6d027493db03699a121f2dc2f7ce906117fe68c6d539b308850cbe",
-        "src/class-output-buffer.php": "abc67169766edc7e9468213ead23afad52a4602807259a858cdf219654a702f3",
+        "src/class-output-buffer.php": "7a47fd7cbb6d14ce2d1fa112df80f9ada28b0f5bc15afacd2b48deb85a7b7f2e",
         "src/class-page-cache.php": "1f87456f1b0e3d9643a015deb66b3eeabaffb79eb05349fd30137af0fa44feae",
         "src/class-page-demand.php": "c16f431476b29e263646d872bd347f55f9aad02595df853b56e2fa3b6a7e4c20",
         "src/class-page-readiness-policy.php": "db944783d85d216bc8b5223e45010d611928ea0c4b3b76b0b8f53a8e7386af28",

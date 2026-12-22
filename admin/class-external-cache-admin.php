@@ -22,7 +22,15 @@ final class GML_External_Cache_Admin {
         $lang = sanitize_key( $_POST['language'] ?? '' );
         $resource = GML_Resource_Identity::resolve( $key );
         $result = $resource ? GML_Cache_Proof_Capture::run( $resource, $lang ) : new WP_Error( 'invalid_resource' );
-        if ( is_wp_error( $result ) ) $result = [ 'paired' => false, 'code' => $result->get_error_code(), 'message' => $result->get_error_message() ];
+        if ( is_wp_error( $result ) ) {
+            $data = $result->get_error_data();
+            $result = [ 'paired' => false, 'code' => $result->get_error_code(), 'message' => $result->get_error_message() ];
+            if ( isset( $data['capture'] ) ) {
+                $result['resource'] = $key;
+                $result['language'] = $lang;
+                $result['diagnostic'] = $data['capture'];
+            }
+        }
         nocache_headers();
         header( 'Content-Type: application/json; charset=UTF-8' );
         header( 'X-Content-Type-Options: nosniff' );
@@ -32,7 +40,7 @@ final class GML_External_Cache_Admin {
     }
     private static function capture_form() {
         echo '<details><summary>' . esc_html__( 'Inspect one response: first body-fragment difference', 'gml-translate' ) . '</summary>';
-        echo '<p>' . esc_html__( 'Explicit diagnostic read, not cache maintenance. Reads one current resource/language URL without login cookies or redirects. A cache HIT may prevent capture; no purge or second request is made. Private fragments expire after 20 seconds and are removed on normal completion; abnormal termination can leave expired storage for WordPress cleanup. The download contains public page text near the first difference; review and redact it before sharing. Captured HTML, form attributes and credentials are not added to public proof or normal logs. Queue state is not changed.', 'gml-translate' ) . '</p>';
+        echo '<p>' . esc_html__( 'Explicit diagnostic read, not cache maintenance. Reads one current resource/language URL without login cookies or redirects. Unpaired reports identify explicit cache HIT signals, seal progress, storage errors or expiry when observed. An inconclusive result stays unknown. No purge or second request is made. Private fragments expire after 20 seconds and are removed on normal completion; abnormal termination can leave expired storage for WordPress cleanup. The download contains public page text near the first difference; review and redact it before sharing. Captured HTML, form attributes and credentials are not added to public proof or normal logs. Queue state is not changed.', 'gml-translate' ) . '</p>';
         echo '<form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="gml_cache_capture">';
         wp_nonce_field( 'gml_cache_capture' );
         echo '<label>' . esc_html__( 'Current resource key', 'gml-translate' ) . ' <input name="resource" required placeholder="post:page:123"></label> ';
