@@ -1,0 +1,1367 @@
+{
+  "boundaries": "Isolated synthetic fixtures only. No production assets, accounts or requests. Blank proof error means the verifier succeeded.",
+  "candidate": {
+    "filename": "gml-translate-2.11.2-rc.23-local.12-inspect.1.zip",
+    "bytes": 511442,
+    "sha256": "dd86c512b69fe20b7dbe54907459bb725946c0da400052b6536d11b55ac609b2",
+    "core_version": "0.9.44",
+    "core": "b73cf390c0439e658e48326765d601ea8e266400",
+    "product": "9acb88a8219305dbc8fa92ceebb72f5acc43473c",
+    "files": 101,
+    "core_files": 53
+  },
+  "archive_validation": {
+    "files": 101,
+    "php_parsed": 83,
+    "runtime_matches_archive": true
+  },
+  "final_zip_tests": {
+    "worker": {
+      "exit": 0,
+      "assertions": 1,
+      "stderr_empty": true
+    },
+    "style-mixed": {
+      "exit": 0,
+      "assertions": 3,
+      "stderr_empty": true
+    },
+    "style-second": {
+      "exit": 0,
+      "assertions": 4,
+      "stderr_empty": true
+    },
+    "style-css": {
+      "exit": 0,
+      "assertions": 4,
+      "stderr_empty": true
+    },
+    "style-unknown": {
+      "exit": 0,
+      "assertions": 3,
+      "stderr_empty": true
+    },
+    "replay": {
+      "exit": 0,
+      "assertions": 30,
+      "stderr_empty": true
+    },
+    "style-text": {
+      "exit": 0,
+      "assertions": 3,
+      "stderr_empty": true
+    },
+    "script": {
+      "exit": 0,
+      "assertions": 6,
+      "stderr_empty": true
+    }
+  },
+  "read_only_fixtures": {
+    "normal": {
+      "passed": 30,
+      "metrics": {
+        "snapshot_html_ms": 57.75,
+        "statements": {
+          "read": 30,
+          "control": 3
+        },
+        "tuples": 12,
+        "counts": {
+          "zh": 8,
+          "de": 1,
+          "es": 1,
+          "fr": 1,
+          "ru": 1
+        },
+        "tables": 16,
+        "http_calls": 0,
+        "html_bytes": 10219
+      }
+    },
+    "legacy": {
+      "passed": 30,
+      "metrics": {
+        "snapshot_html_ms": 58.8,
+        "statements": {
+          "read": 30,
+          "control": 3
+        },
+        "tuples": 12,
+        "counts": {
+          "zh": 8,
+          "de": 1,
+          "es": 1,
+          "fr": 1,
+          "ru": 1
+        },
+        "tables": 16,
+        "http_calls": 0,
+        "html_bytes": 10307
+      }
+    },
+    "pages": {
+      "passed": 25,
+      "metrics": {
+        "snapshot_html_ms": 68.27,
+        "statements": {
+          "read": 38,
+          "control": 3
+        },
+        "tuples": 25,
+        "counts": {
+          "zh": 21,
+          "de": 1,
+          "es": 1,
+          "fr": 1,
+          "ru": 1
+        },
+        "tables": 16,
+        "http_calls": 0,
+        "html_bytes": 13560
+      }
+    }
+  },
+  "final_zip_script_replay": {
+    "home": {
+      "old": [
+        {
+          "observation": "seal_input",
+          "segments": 97,
+          "previous_comparison": null,
+          "previous_index": null
+        },
+        {
+          "observation": "seal_marker_output",
+          "segments": 97,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_before",
+          "segments": 97,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_after",
+          "segments": 97,
+          "previous_comparison": "different",
+          "previous_index": 15
+        },
+        {
+          "observation": "anonymous_readback",
+          "segments": 97,
+          "previous_comparison": "different",
+          "previous_index": 17
+        }
+      ],
+      "new": [
+        {
+          "observation": "seal_input",
+          "segments": 94,
+          "previous_comparison": null,
+          "previous_index": null
+        },
+        {
+          "observation": "seal_marker_output",
+          "segments": 94,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_before",
+          "segments": 94,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_after",
+          "segments": 94,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "anonymous_readback",
+          "segments": 94,
+          "previous_comparison": "same",
+          "previous_index": null
+        }
+      ],
+      "real-change": [
+        {
+          "observation": "seal_input",
+          "segments": 94,
+          "previous_comparison": null,
+          "previous_index": null
+        },
+        {
+          "observation": "seal_marker_output",
+          "segments": 94,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_before",
+          "segments": 94,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_after",
+          "segments": 94,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "anonymous_readback",
+          "segments": 94,
+          "previous_comparison": "different",
+          "previous_index": 15
+        }
+      ]
+    },
+    "contact": {
+      "old": [
+        {
+          "observation": "seal_input",
+          "segments": 59,
+          "previous_comparison": null,
+          "previous_index": null
+        },
+        {
+          "observation": "seal_marker_output",
+          "segments": 59,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_before",
+          "segments": 59,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_after",
+          "segments": 59,
+          "previous_comparison": "different",
+          "previous_index": 15
+        },
+        {
+          "observation": "anonymous_readback",
+          "segments": 59,
+          "previous_comparison": "different",
+          "previous_index": 17
+        }
+      ],
+      "new": [
+        {
+          "observation": "seal_input",
+          "segments": 56,
+          "previous_comparison": null,
+          "previous_index": null
+        },
+        {
+          "observation": "seal_marker_output",
+          "segments": 56,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_before",
+          "segments": 56,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_after",
+          "segments": 56,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "anonymous_readback",
+          "segments": 56,
+          "previous_comparison": "same",
+          "previous_index": null
+        }
+      ],
+      "real-change": [
+        {
+          "observation": "seal_input",
+          "segments": 56,
+          "previous_comparison": null,
+          "previous_index": null
+        },
+        {
+          "observation": "seal_marker_output",
+          "segments": 56,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_before",
+          "segments": 56,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "litespeed_buffer_after",
+          "segments": 56,
+          "previous_comparison": "same",
+          "previous_index": null
+        },
+        {
+          "observation": "anonymous_readback",
+          "segments": 56,
+          "previous_comparison": "different",
+          "previous_index": 15
+        }
+      ]
+    }
+  },
+  "prior_local12_controls": {
+    "wrong": {
+      "case": "wrong",
+      "source_completed": false,
+      "reason": {
+        "error": "redirect_destination_mismatch",
+        "state": "retry",
+        "offset": 0
+      },
+      "guard_reads": 0,
+      "fault": false,
+      "provider_calls": 0
+    },
+    "body": {
+      "case": "body",
+      "source_completed": false,
+      "reason": {
+        "error": "render_fields_changed",
+        "state": "retry",
+        "offset": 0
+      },
+      "guard_reads": 0,
+      "fault": false,
+      "provider_calls": 0
+    },
+    "race": {
+      "case": "race",
+      "source_completed": false,
+      "reason": {
+        "error": "",
+        "state": "requested",
+        "offset": 0
+      },
+      "guard_reads": 0,
+      "fault": true,
+      "provider_calls": 0
+    },
+    "relation": {
+      "case": "relation",
+      "source_completed": false,
+      "reason": {
+        "error": "",
+        "state": "requested",
+        "offset": 0
+      },
+      "guard_reads": 0,
+      "fault": true,
+      "provider_calls": 0
+    },
+    "guard": {
+      "case": "guard",
+      "source_completed": false,
+      "reason": {
+        "error": "cache_confirmation_failed",
+        "state": "retry",
+        "offset": 5
+      },
+      "guard_reads": 1,
+      "fault": true,
+      "provider_calls": 0
+    }
+  },
+  "prior_http_evidence": {
+    "independent": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": false
+      }
+    ],
+    "independent-warm": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": false
+      }
+    ],
+    "css-immediate": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "old_render_version",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "old_render_version",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": true
+      }
+    ],
+    "css-updated": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": true
+      }
+    ],
+    "css-warm": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": true
+      }
+    ],
+    "css-repeat-immediate": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "old_render_version",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "old_render_version",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": false
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": true
+      }
+    ],
+    "css-repeat-cold": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "miss",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": true
+      }
+    ],
+    "css-repeat-warm": [
+      {
+        "path": "/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/sitemap/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-one/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/article-two/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/blogs/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/es/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/ru/contact/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "max-image-preview:large",
+        "x_robots": null,
+        "alternates": 5,
+        "style_observed": true
+      },
+      {
+        "path": "/de/unready/",
+        "http": 200,
+        "ls": "hit",
+        "body_and_head_verifier_error": "",
+        "canonical_self": true,
+        "robots": "noindex, follow",
+        "x_robots": "noindex",
+        "alternates": 0,
+        "style_observed": true
+      }
+    ]
+  },
+  "prior_css_controls": {
+    "css-p1-baseline": {
+      "case": "css",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "theme_mods_twentytwentyfive",
+      "new_css": true,
+      "cache_changed": true
+    },
+    "css-check-css": {
+      "case": "css",
+      "before": 13,
+      "after": 13,
+      "same_backfill": true,
+      "reason": "",
+      "new_css": true,
+      "cache_changed": true
+    },
+    "css-check-second": {
+      "case": "second",
+      "before": 13,
+      "after": 13,
+      "same_backfill": true,
+      "reason": "",
+      "new_css": true,
+      "cache_changed": true
+    },
+    "css-check-mixed": {
+      "case": "mixed",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "theme_mods_twentytwentyfive",
+      "new_css": true,
+      "cache_changed": true
+    },
+    "css-check-text": {
+      "case": "text",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "blogdescription",
+      "new_css": false,
+      "cache_changed": true
+    },
+    "css-check-unknown": {
+      "case": "unknown",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "theme_mods_twentytwentyfive",
+      "new_css": true,
+      "cache_changed": true
+    },
+    "css-p2-menu": {
+      "case": "menu",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "global_content"
+    },
+    "css-p2-widget": {
+      "case": "widget",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "widget_text"
+    },
+    "css-p2-template": {
+      "case": "template",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "layout_wp_template"
+    },
+    "css-p2-theme": {
+      "case": "theme",
+      "before": 13,
+      "after": 14,
+      "same_backfill": false,
+      "reason": "global_content"
+    }
+  }
+}
