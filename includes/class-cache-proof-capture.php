@@ -86,14 +86,31 @@ final class GML_Cache_Proof_Capture {
             $record['proof_sha256'] = hash( 'sha256', $token );
             $after = GML_Cache_Proof_Inspection::read( $sealed, ! empty( $snapshot['indexable'] ) );
             $record['stages'] = [ [ 'stage' => 'seal_input', 'input' => GML_Cache_Proof_Inspection::summary( $input ), 'first_difference' => null ] ];
-            if ( ! is_wp_error( $after ) ) $record['stages'][] = self::stage_record( 'seal_marker_output', $input, $after );
+            if ( ! is_wp_error( $after ) ) self::append_stage( $record, 'seal_marker_output', $after );
             self::$captured = self::store( self::$key, $record );
             self::note( self::$captured ? 'input_saved' : ( $record['expires'] <= time() ? 'expired' : 'input_write_failed' ) );
         } finally { GML_Atomic_Option_Lock::release( self::$key . '_claim', $lock ); }
     }
-    private static function stage_record( $stage, $input, $observed ) {
-        return [ 'stage' => $stage, 'input' => GML_Cache_Proof_Inspection::summary( $observed ),
-            'first_difference' => GML_Cache_Proof_Inspection::difference( $input, $observed ) ];
+    /** Keep at most one extra bounded transient trace. Never persist HTML. */
+    private static function append_stage( array &$record, $stage, array $observed ) {
+        $last = end( $record['stages'] );
+        $base = $record['input'];
+        $current = GML_Cache_Proof_Inspection::summary( $observed );
+        $same_base = $base['fields']['body_digest'] === $last['input']['body_digest'];
+        $previous = $same_base ? $base : ( $record['previous'] ?? null );
+        $diff = GML_Cache_Proof_Inspection::difference( $base, $observed );
+        $adjacent = $previous ? ( $same_base ? $diff : GML_Cache_Proof_Inspection::difference( $previous, $observed ) ) : null;
+        $record['stages'][] = [
+            'stage' => $stage, 'input' => $current, 'first_difference' => $diff,
+            'previous_stage' => $last['stage'],
+            'previous_comparison' => ! $previous ? 'unavailable' : ( $adjacent ? 'different' : 'same' ),
+            'previous_difference' => $adjacent,
+        ];
+        unset( $record['previous'] );
+        if ( $stage !== 'anonymous_readback' && $current['body_digest'] !== $base['fields']['body_digest']
+            && strlen( serialize( $record ) ) + strlen( serialize( $observed['trace'] ) ) <= 3145728 ) {
+            $record['previous'] = [ 'trace' => $observed['trace'] ];
+        }
     }
     public static function stage( $html ) {
         try { return self::capture_stage( $html ); } catch ( Throwable $unused ) { return $html; }
@@ -109,7 +126,7 @@ final class GML_Cache_Proof_Capture {
         if ( ! $record || ! isset( $record['input'] ) || count( $record['stages'] ) >= 4 ) return $html;
         $observed = GML_Cache_Proof_Inspection::read( $html, ! empty( $record['expected']['indexable'] ) );
         if ( ! is_wp_error( $observed ) ) {
-            $record['stages'][] = self::stage_record( current_filter(), $record['input'], $observed );
+            self::append_stage( $record, current_filter(), $observed );
             self::store( self::$key, $record );
         }
         return $html;
@@ -200,11 +217,11 @@ final class GML_Cache_Proof_Capture {
             if ( GML_Cache_Proof::snapshot( $resource, $lang, $url ) !== $expected ) return new WP_Error( 'capture_version_changed' );
             $observed = GML_Cache_Proof_Inspection::read( $html, ! empty( $expected['indexable'] ) );
             if ( is_wp_error( $observed ) ) return $observed;
-            $record['stages'][] = self::stage_record( 'anonymous_readback', $record['input'], $observed );
+            self::append_stage( $record, 'anonymous_readback', $observed );
             if ( $expires <= time() ) return self::unpaired( 'capture_expired', 'The private capture deadline passed during inspection.', 'inspection', $signals );
             return [ 'schema' => 1, 'paired' => true, 'resource' => $resource->get_key(), 'language' => $lang,
                 'proof_sha256' => $record['proof_sha256'], 'verification_error' => $error, 'diagnostic' => GML_Cache_Proof::safe_diagnostic( $diagnostic ),
-                'stages' => $record['stages'], 'note' => 'Inspection only. No resource acknowledgement, queue retry or purge. First difference compares exact normalizer fragments, not raw HTML bytes. Missing stages were not observed. LiteSpeed hooks are observation points, not a claim that all later output filters finished.' ];
+                'stages' => $record['stages'], 'note' => 'Inspection only. No resource acknowledgement, queue retry or purge. First difference compares exact normalizer fragments, not raw HTML bytes. previous_difference compares the last observed stage to this one. The signed side in that comparison is the earlier stage. Missing stages were not observed. LiteSpeed hooks are observation points, not a claim that all later output filters finished.' ];
         } finally {
             foreach ( [ $key, $receipt ] as $private ) {
                 try {
