@@ -1,0 +1,31 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "network": "disposable isolated network, same test origin GET only",
+  "wordpress": "7.1.4",
+  "plugin": "2.11.2-rc.23-local.13",
+  "source": "unmodified ZIP; synthetic data before independent concurrent-writer control",
+  "checks": [
+    "Authorized test screen loaded",
+    "Installed plugin table reports exact candidate version",
+    "Authorized test screen loaded",
+    "Active resource batch links to the dedicated GET view",
+    "246 protected hashes",
+    "Navigated using native read-only link",
+    "No mutation controls inside the diagnostic view",
+    "12 distinct tuple rows displayed",
+    "Distinct hash/source/target identities",
+    "Counts zh 8 and de/es/fr/ru 1 each",
+    "Non-current targets identified",
+    "Overlapping origins and non-blocking history visible",
+    "Reference expansion shows 20 bounded records and truncation label",
+    "No uncaught JavaScript errors in the scripted session"
+  ],
+  "counts": {
+    "zh": 8,
+    "de": 1,
+    "es": 1,
+    "fr": 1,
+    "ru": 1
+  },
+  "page_errors": []
+}

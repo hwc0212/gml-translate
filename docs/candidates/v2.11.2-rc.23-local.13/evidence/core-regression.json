@@ -1,0 +1,17 @@
+{
+  "runner": "tests/database/run.sh",
+  "exit": 0,
+  "result": "pass",
+  "required_scenarios_ran": 274,
+  "bootstrap_markers_including_parallel_calls": 312,
+  "compiled_output_sha256": "718fb509cb9ad6271e15bc16ceab008824ceb5213642a44d04c39b6f56d842c2",
+  "fatal_errors": 0,
+  "failed_assertion_labels": 0,
+  "test_config_warnings_DISABLE_WP_CRON": 2,
+  "first_attempt": "Outer 690s limit exceeded; no cumulative credit; distinct test schema for successful retry",
+  "conditional_coverage": [
+    "product activated via ZIP",
+    "no optional WooCommerce dependency",
+    "product uninstall fixture excluded from install ZIP"
+  ]
+}
