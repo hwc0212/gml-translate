@@ -52,5 +52,16 @@ else
   exit 1
 fi
 
+# Some mounted filesystems report mode 000 even for files readable by
+# the build user. Unix extractors can preserve those unusable permissions.
+if [ ! -s "$PLUGIN_DIR/includes/class-language-detector.php" ] ||
+   ! unzip -p "$ZIP_PATH" "$PLUGIN_SLUG/includes/class-language-detector.php" | cmp -s - "$PLUGIN_DIR/includes/class-language-detector.php" ||
+   ! LC_ALL=C unzip -Z -l "$ZIP_PATH" | awk '
+       $3 == "unx" && ($1 ~ /^--/ || ($1 ~ /^d/ && substr($1,4,1) != "x")) { bad=1 }
+       END { exit bad ? 1 : 0 }'; then
+  echo "ERROR: language detector mismatch or inaccessible Unix archive entries" >&2
+  exit 1
+fi
+
 SIZE="$( du -sh "$ZIP_NAME" | cut -f1 )"
 echo "Done: ${ZIP_NAME} (${SIZE})"

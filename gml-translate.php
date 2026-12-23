@@ -3,7 +3,7 @@
  * Plugin Name: GML Translate
  * Plugin URI: https://huwencai.com/gml-translate
  * Description: AI multilingual translation for WordPress with stable language URLs, editable translations, glossary, queue controls, hreflang, and sitemap integration.
- * Version: 2.11.2-rc.23-local.15
+ * Version: 2.11.2-rc.23-local.16
  * Author: huwencai.com
  * Author URI: https://huwencai.com
  * License: GPL v2 or later
@@ -32,7 +32,7 @@ if ( defined( 'GML_TRANSLATION_HOST' ) && GML_TRANSLATION_HOST !== 'standalone' 
 }
 
 // Define plugin constants
-define('GML_VERSION', '2.11.2-rc.23-local.15');
+define('GML_VERSION', '2.11.2-rc.23-local.16');
 define('GML_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('GML_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('GML_PLUGIN_FILE', __FILE__);
@@ -243,8 +243,15 @@ class GML_Translate {
         // Initialize language switcher
         new GML_Language_Switcher();
 
-        // Initialize language detector (auto-redirect based on browser language)
-        new GML_Language_Detector();
+        // Browser preference hooks only apply to frontend template redirects.
+        // A missing optional detector must not abort AJAX, the sitemap or workers.
+        if ( ! wp_doing_ajax() ) {
+            if ( is_admin() ) {
+                add_action( 'admin_notices', [ $this, 'admin_notice_language_detector' ] );
+            } elseif ( get_option( 'gml_auto_detect_language', false ) && $this->language_detector_available() ) {
+                new GML_Language_Detector();
+            }
+        }
 
         // Initialize multilingual sitemap
         new GML_Sitemap( $translation_provider );
@@ -256,6 +263,31 @@ class GML_Translate {
         }
     }
     
+    private function language_detector_available() {
+        $file = GML_PLUGIN_DIR . 'includes/class-language-detector.php';
+        if ( ! is_file( $file ) || ! is_readable( $file ) ) {
+            return false;
+        }
+
+        try {
+            return class_exists( 'GML_Language_Detector' );
+        } catch ( Error $error ) {
+            // The file can be replaced between the filesystem check and autoload.
+            return false;
+        }
+    }
+
+    public function admin_notice_language_detector() {
+        if ( ! current_user_can( 'activate_plugins' ) || $this->language_detector_available() ) {
+            return;
+        }
+
+        echo '<div class="notice notice-error"><p>' . esc_html__(
+            'GML Translate could not load includes/class-language-detector.php. Automatic browser language detection is unavailable. Check file permissions or reinstall the complete plugin package.',
+            'gml-translate'
+        ) . '</p></div>';
+    }
+
     /**
      * Check if plugin is configured
      */
