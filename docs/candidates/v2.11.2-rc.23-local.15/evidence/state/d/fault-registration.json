@@ -1,0 +1,23 @@
+{
+  "at": 1797996379,
+  "end": 1797996379,
+  "due": 1797996406,
+  "ran": false,
+  "registration_before": {
+    "state": "pending",
+    "attempts": 1,
+    "next_due": 1797996406
+  },
+  "registration_after": {
+    "state": "pending",
+    "attempts": 1,
+    "next_due": 1797996406
+  },
+  "bulk_sql": 0,
+  "outbox": 0,
+  "next": 1797996406,
+  "state": "idle",
+  "completed": 0,
+  "resources": [],
+  "http": []
+}

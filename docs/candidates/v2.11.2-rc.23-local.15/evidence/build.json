@@ -1,0 +1,16 @@
+{
+  "core_commit": "28071fef359fb8ca12655baacca94555b1e70b98",
+  "core": "0.9.47",
+  "app": "2.11.2-rc.23-local.15",
+  "sha256": "ae5fb36920e3aaf12a84716130601fc76317624267111ac5a97791b99a22a848",
+  "bytes": 522536,
+  "files": 101,
+  "locked": 53,
+  "changed": [
+    "gml-translate/gml-translate.php",
+    "gml-translate/readme.txt",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-resource-cache-worker.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-page-cache.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-output-buffer.php"
+  ]
+}

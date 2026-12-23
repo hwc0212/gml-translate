@@ -1,0 +1,6 @@
+MARKER wordpress_bootstrap_loaded
+PASS: baseline reuse
+PASS: independent CSS commit during read
+PASS: old hit rejected and negative control preserved
+PASS: no deletion to simulate miss
+PASS: no external calls
