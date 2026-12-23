@@ -1,0 +1,28 @@
+{
+  "time": 1797992615.61231,
+  "network": "true",
+  "web": {
+    "a": {
+      "files": 101,
+      "matches": true,
+      "ports": "{}"
+    },
+    "b": {
+      "files": 101,
+      "matches": true,
+      "ports": "{}"
+    },
+    "c": {
+      "files": 101,
+      "matches": true,
+      "ports": "{}"
+    },
+    "d": {
+      "files": 101,
+      "matches": true,
+      "ports": "{}"
+    }
+  },
+  "lint": 136,
+  "expected": 136
+}
