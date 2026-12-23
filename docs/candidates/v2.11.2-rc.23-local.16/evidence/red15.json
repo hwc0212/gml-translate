@@ -1,0 +1,133 @@
+{
+  "install": {
+    "detector_mode": "0644",
+    "detector_sha256": "5216ebf79730d38292506a4a0738800504290313a1577d116a64c54e748784d3",
+    "version": "2.11.2-rc.23-local.15",
+    "active": true
+  },
+  "status": {
+    "admin_loaded": true,
+    "admin_sitemap": true,
+    "ai": true,
+    "auto": false,
+    "admin_user": true,
+    "warning": false
+  },
+  "healthy": {
+    "http": 200,
+    "valid_heartbeat": true,
+    "detector_fatal": false,
+    "line247": false,
+    "wp_hook": false,
+    "fatal": false,
+    "require_failure": false,
+    "wp72_hook": false,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "front": {
+    "http": 200,
+    "valid_heartbeat": false,
+    "detector_fatal": false,
+    "line247": false,
+    "wp_hook": false,
+    "fatal": false,
+    "require_failure": false,
+    "wp72_hook": false,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "missing": {
+    "http": 500,
+    "valid_heartbeat": false,
+    "detector_fatal": true,
+    "line247": true,
+    "wp_hook": true,
+    "fatal": true,
+    "require_failure": false,
+    "wp72_hook": true,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "missing_front": {
+    "http": 500,
+    "valid_heartbeat": false,
+    "detector_fatal": true,
+    "line247": true,
+    "wp_hook": true,
+    "fatal": true,
+    "require_failure": false,
+    "wp72_hook": true,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "empty": {
+    "http": 500,
+    "valid_heartbeat": false,
+    "detector_fatal": true,
+    "line247": true,
+    "wp_hook": true,
+    "fatal": true,
+    "require_failure": false,
+    "wp72_hook": true,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "empty_front": {
+    "http": 500,
+    "valid_heartbeat": false,
+    "detector_fatal": true,
+    "line247": true,
+    "wp_hook": true,
+    "fatal": true,
+    "require_failure": false,
+    "wp72_hook": true,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "locked": {
+    "http": 500,
+    "valid_heartbeat": false,
+    "detector_fatal": false,
+    "line247": false,
+    "wp_hook": true,
+    "fatal": true,
+    "require_failure": true,
+    "wp72_hook": true,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "locked_front": {
+    "http": 500,
+    "valid_heartbeat": false,
+    "detector_fatal": false,
+    "line247": false,
+    "wp_hook": true,
+    "fatal": false,
+    "require_failure": false,
+    "wp72_hook": true,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  },
+  "restored": {
+    "http": 200,
+    "valid_heartbeat": true,
+    "detector_fatal": false,
+    "line247": false,
+    "wp_hook": false,
+    "fatal": false,
+    "require_failure": false,
+    "wp72_hook": false,
+    "redirect_de": false,
+    "pref_cookie": false,
+    "leaked": false
+  }
+}
