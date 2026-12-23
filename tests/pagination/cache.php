@@ -25,7 +25,8 @@ foreach(['es','de','ru'] as $lang){
  for($i=0;$i<2;$i++){
   $h=file_get_contents($url);$headers=$http_response_header;
   $key=GML_Page_Cache::key($lang,'/'.$lang.'/product-category/equipment/page/2/');
-  $cache=get_transient($key);
+  $entry=get_transient($key);
+  $cache=$entry['html']??false;
   $dom=new DOMDocument();@$dom->loadHTML($h);$xp=new DOMXPath($dom);
   $buttons=[];foreach($xp->query('//a[contains(@class,"gml-lang-button")]') as $a)$buttons[$a->getAttribute('hreflang')]=$a->getAttribute('href');
   $r[]=['language'=>$lang,'repeat'=>$i,'set_cookie'=>(bool)preg_grep('/^Set-Cookie:/i',$headers),'cache_present'=>$cache!==false,'cache_equals_response'=>$cache===$h,'paged'=>$xp->query('//main')->item(0)->getAttribute('data-paged'),'buttons'=>$buttons,'hreflang'=>$xp->query('//head/link[@hreflang]')->length];

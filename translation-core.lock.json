@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.45",
+    "version": "0.9.46",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "165ac68b4da83d6c50e5f5f21b8646c15be7d304"
+        "commit": "0a48b3e0dd35ae294f565d513759c1f0891760f8"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -24,18 +24,18 @@
         "src/class-manual-publish.php": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7",
         "src/class-manual-resource-publish.php": "335526d064f67e762dccc61b82ec44b6ac0393dcf05c9befebe852008d4f4c98",
         "src/class-manual-translation.php": "f5d745501b6d027493db03699a121f2dc2f7ce906117fe68c6d539b308850cbe",
-        "src/class-output-buffer.php": "7a47fd7cbb6d14ce2d1fa112df80f9ada28b0f5bc15afacd2b48deb85a7b7f2e",
-        "src/class-page-cache.php": "1f87456f1b0e3d9643a015deb66b3eeabaffb79eb05349fd30137af0fa44feae",
+        "src/class-output-buffer.php": "2289a87bd4984691f6314f5b131cd607ab4a46581b806b8907b2a22f0047dd0d",
+        "src/class-page-cache.php": "578bd333a02302071e153ea209312efafc9595d88f38f31a4deb562ee11f2f5d",
         "src/class-page-demand.php": "c16f431476b29e263646d872bd347f55f9aad02595df853b56e2fa3b6a7e4c20",
         "src/class-page-readiness-policy.php": "db944783d85d216bc8b5223e45010d611928ea0c4b3b76b0b8f53a8e7386af28",
         "src/class-page-work-scheduler.php": "e551d941fc3942218a5a7f0969a59438230f39d8078dd32c95ee5922051ef353",
         "src/class-public-eligibility.php": "cdb4a16b0faf06196e59c282602b8314a5337d8f895f5d04a7fa40861cb7e5ae",
         "src/class-resource-approval.php": "2f671e67893bceb0681e35463a1ea732f4c31b0777b0570357b0e66fcea7218e",
         "src/class-resource-backfill.php": "d134881107c18f08b3bfbdb80afa3af6437e03c023431a87dca71e00db030e7f",
-        "src/class-resource-cache-worker.php": "c30cbd93eb91b26ca253265a2f62e933697c1f178266b4a7dcfceb7050eed95f",
+        "src/class-resource-cache-worker.php": "e515e57e3775a211916b8e870118561f13a1cdd7c70536b0a070525ad4d54578",
         "src/class-resource-identity.php": "f134f097741dbbb9690afbbad24ce0f1eae88eaf443fca4465b852a53ce0ad0e",
         "src/class-resource-manifest-discovery.php": "ff8a6587307f05461549f8f47bf9b160f3ba349a7e7fb4be4d3a0dcb7b8683ac",
-        "src/class-resource-manifest-manager.php": "a40800827c4555d0e2000b670dcedb72c3d069dd3eaa8c2ae9ae2413ceaac315",
+        "src/class-resource-manifest-manager.php": "481c7ea362110af40fd737c714f34525180d4d609cdcdb36e02bce76cb2e6a93",
         "src/class-resource-manifest-store.php": "6d31c37d82f8b7c383fdd704914e1cefd23d84e9d38b1ee584b08fcde2d33d81",
         "src/class-resource-readiness.php": "c06601a5422561df83972eb91e50e86b2fb1ddf204a30a3067632a82d9480e13",
         "src/class-translation-activity.php": "437cd283216c63cf6bfe9c68e7b52e7450ab84fda5e328d5e84ef593dcb425ce",

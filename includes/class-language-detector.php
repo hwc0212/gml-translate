@@ -37,22 +37,21 @@ class GML_Language_Detector {
         $this->source_lang   = get_option( 'gml_source_lang', 'en' );
         $this->enabled_langs = $this->get_enabled_languages();
 
-        // Set cookie when visiting a language-prefixed page
-        add_action( 'template_redirect', [ $this, 'set_language_cookie' ], 0 );
-
-        // Auto-redirect on first visit (before output buffer starts)
+        // Only auto-detection reads the preference. A needless Set-Cookie
+        // makes an otherwise public response unshareable.
         if ( $this->auto_redirect ) {
+            add_action( 'template_redirect', [ $this, 'set_language_cookie' ], 0 );
             add_action( 'template_redirect', [ $this, 'maybe_redirect' ], 0 );
         }
     }
 
     /**
      * Set a cookie recording the user's current language preference.
-     * Fires on every page load so the cookie stays fresh.
+     * Preserve the existing one-year expiry unless the choice changes.
      */
     public function set_language_cookie() {
         $current_lang = $this->get_url_language();
-        if ( $current_lang ) {
+        if ( $current_lang && ( $_COOKIE[ self::COOKIE_NAME ] ?? '' ) !== $current_lang ) {
             $this->set_cookie( $current_lang );
         }
     }

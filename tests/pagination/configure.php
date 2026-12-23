@@ -17,7 +17,8 @@ if($mode==='theme'){
  echo json_encode(['hashes'=>$hashes,'resources'=>$wpdb->get_col('SELECT resource_key FROM '.GML_Resource_Manifest_Store::manifest_table().' ORDER BY id')])."\n";
 }elseif($mode==='cache'){
  $key=GML_Page_Cache::key('de','/de/product-category/equipment/page/2/');
- $html=get_transient($key);
+ $entry=get_transient($key);
+ $html=$entry['html']??false;
  echo json_encode(['cache_present'=>$html!==false,'cached_page_two'=>$html!==false && strpos($html,'data-paged="2"')!==false,'cached_noindex'=>$html!==false && strpos($html,'noindex')!==false])."\n";
 }elseif($mode==='cookie'){
  $user=get_user_by('login','pagination-admin');

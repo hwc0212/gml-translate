@@ -65,6 +65,16 @@ final class GML_External_Cache_Admin {
         echo '<p>' . esc_html__( 'Requested means submitted to the adapter. Verified covers the normal anonymous URL response only; private cache and every CDN edge are not confirmed. Retry may purge public resource tags and current/historical URLs. After six failures, automatic retries stop until an explicit retry or a new resource version. It does not start AI translation.', 'gml-translate' ) . '</p>';
         $date = static function( $time ) { return $time ? wp_date( 'Y-m-d H:i:s T', (int) $time ) : __( 'Not recorded', 'gml-translate' ); };
         $last = (array) $diagnostic['last_run'];
+        $registration = $diagnostic['css_registration'] ?? [];
+        if ( $registration ) {
+            echo '<p><strong>' . esc_html__( 'CSS cache registration', 'gml-translate' ) . '</strong> ';
+            if ( $registration['state'] === 'pending' ) {
+                echo esc_html( sprintf( __( 'Pending registration. Failed attempts: %1$d. Next eligible retry: %2$s. The resource count below excludes this pending registration.', 'gml-translate' ), $registration['attempts'], $date( $registration['next_due'] ) ) );
+            } else {
+                echo esc_html__( 'Registration status could not be read.', 'gml-translate' );
+            }
+            echo '</p>';
+        }
         echo '<dl><dt>' . esc_html__( 'Providers', 'gml-translate' ) . '</dt><dd>' . esc_html( $diagnostic['providers'] ? implode( ', ', $diagnostic['providers'] ) : __( 'Unconfigured / unsupported cache engine or API', 'gml-translate' ) ) . '</dd>';
         echo '<dt>' . esc_html__( 'Resources pending', 'gml-translate' ) . '</dt><dd>' . esc_html( $diagnostic['pending_count'] ) . '</dd>';
         echo '<dt>' . esc_html__( 'Oldest recorded pending version', 'gml-translate' ) . '</dt><dd>' . esc_html( $date( $diagnostic['oldest_pending_at'] ) ) . '</dd>';
