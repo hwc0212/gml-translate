@@ -997,6 +997,9 @@ class GML_Admin_Settings {
             $message = isset( $_POST['gml_cache_action'] )
                 ? __( 'Page cache refreshed. Saved translations and queue items were preserved.', 'gml-translate' )
                 : __( 'Translation controls updated.', 'gml-translate' );
+            if ( ( $_POST['gml_global_action'] ?? '' ) === 'restore_sample' ) {
+                $message = __( 'Blocked sample released. Unfinished items returned to Failed. No AI calls were requested.', 'gml-translate' );
+            }
             echo '<div class="notice notice-success"><p>' . esc_html( $message ) . '</p></div>';
         }
 
@@ -1201,20 +1204,43 @@ class GML_Admin_Settings {
         </div>
         <div id="gml-scan-error" class="notice notice-error inline" hidden role="alert"><p></p></div>
 
-        <?php if ( $sample_running ): ?>
-            <div class="notice notice-info inline"><p>
-                <strong><?php printf( esc_html__( 'Limited sample: %1$s, %2$d of %3$d items remaining.', 'gml-translate' ), esc_html( strtoupper( $sample['language'] ) ), (int) $sample['remaining'], (int) $sample['total'] ); ?></strong>
-                <span><?php echo esc_html( $sample['paused'] ? __( 'Sample paused', 'gml-translate' ) : __( 'Sample scheduled', 'gml-translate' ) ); ?></span>
-                <?php if ( ! $sample['valid'] ): ?><br><?php esc_html_e( 'No valid limited sample is available for an enabled language.', 'gml-translate' ); ?><?php endif; ?>
+        <?php if ( $sample_running ):
+            $sample_messages = [
+                'source_changed' => __( 'A pending item uses a different source language. Check the current source before retrying.', 'gml-translate' ),
+                'target_changed' => __( 'The sample needs one enabled local target language.', 'gml-translate' ),
+                'missing_rows'   => __( 'One or more saved queue IDs no longer exist.', 'gml-translate' ),
+                'exhausted'      => __( 'A pending item has exhausted its attempts.', 'gml-translate' ),
+                'invalid_ids'    => __( 'The saved IDs are invalid or exceed the sample limit. Check the stored list before proceeding.', 'gml-translate' ),
+                'read_failed'    => __( 'The sample could not be read reliably. Reload before making changes.', 'gml-translate' ),
+            ];
+            ?>
+            <div class="notice <?php echo $sample['valid'] ? 'notice-info' : 'notice-warning'; ?> inline"><p>
+                <?php if ( ! $sample['valid'] ): ?>
+                    <strong><?php esc_html_e( 'Limited retry blocked', 'gml-translate' ); ?></strong>
+                    <?php echo esc_html( $sample_messages[$sample['reason']] ?? '' ); ?>
+                <?php else: ?>
+                    <strong><?php printf( esc_html__( 'Limited sample: %1$s. Remaining: %2$d of %3$d.', 'gml-translate' ), esc_html( strtoupper( $sample['language'] ) ), (int) $sample['remaining'], (int) $sample['total'] ); ?></strong>
+                    <?php if ( $sample['missing'] ): ?>
+                        <?php printf( esc_html__( 'Missing queue IDs: %d. Only the remaining approved rows can run.', 'gml-translate' ), (int) $sample['missing'] ); ?>
+                    <?php endif; ?>
+                    <span><?php echo esc_html( $sample['paused'] ? __( 'Sample paused', 'gml-translate' ) : __( 'Sample scheduled', 'gml-translate' ) ); ?></span>
+                <?php endif; ?>
             </p>
+            <?php if ( $sample['snapshot'] ): ?>
                 <form method="post" class="gml-translation-actions" style="margin-bottom:12px">
                     <?php wp_nonce_field( 'gml_translation_action', 'gml_translation_nonce' ); ?>
-                    <?php if ( ! $sample['paused'] && $sample['remaining'] ): ?>
-                    <button type="submit" name="gml_global_action" value="pause_sample" class="button"><span class="dashicons dashicons-controls-pause" aria-hidden="true"></span><?php esc_html_e( 'Pause Sample', 'gml-translate' ); ?></button>
+                    <input type="hidden" name="gml_sample_snapshot" value="<?php echo esc_attr( $sample['snapshot'] ); ?>">
+                    <?php if ( ! $sample['valid'] ): ?>
+                        <p><?php printf( esc_html__( 'Saved queue IDs: %1$d. Unfinished: %2$d.', 'gml-translate' ), (int) $sample['total'], count( $sample['unfinished'] ) ); ?></p>
+                        <p><?php esc_html_e( 'Releasing the sample returns every unfinished item to Failed, including valid items. Completed work and translations stay intact. This does not start AI or resume ordinary work.', 'gml-translate' ); ?></p>
+                        <button type="submit" name="gml_global_action" value="restore_sample" class="button"><?php esc_html_e( 'Release blocked sample without AI', 'gml-translate' ); ?></button>
+                    <?php elseif ( ! $sample['paused'] && $sample['remaining'] ): ?>
+                        <button type="submit" name="gml_global_action" value="pause_sample" class="button"><span class="dashicons dashicons-controls-pause" aria-hidden="true"></span><?php esc_html_e( 'Pause Sample', 'gml-translate' ); ?></button>
                     <?php else: ?>
-                    <button type="submit" name="gml_global_action" value="resume_sample" class="button" <?php disabled( ! $can_resume_sample ); ?>><span class="dashicons dashicons-controls-play" aria-hidden="true"></span><?php echo esc_html( $sample['remaining'] ? __( 'Resume Sample', 'gml-translate' ) : __( 'Finish Sample', 'gml-translate' ) ); ?></button>
+                        <button type="submit" name="gml_global_action" value="resume_sample" class="button" <?php disabled( ! $can_resume_sample ); ?>><span class="dashicons dashicons-controls-play" aria-hidden="true"></span><?php echo esc_html( $sample['remaining'] ? __( 'Resume Sample', 'gml-translate' ) : __( 'Finish Sample', 'gml-translate' ) ); ?></button>
                     <?php endif; ?>
                 </form>
+            <?php endif; ?>
             </div>
         <?php endif; ?>
 

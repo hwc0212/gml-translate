@@ -1,3 +1,10 @@
+## 2.11.2-rc.23-local.19 — local review candidate, 2026-12-26
+
+- Validate historical retry samples against the current language pair. Administrators can explicitly release blocked samples without starting AI. The action returns unfinished rows to Failed and preserves completed rows and translations.
+- Fence sample registration, resume and recovery with the worker lease and a checked snapshot. Keep paused samples separate from ordinary provider failures.
+- Retire an expired or conflicting in-flight explicit request together with its queue row. Reject translations that omit all numbered source references.
+- Sync GML Translation Core 0.9.50.
+
 ## 2.11.2-rc.23-local.18 — local review candidate, 2026-12-26
 
 - Retire expired or conflicting explicit requests before ordinary dispatch. Commit review candidates together with their queue and job markers.
