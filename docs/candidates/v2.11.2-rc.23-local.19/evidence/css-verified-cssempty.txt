@@ -1,0 +1,40 @@
+MARKER wordpress_bootstrap_loaded
+PASS: schema installed
+PASS: manifest ready
+PASS: bulk failure observed
+PASS: bulk has deferred registration
+PASS: bulk transaction leaves no partial token
+PASS: bulk early retry skipped
+PASS: delete failure observed
+PASS: delete has deferred registration
+PASS: delete transaction leaves no partial token
+PASS: delete early retry skipped
+PASS: generation failure observed
+PASS: generation has deferred registration
+PASS: generation transaction leaves no partial token
+PASS: generation early retry skipped
+PASS: cache continuation exists
+PASS: new publication supersedes failed registration
+PASS: one current outbox token
+PASS: repeat is a no-op
+PASS: old acknowledgement cannot remove new work
+PASS: caller retains transaction
+PASS: outer rollback retains prior state
+PASS: CSS recovery leaves inventory alone
+PASS: intent + generation fault once
+PASS: fallback cannot publish a partial token
+PASS: transient marker failure retains a deferred job
+PASS: newer save consumed the deferred job
+PASS: intent + generation fault always
+PASS: fallback cannot publish a partial token
+PASS: no false durability claim if both marker writes fail
+PASS: corrupt empty marker is not idle
+PASS: new CSS replaces a damaged marker
+PASS: new page has the current registration even outside the diagnostic window
+PASS: a cache entry is available in the diagnostic window
+PASS: new token never inherits old diagnostic progress
+PASS: diagnostic does not mutate old work
+CSS_REGISTRATION_OK
+EXIT=0
+MARKER wordpress_bootstrap_loaded
+SCOPED {"count":2,"limit":20,"ids":[1,2],"newest":2,"queued":true,"http":0}

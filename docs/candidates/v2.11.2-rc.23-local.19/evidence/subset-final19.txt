@@ -1,0 +1,686 @@
+CASE-legacy-retry
+MARKER wordpress_bootstrap_loaded
+PASS: retry fixture ready
+PASS: ordinary item has a current reference
+PASS: stale source blocked without unpausing
+PASS: reject incomplete or ambiguous sample 0
+PASS: reject incomplete or ambiguous sample 1
+PASS: reject incomplete or ambiguous sample 2
+PASS: reject incomplete or ambiguous sample 3
+PASS: reject incomplete or ambiguous sample 4
+PASS: reject incomplete or ambiguous sample 5
+PASS: mixed sample never runs its valid subset
+PASS: only fenced release offered for a blocked sample
+PASS: administrator required
+PASS: valid nonce required
+PASS: worker lease blocks recovery
+PASS: explicit work preserved
+PASS: stale confirmation cannot affect changed rows
+PASS: row/marker failure 0 rolls back
+PASS: row/marker failure 1 rolls back
+PASS: row/marker failure 2 rolls back
+PASS: row/marker failure 3 rolls back
+PASS: explicit return to failed is atomic and preserves terminal rows
+PASS: replayed form has no effect
+PASS: explicitly release orphan marker
+PASS: valid numeric string id remains compatible
+PASS: failed normal-scope write does not lift pause
+PASS: ordinary provider failure cannot rewrite paused sample
+PASS: valid sample can resume
+PASS: only resumed item runs once
+PASS: no outbound requests
+PASS: limited sample compatibility and recovery
+EXIT=0
+CASE-worker-integrity
+MARKER wordpress_bootstrap_loaded
+PASS: worker fixture schema available
+PASS: recover calls=0 status=pending sample=1
+PASS: recover recovers without duplicate request
+PASS: claim calls=0 status=pending sample=1
+PASS: claim recovers without duplicate request
+PASS: changed calls=0 status=failed sample=1
+PASS: human translation seeded
+PASS: tm calls=0 status=pending sample=1
+PASS: tm recovers without duplicate request
+PASS: count calls=1 status=completed sample=1
+PASS: count recovers without duplicate request
+PASS: replaced calls=1 status=completed sample=1
+PASS: mismatch calls=0 status=failed sample=0
+PASS: old_source calls=0 status=pending sample=1
+PASS: old_source recovers without duplicate request
+PASS: partial calls=0 status=pending sample=2
+PASS: partial recovers without duplicate request
+PASS: success calls=1 status=completed sample=0
+PASS: retry fixture inventory
+PASS: failed retry fixture
+PASS: retry fixture inventory
+PASS: failed retry fixture
+PASS: retry fixture inventory
+PASS: candidate has saved human translation
+PASS: failed retry fixture
+PASS: retry fixture inventory
+PASS: failed retry fixture
+PASS: provider lease held by another owner
+PASS: busy worker excludes sample mutation
+PASS: source language cannot be its own retry target
+PASS: failed sample marker cannot turn failed rows into ordinary work
+PASS: worker rereads the paused sample under lease and selects only current-source retries
+PASS: sample reconciliation retains a waiting candidate
+PASS: sample can be resumed explicitly
+PASS: approved current retry completes once and releases the slot
+PASS: no outbound requests
+PASS: worker protects items during
+EXIT=0
+CASE-explicit-integrity
+MARKER wordpress_bootstrap_loaded
+PASS: explicit request schema available
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: stale error=manual_busy calls=0 status=failed state=accepted injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: read error=manual_job_read calls=0 status=failed state=none injected=1
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: old_source error=source_conflict calls=0 status=failed state=none injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expired error= calls=1 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expired_row error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: pre_expired error= calls=0 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: pre_conflict error= calls=0 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expiry_storage error= calls=0 status=pending state=accepted injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_job error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_row error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_write error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate error= calls=1 status=failed state=candidate injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: missing error= calls=1 status=completed state=saved injected=0
+PASS: no outbound requests
+PASS: explicit request integrity
+EXIT=0
+CASE-sample-resume
+MARKER wordpress_bootstrap_loaded
+PASS: paused sample exposes an enabled Resume Sample command
+PASS: content scan is independent of a limited sample
+PASS: global and per-language normal controls remain available with a sample
+PASS: schedule failure leaves the sample paused
+PASS: schedule failure retains exactly the approved sample IDs
+PASS: unauthorized user cannot resume a sample
+PASS: invalid nonce cannot resume the sample
+PASS: sample resume cannot bypass the provider circuit breaker
+PASS: disabled multilingual cannot be bypassed by resuming a sample
+PASS: missing provider key cannot be bypassed by resuming a sample
+PASS: resume waits for an in-flight batch to finish
+PASS: oversized sample scope cannot be resumed
+PASS: rejected resume attempts never rewrite queue rows or saved translations
+PASS: nonce-protected sample resume succeeds after global and language pause
+PASS: sample resume preserves ordinary language pauses
+PASS: resume keeps sample scope and schedules before unpausing
+PASS: partially processed sample retains its remaining work after pause
+PASS: the same sample can be paused and resumed repeatedly
+PASS: resuming does not repeat completed sample items
+PASS: sample completion clears its marker and automatically pauses the queue
+PASS: work outside the approved sample never runs
+PASS: no automatic full-queue follow-up or real API request occurs
+EXIT=0
+CASE-sample-schedule
+MARKER wordpress_bootstrap_loaded
+PASS: initial AJAX sample reports scheduling failure instead of success
+PASS: failed initial scheduling cannot unpause the AI queue
+PASS: initial scheduling failure retains an explicitly resumable sample
+PASS: the retained sample resumes after scheduling recovers
+PASS: sample scheduling and resume never make an immediate paid request
+EXIT=0
+CASE-queue-scopes
+MARKER wordpress_bootstrap_loaded
+PASS: legacy sample upgrade does not silently start ordinary pending work
+PASS: single-language start is available while a sample exists
+PASS: single-language start after global pause does not resume other languages
+PASS: normal start does not resume a paused failure sample
+PASS: another language can start independently without stopping the first
+PASS: language pause affects only that language
+PASS: Start All includes all enabled languages but never a disabled language
+PASS: Start All preserves the approved sample IDs
+PASS: Start All never resets failed rows
+PASS: Start All installs a recurring worker rather than a single batch
+PASS: sample can run with normal languages paused
+PASS: sample runs independently of ordinary language pauses
+PASS: sample completion does not stop explicitly started normal work
+PASS: normal work continues after the failure sample finishes
+PASS: paused ordinary Spanish work is not included with its failure sample
+PASS: disabled language is not processed
+PASS: historical failed row stays failed throughout normal work
+PASS: Pause All removes recurring worker events
+PASS: scope regressions make no paid API requests
+PASS: explicit start upgrades an existing one-shot event to recurring work
+PASS: pausing the last normal language removes idle worker polling
+PASS: independent sample can resume while normal scope has no active languages
+PASS: sample pause keeps its IDs but removes idle polling when normal work is paused
+PASS: sample pause requires administrator permission
+EXIT=0
+CASE-provider-budget
+MARKER wordpress_bootstrap_loaded
+PASS: provider regression schema is available
+REQUEST_BUDGET 2048
+PASS: five-item reasoning-heavy batch returns all five validated items
+OK provider budget
+PASS: gemini normal returns exactly five items
+PASS: gemini recovery has call and requested-token caps
+PASS: gemini reports usage for failed and successful attempts
+PASS: gemini raise returns exactly five items
+PASS: gemini increases budget on first truncation
+PASS: gemini recovery has call and requested-token caps
+PASS: gemini reports usage for failed and successful attempts
+PASS: gemini split returns exactly five items
+PASS: gemini increases budget on first truncation
+PASS: gemini splits after second truncation
+PASS: gemini recovery has call and requested-token caps
+PASS: gemini reports usage for failed and successful attempts
+PASS: gemini final single-item fallback is bounded
+PASS: gemini always_limit never returns partial items
+PASS: gemini exhausted output is explicit, not repeated forever
+PASS: gemini malformed never returns partial items
+PASS: gemini partial never returns partial items
+PASS: gemini duplicate never returns partial items
+PASS: gemini empty_duplicate never returns partial items
+PASS: gemini trailing_marker never returns partial items
+PASS: gemini inner_marker never returns partial items
+PASS: gemini nbsp_duplicate never returns partial items
+PASS: gemini unicode_blank never returns partial items
+PASS: gemini inline_duplicate never returns partial items
+PASS: gemini timeout never returns partial items
+PASS: gemini timeout delegated to queue backoff, no immediate retry
+PASS: gemini limit_partial never returns partial items
+PASS: gemini recovery terminal status survives changed error category
+PASS: gemini limit_timeout never returns partial items
+PASS: gemini recovery terminal status survives changed error category
+PASS: gemini preserves dimensions, placeholders and links
+PASS: gemini changed structural tokens rejected
+PASS: gemini prompt leakage rejected
+PASS: gemini Unicode indentation does not remove legitimate non-breaking spaces
+PASS: gemini rejects blank_single without a matching source
+PASS: gemini rejects numbered_single without a matching source
+PASS: gemini legitimate numbered single-item source is preserved
+PASS: gemini dropped source reference rejected
+PASS: gemini multiline values and indented identifiers map cleanly
+PASS: gemini identifies the original queue item after deduplication or splitting
+PASS: gemini identifies the original queue item after deduplication or splitting
+PASS: gemini long source uses capped dynamic budget
+PASS: gemini rejects changed format order or precision
+PASS: gemini rejects changed format order or precision
+PASS: gemini allows numbered argument reordering and literal percent
+PASS: gemini accepts prose percentages in one request
+PASS: gemini invalid result rejected without provider retries
+PASS: gemini persists safe structural diagnostics
+PASS: gemini diagnostic excludes source and candidate content
+PASS: gemini invalid result rejected without provider retries
+PASS: gemini persists safe structural diagnostics
+PASS: gemini diagnostic excludes source and candidate content
+PASS: deepseek normal returns exactly five items
+PASS: deepseek recovery has call and requested-token caps
+PASS: deepseek reports usage for failed and successful attempts
+PASS: DeepSeek explicit non-thinking path and usage accounting
+PASS: deepseek raise returns exactly five items
+PASS: deepseek increases budget on first truncation
+PASS: deepseek recovery has call and requested-token caps
+PASS: deepseek reports usage for failed and successful attempts
+PASS: DeepSeek explicit non-thinking path and usage accounting
+PASS: deepseek split returns exactly five items
+PASS: deepseek increases budget on first truncation
+PASS: deepseek splits after second truncation
+PASS: deepseek recovery has call and requested-token caps
+PASS: deepseek reports usage for failed and successful attempts
+PASS: DeepSeek explicit non-thinking path and usage accounting
+PASS: deepseek final single-item fallback is bounded
+PASS: deepseek always_limit never returns partial items
+PASS: deepseek exhausted output is explicit, not repeated forever
+PASS: deepseek malformed never returns partial items
+PASS: deepseek partial never returns partial items
+PASS: deepseek duplicate never returns partial items
+PASS: deepseek empty_duplicate never returns partial items
+PASS: deepseek trailing_marker never returns partial items
+PASS: deepseek inner_marker never returns partial items
+PASS: deepseek nbsp_duplicate never returns partial items
+PASS: deepseek unicode_blank never returns partial items
+PASS: deepseek inline_duplicate never returns partial items
+PASS: deepseek timeout never returns partial items
+PASS: deepseek timeout delegated to queue backoff, no immediate retry
+PASS: deepseek limit_partial never returns partial items
+PASS: deepseek recovery terminal status survives changed error category
+PASS: deepseek limit_timeout never returns partial items
+PASS: deepseek recovery terminal status survives changed error category
+PASS: deepseek preserves dimensions, placeholders and links
+PASS: deepseek changed structural tokens rejected
+PASS: deepseek prompt leakage rejected
+PASS: deepseek Unicode indentation does not remove legitimate non-breaking spaces
+PASS: deepseek rejects blank_single without a matching source
+PASS: deepseek rejects numbered_single without a matching source
+PASS: deepseek legitimate numbered single-item source is preserved
+PASS: deepseek dropped source reference rejected
+PASS: deepseek multiline values and indented identifiers map cleanly
+PASS: deepseek identifies the original queue item after deduplication or splitting
+PASS: deepseek identifies the original queue item after deduplication or splitting
+PASS: deepseek long source uses capped dynamic budget
+PASS: deepseek rejects changed format order or precision
+PASS: deepseek rejects changed format order or precision
+PASS: deepseek allows numbered argument reordering and literal percent
+PASS: deepseek accepts prose percentages in one request
+PASS: deepseek invalid result rejected without provider retries
+PASS: deepseek persists safe structural diagnostics
+PASS: deepseek diagnostic excludes source and candidate content
+PASS: deepseek invalid result rejected without provider retries
+PASS: deepseek persists safe structural diagnostics
+PASS: deepseek diagnostic excludes source and candidate content
+PASS: all provider trials, including truncation, leave TM byte-for-byte unchanged
+PASS: unknown Gemini model gets no invented thinking setting
+PASS: Gemini model without minimal uses documented low
+PASS: missing key generates no HTTP request
+OK provider budget regressions
+EXIT=0
+CASE-queue-budget
+MARKER wordpress_bootstrap_loaded
+PASS: queue budget schema available
+PASS: terminal recovery never reopens fallback or repeats in new worker; calls=1
+PASS: terminal failure never saves translation memory
+PASS: first exhausted recovery is durably failed
+PASS: terminal recovery never reopens fallback or repeats in new worker; calls=1
+PASS: terminal failure never saves translation memory
+PASS: failed terminal persistence pauses queue and opens local circuit
+PASS: terminal recovery never reopens fallback or repeats in new worker; calls=2
+PASS: terminal failure never saves translation memory
+PASS: failed terminal persistence pauses queue and opens local circuit
+PASS: repeated runs a rejected batch and two single-item fallbacks
+PASS: repeated has two distinct queue rows
+PASS: malformed single fallback never reaches TM
+PASS: malformed single fallback never reaches TM
+PASS: valid_singles runs a rejected batch and two single-item fallbacks
+PASS: valid_singles has two distinct queue rows
+PASS: clean fallback saves the matching translation
+PASS: clean fallback saves the matching translation
+OK queue budget regression
+EXIT=0
+CASE-worker-continuation
+MARKER wordpress_bootstrap_loaded
+{"completed":30,"groups":[{"type":"seo","items":1},{"type":"seo_title","items":1},{"type":"text","items":28}]}
+PASS: one wake saves all 30 short texts across three contexts
+PASS: three context contracts, no generic prompt merging
+PASS: worker log counts committed inserts, not requested items
+PASS: no paid provider request
+OK bounded worker continuation
+EXIT=0
+CASE-worker-recovery
+MARKER wordpress_bootstrap_loaded
+{"completed":30,"groups":[{"type":"seo","items":1},{"type":"seo_title","items":1},{"type":"text","items":28}]}
+PASS: one wake saves all 30 short texts across three contexts
+PASS: three context contracts, no generic prompt merging
+PASS: worker log counts committed inserts, not requested items
+PASS: no paid provider request
+OK bounded worker continuation
+PASS: pause prevents a second provider request
+PASS: pause does not burn retry attempts
+PASS: hard_stop prevents a second provider request
+PASS: hard_stop does not burn retry attempts
+PASS: budget prevents a second provider request
+PASS: budget does not burn retry attempts
+PASS: lease prevents a second provider request
+PASS: lease does not burn retry attempts
+PASS: deterministic protected-term failure has no unchanged single-item fallback
+PASS: only the bad tuple is terminal after one request
+PASS: other valid contexts continue despite one terminal content failure
+PASS: seven failures produce one current AI action
+PASS: duplicate history remains visible
+PASS: one explicit recovery accepted
+PASS: seven old rows generate only once
+PASS: successful asset resolves all exact duplicate failures
+PASS: old failure history is preserved
+PASS: one translation asset inserted
+PASS: inventory-only manifest discovery succeeds
+PASS: discovery without target does not enqueue
+PASS: explicit page language discovers and queues missing text
+PASS: both title and body missing assets queued
+PASS: repeated explicit request does not duplicate assets
+PASS: page enqueue never resumes user pause
+PASS: paused page request does not register continuation
+PASS: all recovery cases used local mock providers only
+PASS: technical application receives intended-use context
+PASS: employment application is not globally rewritten
+PASS: ninth request refused before transport
+PASS: insufficient response time prevents HTTP start
+OK worker recovery and page enqueue
+EXIT=0
+CASE-cache-confirmation
+MARKER wordpress_bootstrap_loaded
+PASS: refresh_page_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: refresh_page_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: refresh_page_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: refresh_page_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: refresh_page_cache: confirmed refresh invalidates rendered pages
+PASS: clear_all_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_all_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_all_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_all_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_all_cache: confirmed refresh invalidates rendered pages
+PASS: clear_lang_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_lang_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_lang_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_lang_cache: missing or incorrect typed confirmation cannot invalidate cache
+PASS: clear_lang_cache: confirmed refresh invalidates rendered pages
+PASS: typed confirmation does not bypass administrator permissions
+PASS: correct text does not bypass nonce validation
+PASS: all cache commands preserve every queue row and saved translation
+PASS: cache refresh preserves pause, language, sample and safety states
+PASS: cache confirmation never calls an AI provider
+EXIT=0
+CASE-cache-generation-race
+MARKER wordpress_bootstrap_loaded
+PASS: cache race schema ready
+PASS: establish a clean committed baseline
+PASS: publisher opens transaction
+PASS: publisher updates generation and clears Redis before commit
+PASS: independent reader returns a generation
+PASS: pre-commit reader sees and caches the old committed generation
+PASS: publisher commits after the old cache refill
+PASS: independent reader returns a generation
+PASS: post-commit new request ignores the stale Redis option
+PASS: old translated HTML remains unreachable
+PASS: old HTML was not deleted to fake cache safety
+METRIC persistent_cache=no
+OK cross-process cache generation race
+EXIT=0
+CASE-css-registration
+MARKER wordpress_bootstrap_loaded
+PASS: schema installed
+PASS: manifest ready
+PASS: bulk failure observed
+PASS: bulk has deferred registration
+PASS: bulk transaction leaves no partial token
+PASS: bulk early retry skipped
+PASS: delete failure observed
+PASS: delete has deferred registration
+PASS: delete transaction leaves no partial token
+PASS: delete early retry skipped
+PASS: generation failure observed
+PASS: generation has deferred registration
+PASS: generation transaction leaves no partial token
+PASS: generation early retry skipped
+PASS: cache continuation exists
+PASS: new publication supersedes failed registration
+PASS: one current outbox token
+PASS: repeat is a no-op
+PASS: old acknowledgement cannot remove new work
+PASS: caller retains transaction
+PASS: outer rollback retains prior state
+PASS: CSS recovery leaves inventory alone
+PASS: intent + generation fault once
+PASS: fallback cannot publish a partial token
+PASS: transient marker failure retains a deferred job
+PASS: newer save consumed the deferred job
+PASS: intent + generation fault always
+PASS: fallback cannot publish a partial token
+PASS: no false durability claim if both marker writes fail
+PASS: corrupt empty marker is not idle
+PASS: new CSS replaces a damaged marker
+PASS: new page has the current registration even outside the diagnostic window
+PASS: a cache entry is available in the diagnostic window
+PASS: new token never inherits old diagnostic progress
+PASS: diagnostic does not mutate old work
+CSS_REGISTRATION_OK
+EXIT=0
+CASE-cache-response-boundary
+MARKER wordpress_bootstrap_loaded
+PASS: cache boundary schema
+PASS: cache read baseline
+PASS: cache read version
+PASS: cache read identity
+PASS: cache read status
+PASS: cache read policy
+PASS: withdrawn publication stays protected
+PASS: cache read read-error
+PASS: cache read form
+PASS: cache read authorization
+PASS: cache store version
+PASS: storage faults do not change publication policy
+PASS: cache store status
+PASS: storage faults do not change publication policy
+PASS: cache store identity
+PASS: storage faults do not change publication policy
+PASS: cache store write-error
+PASS: storage faults do not change publication policy
+PASS: cache store normal
+PASS: storage faults do not change publication policy
+EXIT=0
+CASE-cache-worker-verification
+MARKER wordpress_bootstrap_loaded
+PASS: cache verification schema available
+PASS: transaction does not publish cache wakeup
+PASS: rollback retains prior render epoch and no outbox
+PASS: successful commit publishes short cache wakeup
+PASS: acknowledgement retains stable render epoch
+PASS: older-host dirty token fences a stale persisted render epoch
+PASS: legacy acknowledgement stabilizes the verified epoch without reverting to older metadata
+PASS: failure retains bounded reason, attempts and backoff
+PASS: failed first resource cannot starve later resources
+PASS: not-due failed resource is not retried during fair next pass
+PASS: requested purge is not acknowledged as complete
+PASS: only verified URLs acknowledge the exact token
+PASS: new mutation during callback cannot be consumed by old proof
+PASS: legacy bool true keeps contract without claiming anonymous proof
+PASS: idle recovery retains the last URL observation without claiming new verification
+PASS: diagnostic errors have bounded length
+PASS: worker retains bounded mismatch evidence with the current token and never raw HTML
+PASS: cache retry requires administrator permission
+PASS: diagnostic read does not purge, schedule or acknowledge
+PASS: outbox mutation, mock worker and diagnostics never call a model or HTTP provider
+PASS: preserve progress after cache read failure scan
+PASS: healthy read resumes scan
+PASS: preserve progress after cache read failure cursor
+PASS: healthy read resumes cursor
+PASS: preserve progress after cache read failure retry
+PASS: healthy read resumes retry
+PASS: before_io fixture advanced one URL
+PASS: before_io retains the token and confirmed progress with bounded recovery
+PASS: before_io resumes exactly at the previous confirmed offset
+PASS: after_io fixture advanced one URL
+PASS: after_io retains the token and confirmed progress with bounded recovery
+PASS: after_io resumes exactly at the previous confirmed offset
+PASS: after_ack fixture advanced one URL
+PASS: after_ack retains the token and confirmed progress with bounded recovery
+PASS: after_ack resumes exactly at the previous confirmed offset
+PASS: due fixture advanced one URL
+PASS: due retains the token and confirmed progress with bounded recovery
+PASS: due resumes exactly at the previous confirmed offset
+PASS: failed legacy confirmation retains token with bounded ack retry
+PASS: stop repeated ack failures without replaying successful URLs
+PASS: explicit retry permitted after recovery
+PASS: failed ack recovers without additional adapter calls
+OK cache worker verification and post-commit regressions
+PASS: fresh render seals and verifies title, description, robots, canonical and body
+PASS: five SVG symbol titles seal and verify without changing SVG bytes
+PASS: SVG accessible text remains covered by the signed body digest
+PASS: signed verification identifies only the changed body field
+PASS: verification records real render/observation times and digests without page text
+PASS: head description mismatch has its own field evidence
+PASS: diagnostic whitelist strips arbitrary keys and raw text
+PASS: SVG titles never allow a title-less document to be sealed
+PASS: two real document titles cannot be sealed
+PASS: foreign SVG/body metadata is preserved but cannot supply document SEO fields
+PASS: SVG-compatible extraction cannot bypass HMAC signature validation
+PASS: signed SVG page still enforces wrong_language
+PASS: signed SVG page still enforces robots_policy_mismatch
+PASS: response-header noindex still participates in signed SVG page policy
+PASS: a second body proof still violates global proof uniqueness
+PASS: head marker insertion preserves closing-head literals inside scripts and comments
+PASS: unclosed head cannot be marked cacheable without an inserted proof
+PASS: fresh rendering never stores nested or duplicate proof markers
+PASS: changed Cache original title cannot reuse a signed marker
+PASS: changed Original description cannot reuse a signed marker
+PASS: changed Original body cannot reuse a signed marker
+PASS: changed index,follow cannot reuse a signed marker
+PASS: changed lang="en-US" cannot reuse a signed marker
+PASS: old cached HTML cannot be stamped with a current version header
+PASS: mutation during render prevents a fresh proof from being attached
+PASS: changed render cannot poison the current GML transient namespace without a valid proof
+OK cache HTML render fencing regressions
+PASS: lost lease cannot acknowledge an outbox token
+PASS: persistent failure remains durable after six attempts with automatic retry stopped
+PASS: terminal failure never silently resumes or produces a seventh automatic purge
+PASS: explicit cache-only retry rearms failed work
+PASS: explicit retry can finish without recreating translation work
+PASS: post-commit scheduling failure never reports committed mutation as rollback
+PASS: default blog home aliases use the existing public route identity for proof
+PASS: mutation of any home alias fences the shared URL proof
+PASS: static front and unassigned blog alias have current manifests
+PASS: static home and unassigned blog alias verify the actual public front-page identity
+PASS: static-home alias mutation still invalidates the shared signed proof
+PASS: explicit separate blog page keeps its independent proof identity
+OK cache lease, scheduler and shared URL regressions
+PASS: public probe MISS with available AI reads stored translations without enqueue
+PASS: ordinary frontend missing-text enqueue behavior is preserved
+PASS: cache read-only guard never invokes a model provider
+OK read-only public probe enqueue regression
+PASS: public probe gettext shutdown cannot enqueue with active AI
+PASS: unrendered ordinary gettext lookup cannot create queue work
+PASS: rendered gettext miss still uses the ordinary HTML translation queue
+OK read-only gettext enqueue regression
+PASS: owned index endpoints extend the existing URL plan with deduplication and empty-value protection
+OK owned index URL extension regression
+EXIT=0
+CASE-cross-resource-cache-redirect
+MARKER wordpress_bootstrap_loaded
+PASS: database error cannot verify a current 404 as retired, got cache_resource_unavailable
+PASS: current and genuinely retired 404 responses remain distinct after recovery
+CROSS_RESOURCE_RESULT {"case":"valid","checks":[{"pass":true,"label":"schema available"},{"pass":true,"label":"target inventory stored"},{"pass":true,"label":"existing manifest records explicit fixture migration"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"known migration verifies independent en target"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"known migration verifies independent es target"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"known migration verifies independent de target"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"known migration verifies independent ru target"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"transport remains cookie-free and never auto-follows"},{"pass":true,"label":"known migration verifies independent fr target"},{"pass":true,"label":"direct adapter observation never acknowledges the resource"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"no foreign redirect target is ever fetched"},{"pass":true,"label":"all stored manual and auto translation rows are byte-identical"},{"pass":true,"label":"no translation queue mutation"},{"pass":true,"label":"cache verification neither changes nor releases local manual protection"},{"pass":true,"label":"global AI and all four target languages remain enabled"}],"http_calls":10,"target_calls":5,"real_provider_transport":0}
+EXIT=0
+CASE-permanent-redirect
+MARKER wordpress_bootstrap_loaded
+PASS: redirect schema available
+PASS: explicit cookie-free validated hop
+PASS: 200 has correct terminal state
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: 301 has correct terminal state
+PASS: redirect relationship retained without copying destination manifest
+PASS: redirect source cannot be machine-complete
+PASS: redirect source omitted from every language cluster including English
+PASS: old cached HTML cannot be read after redirect discovery
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: 308 has correct terminal state
+PASS: redirect relationship retained without copying destination manifest
+PASS: redirect source cannot be machine-complete
+PASS: redirect source omitted from every language cluster including English
+PASS: old cached HTML cannot be read after redirect discovery
+PASS: explicit cookie-free validated hop
+PASS: 302 has correct terminal state
+PASS: explicit cookie-free validated hop
+PASS: 307 has correct terminal state
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: 404 destination has correct terminal state
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: 500 destination has correct terminal state
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: explicit default port is the same origin
+PASS: explicit cookie-free validated hop
+PASS: non-default port is not the same origin
+PASS: explicit cookie-free validated hop
+PASS: cross-domain rejected before follow
+PASS: explicit cookie-free validated hop
+PASS: self rejected before follow
+PASS: explicit cookie-free validated hop
+PASS: fragment rejected before follow
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: loop fails closed with bounded requests
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: temporary chain fails closed with bounded requests
+PASS: explicit cookie-free validated hop
+PASS: missing location fails closed with bounded requests
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: too many hops fails closed with bounded requests
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: three permanent hops accepted
+PASS: full source to final destination relationship retained
+PASS: old source relations are not current after redirect
+PASS: valid redirect is terminal without blocking corpus
+PASS: authority enables current-only failure classification
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: establish valid redirect before revalidation
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: failed revalidation preserves exclusion hint: 404
+PASS: failed revalidation cannot publish EN or authorize cleanup: 404
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: establish valid redirect before revalidation
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: failed revalidation preserves exclusion hint: 500
+PASS: failed revalidation cannot publish EN or authorize cleanup: 500
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: establish valid redirect before revalidation
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: failed revalidation preserves exclusion hint: 302
+PASS: failed revalidation cannot publish EN or authorize cleanup: 302
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: establish valid redirect before revalidation
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: failed revalidation preserves exclusion hint: 307
+PASS: failed revalidation cannot publish EN or authorize cleanup: 307
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: network failure preserves old-source exclusion and blocks cleanup
+PASS: explicit cookie-free validated hop
+PASS: explicit cookie-free validated hop
+PASS: changed destination invalidates old terminal proof
+PASS: invalidated relation blocks obsolete classification
+PASS: explicit cookie-free validated hop
+PASS: redirect source can become a regular resource again
+PASS: rediscovery removes obsolete destination metadata
+PASS: explicit cookie-free validated hop
+PASS: incomplete additive migration blocks state writes and public eligibility
+PASS: final 201-key dirty list schedules a new complete inventory
+PASS: unpublished known source reaches excluded terminal state
+PASS: unpublished source history retained
+PASS: deleted known source remains excluded
+PASS: unresolvable unknown identity remains fail closed
+OK permanent redirect regression
+EXIT=0
+[26-Dec-2026 03:05:27 UTC] GML cache wakeup failed; durable outbox retained for recovery.

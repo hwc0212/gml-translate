@@ -1,0 +1,6 @@
+{
+  "cleaned_two_test_containers": true,
+  "temporary_password_removed": true,
+  "test_network_removed": true,
+  "temporary_database": "tmpfs discarded"
+}

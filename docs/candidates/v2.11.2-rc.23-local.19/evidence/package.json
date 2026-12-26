@@ -1,0 +1,23 @@
+{
+  "zip": "gml-translate-2.11.2-rc.23-local.19.zip",
+  "sha256": "3f45c36da5815758dbcdefabb274410e3a33055403aa3cebdfcb716547c3f2c5",
+  "size": 528928,
+  "files": 101,
+  "core": "0.9.50",
+  "source": "58fa769dfffde993c6f6fd7ae2adac78372b8405",
+  "vendor": 53,
+  "crc": true,
+  "permissions": "files 0644 / directories 0755",
+  "paths_unchanged": true,
+  "changes": [
+    "gml-translate/gml-translate.php",
+    "gml-translate/readme.txt",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-translation-queue-scope.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-translation-editor.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-translation-ai-client.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-translation-queue-processor.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-manual-translation.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-translation-controls.php",
+    "gml-translate/admin/class-admin-settings.php"
+  ]
+}

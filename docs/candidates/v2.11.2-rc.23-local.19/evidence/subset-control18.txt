@@ -1,0 +1,139 @@
+CASE-explicit-integrity
+MARKER wordpress_bootstrap_loaded
+PASS: explicit request schema available
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: stale error=manual_busy calls=0 status=failed state=accepted injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: read error=manual_job_read calls=0 status=failed state=none injected=1
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: old_source error=source_conflict calls=0 status=failed state=none injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expired error= calls=1 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+FAIL: expired_row error= calls=2 status=completed state=failed injected=1
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: pre_expired error= calls=0 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: pre_conflict error= calls=0 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expiry_storage error= calls=0 status=pending state=accepted injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_job error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_row error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_write error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate error= calls=1 status=failed state=candidate injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: missing error= calls=1 status=completed state=saved injected=0
+PASS: no outbound requests
+EXIT=255
+CASE-legacy-retry
+MARKER wordpress_bootstrap_loaded
+PASS: retry fixture ready
+PASS: ordinary item has a current reference
+FAIL: stale source blocked without unpausing
+PASS: reject incomplete or ambiguous sample 0
+FAIL: reject incomplete or ambiguous sample 1
+FAIL: reject incomplete or ambiguous sample 2
+FAIL: reject incomplete or ambiguous sample 3
+PASS: reject incomplete or ambiguous sample 4
+FAIL: reject incomplete or ambiguous sample 5
+FAIL: mixed sample never runs its valid subset
+FAIL: only fenced release offered for a blocked sample
+PASS: administrator required
+PASS: valid nonce required
+PASS: worker lease blocks recovery
+PASS: explicit work preserved
+PASS: stale confirmation cannot affect changed rows
+FAIL: row/marker failure 0 rolls back
+FAIL: row/marker failure 1 rolls back
+FAIL: row/marker failure 2 rolls back
+FAIL: row/marker failure 3 rolls back
+FAIL: explicit return to failed is atomic and preserves terminal rows
+FAIL: replayed form has no effect
+FAIL: explicitly release orphan marker
+PASS: valid numeric string id remains compatible
+FAIL: failed normal-scope write does not lift pause
+FAIL: ordinary provider failure cannot rewrite paused sample
+PASS: valid sample can resume
+FAIL: only resumed item runs once
+PASS: no outbound requests
+EXIT=255
+CASE-provider-budget
+MARKER wordpress_bootstrap_loaded
+PASS: provider regression schema is available
+REQUEST_BUDGET 2048
+PASS: five-item reasoning-heavy batch returns all five validated items
+OK provider budget
+PASS: gemini normal returns exactly five items
+PASS: gemini recovery has call and requested-token caps
+PASS: gemini reports usage for failed and successful attempts
+PASS: gemini raise returns exactly five items
+PASS: gemini increases budget on first truncation
+PASS: gemini recovery has call and requested-token caps
+PASS: gemini reports usage for failed and successful attempts
+PASS: gemini split returns exactly five items
+PASS: gemini increases budget on first truncation
+PASS: gemini splits after second truncation
+PASS: gemini recovery has call and requested-token caps
+PASS: gemini reports usage for failed and successful attempts
+PASS: gemini final single-item fallback is bounded
+PASS: gemini always_limit never returns partial items
+PASS: gemini exhausted output is explicit, not repeated forever
+PASS: gemini malformed never returns partial items
+PASS: gemini partial never returns partial items
+PASS: gemini duplicate never returns partial items
+PASS: gemini empty_duplicate never returns partial items
+PASS: gemini trailing_marker never returns partial items
+PASS: gemini inner_marker never returns partial items
+PASS: gemini nbsp_duplicate never returns partial items
+PASS: gemini unicode_blank never returns partial items
+PASS: gemini inline_duplicate never returns partial items
+PASS: gemini timeout never returns partial items
+PASS: gemini timeout delegated to queue backoff, no immediate retry
+PASS: gemini limit_partial never returns partial items
+PASS: gemini recovery terminal status survives changed error category
+PASS: gemini limit_timeout never returns partial items
+PASS: gemini recovery terminal status survives changed error category
+PASS: gemini preserves dimensions, placeholders and links
+PASS: gemini changed structural tokens rejected
+PASS: gemini prompt leakage rejected
+PASS: gemini Unicode indentation does not remove legitimate non-breaking spaces
+PASS: gemini rejects blank_single without a matching source
+PASS: gemini rejects numbered_single without a matching source
+PASS: gemini legitimate numbered single-item source is preserved
+EXIT=255
+[26-Dec-2026 03:05:47 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL: explicit request integrity expired_row in /work/gml-translation-core/tests/database/bootstrap.php:10
+Stack trace:
+#0 /work/gml-translation-core/tests/database/explicit-integrity.php(129): gml_db_assert(false, 'explicit reques...')
+#1 {main}
+  thrown in /work/gml-translation-core/tests/database/bootstrap.php on line 10
+[26-Dec-2026 03:05:49 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL: limited sample compatibility and recovery in /work/gml-translation-core/tests/database/bootstrap.php:10
+Stack trace:
+#0 /work/gml-translation-core/tests/database/legacy-retry.php(146): gml_db_assert(false, 'limited sample ...')
+#1 {main}
+  thrown in /work/gml-translation-core/tests/database/bootstrap.php on line 10
+[26-Dec-2026 03:05:49 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL: gemini dropped source reference rejected in /work/gml-translation-core/tests/database/bootstrap.php:10
+Stack trace:
+#0 /work/gml-translation-core/tests/database/provider-budget.php(130): gml_db_assert(false, 'gemini dropped ...')
+#1 {main}
+  thrown in /work/gml-translation-core/tests/database/bootstrap.php on line 10
