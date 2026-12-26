@@ -1,0 +1,192 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1ef7b37..7a4856e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,9 @@
++## 2.11.2-rc.23-local.10 — local candidate, 2026-12-21
++
++- Keep native manual inventory forms valid across derived readiness recomputation by separating edit and render UUIDs within existing epoch metadata; retain real source/translation/shared-impact, ABA and locking checks. Core 0.9.39.
++- Public render versions, cache outboxes and indexing rules still update normally. No automatic resubmission, AI task, protection release or new schema/queue.
++- The separate production body-digest mismatch remains unresolved pending paired inputs; proof signatures and normalization are unchanged. No push or production deployment.
++
+ ## 2.11.2-rc.23-local.9 — 2026-12-21
+ 
+ - Verify already-recorded permanent cross-resource migrations against independently current target HTML, language, canonical, robots and render proof; reject unknown or changed redirect destinations.
+diff --git a/gml-translate.php b/gml-translate.php
+index 4a50bba..aa5e68e 100644
+--- a/gml-translate.php
++++ b/gml-translate.php
+@@ -3,7 +3,7 @@
+  * Plugin Name: GML Translate
+  * Plugin URI: https://huwencai.com/gml-translate
+  * Description: AI multilingual translation for WordPress with stable language URLs, editable translations, glossary, queue controls, hreflang, and sitemap integration.
+- * Version: 2.11.2-rc.23-local.9
++ * Version: 2.11.2-rc.23-local.10
+  * Author: huwencai.com
+  * Author URI: https://huwencai.com
+  * License: GPL v2 or later
+@@ -32,7 +32,7 @@ if ( defined( 'GML_TRANSLATION_HOST' ) && GML_TRANSLATION_HOST !== 'standalone'
+ }
+ 
+ // Define plugin constants
+-define('GML_VERSION', '2.11.2-rc.23-local.9');
++define('GML_VERSION', '2.11.2-rc.23-local.10');
+ define('GML_PLUGIN_DIR', plugin_dir_path(__FILE__));
+ define('GML_PLUGIN_URL', plugin_dir_url(__FILE__));
+ define('GML_PLUGIN_FILE', __FILE__);
+diff --git a/includes/vendor/gml-translation-core/src/class-manual-translation.php b/includes/vendor/gml-translation-core/src/class-manual-translation.php
+index a883c90..2009b97 100644
+--- a/includes/vendor/gml-translation-core/src/class-manual-translation.php
++++ b/includes/vendor/gml-translation-core/src/class-manual-translation.php
+@@ -185,15 +185,16 @@ final class GML_Manual_Translation {
+         if ( ! $row || ! is_string( $row['source_text'] ) || $row['source_text'] === '' || $wpdb->last_error !== '' ) return [];
+         $identity = GML_Resource_Identity::resolve( $key );
+         if ( ! $identity || ! hash_equals( $identity->get_source_revision(), $row['source_revision'] ) ) return [];
+-        // Review generations cover reviewed resources; the existing persistent
+-        // render epoch also fences create/delete cycles on unreviewed resources.
+-        $refs = $wpdb->get_results( $wpdb->prepare( "SELECT DISTINCT m.id,m.resource_key,m.manifest_generation,m.manifest_fingerprint,m.global_generation,m.discovery_state,m.source_revision,COALESCE(v.generation,1) AS translation_generation,COALESCE(e.option_value,'') AS render_epoch
++        // The edit fence retains source/translation invalidations (including
++        // unreviewed create/delete cycles), but not derived readiness refreshes.
++        $edit_epoch = GML_Page_Cache::edit_epoch_sql( 'e.option_value' );
++        $refs = $wpdb->get_results( $wpdb->prepare( "SELECT DISTINCT m.id,m.resource_key,m.manifest_generation,m.manifest_fingerprint,m.global_generation,m.discovery_state,m.source_revision,COALESCE(v.generation,1) AS translation_generation,$edit_epoch AS edit_epoch
+             FROM $m m INNER JOIN $s s ON s.resource_id=m.id AND s.manifest_generation=m.manifest_generation
+             LEFT JOIN {$wpdb->prefix}gml_resource_translation_versions v ON v.resource_id=m.id AND v.target_lang=%s
+             LEFT JOIN {$wpdb->options} e ON e.option_name=CONCAT(%s,m.id)
+             WHERE s.source_hash=%s ORDER BY m.id" . ( $locking ? ' FOR UPDATE' : '' ), $lang, GML_Page_Cache::EPOCH_PREFIX, $hash ), ARRAY_A );
+         if ( ! $refs || $wpdb->last_error !== '' ) return [];
+-        foreach ( $refs as $ref ) if ( $ref['discovery_state'] !== 'complete' || (int) $ref['global_generation'] !== GML_Resource_Manifest_Manager::global_generation() ) return [];
++        foreach ( $refs as $ref ) if ( $ref['discovery_state'] !== 'complete' || (int) $ref['global_generation'] !== GML_Resource_Manifest_Manager::global_generation() || $ref['edit_epoch'] === null || ( $ref['edit_epoch'] !== '' && ! wp_is_uuid( $ref['edit_epoch'] ) ) ) return [];
+         $tm = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}gml_index WHERE source_hash=%s AND source_lang=%s AND target_lang=%s" . ( $locking ? ' FOR UPDATE' : '' ), $hash, $source, $lang ), ARRAY_A );
+         if ( $wpdb->last_error !== '' ) return [];
+         return [ 'queue' => [ 'source_hash' => $hash, 'source_text' => $row['source_text'], 'source_lang' => $source, 'target_lang' => $lang, 'context_type' => $row['context_type'] ],
+diff --git a/includes/vendor/gml-translation-core/src/class-page-cache.php b/includes/vendor/gml-translation-core/src/class-page-cache.php
+index 9797e1d..b8ec456 100644
+--- a/includes/vendor/gml-translation-core/src/class-page-cache.php
++++ b/includes/vendor/gml-translation-core/src/class-page-cache.php
+@@ -66,6 +66,13 @@ class GML_Page_Cache {
+         return $epoch;
+     }
+ 
++    /** Existing epoch metadata: render UUID | edit UUID | time; legacy UUID[|time] remains readable. */
++    public static function edit_epoch_sql( $column ) {
++        if ( ! is_string( $column ) || ! preg_match( '/^(?:[a-zA-Z_][a-zA-Z0-9_]*\.)?option_value$/D', $column ) ) throw new InvalidArgumentException( 'Invalid epoch column.' );
++        $separators = "(LENGTH($column)-LENGTH(REPLACE($column,'|','')))";
++        return "CASE WHEN $column IS NULL OR $column='' THEN '' WHEN $separators<=1 THEN SUBSTRING_INDEX($column,'|',1) WHEN $separators=2 THEN SUBSTRING_INDEX(SUBSTRING_INDEX($column,'|',2),'|',-1) ELSE NULL END";
++    }
++
+     public static function token_matches( $name, $token ) {
+         global $wpdb;
+         $current = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name=%s", $name ) );
+@@ -109,11 +116,11 @@ class GML_Page_Cache {
+     }
+ 
+     /** Transactional durable outbox; no external IO or Redis authority. */
+-    public static function invalidate_resources( array $ids ) {
++    public static function invalidate_resources( array $ids, $readiness_only = false ) {
+         $ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+         if ( ! $ids ) return true;
+         foreach ( array_chunk( $ids, 500 ) as $chunk ) {
+-            if ( ! self::record_cluster_select( 'm.id IN (' . implode( ',', $chunk ) . ')' ) ) return false;
++            if ( ! self::record_cluster_select( 'm.id IN (' . implode( ',', $chunk ) . ')', $readiness_only ) ) return false;
+         }
+         return self::force_invalidate();
+     }
+@@ -135,16 +142,21 @@ class GML_Page_Cache {
+         return self::record_cluster_select( '1=1' ) && self::force_invalidate();
+     }
+ 
+-    private static function record_cluster_select( $where ) {
++    private static function record_cluster_select( $where, $readiness_only = false ) {
+         global $wpdb;
+         $table = GML_Resource_Manifest_Store::manifest_table();
+         $token = wp_generate_uuid4();
++        // Preserve the *locked current row's* edit UUID only for readiness.
++        // Reading it in a SELECT snapshot could lose a concurrent source edit.
++        $edit_epoch = self::edit_epoch_sql( 'option_value' );
+         $saved = false !== $wpdb->query( $wpdb->prepare(
+             "INSERT INTO {$wpdb->options} (option_name,option_value,autoload)
+-             SELECT CONCAT(p.prefix,m.id),IF(p.prefix=%s,%s,CONCAT(%s,'|',%d)),'no' FROM $table m
++             SELECT CONCAT(p.prefix,m.id),IF(p.prefix=%s,%s,CONCAT(%s,'|',%s,'|',%d)),'no' FROM $table m
+              CROSS JOIN (SELECT %s AS prefix UNION ALL SELECT %s) p WHERE $where
+-             ON DUPLICATE KEY UPDATE option_value=VALUES(option_value),autoload='no'",
+-            self::CLUSTER_PREFIX, $token, $token, time(), self::CLUSTER_PREFIX, self::EPOCH_PREFIX
++             ON DUPLICATE KEY UPDATE option_value=IF(%d=1 AND LEFT(option_name,%d)=%s,
++                 CONCAT(SUBSTRING_INDEX(VALUES(option_value),'|',1),'|',($edit_epoch),'|',SUBSTRING_INDEX(VALUES(option_value),'|',-1)),VALUES(option_value)),autoload='no'",
++            self::CLUSTER_PREFIX, $token, $token, $token, time(), self::CLUSTER_PREFIX, self::EPOCH_PREFIX,
++            $readiness_only ? 1 : 0, strlen( self::EPOCH_PREFIX ), self::EPOCH_PREFIX
+         ) );
+         if ( $saved ) self::after_commit();
+         return $saved;
+diff --git a/includes/vendor/gml-translation-core/src/class-resource-readiness.php b/includes/vendor/gml-translation-core/src/class-resource-readiness.php
+index b1eda43..d7a3984 100644
+--- a/includes/vendor/gml-translation-core/src/class-resource-readiness.php
++++ b/includes/vendor/gml-translation-core/src/class-resource-readiness.php
+@@ -190,7 +190,7 @@ final class GML_Resource_Readiness {
+                         if ( $key !== 'calculated_at' && (string) ( $old[$key] ?? '' ) !== (string) $value ) $changed = true;
+                     }
+                     if ( false === $wpdb->replace( $readiness, $data ) ) throw new RuntimeException('readiness_save_failed');
+-                    if ( $changed && ! GML_Page_Cache::invalidate_resources( [ (int) $manifest->id ] ) ) throw new RuntimeException('cluster_invalidation_failed');
++                    if ( $changed && ! GML_Page_Cache::invalidate_resources( [ (int) $manifest->id ], true ) ) throw new RuntimeException('cluster_invalidation_failed');
+                     if ( false === GML_Page_Cache::commit() ) throw new RuntimeException('readiness_commit_failed');
+                     $written++;
+                 } catch ( Throwable $error ) {
+@@ -535,7 +535,7 @@ final class GML_Resource_Readiness {
+             );
+             if ( false === $wpdb->query( 'START TRANSACTION' ) ) break;
+             if ( false === $wpdb->query( $sql )
+-                || ! GML_Page_Cache::invalidate_resources( array_column( $chunk, 'resource_id' ) )
++                || ! GML_Page_Cache::invalidate_resources( array_column( $chunk, 'resource_id' ), true )
+                 || false === GML_Page_Cache::commit() ) {
+                 $wpdb->query( 'ROLLBACK' );
+                 break;
+diff --git a/readme.txt b/readme.txt
+index 6321424..431025f 100644
+--- a/readme.txt
++++ b/readme.txt
+@@ -4,7 +4,7 @@ Tags: translate, multilingual, ai, hreflang, language switcher
+ Requires at least: 6.0
+ Tested up to: 7.1
+ Requires PHP: 7.4
+-Stable tag: 2.11.2-rc.23-local.9
++Stable tag: 2.11.2-rc.23-local.10
+ License: GPLv2 or later
+ License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ 
+diff --git a/translation-core.lock.json b/translation-core.lock.json
+index 01c63d1..fe9c659 100644
+--- a/translation-core.lock.json
++++ b/translation-core.lock.json
+@@ -1,10 +1,10 @@
+ {
+     "schemaVersion": 1,
+     "package": "gml-translation-core",
+-    "version": "0.9.38",
++    "version": "0.9.39",
+     "source": {
+         "repository": "https://github.com/hwc0212/gml-translation-core",
+-        "commit": "bfc5812c7578c9508430f7a429356595d75d5970"
++        "commit": "fb5789cdf90786180e295659b0e4386fc646f16d"
+     },
+     "vendorRoot": "includes/vendor/gml-translation-core",
+     "files": {
+@@ -22,9 +22,9 @@
+         "src/class-language-utils.php": "686c593e130abe1d2fc75abdeed439c888b7113990fc353f5e9cb1caf9a4cdab",
+         "src/class-manual-publish.php": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7",
+         "src/class-manual-resource-publish.php": "ab2dd7fe2814ad64f4f10479f9aa3921714a591cb6deb9236590f656ba6fcf0d",
+-        "src/class-manual-translation.php": "7dce7e3355788dbfb6199af0b8ec03977141f0152ddd777243dc8527ee5d297e",
++        "src/class-manual-translation.php": "f5d745501b6d027493db03699a121f2dc2f7ce906117fe68c6d539b308850cbe",
+         "src/class-output-buffer.php": "abc67169766edc7e9468213ead23afad52a4602807259a858cdf219654a702f3",
+-        "src/class-page-cache.php": "02b77d593cdc3207228c31c900a6be2a50ca03effd0d6ec4ab0bac90623a984f",
++        "src/class-page-cache.php": "1f87456f1b0e3d9643a015deb66b3eeabaffb79eb05349fd30137af0fa44feae",
+         "src/class-page-demand.php": "c16f431476b29e263646d872bd347f55f9aad02595df853b56e2fa3b6a7e4c20",
+         "src/class-page-readiness-policy.php": "db944783d85d216bc8b5223e45010d611928ea0c4b3b76b0b8f53a8e7386af28",
+         "src/class-page-work-scheduler.php": "e551d941fc3942218a5a7f0969a59438230f39d8078dd32c95ee5922051ef353",
+@@ -36,7 +36,7 @@
+         "src/class-resource-manifest-discovery.php": "ff8a6587307f05461549f8f47bf9b160f3ba349a7e7fb4be4d3a0dcb7b8683ac",
+         "src/class-resource-manifest-manager.php": "004824d95498c2d65f10fff96662406e79df47b8e4403f6eb6a6008ff292ba40",
+         "src/class-resource-manifest-store.php": "6d31c37d82f8b7c383fdd704914e1cefd23d84e9d38b1ee584b08fcde2d33d81",
+-        "src/class-resource-readiness.php": "28f4a02a873cb71088cdc41486a4e8b35b3cf84d65bfc24921e3485bf37bb997",
++        "src/class-resource-readiness.php": "c06601a5422561df83972eb91e50e86b2fb1ddf204a30a3067632a82d9480e13",
+         "src/class-translation-activity.php": "437cd283216c63cf6bfe9c68e7b52e7450ab84fda5e328d5e84ef593dcb425ce",
+         "src/class-translation-ai-client.php": "032f86d336999176a1f0fbd1f18c61f8ba9b23a8bfb37c42fa36d31aa51fad93",
+         "src/class-translation-budget.php": "5335d11da98d0afcdc09023272b7b06c19aada8cdc7afb3c4746cf0bdc6c8c8b",

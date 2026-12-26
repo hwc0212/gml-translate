@@ -1,0 +1,26 @@
+{
+  "sha256": "49386eafabe10fac300fff1236b7278f20f3a8a4039fcfb93208238c03d099ac",
+  "size_bytes": 499047,
+  "crc_valid": true,
+  "package_files_verified": 99,
+  "core_files_verified": 52,
+  "git": {
+    "gml-translate": {
+      "head": "b21643756a1c2f3c3809a5183f427b1334e62d91",
+      "worktree_clean": true
+    },
+    "gml-translation-core": {
+      "head": "bfc5812c7578c9508430f7a429356595d75d5970",
+      "worktree_clean": true
+    }
+  },
+  "security_scan": {
+    "real_provider_or_github_patterns_found": 0,
+    "synthetic_invalid_fixture_pattern_matches": 1,
+    "auth_files_in_bundle": false
+  },
+  "report_links_resolve": true,
+  "task_owned_nas_cleanup_complete": true,
+  "production_changed": false,
+  "remote_git_written": false
+}

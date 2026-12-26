@@ -111,8 +111,19 @@ class GML_SEO_Router {
         // post types (posts, pages, products, custom post types) correctly.
         // It's the same function WordPress uses internally.
         $post_id = url_to_postid( home_url( '/' . $bare_path . '/' ) );
+        // An ignored, non-public CPT alias can make url_to_postid's own
+        // query look like the static front page. Let the actual rewrite decide
+        // unless this is the front page's real page path.
+        if ( $post_id && $post_id === (int) get_option( 'page_on_front' ) ) {
+            $page = get_page_by_path( $bare_path );
+            if ( ! $page || (int) $page->ID !== $post_id ) $post_id = 0;
+        }
         if ( $post_id ) {
             $post_type = get_post_type( $post_id );
+            $object = get_post_type_object( $post_type );
+            if ( ! $object || ! is_post_type_viewable( $object ) ) {
+                return array_merge( $query_vars, [ 'error' => '404' ] );
+            }
             $vars = $post_type === 'page'
                 ? [ 'page_id' => $post_id ]
                 : [ 'p' => $post_id, 'post_type' => $post_type ];
@@ -124,7 +135,7 @@ class GML_SEO_Router {
         // (shop page with pagination, category archives, feeds, author pages,
         // date archives, search, WooCommerce endpoints), we need to match
         // against WordPress's rewrite rules directly.
-        global $wp_rewrite;
+        global $wp, $wp_rewrite;
         $rewrite_rules = $wp_rewrite->wp_rewrite_rules();
 
         if ( ! empty( $rewrite_rules ) ) {
@@ -134,21 +145,32 @@ class GML_SEO_Router {
                     continue;
                 }
 
-                // Build query vars from the rewrite string
-                $rewrite_str = str_replace( 'index.php?', '', $rewrite );
+                // Native parse_request expands CPT aliases before the request
+                // filter runs. This second rewrite match must do the same;
+                // returning product=slug alone otherwise becomes the blog query.
+                $rewrite_str = preg_replace( '/^.*\?/', '', $rewrite );
                 $resolved = [];
-                parse_str( $rewrite_str, $resolved );
-
-                // Replace $matches[N] placeholders with actual captured values
-                foreach ( $resolved as $key => $val ) {
-                    if ( preg_match( '/^\$matches\[(\d+)\]$/', $val, $vm ) ) {
-                        $idx = (int) $vm[1];
-                        $resolved[ $key ] = $matches[ $idx ] ?? '';
-                    }
-                    if ( $resolved[ $key ] === '' ) {
-                        unset( $resolved[ $key ] );
+                parse_str( WP_MatchesMapRegex::apply( $rewrite_str, $matches ), $resolved );
+                if ( isset( $resolved['gml_lang'] ) || isset( $resolved['gml_path'] ) ) continue;
+                $resolved = array_intersect_key( $resolved, array_flip( $wp->public_query_vars ) );
+                foreach ( get_post_types( [], 'objects' ) as $type => $object ) {
+                    if ( $object->query_var && isset( $resolved[$object->query_var] )
+                        && $resolved[$object->query_var] !== '' && is_post_type_viewable( $object ) ) {
+                        $resolved['post_type'] = $type;
+                        $resolved['name'] = $resolved[$object->query_var];
                     }
                 }
+                // Native parse_request also removes non-queryable post types.
+                // Do not reintroduce them after that visibility check has run.
+                if ( isset( $resolved['post_type'] ) ) {
+                    $allowed = get_post_types( [ 'publicly_queryable' => true ] );
+                    $types = array_values( array_intersect( (array) $resolved['post_type'], $allowed ) );
+                    if ( ! $types ) return array_merge( $query_vars, [ 'error' => '404' ] );
+                    $resolved['post_type'] = is_array( $resolved['post_type'] ) ? $types : $types[0];
+                }
+                $resolved = array_filter( $resolved, static function( $value ) { return $value !== ''; } );
+                // A non-home path with no public query cannot become a blog.
+                if ( ! $resolved ) return array_merge( $query_vars, [ 'error' => '404' ] );
 
                 // ── Validate pagename rules (same as WP core parse_request) ──
                 // WordPress's page rule (.?.+?) is very greedy and matches
@@ -214,66 +236,15 @@ class GML_SEO_Router {
             return $location;
         }
 
-        // Detect current language from request URI
-        $request_path = strtok( $_SERVER['REQUEST_URI'] ?? '/', '?' );
-        $pat = class_exists( 'GML_Language_Utils' )
-            ? GML_Language_Utils::language_pattern( $this->languages )
-            : implode( '|', array_map( 'preg_quote', $this->languages ) );
-        $current_lang = class_exists( 'GML_URL_Helper' )
-            ? GML_URL_Helper::detect_language( $request_path, $this->languages )
-            : null;
-        if ( ! $current_lang && preg_match( '#^/(' . $pat . ')(/|$)#', $request_path, $m ) ) {
-            $current_lang = $m[1];
-        }
-        if ( ! $current_lang ) {
-            return $location; // not on a translated page
-        }
+        if ( ! is_string( $location ) || $location === '' ) return $location;
+        $current = GML_URL_Helper::detect_language( $_SERVER['REQUEST_URI'] ?? '/', $this->languages );
+        if ( ! $current ) return $location;
 
-        // Parse the redirect location
-        $redirect_path = null;
-        $is_absolute = preg_match( '#^https?://#i', $location ) || strpos( $location, '//' ) === 0;
-        if ( $is_absolute ) {
-            $redirect_path = class_exists( 'GML_URL_Helper' )
-                ? GML_URL_Helper::internal_absolute_path( $location )
-                : null;
-            if ( $redirect_path === null ) {
-                return $location;
-            }
-        } elseif ( isset( $location[0] ) && $location[0] === '/' ) {
-            $redirect_path = $location;
-        }
-
-        if ( $redirect_path === null ) {
-            return $location;
-        }
-
-        if ( class_exists( 'GML_URL_Helper' ) ) {
-            $redirect_path = GML_URL_Helper::strip_home_path( $redirect_path );
-        }
-
-        // Skip admin/login/API/static resource paths
-        if ( preg_match( '#^/(wp-admin|wp-login\.php|wp-json|wp-cron|wp-content|wp-includes)(/|$)#i', $redirect_path ) ) {
-            return $location;
-        }
-
-        // Skip static file redirects
-        if ( preg_match( '/\.(?:css|js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|otf|mp4|webm|mp3|pdf|zip|xml|txt|map)(\?|$)/i', $redirect_path ) ) {
-            return $location;
-        }
-
-        // Skip if redirect already has a language prefix
-        if ( ( class_exists( 'GML_URL_Helper' ) && GML_URL_Helper::detect_language( $redirect_path, $this->languages ) )
-            || preg_match( '#^/(' . $pat . ')(/|$)#', $redirect_path ) ) {
-            return $location;
-        }
-
-        // Add language prefix
-        $new_path = '/' . $current_lang . '/' . ltrim( $redirect_path, '/' );
-
-        if ( $is_absolute ) {
-            return home_url( $new_path );
-        }
-        return class_exists( 'GML_URL_Helper' ) ? GML_URL_Helper::to_root_relative_path( $new_path ) : $new_path;
+        $languages = GML_Language_Utils::local_configured_codes( true, false );
+        return GML_URL_Helper::localize_navigation_url(
+            $location, '/' . $current . '/', GML_Language_Utils::language_pattern( $languages ),
+            GML_URL_Helper::navigation_excluded_paths()
+        );
     }
 
     // ── Language URL helpers ──────────────────────────────────────────────────
@@ -289,10 +260,32 @@ class GML_SEO_Router {
         $source = GML_Language_Utils::normalize_code( get_option( 'gml_source_lang', 'en' ) );
         $languages = array_unique( array_merge( [ $source ], GML_Language_Utils::enabled_local_target_codes() ) );
         foreach ( $languages as $lang ) {
-            $url = GML_URL_Helper::get_language_url( $resource->get_source_url(), $lang, $source, $languages );
+            $url = GML_URL_Helper::get_language_url( self::get_current_source_url( $resource ), $lang, $source, $languages );
             if ( $url !== '' ) $urls[$lang] = $url;
         }
         return $urls;
+    }
+
+    /** Request pagination is a URL context, not a new translation resource. */
+    public static function is_paginated_archive() {
+        return function_exists( 'is_paged' ) && is_paged()
+            && ( is_archive() || is_home() ) && ! is_404();
+    }
+
+    public static function get_current_source_url( $resource ) {
+        if ( ! $resource instanceof GML_Resource_Identity ) return '';
+        $url = $resource->get_source_url();
+        if ( ! self::is_paginated_archive() ) return $url;
+        $page = (int) get_query_var( 'paged', 1 );
+        if ( $page < 2 || $url === '' ) return $url;
+        // Build only from the resource URL and WordPress's parsed page number.
+        // Do not copy tracking/facet parameters or trust a raw request path.
+        if ( ! get_option( 'permalink_structure' ) || strpos( $url, '?' ) !== false ) {
+            return add_query_arg( 'paged', $page, $url );
+        }
+        global $wp_rewrite;
+        $base = $wp_rewrite->pagination_base ?: 'page';
+        return user_trailingslashit( trailingslashit( $url ) . $base . '/' . $page, 'paged' );
     }
 
     // ── Internal helpers ──────────────────────────────────────────────────────

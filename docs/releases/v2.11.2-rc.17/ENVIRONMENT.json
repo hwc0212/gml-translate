@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "platform": "authorized NAS containers",
+  "internal_network": true,
+  "published_ports": [],
+  "production_data": false,
+  "production_access": false,
+  "database": "MariaDB 10.6.28",
+  "php": "8.3.33",
+  "wordpress_database_suite": "7.1",
+  "wordpress_native_package_browser": "7.1.4",
+  "woocommerce_aggregate": "10.5.3",
+  "mail": "blocked",
+  "ai_provider": "not connected",
+  "external_cache_plugins_in_new_lab": [],
+  "native_runtime": "actual rc.17 ZIP installation, 96 files matched",
+  "readiness": "existing batch invoked explicitly in isolated test, not a natural cron latency measurement"
+}

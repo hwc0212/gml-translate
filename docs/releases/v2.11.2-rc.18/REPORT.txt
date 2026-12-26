@@ -1,0 +1,66 @@
+GML 清单完整性与就绪诊断闭环 — 本地候选
+2026-12-01（Asia/Shanghai）｜GML Translate 2.11.2-rc.18 / Core 0.9.28
+
+结论与目标
+本轮完成当前源码核对、真实隔离复现及候选改进。原文留存/统一读取已包含在 rc.17；本次补齐全局只读排查、准确计数、独立原因展示和单页刷新后的当前快照。没有改变索引门槛、原始noindex、AI/重试策略，没有生产修改、push、PR更新、合并或上线。
+现场108条标签记录及11525没有被处理；现网确切插件/Core/数据库版本、Windows原始报告和匿名HTML未同步，本轮没有重新访问生产。因此不能声称这些现场hash的具体来源、当前成员真实性或生产根因已被确认，也不能声称现场已恢复。
+
+一、当前源码与证据位置
+起点：Translate 37184033329a177c00d79422e7bdb0edc063ac64（rc.17），Core 47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e（0.9.27）。两仓库起点干净，保留原开发分支，未覆盖其他人修改。Core共享源码是权威；vendor由源码同步、锁定50文件。gml-seo未同步。
+候选Core本地commit：1cab46cf750b0f9dad5a90d8089c824699bd6390（0.9.28）；schema仍3.7.0，没有新增表/列。产品本地收尾提交以仓库HEAD及工作区HANDOFF.json为准。
+证据均在本报告同目录：BASELINE_RESULTS.txt、TAXONOMY_RESULTS.txt、DATABASE_RESULTS.txt、STATE_RESULTS.txt、WOOCOMMERCE_RESULTS.txt、STATIC_RESULTS.json、BROWSER_EDIT.json、BROWSER_FRONT.json、NATIVE_BEFORE_FINAL_UI.json、NATIVE_AFTER_UI.json、VERIFICATION.json、SOURCE_DIFFS.zip及截图。长文本只读核对另见AI_BATCH_AUDIT.txt。报告和安装包是本地候选，不借用rc.17的GitHub CI状态。
+
+二、哪些已经覆盖，哪些确有缺口
+1. rc.17 / Core0.9.27已保存权威解析文本到既有gml_resource_strings.source_text（nullable MEDIUMTEXT），并由source_text_sql做非空/hash验证，回退可信TM/同语言上下文队列；长度、Review、手工缺译入口共用它。纯清单空目标分支仍在Translator::discover之前返回，零AI入队。这不是本轮才实现，也没有证据把旧版观察判成rc.17新提取回归。
+2. 3.6→3.7升级保留旧NULL行，不全站补原文或启动就绪重建。因此旧成员仍可能只有hash；仅安装新代码不会自动恢复原文。必须先取得当时实际渲染的匹配文本，或在获准范围内权威刷新。未知hash不能反推、猜译、自动Keep source或降门槛。
+3. 在实际rc.17代码上构造36个product_tag、三语和108个旧NULL关联：原文不可取、unknown长度1、原始SEOPress noindex独立有效，队列0；单资源inventory_gaps可见，但未选择resource时全局入口无对应结果，原unqueued计数把这些108项一并统计。11项基线通过，证实这一代码/旧数据路径，未冒充生产取证。
+4. 新增候选对36资源/三语做真实数据库回归，49项通过。单个资源刷新只改其清单/就绪，其他35个逐字记录不动；逐个显式刷新后108个真实原文关联可取，已有TM/队列/暂停/调度不变。这个“其余35个”是合成夹具，不是现场35标签。
+
+三、最终改动与关键调用链
+- Store::inventory_read_plan复用现有关系、TM、队列和Keep-source join；inventory_gaps保留旧的单资源调用兼容，新增明确的all/unqueued/source_unavailable全局分页作用域。每页20个资源/语言引用，能够按语言、resource筛选，直接链接确切hash，避免Review分页找不到该项。无原文时明确不可翻译/入队，不把hash当源文。
+- Store::inventory_source_statistics用一次聚合查询分别给出“有可信原文但未排队的资产”“未排队且原文不可取的资产”“缺原文/长度的资源引用”“明确Keep-source引用”。资产按源hash+目标语言去重；引用是资源/语言关联，二者不能相加。已有pending/processing/failed、held与真实Keep-source不灌入可翻译未排队数量；6条合成历史失败原样保留。
+- Translations与Needs Attention使用上述只读诊断，不伪造failed/pending任务。即使全站还有别的stale清单，当前complete清单中已证实的异常仍可查看；界面明确这是子集，不代表全站完整/就绪。读取失败显示“无法读取”，不伪报零项。
+- Page_Readiness_Policy增加diagnostic_reasons：源文不可用、长度不可测、清单非当前版本、真实缺译、held/critical。原ready公式、98%、complete快照既有路径、fingerprint和门禁reason不变；没有把unknown当0长度解决。
+- Public_Eligibility额外暴露已计算的source_indexable，供界面独立展示源索引策略，不修改策略。Review/Page Progress并列显示源noindex/排除、清单/长度/译文原因；明确Public/Private是插件资格，不是403/404或缓存新旧证明。“Missing fields: None”仍仅表示关键字段，不能证明原文完整。
+- 仅刷新清单成功后返回observed_at UTC、当前清单代际、各语言当前指标和内部缓存/outbox观察；前端展示此操作后的只读快照，明确表格仍是操作前视图，不自动reload普通初始化，也不宣称匿名缓存已更新。
+- 特别回归最小AJAX上下文：它原本跳过普通前台初始化；新增回执临时复用GML_Publication_Gate的只读来源策略filter，finally移除。否则回执可能漏看源noindex。最终浏览器确认回执、正常后台及匿名输出一致；未注册前台enforce、调度器或adapter执行。
+
+四、实际隔离验收
+环境：已授权NAS，新建internal-only网络，无公开端口和生产数据。完整/状态数据库套件WordPress7.1、PHP8.3.33、MariaDB10.6.28；真实ZIP浏览器站WordPress7.1.4、WooCommerce10.5.3、SEOPress Free9.7.4。第三方代码仅作测试依赖，不进入GML包。全部合成商品/账号/译文，邮件阻断、无真实Key/AI出站。
+- 实际rc.17基线：11/11。
+- 最终Core完整数据库：126场景、2495项PASS，包含本轮49项taxonomy专项，终止标记确认。
+- 页面37同类状态回归：12+2场景、106项PASS，覆盖仅删除不可翻译JS、真实长段变更、stale期间AI idle与旧100%、延迟、渲染失败/恢复、版本竞态和parser保护。未对已恢复生产页面37做任何操作。旧测试文案“unrecorded source length”已改成真正的长缺译长度门槛说明，避免把已记录原文误报成旧Bug。
+- 独立Woo聚合及既有单页AJAX：48/48，含权限、nonce、缓存确认、stale、渲染/部分语言失败、无新增AI任务或调度副作用。
+- 静态：155个PHP文件语法，34个产品integration脚本、2个Core unit脚本通过；50个Core锁文件一致。
+- 最终实际安装包后台：17/17。三语各36个未知原文资产、全局108引用分页、确切hash定位、noindex/原文/长度三层原因、无猜测表单、原生单资源刷新、最新三语unknown0、AJAX来源策略与正常后台一致、缓存未验证明示、手工填入真实译文、无JS异常。
+- 匿名/权限：18/18。一个代表性合成标签的英/德/西/俄均HTTP200且noindex，合成卡片图片元素/标题/链接仍在；德语人工译文显示且不串入西俄；匿名和普通客户不能读取管理员全局诊断，无JS异常。本测试是合成卡片DOM，不是现场12173复测或所有图片HTTP状态矩阵。
+- 所有36个noindex元数据仍为yes；实际浏览器手工保存后，既有TM（排除这次新填条目）的整行摘要和六条历史队列记录与前值一致。
+- 最终ZIP、冻结数据库源码、实际安装的96个运行文件逐字节一致；Core源/锁/包50项匹配，CRC正常。详见VERIFICATION.json。
+
+测试过程中修正的夹具问题，不当作GML生产Bug：
+新装WooCommerce默认Coming Soon，匿名首先得到拦截页而不是标签；已从Woo实际源码确认并仅在隔离站设置关闭，再用正确Woo主题模板逐页验证真实原文成员后重建夹具。第一次测试初始化过早没有挂上源索引filter，已调整为先配置再初始化，并独立断言source策略；不能只用Private证明noindex。一次调用旧状态测试准备器用了不匹配的专用数据库名，按其原安全guard改为新容器内正确独立数据库，没有放宽guard。长回归的控制连接曾中断，实际测试容器完成exit0及完整结果已回收；未用半截日志声称通过。故意GML_TEST/GML_SYNTHETIC SQL报错对应预期故障注入；Woo专用旧测试主题deprecated不属于生产异常。
+
+五、缓存、安全、性能、兼容与数据影响
+本轮没有新队列/任务系统/插件/MU snippet，没有改provider、旧队列重试或自动回填。只读诊断不调用扫描、翻译、adapter、缓存清理或调度；入口仍受管理员能力保护，写入使用既有nonce/版本/确认，HTML输出转义，SQL参数化。
+纯清单刷新仍可能轮换全站内部GML HTML cache generation并登记该资源当前/历史URL outbox；真实手工译文仍是共享资产，范围按既有引用处理。现有rc.16缓存consumer保留，后续安装可能消费其他积压资源；不能保证只影响11525或一个标签。本轮无真实LiteSpeed/CDN adapter，没有外部purge，不借“未验证”断言没有adapter。
+回执只报告已记录outbox/token观察，host/config/匿名响应未由此重验；pending、requested、历史记录不能当作已公开刷新。不能把一次操作成功当成所有语言就绪原子完成。
+全局计数为管理页新增一次聚合SQL，列表两条分页SQL，目标语言最多100、每页20、补原文批次仍250。PHP无每条源文新增查询；SQL扫描成本仍随当前corpus增长，非恒定时间。已验证36×三语夹具，未做超大站生产负载保证；前台不调用全局诊断计数。
+没有新增schema；继承3.7.0可空字段的升级/回滚约束。manifest提交与各语言readiness非同一原子事务，DDL也不自动回滚。原noindex、term描述/SEO空字段、空标签、产品参数、URL、人工译文、历史订单/邮件与广告/GTM均未改。Source索引展示基于既有GML资源检查，不声称涵盖所有第三方自定义SEO hook或全局设置。
+
+六、现场待查项目与最小后续取证（不在本轮执行）
+1. 现场36标签/108关联和11525：先拿当前运行PHP/Core锁、schema、resource_key→id、源revision/MF/global/fingerprint、实际hash成员及TM/queue/来源字段；用户提供的历史版本号不能作实时源码证明。36个hash及11525未知hash不猜、不翻译、不删除。
+2. 原文属当前页面：获批后先一个标签/资源，用正常权威渲染与已有纯清单动作恢复真实文本/长度，检查md5及版本，复用已有TM、三语一致、源noindex原样；异常页面/Coming Soon/登录拦截/意外缓存或模板必须停下定位，不用隐藏PHP或空保存绕过。
+3. 旧成员确已不在当前权威页面：由标准当前清单保存替换其引用，不删除共享TM；若尚不能确定则保持异常诊断。先验收一个，再另行明确其余35个范围。代码安装不等于旧NULL已恢复。
+4. 页面10441/12155英法hreflang2/6、11525的4/4：缺当前原始HTML和版本证明，未复现。比较当前每语资格、源noindex、生成HTML及缓存层/签名版本后才能归因；未就绪语言本可退出alternate集合，不强求6条。
+5. 页面12173法语缺1416卡片：缺当前修订、源渲染和匿名HTML，未复现。按内容/查询→权威模板→GML重建输出→内部/外层缓存分层比较。合成卡片保留只证明本地一般回归，不能证明现场根因；不先手工重建卡片。
+6. 11525卡片摘要截断/旧参数：未验证来源，不能归给GML。先核对Woo摘要/短描述、动态查询、模板及缓存；仅有新证据证明清单或译文过期才进入相应修复。此次没有新增自动商品→聚合页依赖图，也不据历史限制推定当前来源。
+7. 24空标签、36空介绍/SEO摘要、原有noindex及6历史失败不是需“修掉”的对象；进度不是100%本身也不是Bug。原图/分页/JSON-LD等历史已修项目未在当前现场复现，不列为本轮仍未修复。
+
+七、长文本第二批边界
+现有输出预算、按条目二分、缺项/截断拒绝、manual保护、有界output_limit终止和暂停围栏已存在，源码与既有mock已核对。本轮没有重写。单超长片段语义拆分、网络超时远端结果确认、瞬态错误跨Cron累计硬上限是后续独立稳健性议题；register_backoff计数上限8不等于所有网络错误8次后停。真实提供商历史output_limit/network_error的原因仍未知，连接小请求成功不作长批次证明。详见AI_BATCH_AUDIT.txt。
+
+八、回滚、生产前置条件与停止线
+本候选回滚到rc.17可保留schema3.7与原文，只会失去新增诊断/回执；不能借回滚撤销已提交人工译文、清单、readiness、cache generation或外部purge。不要删新列/恢复全库/恢复旧清单掩盖当前内容。生产备份恢复和全部缓存层反向恢复本轮未验证。
+任何后续生产处理须另行确认：先核对代码/数据前值和真实adapter/outbox范围，有可恢复备份；明确安装可能处理其他outbox的影响；先一个标签，原noindex和TM不变、无AI新任务/优先级/重试修改，再以匿名源/三语输出及当前缓存证据验收。11525仍保持本轮未操作，不启动其生产处理。
+候选安装包：gml-translate-2.11.2-rc.18.zip，461893 bytes，SHA-256 9971d6f7566631581ad030b6bc8541de36390c47337bad508a1fccb89cb5d281。
+当前状态：隔离基线已复现；本地候选和最终包隔离通过；现场真实根因尚需材料；生产未修复/未部署；GitHub/PR未更新。收尾停止自有测试容器、保留测试数据与证据。

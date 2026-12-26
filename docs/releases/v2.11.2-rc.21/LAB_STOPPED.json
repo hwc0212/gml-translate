@@ -1,0 +1,10 @@
+{
+  "all_owned_test_containers_stopped": true,
+  "containers": [
+    "gmlrel1203-ols",
+    "gmlrel1203-db"
+  ],
+  "data_preserved": true,
+  "other_services_touched": false,
+  "production_access": false
+}

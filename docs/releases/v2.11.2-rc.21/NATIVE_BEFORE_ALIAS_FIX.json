@@ -1,0 +1,40 @@
+{
+  "phase": "natural-save-14",
+  "pending": 1,
+  "last": {
+    "state": "pending",
+    "time": 1796279682,
+    "completed": 1,
+    "attempted_urls": 1,
+    "last_result": {
+      "state": "verified",
+      "requested_at": 1796279674,
+      "verified_at": 1796279682,
+      "scope": "anonymous_dynamic_sitemap",
+      "attempts": 0,
+      "provider": "litespeed",
+      "url_id": "65f2fd0d36068df5",
+      "resource_id": 1,
+      "token": "338669d0-280c-45ac-adb1-021977750c00"
+    },
+    "last_error": {
+      "time": 1796279666,
+      "state": "retry",
+      "requested_at": 1796279658,
+      "next_due": 1796279726,
+      "scope": "anonymous_public_url_only",
+      "attempts": 2,
+      "provider": "litespeed",
+      "url_id": "bafa43deddd7ed7d",
+      "error": "old_render_version",
+      "diagnostic": {
+        "rendered_at": 1796279666,
+        "observed_at": 1796279666,
+        "signed_snapshot_digest": "7c5dcc89f3cad4341d8b5cfcf29550a9e33f7f38ba44346272c4f1c50623d96e",
+        "expected_snapshot_digest": "aeef876cdaf6fbede3142deb137d41ca96cdd9ee93f717104b9934a778ca6b92"
+      },
+      "resource_id": 3,
+      "token": "338669d0-280c-45ac-adb1-021977750c00"
+    }
+  }
+}

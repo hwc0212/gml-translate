@@ -1,0 +1,12 @@
+{
+  "gml-translate": {
+    "commit": "11dafca44c07801ef7b2384c7b601301c82677b5",
+    "branch": "codex/2.11.2-rc.5-review",
+    "status": ""
+  },
+  "gml-translation-core": {
+    "commit": "d3a892fa058a6b84ef1c7664ad7d9226fef726fb",
+    "branch": "codex/0.9.17-review",
+    "status": ""
+  }
+}

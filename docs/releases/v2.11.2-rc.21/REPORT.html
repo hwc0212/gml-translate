@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>GML rc.21 本地验收</title><style>body{font:16px/1.75 system-ui;max-width:1100px;margin:36px auto;padding:0 22px}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;border:1px solid #ccc;margin:15px 0}</style><h1>GML rc.21：优先三项可靠性修复</h1><pre>GML Translate 2.11.2-rc.21 / Core 0.9.30 — 优先三项可靠性修复
+2026-12-03（Asia/Shanghai）
+状态：本地候选与隔离验收通过；生产未处理；没有推送、更新PR、合并或部署。
+
+一、范围、基线和已确认原因
+本轮按用户认可的第一批范围处理缓存核验闭环、系统短代码保护、共享译文编辑/删除预览，并补充独立readiness调度展示。起点为Translate 79525c4a910eb9bcbdc2d9231c06a745bb4c1419（rc.20）、Core 5efec5c979879868119361d3b644dbf08cf27cd3（0.9.29），两工作树起点干净。本轮未访问生产；附件中最后观察到的安装版本不冒充生产逐文件副本。
+- 旧解析器按普通文本节点接收遗留注册shortcode，缺少控制串边界。已在真实WP注册短代码后隔离验证，控制串被排除、渲染结果与包围正文仍保留。尚未从生产取得其为何未被原页面渲染的调用栈，不能断言那个上游原因。
+- 旧普通编辑入口已有TM全行CAS，但缺少只读共享引用预览和引用版本绑定。保留原CAS，在相同事务内增加引用/配置快照校验。
+- render_fields_changed原来不说明差异字段。本轮增加字段名、签发/回读时间及SHA-256摘要；附件生产事件缺少签名与回读配对，未把压缩、缓存或Oxygen武断认定为现场根因。
+- 在原生测试开启既有backfill后，新复现静态首页+未指定博客页的共享URL问题：posts_page:0的预期身份未归一到实际front_page，持续old_render_version。保留失败记录NATIVE_BEFORE_ALIAS_FIX_FULL.json（本轮未补别名的草稿实测，不是重新部署的原rc.20安装包）；最小修复是把现有归一化扩展至静态首页。未改路由、URL或索引规则，所有共享别名epoch仍参与签名；明确指定的独立博客页保持独立。此为隔离已证明执行缺陷，不等于生产积压全部同因。
+
+二、最小实现与安全边界
+Core运行文件仅涉及cache-proof、html-parser、manual-translation、resource-cache-worker、translation-editor、translation-memory；没有新增运行类、表或平行队列，schema仍3.7.0。
+1. 复用WordPress已注册shortcode语法，只保护控制分隔符，不执行回调。混合/嵌套正文与原生渲染后的文案仍提取；转义、未注册名称和普通方括号仍按可见文字处理。代码、脚本、表单输入及机器属性保留。属性中未渲染的控制串整体不作为翻译资产；递归上限32层保守保护，未扩展为通用短代码执行器。
+2. 在现有编辑器按需读取共享影响：源文、目标语言、当前存储资源引用、语境键、清单版本与状态；明确保存/删除会使就绪失效、登记资源缓存outbox并轮换内部缓存namespace。nonce、manage_options、TM全行token保留；另须勾选确认并提交impact token。事务内重读TM、当前引用和配置，新增/删除引用、版本或人工译文变化均使旧预览失效。预览不保存、不扫描、不调度、不清缓存。超过1000个已存引用会阻断操作，不静默截断后提交。
+3. 核验错误只保留白名单字段名与摘要，不记录正文、整页HTML、任意adapter数据。时间来自实际签发/观察，不是预计完成时间。签名版本v1兼容原有无时间字段载荷，HMAC、语言、robots、canonical、来源版本、租约与token/CAS均继续强制。
+4. 页面后台另外展示既有readiness drain/recovery调度；清单pending/锁与重算任务仍明确区分。历史错误保留历史标签，不当成所有URL当前失败。
+
+三、实际验收与证据
+- 专项真实WP/MariaDB：113项PASS（含实际AJAX权限/nonce/确认、引用和译文冲突、只读无副作用、短代码、签名差异、worker/CAS、默认与静态首页别名、独立博客页）。人为注入的调度失败日志是既有恢复用例，不是候选运行故障。见FOCUSED_RESULTS.txt。
+- 最终冻结源码完整数据库：129场景、2584项PASS:断言，另18项策略PASS检查单列、exit0且终止marker完整；专项用例已包含在此总数，不能再次相加。见DATABASE_RESULTS.txt及DATABASE_COMPLETION.json。
+- PHP语法：295文件通过；既有35个产品integration和3个Core unit脚本通过，无stderr。没有沿用历史GitHub CI通过结论；本轮未运行远端CI。见STATIC_RESULTS.json。
+- 原生缓存初始/手工API阶段：16项通过，待处理归零；普通无Cookie首页六语真实LS HIT；旧重试观察仍保留；已有人工译文/暂停状态保持。初始种子缓存阶段使用测试due控制，之后自然保存阶段没有强制due、retry或手工就绪重算。此阶段不是rc.20→rc.21生产升级验收。见NATIVE_RESULTS.json。
+- 实际rc.21 ZIP装入隔离站后，正常主题设置保存引发全局版本变化；只触发到期既有Cron，自动发现、重算、purge提交、普通匿名回读、精确token确认，待处理归零；六种语言在同一URL以HIT显示新模板，TM摘要完全不变，6项通过。见TEMPLATE_RESULTS.json。
+- 真实浏览器编辑：31项通过，展示所有当前存储引用（含首页/博客别名及合成分类），确认前禁用保存/删除，取消不写入，明确确认后保存一条合成DE人工译文，刷新仍保留，取消删除后仍在。另按原生调度等待自动缓存更新，5项通过，下一次同URL HIT显示该人工文字、待处理归零；没有手工刷新清单、调整时间或重试。见BROWSER_EDIT.json、BROWSER_SAVE_CACHE.json。
+- 最终浏览器只读：24项通过，六语HTTP200、唯一head/title和proof、自指canonical、五个SVG标题保留、最终pending0和verified可见，无JS异常。两组浏览器共55项；浏览器首次HIT/MISS按实记录，不把每个变体的首访都称作HIT。见BROWSER_FINAL.json与截图。
+- 主题回填还发现合成默认分类的真实缺译，后台可见11项中10项有译文；本轮没有启动AI或把总体进度强行变成100%。首页/Contact验收就绪与全站所有资源完成不同。保留其正常索引门禁。
+- 最终ZIP CRC、96个运行文件、50个Core文件与本地源码、锁定提交、实际安装和冻结数据库源码逐字节一致。安装包SHA-256：f3417b133c89e9776d7f5468eff7a00bfee351835d71e4766c22484b6680db9a。见VERIFICATION.json。
+
+四、环境、性能与兼容性
+使用新建已授权NAS internal-only网络，没有公开端口、生产数据或真实模型凭据；外部HTTP被阻断、邮件阻断、AI关闭且暂停。原生WordPress7.1.4/PHP8.3.37/libxml2.15.2/OpenLiteSpeed1.9.4镜像、LSCache7.9.4；完整数据库WordPress7.1/PHP8.3/MariaDB10.6。测试主题仅允许既有GML inventory/backfill/readiness/cache Cron，不能冒充全部WP-Cron或共享主机实际调度。截图中的外部国旗/头像资源被隔离阻断，不作为这些远程资源可用性的验收。
+前台不新增SQL/模型/远程请求；短代码检查只在含方括号且有注册项时使用语法匹配，递归有界。新增共享预览查询按需发生在管理员操作，最多1001个引用判限；不对整个翻译列表逐行展开。保存沿用既有事务/失效路径，没有为降低缓存副作用停用一致性保护。
+Core本地提交af8649279ab0e5b8f1ce518992cc3ee1afa942a2，Translate锁文件同步50文件。因宿主无PHP、容器无Git，按既有manifest规则同步并运行现有PHP verify及逐字节核验；不声称执行过sync子命令。独立GML SEO、LangVela及其他插件未同步或改动。PHP7.4/8.4及真实Oxygen安装未独立验收。
+
+五、数据、SEO、剩余工作与回滚
+本轮不处理生产页面、附件所述60项积压、11525/11358旧源文或原有控制串手工资产，不覆盖人工译文、不新增AI任务、不降低门槛、不强制index、不全站重译/清缓存。旧控制串资产不会自动删除，受影响旧清单须在获准的单资源维护或正常更新时移除过期引用。
+当前共享预览覆盖已存当前清单的资源引用，不是每一个DOM出现位置，过期清单/未知未来引用无法由预览推断。缺失原文不允许靠哈希编辑。现有全局TM唯一键保持不变，没有新增页面局部override。
+CF7动态locale/验证消息、跨链接完整句翻译、生产HTTP400错误样本分析仍属后续批次，本包未声明完成。生产render_fields_changed具体原因、所有CDN边缘/私有缓存、真实Oxygen/生产PHP8.4仍未覆盖。noindex且SEO owner省略canonical的原有限制保留，不为出队放宽。
+代码回退rc.20不需要schema回退，已有人工译文及历史数据保留；会恢复短代码/编辑器旧行为和静态首页别名问题。回退不能撤销已提交purge、namespace轮换或人工保存；完整数据恢复没有在生产演练。
+后续生产须另行确认安装和队列范围，核对实际映射/文件及缓存适配器，从正常匿名URL检查当前proof、robots/canonical、字段差异及当前token出队，再单独验收一条受控译文保存。安装新版本可能使既有消费者重新处理旧失败项，不能把安装理解为严格单页操作。本轮到本地候选停止。
+自有测试容器已停止，隔离数据和证据保留，没有影响其他服务。
+</pre><h2>证据</h2><ul><li><a href="RESULTS.json">RESULTS.json</a></li><li><a href="DATABASE_COMPLETION.json">DATABASE_COMPLETION.json</a></li><li><a href="DATABASE_RESULTS.txt">DATABASE_RESULTS.txt</a></li><li><a href="FOCUSED_RESULTS.txt">FOCUSED_RESULTS.txt</a></li><li><a href="STATIC_RESULTS.json">STATIC_RESULTS.json</a></li><li><a href="NATIVE_RESULTS.json">NATIVE_RESULTS.json</a></li><li><a href="TEMPLATE_RESULTS.json">TEMPLATE_RESULTS.json</a></li><li><a href="BROWSER_EDIT.json">BROWSER_EDIT.json</a></li><li><a href="BROWSER_FINAL.json">BROWSER_FINAL.json</a></li><li><a href="BROWSER_SAVE_CACHE.json">BROWSER_SAVE_CACHE.json</a></li><li><a href="VERIFICATION.json">VERIFICATION.json</a></li><li><a href="NATIVE_BEFORE_ALIAS_FIX_FULL.json">NATIVE_BEFORE_ALIAS_FIX_FULL.json</a></li><li><a href="SOURCE_DIFFS.zip">SOURCE_DIFFS.zip</a></li><li><a href="gml-translate-2.11.2-rc.21.zip">gml-translate-2.11.2-rc.21.zip</a></li></ul><h2>实际隔离浏览器效果</h2><p>shared-impact-preview.png</p><img src="shared-impact-preview.png"><p>reliability-front-de.png</p><img src="reliability-front-de.png"><p>reliability-admin-drained.png</p><img src="reliability-admin-drained.png"></html>

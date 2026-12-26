@@ -1,0 +1,12 @@
+{
+  "before": {
+    "g": "b65bdcc18e3ca4c8255f6193fc49e62f6be0c078",
+    "c": "28071fef359fb8ca12655baacca94555b1e70b98"
+  },
+  "after": {
+    "c": "d29256567f22b9cabbff4065d7e81d19a526df1a",
+    "g": "d883ae805014287f67ef537d4b13c0a28fe3daeb"
+  },
+  "clean": true,
+  "reverse_apply_check": true
+}

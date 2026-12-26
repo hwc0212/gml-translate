@@ -34,6 +34,10 @@ final class GML_Resource_Review_Admin {
         ];
         if ( ! class_exists( 'GML_Resource_Approval' ) || ! GML_Resource_Approval::tables_ready() ) {
             $result = new WP_Error( 'gml_review_schema', __( 'The review database schema is unavailable.', 'gml-translate' ) );
+        } elseif ( $action === 'save_inventory' ) {
+            $result = ( $_POST['gml_shared_confirmation'] ?? '' ) === '1'
+                ? GML_Manual_Translation::save_inventory( $resource_key, sanitize_key( $_POST['gml_source_hash'] ?? '' ), $lang, sanitize_text_field( wp_unslash( $_POST['gml_inventory_snapshot'] ?? '' ) ), wp_unslash( $_POST['gml_manual_text'] ?? '' ) )
+                : new WP_Error( 'gml_inventory_confirmation', 'Confirm the shared translation and cache effects first.' );
         } elseif ( $action === 'approve' && empty( $_POST['gml_review_confirm'] ) ) {
             $result = new WP_Error( 'gml_review_confirmation', __( 'Confirm that you reviewed the current translation snapshot.', 'gml-translate' ) );
         } elseif ( $action === 'approve' ) {
@@ -48,7 +52,7 @@ final class GML_Resource_Review_Admin {
             'page' => 'gml-translate', 'tab' => 'review', 'resource' => $resource_key, 'lang' => $lang,
         ];
         if ( is_wp_error( $result ) ) $query['review_error'] = $result->get_error_code();
-        else $query['review_notice'] = $action === 'reject' ? 'rejected' : 'approved';
+        else $query['review_notice'] = $action === 'save_inventory' ? 'manual_saved' : ( $action === 'reject' ? 'rejected' : 'approved' );
         wp_safe_redirect( add_query_arg( $query, admin_url( 'admin.php' ) ) );
         exit;
     }
@@ -79,6 +83,8 @@ final class GML_Resource_Review_Admin {
         if ( $notice === 'approved' ) echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'The current translation snapshot was approved.', 'gml-translate' ) . '</p></div>';
         elseif ( $notice === 'rejected' ) echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'The current translation snapshot was rejected and the reason was recorded.', 'gml-translate' ) . '</p></div>';
 
+        if ( $notice === 'manual_saved' ) echo '<div class="notice notice-success"><p>' . esc_html__( 'Manual translation saved. Current readiness will be evaluated; no AI task was created.', 'gml-translate' ) . '</p></div>';
+
         $error = sanitize_key( wp_unslash( $_GET['review_error'] ?? '' ) );
         $messages = [
             'gml_review_confirmation' => __( 'Confirm that you reviewed the current translation snapshot.', 'gml-translate' ),
@@ -91,9 +97,31 @@ final class GML_Resource_Review_Admin {
             'gml_review_storage_engine' => __( 'Human Review requires all participating database tables to use InnoDB.', 'gml-translate' ),
             'gml_review_transaction' => __( 'The review transaction could not complete. No success was recorded.', 'gml-translate' ),
             'gml_review_write' => __( 'The review decision could not be saved. No partial decision was kept.', 'gml-translate' ),
+            'gml_inventory_confirmation' => __( 'Confirm the shared translation and cache effects first.', 'gml-translate' ),
+            'gml_inventory_conflict' => __( 'Source or translation changed. Existing translations were kept. Refresh and review the current item.', 'gml-translate' ),
+            'gml_inventory_text' => __( 'Invalid translation or source exceeds the existing Translation Memory text limit.', 'gml-translate' ),
             'gml_review_action' => __( 'Unknown review action.', 'gml-translate' ),
         ];
         if ( isset( $messages[ $error ] ) ) echo '<div class="notice notice-error"><p>' . esc_html( $messages[ $error ] ) . '</p></div>';
+    }
+
+    private function render_inventory_editor( array $summary ) {
+        $hash = sanitize_key( $_GET['edit_hash'] ?? '' );
+        if ( ! preg_match('/^[a-f0-9]{32}$/D', $hash) ) return;
+        $snapshot = GML_Manual_Translation::inventory_snapshot( $summary['resource_key'], $hash, $summary['target_lang'] );
+        echo '<section id="gml-inventory-manual"><h3>' . esc_html__( 'Manual translation from current inventory', 'gml-translate' ) . '</h3>';
+        echo '<p>' . esc_html__( 'Source hash (identifier only):', 'gml-translate' ) . ' <code>' . esc_html( $hash ) . '</code></p>';
+        if ( ! $snapshot || ! empty( $snapshot['tm'] ) ) {
+            echo '<p>' . esc_html__( 'The current source is unavailable, a related snapshot changed, or a translation already exists. Refresh and review; no replacement is permitted here.', 'gml-translate' ) . '</p></section>';
+            return;
+        }
+        if ( strlen( $snapshot['queue']['source_text'] ) > 65535 ) { echo '<p>' . esc_html__( 'The original text exceeds the existing Translation Memory limit. No text will be truncated or saved here.', 'gml-translate' ) . '</p></section>'; return; }
+        echo '<p>' . esc_html__( 'This saves a real shared manual translation. It does not create an AI queue entry or approve the page.', 'gml-translate' ) . '</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">' . esc_html( $snapshot['queue']['source_text'] ) . '</pre><p>' . esc_html__( 'Affected resource snapshots:', 'gml-translate' ) . '</p><ul>';
+        foreach ( $snapshot['resources'] as $ref ) echo '<li><code>' . esc_html( $ref['resource_key'] ) . '</code></li>';
+        echo '</ul><form method="post">';
+        wp_nonce_field( 'gml_resource_review_action', 'gml_resource_review_nonce' );
+        foreach ( [ 'gml_resource_review_action'=>'save_inventory', 'gml_resource_key'=>$summary['resource_key'], 'gml_target_lang'=>$summary['target_lang'], 'gml_source_hash'=>$hash, 'gml_inventory_snapshot'=>GML_Manual_Translation::token( $snapshot ) ] as $name=>$value ) echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+        echo '<label>' . esc_html__( 'Translation', 'gml-translate' ) . '<textarea class="large-text" name="gml_manual_text" rows="4" required maxlength="100000"></textarea></label><p><label><input type="checkbox" name="gml_shared_confirmation" value="1" required> ' . esc_html__( 'I confirm this shared translation may update the listed resources and their cache outbox. Existing translations will not be overwritten.', 'gml-translate' ) . '</label></p><button class="button button-primary">' . esc_html__( 'Save manual translation', 'gml-translate' ) . '</button></form></section>';
     }
 
     private function render_list() {
@@ -187,6 +215,10 @@ final class GML_Resource_Review_Admin {
         $public = class_exists( 'GML_Public_Eligibility' )
             ? GML_Public_Eligibility::get_status( $summary['resource_key'], $summary['target_lang'], [ 'entrypoint' => 'review_detail' ] )
             : [];
+        $inventory_diagnostics = class_exists( 'GML_Resource_Manifest_Manager' )
+            && method_exists( 'GML_Resource_Manifest_Manager', 'diagnostics' )
+            ? GML_Resource_Manifest_Manager::diagnostics( $summary['resource_key'] ) : [];
+        $inventory_diagnostics['machine_reasons'] = $summary['machine_reasons'] ?? [];
         $health = GML_Resource_Approval::transaction_health();
         $reviewable = $summary;
         $reviewable['decision'] = 'unreviewed';
@@ -196,6 +228,11 @@ final class GML_Resource_Review_Admin {
         if(!empty($public['snapshot_matches']) && ($public['review_status']??'')==='approved') $summary['review_status']='approved';
         ?>
         <p><a href="<?php echo esc_url( admin_url( 'admin.php?page=gml-translate&tab=review' ) ); ?>">&larr; <?php esc_html_e( 'Back to review queue', 'gml-translate' ); ?></a></p>
+        <details class="gml-inventory-diagnostics">
+            <summary><?php esc_html_e( 'Inventory and readiness diagnostics', 'gml-translate' ); ?></summary>
+            <p><?php esc_html_e( 'Resource pending shows whether this resource is waiting in the incremental queue. It clears when a worker claims the resource. Check the manifest and machine reasons for snapshot validity.', 'gml-translate' ); ?></p>
+            <pre><?php echo esc_html( wp_json_encode( $inventory_diagnostics, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ); ?></pre>
+        </details>
         <div class="gml-review-detail-header">
             <div>
                 <h2><?php echo esc_html( $summary['label'] ); ?></h2>
@@ -207,7 +244,9 @@ final class GML_Resource_Review_Admin {
                 <span><?php esc_html_e( 'Public', 'gml-translate' ); ?>: <?php $this->status_badge( ! empty( $public['public_eligible'] ) ? 'public' : 'private' ); ?></span>
             </div>
         </div>
-        <div class="notice notice-info inline"><p><?php echo esc_html( sprintf( __( 'Approval is bound to this exact snapshot. Current publication reason: %s. Administrators may preview private translations; anonymous visitors are redirected to the source URL.', 'gml-translate' ), $public['reason'] ?? 'unavailable' ) ); ?></p></div>
+        <div class="notice notice-info inline"><p><?php echo esc_html( sprintf( __( 'Approval is bound to this exact snapshot. Current publication reason: %s. Eligible content can remain accessible while its language page is marked noindex.', 'gml-translate' ), $public['reason'] ?? 'unavailable' ) ); ?></p></div>
+        <p><strong><?php esc_html_e( 'Readiness detail:', 'gml-translate' ); ?></strong> <?php echo esc_html( GML_Page_Workflow_Admin::reason_label( $public['reason'] ?? 'unknown', $public['page_readiness'] ?? [] ) ); ?></p>
+        <?php if(class_exists('GML_Page_Workflow_Admin')) GML_Page_Workflow_Admin::render_status_diagnostics($public); ?>
         <dl class="gml-review-metadata">
             <div><dt><?php esc_html_e( 'Target language', 'gml-translate' ); ?></dt><dd><?php echo esc_html( strtoupper( $summary['target_lang'] ) ); ?></dd></div>
             <div><dt><?php esc_html_e( 'Coverage', 'gml-translate' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $summary['translated_count'] ) . ' / ' . number_format_i18n( $summary['required_count'] ) ); ?></dd></div>
@@ -223,6 +262,7 @@ final class GML_Resource_Review_Admin {
             <?php if ( $summary['source_url'] ): ?><a class="button" target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $summary['source_url'] ); ?>"><?php esc_html_e( 'Open source page', 'gml-translate' ); ?></a><?php endif; ?>
             <?php if ( $summary['translated_url'] ): ?><a class="button" target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $summary['translated_url'] ); ?>"><?php esc_html_e( 'Open translated page', 'gml-translate' ); ?></a><?php endif; ?>
         </p>
+        <?php $this->render_inventory_editor( $summary ); ?>
         <div class="gml-review-table">
             <table class="widefat striped">
                 <thead><tr>
@@ -235,7 +275,10 @@ final class GML_Resource_Review_Admin {
                 <?php foreach ( $payload['strings'] as $string ): ?>
                     <tr>
                         <td><?php echo esc_html( $string->context_type ); ?><?php if ( $string->critical ): ?><br><strong><?php esc_html_e( 'Critical', 'gml-translate' ); ?></strong><?php endif; ?></td>
-                        <td><?php echo $string->source_text !== '' ? esc_html( $string->source_text ) : '<code>' . esc_html( $string->source_hash ) . '</code>'; ?></td>
+                        <td><?php if ( $string->source_text !== '' ): ?>
+                            <?php echo esc_html( $string->source_text ); ?>
+                            <?php if ( $string->translated_text === null ): ?><p><a class="button" href="<?php echo esc_url( add_query_arg( [ 'page'=>'gml-translate','tab'=>'review','resource'=>$summary['resource_key'],'lang'=>$summary['target_lang'],'edit_hash'=>$string->source_hash ], admin_url( 'admin.php' ) ) . '#gml-inventory-manual' ); ?>"><?php esc_html_e( 'Enter manual translation', 'gml-translate' ); ?></a></p><?php endif; ?>
+                        <?php else: ?><strong><?php esc_html_e( 'Source unavailable — authoritative inventory refresh required.', 'gml-translate' ); ?></strong><br><code><?php echo esc_html( $string->source_hash ); ?></code><?php endif; ?></td>
                         <td><?php echo $string->translated_text !== null && $string->translated_text !== '' ? esc_html( $string->translated_text ) : '<em>' . esc_html__( 'Missing', 'gml-translate' ) . '</em>'; ?></td>
                         <td><?php echo esc_html( $string->translation_status ?: __( 'Missing', 'gml-translate' ) ); ?></td>
                     </tr>

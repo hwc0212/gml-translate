@@ -1,0 +1,499 @@
+--- a/src/class-manual-publish.php
++++ b/src/class-manual-publish.php
+@@ -1,5 +1,5 @@
+ <?php
+-/** Bounded manual preparation and durable local AI protection; no new work queue. */
++/** One bounded preparation; existing queue, lease and TM mutation contract. */
+ if ( ! defined( 'ABSPATH' ) ) exit;
+ 
+ final class GML_Manual_Publish {
+@@ -7,131 +7,189 @@
+     const MAX_RESOURCES = 10;
+     const MAX_HASHES = 1000;
+     const MAX_TEXT_BYTES = 8192;
+-
+-    /** Authoritative reads must see protection created by another PHP process. */
+-    public static function state() {
+-        global $wpdb;
+-        $raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name=%s", self::OPTION ) );
+-        if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_read', 'Manual protection could not be read. Translation is blocked until it can be read safely.' );
++    const MAX_TUPLES = 12000;
++
++    public static function scope( array $state ) { return $state['scope'] ?? 'full_page'; }
++    public static function protected_hashes( array $state ) {
++        $hashes = $state['hashes'];
++        if ( self::scope( $state ) === 'new_assets' ) $hashes = array_values( array_diff( $hashes, $state['baseline_hashes'] ) );
++        return array_values( array_unique( array_merge( $hashes, [ $state['source_hash'] ] ) ) );
++    }
++    private static function selected( array $state, $resource ) {
++        return $resource instanceof GML_Resource_Identity && in_array( $resource->get_type(), [ 'post', 'role' ], true )
++            && ( in_array( $resource->get_key(), $state['keys'], true ) || in_array( (int) $resource->get_object_id(), $state['objects'], true ) );
++    }
++    private static function hash_list( $value, $empty = false ) {
++        if ( ! is_array( $value ) || ( ! $empty && ! $value ) || count( $value ) > self::MAX_HASHES ) return false;
++        foreach ( $value as $hash ) if ( ! is_string( $hash ) || ! preg_match( '/^[a-f0-9]{32}$/D', $hash ) ) return false;
++        return true;
++    }
++    public static function state( $locking = false ) {
++        global $wpdb;
++        $raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name=%s" . ( $locking ? ' FOR UPDATE' : '' ), self::OPTION ) );
++        if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_read', 'Manual protection could not be read. AI requests are blocked until storage can be read safely.' );
+         if ( $raw === null ) return null;
+         $state = is_string( $raw ) ? @unserialize( $raw, [ 'allowed_classes' => false ] ) : false;
+-        if ( ! is_array( $state ) || ( $state['version'] ?? 0 ) !== 1 || empty( $state['id'] )
+-            || ! is_array( $state['keys'] ?? null ) || empty( $state['keys'] ) || count( $state['keys'] ) > self::MAX_RESOURCES
+-            || ! is_array( $state['objects'] ?? null ) || empty( $state['objects'] ) || count( $state['objects'] ) > self::MAX_RESOURCES || ! is_array( $state['hashes'] ?? null ) || empty( $state['hashes'] ) || count( $state['hashes'] ) > self::MAX_HASHES
+-            || ! is_string( $state['id'] ) || ! is_string( $state['source_hash'] ?? null ) || ! is_string( $state['source'] ?? null ) || strlen( $state['source'] ) > self::MAX_TEXT_BYTES || ! hash_equals( md5( $state['source'] ), $state['source_hash'] ?? '' ) ) {
+-            return new WP_Error( 'gml_manual_state', 'Manual protection metadata is invalid. No protection was removed; review storage before continuing.' );
+-        }
++        if ( ! is_array( $state ) || ( $state['version'] ?? 0 ) !== 1 || ! is_string( $state['id'] ?? null ) || $state['id'] === ''
++            || ! is_array( $state['keys'] ?? null ) || ! $state['keys'] || count( $state['keys'] ) > self::MAX_RESOURCES
++            || ! is_array( $state['objects'] ?? null ) || ! $state['objects'] || count( $state['objects'] ) > self::MAX_RESOURCES
++            || ! self::hash_list( $state['hashes'] ?? null ) || ! is_string( $state['source'] ?? null ) || strlen( $state['source'] ) > self::MAX_TEXT_BYTES
++            || ! is_string( $state['source_hash'] ?? null ) || ! hash_equals( md5( $state['source'] ), $state['source_hash'] ) ) return new WP_Error( 'gml_manual_state', 'Invalid manual protection metadata. Protection was not removed; review storage before continuing.' );
+         foreach ( $state['objects'] as $object ) if ( ! is_int( $object ) || $object < 1 ) return new WP_Error( 'gml_manual_state', 'Invalid protected object.' );
+         foreach ( $state['keys'] as $key ) if ( ! is_string( $key ) || ! preg_match( '/^post:[a-z0-9_-]+:[1-9][0-9]*$/D', $key ) ) return new WP_Error( 'gml_manual_state', 'Invalid protected resource.' );
+-        foreach ( $state['hashes'] as $hash ) if ( ! is_string( $hash ) || ! preg_match( '/^[a-f0-9]{32}$/D', $hash ) ) return new WP_Error( 'gml_manual_state', 'Invalid protected source identity.' );
+-        if ( ! in_array( $state['source_hash'], $state['hashes'], true ) || ! in_array( $state['context'] ?? null, [ 'text', 'attribute', 'seo_title', 'seo_meta' ], true )
+-            || ! is_string( $state['source_lang'] ?? null ) || ! is_array( $state['languages'] ?? null ) || ! $state['languages'] || count( $state['languages'] ) > 12 ) return new WP_Error( 'gml_manual_state', 'Incomplete protected source or language metadata.' );
++        if ( ! in_array( self::scope( $state ), [ 'full_page', 'new_assets' ], true )
++            || ( self::scope( $state ) === 'new_assets' && ( ! self::hash_list( $state['baseline_hashes'] ?? null, true ) || array_diff( $state['baseline_hashes'] ?? [], $state['hashes'] ) ) )
++            || ( isset( $state['scope_fault'] ) && $state['scope_fault'] !== 'identity_limit' )
++            || ! in_array( $state['source_hash'], $state['hashes'], true ) || ! in_array( $state['context'] ?? null, [ 'text', 'attribute', 'seo_title', 'seo_meta' ], true )
++            || ! is_string( $state['source_lang'] ?? null ) || ! is_array( $state['languages'] ?? null ) || ! $state['languages'] || count( $state['languages'] ) > 12 ) return new WP_Error( 'gml_manual_state', 'Incomplete protected scope, source or language metadata.' );
+         foreach ( $state['languages'] as $language ) if ( ! is_string( $language ) || $language === '' || $language !== GML_Language_Utils::normalize_code( $language ) ) return new WP_Error( 'gml_manual_state', 'Invalid protected language.' );
+         return $state;
+     }
+-
+-    /** SQL applies to ordinary work, retry samples and explicit AI requests alike. */
++    private static function baseline_sql( $state, $alias ) {
++        global $wpdb;
++        if ( self::scope( $state ) !== 'new_assets' || ! $state['baseline_hashes'] ) return '';
++        return $wpdb->prepare( " AND $alias.source_hash NOT IN (" . implode( ',', array_fill( 0, count( $state['baseline_hashes'] ), '%s' ) ) . ')', $state['baseline_hashes'] );
++    }
+     public static function exclusion_sql( $alias = 'q', $state = null ) {
+         global $wpdb;
+         $state = $state ?? self::state();
+-        if ( is_wp_error( $state ) ) return ' AND 1=0';
++        if ( is_wp_error( $state ) || ( $state && isset( $state['scope_fault'] ) ) ) return ' AND 1=0';
+         if ( ! $state ) return '';
+         $alias = preg_match( '/^[a-z][a-z0-9_]*$/D', $alias ) ? $alias : 'q';
+-        $slots = implode( ',', array_fill( 0, count( $state['hashes'] ), '%s' ) );
+-        $objects = implode( ',', array_map( 'absint', $state['objects'] ) );
++        $hashes = self::protected_hashes( $state ); $objects = implode( ',', array_map( 'absint', $state['objects'] ) );
+         $m = GML_Resource_Manifest_Store::manifest_table(); $s = GML_Resource_Manifest_Store::relation_table();
+-        return $wpdb->prepare( " AND $alias.source_hash NOT IN ($slots)", $state['hashes'] )
+-            . " AND NOT EXISTS (SELECT 1 FROM $s gml_mp_s INNER JOIN $m gml_mp_m ON gml_mp_m.id=gml_mp_s.resource_id
+-                WHERE gml_mp_s.source_hash=$alias.source_hash AND gml_mp_m.resource_type IN ('post','role') AND gml_mp_m.object_id IN ($objects))";
+-    }
+-
++        return $wpdb->prepare( " AND $alias.source_hash NOT IN (" . implode( ',', array_fill( 0, count( $hashes ), '%s' ) ) . ')', $hashes )
++            . " AND NOT EXISTS (SELECT 1 FROM $s gml_mp_s INNER JOIN $m gml_mp_m ON gml_mp_m.id=gml_mp_s.resource_id AND gml_mp_m.manifest_generation=gml_mp_s.manifest_generation
++                WHERE gml_mp_s.source_hash=$alias.source_hash AND gml_mp_m.resource_type IN ('post','role') AND gml_mp_m.object_id IN ($objects)" . self::baseline_sql( $state, 'gml_mp_s' ) . ')';
++    }
+     public static function blocked_hashes( array $hashes, $subject = null ) {
+         global $wpdb;
+-        $hashes = array_values( array_unique( $hashes ) );
+-        if ( ! $hashes ) return [];
+-        $state = self::state();
+-        if ( is_wp_error( $state ) ) return $hashes;
++        $hashes = array_values( array_unique( $hashes ) ); if ( ! $hashes ) return [];
++        $state = self::state(); if ( is_wp_error( $state ) || ( $state && isset( $state['scope_fault'] ) ) ) return $hashes;
+         if ( ! $state ) return [];
+         $resource = $subject instanceof GML_Resource_Identity ? $subject : ( $subject !== null ? GML_Resource_Identity::resolve( $subject ) : GML_Resource_Identity::current_public() );
+-        if ( $resource && in_array( $resource->get_type(), [ 'post', 'role' ], true ) && ( in_array( $resource->get_key(), $state['keys'], true ) || in_array( (int) $resource->get_object_id(), $state['objects'], true ) ) ) return $hashes;
+-        $blocked = array_values( array_intersect( $hashes, $state['hashes'] ) );
+-        $remaining = array_values( array_diff( $hashes, $blocked ) );
+-        $m = GML_Resource_Manifest_Store::manifest_table(); $s = GML_Resource_Manifest_Store::relation_table();
+-        $objects = implode( ',', array_map( 'absint', $state['objects'] ) );
++        $protected = self::protected_hashes( $state );
++        if ( self::selected( $state, $resource ) ) return self::scope( $state ) === 'full_page' ? $hashes
++            : array_values( array_unique( array_merge( array_diff( $hashes, $state['baseline_hashes'] ), array_intersect( $hashes, $protected ) ) ) );
++        $blocked = array_values( array_intersect( $hashes, $protected ) ); $remaining = array_values( array_diff( $hashes, $blocked ) );
++        $m = GML_Resource_Manifest_Store::manifest_table(); $s = GML_Resource_Manifest_Store::relation_table(); $objects = implode( ',', array_map( 'absint', $state['objects'] ) );
+         foreach ( array_chunk( $remaining, 500 ) as $chunk ) {
+             $slots = implode( ',', array_fill( 0, count( $chunk ), '%s' ) );
+-            $rows = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT s.source_hash FROM $s s INNER JOIN $m m ON m.id=s.resource_id
+-                WHERE m.resource_type IN ('post','role') AND m.object_id IN ($objects) AND s.source_hash IN ($slots)", $chunk ) );
++            $rows = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT s.source_hash FROM $s s INNER JOIN $m m ON m.id=s.resource_id AND m.manifest_generation=s.manifest_generation
++                WHERE m.resource_type IN ('post','role') AND m.object_id IN ($objects) AND s.source_hash IN ($slots)" . self::baseline_sql( $state, 's' ), $chunk ) );
+             if ( $wpdb->last_error !== '' ) return $hashes;
+             $blocked = array_merge( $blocked, (array) $rows );
+         }
+         return array_values( array_unique( $blocked ) );
+     }
+ 
+-    /** Read-only preview. A single prepared text can have several human translations. */
+-    public static function preview( array $keys, $source, array $translations = [], $context = 'text' ) {
++    /** Remember observed identities even if a later render removes them. M -> option lock order matches publication writes. */
++    public static function observe_resource( $subject, array $hashes, $retain_current = false ) {
++        global $wpdb;
++        $state = self::state(); if ( is_wp_error( $state ) ) return $state;
++        if ( ! $state ) return true;
++        $resource = $subject instanceof GML_Resource_Identity ? $subject : GML_Resource_Identity::resolve( $subject );
++        if ( ! self::selected( $state, $resource ) ) return true;
++        $hashes = array_values( array_unique( array_filter( $hashes, static function( $hash ) { return is_string( $hash ) && preg_match( '/^[a-f0-9]{32}$/D', $hash ); } ) ) );
++        if ( ! $retain_current && ! array_diff( $hashes, $state['hashes'] ) ) return true;
++        $active = $wpdb->get_var( 'SELECT @@in_transaction' );
++        if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_observe_failed', 'New source protection could not be recorded. No translation was queued.' );
++        $own = (int) $active === 0;
++        if ( $own && $wpdb->query( 'START TRANSACTION' ) === false ) return new WP_Error( 'gml_manual_observe_failed', 'New source protection could not be recorded.' );
++        try {
++            $m = GML_Resource_Manifest_Store::manifest_table(); $s = GML_Resource_Manifest_Store::relation_table();
++            $wpdb->get_col( $wpdb->prepare( "SELECT id FROM $m WHERE resource_type IN ('post','role') AND object_id=%d ORDER BY id FOR UPDATE", $resource->get_object_id() ) );
++            if ( $wpdb->last_error !== '' ) throw new RuntimeException();
++            $current = self::lock_state(); if ( is_wp_error( $current ) ) throw new RuntimeException();
++            if ( $current && $current['id'] === $state['id'] && self::selected( $current, $resource ) ) {
++                if ( $retain_current ) {
++                    $old = $wpdb->get_col( $wpdb->prepare( "SELECT s.source_hash FROM $s s JOIN $m m ON m.id=s.resource_id AND m.manifest_generation=s.manifest_generation WHERE m.resource_type IN ('post','role') AND m.object_id=%d LIMIT 1001", $resource->get_object_id() ) );
++                    if ( $wpdb->last_error !== '' ) throw new RuntimeException();
++                    $hashes = array_merge( $hashes, $old );
++                }
++                $merged = array_values( array_unique( array_merge( $current['hashes'], $hashes ) ) ); sort( $merged );
++                if ( count( $merged ) > self::MAX_HASHES ) $current['scope_fault'] = 'identity_limit';
++                else $current['hashes'] = $merged;
++                if ( false === $wpdb->update( $wpdb->options, [ 'option_value' => serialize( $current ), 'autoload' => 'no' ], [ 'option_name' => self::OPTION ] ) ) throw new RuntimeException();
++            }
++            if ( $own && $wpdb->query( 'COMMIT' ) === false ) throw new RuntimeException();
++            wp_cache_delete( self::OPTION, 'options' ); wp_cache_delete( 'notoptions', 'options' );
++            return $own && $current && isset( $current['scope_fault'] ) ? new WP_Error( 'gml_manual_limit', 'Protection identity limit reached. Protection remains active; review the source changes.' ) : true;
++        } catch ( Throwable $error ) {
++            if ( $own ) $wpdb->query( 'ROLLBACK' );
++            return new WP_Error( 'gml_manual_observe_failed', 'New source protection could not be recorded. No translation was queued.' );
++        }
++    }
++    private static function lock_state() {
++        // Under REPEATABLE READ, a later plain SELECT can still return an old snapshot.
++        // Consume the current value obtained by the locking read itself.
++        return self::state( true );
++    }
++
++    public static function preview( array $keys, $source, array $translations = [], $context = 'text', $scope = 'new_assets' ) {
+         if ( ! current_user_can( 'manage_options' ) ) return new WP_Error( 'forbidden', 'Permission denied.' );
+         if ( self::state() !== null ) return new WP_Error( 'gml_manual_active', 'A preparation already exists or cannot be read. Review it before creating another.' );
+         foreach ( $keys as $key ) if ( ! is_string( $key ) ) return new WP_Error( 'gml_manual_input', 'Resource keys must be plain text.' );
+         $keys = array_values( array_unique( array_filter( array_map( 'strval', $keys ) ) ) ); sort( $keys );
+         $source = is_string( $source ) ? trim( str_replace( [ "\r\n", "\r" ], "\n", $source ) ) : '';
+-        if ( ! $keys || count( $keys ) > self::MAX_RESOURCES || $source === '' || strlen( $source ) > self::MAX_TEXT_BYTES
+-            || GML_Translation_Text::plain_text( $source ) !== $source || ! in_array( $context, [ 'text', 'attribute', 'seo_title', 'seo_meta' ], true ) ) return new WP_Error( 'gml_manual_input', 'Choose 1–10 published post resources and one exact plain source text (at most 8192 bytes).' );
+-        $state = [ 'version' => 1, 'id' => '', 'keys' => $keys, 'objects' => [], 'hashes' => [], 'source' => $source,
+-            'source_hash' => md5( $source ), 'context' => $context ];
+-        return self::snapshot( $state, $translations, false, true );
+-    }
+-
++        if ( ! $keys || count( $keys ) > self::MAX_RESOURCES || $source === '' || strlen( $source ) > self::MAX_TEXT_BYTES || GML_Translation_Text::plain_text( $source ) !== $source
++            || ! in_array( $context, [ 'text', 'attribute', 'seo_title', 'seo_meta' ], true ) || ! in_array( $scope, [ 'new_assets', 'full_page' ], true ) ) return new WP_Error( 'gml_manual_input', 'Choose 1–10 published post resources, a protection scope and one exact plain source text (at most 8192 bytes).' );
++        return self::snapshot( [ 'version' => 1, 'id' => '', 'scope' => $scope, 'keys' => $keys, 'objects' => [], 'hashes' => [], 'source' => $source, 'source_hash' => md5( $source ), 'context' => $context ], $translations, false, true );
++    }
+     public static function review() {
+         if ( ! current_user_can( 'manage_options' ) ) return new WP_Error( 'forbidden', 'Permission denied.' );
+-        $state = self::state();
+-        return $state && ! is_wp_error( $state ) ? self::snapshot( $state ) : $state;
+-    }
+-
+-    /** Configuration, current source revisions, shared references, TM and queue CAS. */
++        $state = self::state(); return $state && ! is_wp_error( $state ) ? self::snapshot( $state ) : $state;
++    }
+     private static function snapshot( array $state, array $translations = [], $locking = false, $initial = false ) {
+         global $wpdb;
++        if ( isset( $state['scope_fault'] ) ) return new WP_Error( 'gml_manual_limit', 'Protection remains active: the bounded source identity limit was exceeded. Review the source changes before continuing.' );
+         $lock = $locking ? ' FOR UPDATE' : '';
+-        $config = $wpdb->get_results( $wpdb->prepare( "SELECT option_name,option_value FROM {$wpdb->options}
+-            WHERE option_name IN (%s,%s,%s) ORDER BY option_name" . $lock,
+-            'gml_source_lang', 'gml_languages', GML_Resource_Manifest_Manager::GLOBAL_OPTION ), ARRAY_A );
++        $config = $wpdb->get_results( $wpdb->prepare( "SELECT option_name,option_value FROM {$wpdb->options} WHERE option_name IN (%s,%s,%s) ORDER BY option_name" . $lock, 'gml_source_lang', 'gml_languages', GML_Resource_Manifest_Manager::GLOBAL_OPTION ), ARRAY_A );
+         if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_read', 'Configuration could not be read.' );
+         $settings = []; foreach ( $config as $row ) $settings[$row['option_name']] = maybe_unserialize( $row['option_value'] );
+-        $source_lang = GML_Language_Utils::normalize_code( $settings['gml_source_lang'] ?? 'en' );
+-        $languages = [];
++        $source_lang = GML_Language_Utils::normalize_code( $settings['gml_source_lang'] ?? 'en' ); $languages = [];
+         foreach ( (array) ( $settings['gml_languages'] ?? [] ) as $language ) if ( ! GML_Language_Utils::is_external_language( $language ) && ! empty( $language['code'] ) && ( ! isset( $language['enabled'] ) || $language['enabled'] ) ) $languages[] = GML_Language_Utils::normalize_code( $language['code'] );
+         $languages = array_values( array_unique( array_filter( $languages ) ) );
+         if ( ! $source_lang || ! $languages || count( $languages ) > 12 ) return new WP_Error( 'gml_manual_languages', 'Configure 1–12 local target languages.' );
+         if ( ! $initial && ( ( $state['source_lang'] ?? null ) !== $source_lang || ( $state['languages'] ?? null ) !== $languages ) ) return new WP_Error( 'gml_manual_configuration', 'Source/target languages changed. Protection remains active; restore the reviewed language configuration before continuing.' );
+-        $resources = []; $objects = []; $hashes = $state['hashes']; $hashes[] = $state['source_hash'];
+-        $m = GML_Resource_Manifest_Store::manifest_table(); $s = GML_Resource_Manifest_Store::relation_table();
++        $resources = []; $objects = []; $current_hashes = []; $m = GML_Resource_Manifest_Store::manifest_table(); $s = GML_Resource_Manifest_Store::relation_table();
+         foreach ( $state['keys'] as $key ) {
+             $resource = GML_Resource_Identity::resolve( $key );
+             if ( ! $resource || $resource->get_type() !== 'post' || ! $resource->is_eligible() ) return new WP_Error( 'gml_manual_resource', 'A selected published post resource is unavailable.' );
+             $object = (int) $resource->get_object_id();
+-            if ( $locking ) {
+-                $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE ID=%d FOR UPDATE", $object ) );
+-                clean_post_cache( $object ); $resource = GML_Resource_Identity::resolve( $key );
+-            }
++            $post_row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->posts} WHERE ID=%d" . $lock, $object ) );
++            if ( ! $post_row || $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_resource', 'Current source could not be read.' );
++            $resource = GML_Resource_Identity::for_post( new WP_Post( $post_row ) );
++            $content_guard = hash( 'sha256', wp_json_encode( [ $post_row->post_title, $post_row->post_content, $post_row->post_excerpt ] ) );
+             $row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $m WHERE resource_key=%s" . $lock, $key ), ARRAY_A );
+             if ( ! $resource || ! $row || $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_resource', 'Selected inventory is unavailable.' );
+             if ( $initial && ( $row['discovery_state'] !== 'complete' || (int) $row['global_generation'] !== max( 1, (int) ( $settings[GML_Resource_Manifest_Manager::GLOBAL_OPTION] ?? 1 ) ) || ! hash_equals( $resource->get_source_revision(), $row['source_revision'] ) ) ) return new WP_Error( 'gml_manual_stale', 'Refresh the selected current inventory before preparing manual text.' );
+-            $resources[] = [ 'key' => $key, 'object_id' => $object, 'revision' => $resource->get_source_revision(), 'manifest' => $row ]; $objects[] = $object;
+-            $current = $wpdb->get_col( $wpdb->prepare( "SELECT source_hash FROM $s WHERE resource_id=%d ORDER BY source_hash" . $lock, $row['id'] ) );
++            $resources[] = [ 'key' => $key, 'object_id' => $object, 'revision' => $resource->get_source_revision(), 'content_guard' => $content_guard, 'manifest' => $row ]; $objects[] = $object;
++            $current = $wpdb->get_col( $wpdb->prepare( "SELECT source_hash FROM $s WHERE resource_id=%d AND manifest_generation=%d ORDER BY source_hash LIMIT 1001" . $lock, $row['id'], $row['manifest_generation'] ) );
+             if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_read', 'Source membership could not be read.' );
+-            $hashes = array_merge( $hashes, $current );
+-        }
+-        $hashes = array_values( array_unique( $hashes ) ); sort( $hashes );
++            if ( count( $current ) > self::MAX_HASHES ) return new WP_Error( 'gml_manual_limit', 'Preparation is limited to 1000 source identities. Narrow the selected resources.' );
++            $current_hashes = array_merge( $current_hashes, $current );
++        }
++        $current_hashes = array_values( array_unique( $current_hashes ) ); sort( $current_hashes );
++        if ( $initial && self::scope( $state ) === 'new_assets' ) $state['baseline_hashes'] = $current_hashes;
++        $hashes = array_values( array_unique( array_merge( $state['hashes'], $current_hashes, [ $state['source_hash'] ] ) ) ); sort( $hashes );
+         if ( count( $hashes ) > self::MAX_HASHES ) return new WP_Error( 'gml_manual_limit', 'Preparation is limited to 1000 source identities. Narrow the selected resources.' );
+-        $slots = implode( ',', array_fill( 0, count( $hashes ), '%s' ) );
++        $state['source_lang'] = $source_lang; $state['languages'] = $languages; $state['objects'] = array_values( array_unique( $objects ) ); $state['hashes'] = $hashes;
++        // Only the explicitly written text needs shared-write impact CAS. Old navigation is a protection policy, not another TM write.
+         $refs = $wpdb->get_results( $wpdb->prepare( "SELECT DISTINCT m.id,m.resource_key,m.manifest_generation,m.manifest_fingerprint,m.source_revision,m.global_generation,m.discovery_state
+-            FROM $m m INNER JOIN $s s ON s.resource_id=m.id AND s.manifest_generation=m.manifest_generation
+-            WHERE s.source_hash IN ($slots) ORDER BY m.id LIMIT 1001" . $lock, $hashes ), ARRAY_A );
+-        if ( $wpdb->last_error !== '' || count( (array) $refs ) > 1000 ) return new WP_Error( 'gml_manual_limit', 'Shared impact could not be read within 1000 resources.' );
+-        $tm = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}gml_index WHERE source_hash IN ($slots) ORDER BY id" . $lock, $hashes ), ARRAY_A );
++            FROM $s s FORCE INDEX (source_hash) STRAIGHT_JOIN $m m ON m.id=s.resource_id AND s.manifest_generation=m.manifest_generation
++            WHERE s.source_hash=%s ORDER BY m.id LIMIT 1001" . $lock, $state['source_hash'] ), ARRAY_A );
++        if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_shared_read_failed', 'Shared write impact could not be read. No preparation was changed. Review storage and retry Preview.' );
++        $truncated = count( $refs ) > 1000;
++        $writes = array_filter( $translations, static function( $text ) { return is_string( $text ) && trim( $text ) !== ''; } );
++        if ( $truncated && ( $initial || $writes ) ) return new WP_Error( 'gml_manual_shared_limit', 'The declared text has at least 1001 stored shared resources. Manual writing exceeds the 1000-resource review limit; no preparation was changed.' );
++        $refs = array_slice( $refs, 0, 1000 );
++        $protected = self::protected_hashes( $state ); $slots = implode( ',', array_fill( 0, count( $protected ), '%s' ) );
++        $tm = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}gml_index WHERE source_hash IN ($slots) ORDER BY id LIMIT 12001" . $lock, $protected ), ARRAY_A );
+         if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_read', 'Stored translations could not be read.' );
+-        $queue = $wpdb->get_results( $wpdb->prepare( "SELECT id,source_hash,source_lang,target_lang,status,attempts,priority FROM {$wpdb->prefix}gml_queue WHERE source_hash IN ($slots) ORDER BY id" . $lock, $hashes ), ARRAY_A );
++        $queue = $wpdb->get_results( $wpdb->prepare( "SELECT id,source_hash,source_lang,target_lang,status,attempts,priority FROM {$wpdb->prefix}gml_queue WHERE source_hash IN ($slots) AND status IN ('pending','processing','failed') ORDER BY id LIMIT 12001" . $lock, $protected ), ARRAY_A );
+         if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_read', 'Existing queue work could not be read.' );
++        if ( count( $tm ) > self::MAX_TUPLES || count( $queue ) > self::MAX_TUPLES ) return new WP_Error( 'gml_manual_limit', 'Protected work exceeds the bounded review limit. Protection was not removed.' );
+         $records = [];
+         foreach ( $translations as $lang => $text ) {
+             if ( ! is_string( $lang ) || ! is_string( $text ) || ! in_array( $lang, $languages, true ) ) return new WP_Error( 'gml_manual_input', 'Use only configured local target languages.' );
+@@ -140,14 +198,39 @@
+             foreach ( $tm as $row ) if ( $row['source_hash'] === $state['source_hash'] && $row['source_lang'] === $source_lang && $row['target_lang'] === $lang ) return new WP_Error( 'gml_manual_exists', 'A translation already exists for an entered language. Existing rows are never replaced here; use the normal translation editor.' );
+             $records[] = [ 'source_hash' => $state['source_hash'], 'source_text' => $state['source'], 'source_lang' => $source_lang, 'target_lang' => $lang, 'translated_text' => $text, 'context_type' => $state['context'], 'status' => 'manual' ];
+         }
+-        $state['source_lang'] = $source_lang; $state['languages'] = $languages;
+-        $state['objects'] = array_values( array_unique( $objects ) ); $state['hashes'] = $hashes;
+-        $result = [ 'state' => $state, 'resources' => $resources, 'references' => $refs, 'configuration' => $config,
++        $result = [ 'state' => $state, 'resources' => $resources, 'references' => $refs, 'references_truncated' => $truncated, 'configuration' => $config,
+             'source_lang' => $source_lang, 'languages' => $languages, 'tm' => $tm, 'queue' => $queue, 'records' => $records ];
+-        $result['token'] = self::token( $result ); return $result;
+-    }
+-
+-    private static function token( array $snapshot ) { unset( $snapshot['token'] ); return hash( 'sha256', wp_json_encode( $snapshot ) ); }
++        $remaining = self::remaining( $result ); if ( is_wp_error( $remaining ) ) return $remaining;
++        $result['remaining'] = $remaining; $result['token'] = self::token( $result ); return $result;
++    }
++    private static function token( array $snapshot ) { unset( $snapshot['token'], $snapshot['remaining'] ); return hash( 'sha256', wp_json_encode( $snapshot ) ); }
++
++    /** Current-generation live references plus every unfinished queue tuple; retained retired history is not live. */
++    private static function remaining( array $snapshot, $locking = false ) {
++        global $wpdb;
++        $valid = []; foreach ( $snapshot['tm'] as $row ) if ( in_array( $row['status'], [ 'auto', 'manual' ], true ) && trim( $row['translated_text'] ) !== '' ) $valid[$row['source_hash'].'|'.$row['source_lang'].'|'.$row['target_lang']] = true;
++        $needed = []; foreach ( $snapshot['queue'] as $row ) { $key=$row['source_hash'].'|'.$row['source_lang'].'|'.$row['target_lang']; if ( ! isset( $valid[$key] ) ) $needed[$key]=[ 'source_hash'=>$row['source_hash'], 'source_lang'=>$row['source_lang'], 'target_lang'=>$row['target_lang'], 'origin'=>'queued' ]; }
++        if ( $locking && $needed ) return array_values( $needed );
++        $unresolved = [];
++        foreach ( self::protected_hashes( $snapshot['state'] ) as $hash ) foreach ( $snapshot['languages'] as $lang ) if ( ! isset( $valid[$hash.'|'.$snapshot['source_lang'].'|'.$lang] ) ) $unresolved[$hash][]=$lang;
++        if ( $unresolved ) {
++            $m=GML_Resource_Manifest_Store::manifest_table(); $s=GML_Resource_Manifest_Store::relation_table(); $live=[];
++            if ( $locking ) {
++                // Resolved TM rows are already locked. Only unresolved identities need a live/gap fence.
++                foreach ( $unresolved as $hash=>$languages ) {
++                    $row=$wpdb->get_var( $wpdb->prepare( "SELECT s.resource_id FROM $s s FORCE INDEX (source_hash) STRAIGHT_JOIN $m m ON m.id=s.resource_id AND m.manifest_generation=s.manifest_generation WHERE s.source_hash=%s AND m.discovery_state NOT IN ('excluded','permanent_redirect') LIMIT 1 FOR UPDATE", $hash ) );
++                    if ( $wpdb->last_error !== '' ) return new WP_Error( 'gml_manual_live_read', 'Current protected references could not be checked. Protection was kept.' );
++                    if ( $row !== null ) { $live[]=$hash; break; }
++                }
++            } else {
++                $hashes=array_keys($unresolved);$slots=implode(',',array_fill(0,count($hashes),'%s'));
++                $live=$wpdb->get_col($wpdb->prepare("SELECT DISTINCT s.source_hash FROM $s s FORCE INDEX (source_hash) STRAIGHT_JOIN $m m ON m.id=s.resource_id AND m.manifest_generation=s.manifest_generation WHERE s.source_hash IN ($slots) AND m.discovery_state NOT IN ('excluded','permanent_redirect')",$hashes));
++                if($wpdb->last_error!=='')return new WP_Error('gml_manual_live_read','Current protected references could not be checked. Protection was kept.');
++            }
++            foreach($live as $hash)foreach($unresolved[$hash] as $lang){$key=$hash.'|'.$snapshot['source_lang'].'|'.$lang;$needed[$key]=['source_hash'=>$hash,'source_lang'=>$snapshot['source_lang'],'target_lang'=>$lang,'origin'=>isset($needed[$key])?'live and queued':'live'];}
++        }
++        ksort($needed);return array_values($needed);
++    }
+ 
+     /** Acquire the same provider boundary; an active/abandoned request is not cancelled. */
+     private static function boundary() {
+@@ -170,8 +253,8 @@
+         return $wpdb->last_error === '' && GML_Atomic_Option_Lock::is_owner( GML_Queue_Processor::LOCK_OPTION, $token );
+     }
+ 
+-    public static function prepare( array $keys, $source, array $translations, $context, $expected ) {
+-        $preview = self::preview( $keys, $source, $translations, $context );
++    public static function prepare( array $keys, $source, array $translations, $context, $expected, $scope = 'new_assets' ) {
++        $preview = self::preview( $keys, $source, $translations, $context, $scope );
+         if ( is_wp_error( $preview ) ) return $preview;
+         return self::write( $preview, $expected, true );
+     }
+@@ -200,6 +283,8 @@
+                 $translations = []; foreach ( $preview['records'] as $record ) $translations[$record['target_lang']] = $record['translated_text'];
+                 $current = self::snapshot( $preview['state'], $translations, true, $initial );
+                 if ( is_wp_error( $current ) || ! hash_equals( $current['token'], $expected ) ) return false;
++                $latest = self::lock_state();
++                if ( is_wp_error( $latest ) || $latest !== $stored ) return false;
+                 foreach ( $current['queue'] as $row ) if ( $row['status'] === 'processing' ) return false;
+                 $state = $current['state'];
+                 if ( ! $initial ) return false !== $wpdb->update( $wpdb->options, [ 'option_value' => serialize( $state ), 'autoload' => 'no' ], [ 'option_name' => self::OPTION ] ); $state['id'] = wp_generate_uuid4(); $state['created_at'] = time(); $state['actor'] = get_current_user_id();
+@@ -237,17 +322,14 @@
+                     $m = $resource['manifest'];
+                     if ( $m['discovery_state'] !== 'complete' || ! hash_equals( $m['source_revision'], $resource['revision'] ) || (int) $m['global_generation'] !== GML_Resource_Manifest_Manager::global_generation() ) $ok = false;
+                 }
+-                $live = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT source_hash FROM ' . GML_Resource_Manifest_Store::relation_table()
+-                    . ' WHERE source_hash IN (' . implode( ',', array_fill( 0, count( $current['state']['hashes'] ), '%s' ) ) . ') FOR UPDATE', $current['state']['hashes'] ) );
+-                if ( $wpdb->last_error !== '' ) $ok = false;
+-                $needed = []; foreach ( (array) $live as $hash ) foreach ( $current['languages'] as $lang ) $needed[$hash . '|' . $current['source_lang'] . '|' . $lang] = true;
+-                foreach ( $current['queue'] as $row ) if ( in_array( $row['status'], [ 'pending', 'processing', 'failed' ], true ) ) $needed[$row['source_hash'] . '|' . $row['source_lang'] . '|' . $row['target_lang']] = true;
+-                foreach ( $current['tm'] as $row ) if ( in_array( $row['status'], [ 'auto', 'manual' ], true ) && trim( $row['translated_text'] ) !== '' ) unset( $needed[$row['source_hash'] . '|' . $row['source_lang'] . '|' . $row['target_lang']]);
+-                if ( $needed ) $ok = false;
++                $latest = self::lock_state();
++                if ( is_wp_error( $latest ) || $latest !== $state ) $ok = false;
++                $needed = $ok ? self::remaining( $current, true ) : [];
++                if ( is_wp_error( $needed ) || $needed ) $ok = false;
+             }
+             if ( ! $ok || $wpdb->delete( $wpdb->options, [ 'option_name' => self::OPTION ] ) !== 1 || $wpdb->query( 'COMMIT' ) === false ) {
+                 $wpdb->query( 'ROLLBACK' );
+-                return new WP_Error( 'gml_manual_incomplete', 'Protection kept: current inventory, shared impact or live/queued translations are incomplete or changed. Nothing was resumed or retried.' );
++                return new WP_Error( 'gml_manual_incomplete', 'Protection kept: current inventory or protected live/queued translations are incomplete or changed. Review the missing-language list. Nothing was resumed or retried.' );
+             }
+             wp_cache_delete( self::OPTION, 'options' ); wp_cache_delete( 'notoptions', 'options' );
+             return true;
+--- a/src/class-resource-manifest-store.php
++++ b/src/class-resource-manifest-store.php
+@@ -163,6 +163,11 @@
+         $relations = self::relation_table();
+         $manifest = self::lock_current_snapshot( $resource->get_key(), $expected, $scanned_global, $global );
+         if ( is_wp_error( $manifest ) ) return $manifest;
++        if ( class_exists( 'GML_Manual_Publish' ) ) {
++            $observed = GML_Manual_Publish::observe_resource( $resource, array_keys( $strings ), true );
++            if ( is_wp_error( $observed ) ) { $wpdb->query( 'ROLLBACK' ); return $observed; }
++        }
++
+ 
+         // A repeated authoritative scan of the exact same source snapshot must
+         // not revoke a human approval. Real source revisions, manifest content,
+--- a/src/class-translator.php
++++ b/src/class-translator.php
+@@ -60,6 +60,8 @@
+             }
+         }
+ 
++        $subject = $parsed['resource'] ?? ( class_exists( 'GML_Resource_Identity' ) ? GML_Resource_Identity::current_public() : null );
++        $observed = GML_Manual_Publish::observe_resource( $subject, array_keys( $unique ) );
+ 		$dictionary = $this->load_dictionary_for_hashes( $source_lang, $target_lang, array_keys( $unique ) );
+         $uncached   = [];
+         $subject=$parsed['resource']??(class_exists('GML_Resource_Identity')?GML_Resource_Identity::current_public():null);
+@@ -75,7 +77,7 @@
+             }
+         }
+ 
+-        if ( $uncached && ( $discovery || apply_filters( 'gml_translation_frontend_enqueue', true ) )
++        if ( ! is_wp_error( $observed ) && $uncached && ( $discovery || apply_filters( 'gml_translation_frontend_enqueue', true ) )
+             && $this->ai_translation_available()
+             && ( ! get_option( 'gml_translation_paused', false ) || $discovery )
+             && ! is_array( get_option( 'gml_translation_circuit_breaker', false ) ) ) {
+--- a/tests/database/manual-publish/protection.php
++++ b/tests/database/manual-publish/protection.php
+@@ -63,7 +63,7 @@
+  }elseif($case==='identity-effects'){
+  $r=GML_Resource_Identity::for_post($id);$before=asset_set(nodes_path($id));$body=str_replace(['/image-old.jpg','/quote/'],['/image-new.jpg','/quote/?product_context=synthetic'],$base_body);wp_update_post(['ID'=>$id,'post_content'=>$body]);check_path(asset_set(nodes_path($id))===$before,'image and href-only changes reuse source identities');check_path(refresh_path($id)===true,'native pure inventory accepts image and link-only revision');reset_calls();frontend_path($id);(new Path_Worker())->process_batch();check_path(count($GLOBALS['calls'])===0,'known labels need no new translations after image or href-only change');
+  $source="First synthetic line.\r\nSecond synthetic line.";$preview=GML_Manual_Publish::preview([$r->get_key()],$source,['fr'=>"Première ligne.\r\nDeuxième ligne."]);check_path(!is_wp_error($preview)&&$preview['state']['source']===str_replace("\r\n","\n",$source),'textarea line endings are canonicalized before source identity is shown');
+- $shared=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'New shared synthetic source','post_content'=>'<p>'.OLD_SOURCE.'</p>']);GML_Resource_Manifest_Store::save_complete(GML_Resource_Identity::for_post($shared),nodes_path($shared));$failed=GML_Manual_Publish::prepare([$r->get_key()],$source,['fr'=>"Première ligne.\r\nDeuxième ligne."],'text',$preview['token']);check_path(is_wp_error($failed)&&GML_Manual_Publish::state()===null,'new shared reference invalidates earlier impact confirmation');
++ $shared=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'New shared synthetic source','post_content'=>'<p>'.OLD_SOURCE.'</p>']);GML_Resource_Manifest_Store::save_complete(GML_Resource_Identity::for_post($shared),nodes_path($shared));$failed=GML_Manual_Publish::prepare([$r->get_key()],$source,['fr'=>"Première ligne.\r\nDeuxième ligne."],'text',$preview['token']);check_path(!is_wp_error($failed),'old shared navigation does not invalidate an unrelated declared-text confirmation');check_path(finish_now()===true,'unused preparation can finish after old shared navigation grows');
+  [$preview,$saved]=begin_preparation($id);publish_new($id);check_path(GML_Page_Cache::generation()!==$generation_before&&count(GML_Page_Cache::pending_clusters(100))>0,'source/manual writes retain internal cache invalidation and external outbox side effects');$out=policy_output_path($id,'de');check_path(!$out['gate']&&$out['robots_noindex'],'missing language remains protected by native noindex gate');$out=policy_output_path($id,'fr');check_path($out['gate']&&!$out['robots_noindex'],'completed French uses native ready gate');
+  $collision='Unrelated taxonomy identity must keep ordinary AI access.';$hash=md5($collision);$term=GML_Resource_Identity::from_parts('term',$id,'category','',home_url('/category/synthetic-id-collision/'),hash('sha256','synthetic category revision'));check_path(GML_Resource_Manifest_Store::save_complete($term,[['hash'=>$hash,'text'=>$collision,'context_type'=>'text']])===true,'synthetic taxonomy inventory can use the same numeric object ID');
+  check_path(GML_Manual_Publish::blocked_hashes([$hash],$term)===[]&&GML_Manual_Publish::blocked_hashes([$hash])===[],'post and taxonomy ID namespaces do not widen protection');
+--- /dev/null
++++ b/tests/database/manual-publish/refinement.php
+@@ -0,0 +1,76 @@
++<?php
++require __DIR__.'/common.php';
++$barriers=getenv('GML_MANUAL_TEST_BARRIERS')?:'/barriers';
++$case=$argv[1]??'small';
++if(in_array($case,['observe-child','finish-child','post-child'],true)){
++ $key=$argv[2];$text=$argv[3]??'';
++ if($case==='observe-child'){
++  $held=false;$tap=static function($sql)use(&$held,$barriers){if(!$held&&preg_match('/^UPDATE/i',$sql)&&strpos($sql,GML_Manual_Publish::OPTION)!==false&&getenv('GML_OBSERVE_HOLD')==='1'){$held=true;file_put_contents($barriers.'/observe-held','1');$until=microtime(true)+15;while(!is_file($barriers.'/observe-release')&&microtime(true)<$until)usleep(20000);if(!is_file($barriers.'/observe-release'))throw new RuntimeException('Observe barrier timed out');}return $sql;};add_filter('query',$tap);file_put_contents($barriers.'/observe-attempt-'.$argv[4],'1');$r=GML_Manual_Publish::observe_resource(GML_Resource_Identity::resolve($key),[md5($text)]);remove_filter('query',$tap);
++ }elseif($case==='post-child'){
++  $pid=(int)$key;$wpdb->update($wpdb->posts,['post_content'=>$text],['ID'=>$pid]);clean_post_cache($pid);$r=true;
++ }else{
++  $tap=static function($sql)use($barriers){if(strpos($sql,'SELECT * FROM '.GML_Resource_Manifest_Store::manifest_table().' WHERE resource_key=')!==false&&strpos($sql,'FOR UPDATE')!==false)file_put_contents($barriers.'/finish-waiting-manifest','1');return $sql;};add_filter('query',$tap);$r=GML_Manual_Publish::finish($text);remove_filter('query',$tap);
++ }
++ file_put_contents($barriers.'/'.$argv[4].'.json',json_encode(['error'=>is_wp_error($r)?$r->get_error_code():null]));exit;
++}
++require __DIR__.'/setup.php';
++$m=GML_Resource_Manifest_Store::manifest_table();$s=GML_Resource_Manifest_Store::relation_table();$resource=GML_Resource_Identity::for_post($id);$manifest=GML_Resource_Manifest_Store::get_by_key($resource->get_key());$nav='Known kit overview';$navhash=md5($nav);$obs=[];
++function digest_probe(){global $wpdb; $rows=[];foreach(['gml_index','gml_queue','gml_resource_manifests','gml_resource_strings','gml_resource_readiness','gml_resource_reviews','gml_resource_review_audit','gml_resource_translation_versions'] as $suffix){$table=$wpdb->prefix.$suffix;$rows[$suffix]=$wpdb->get_results("SELECT * FROM $table ORDER BY 1",ARRAY_A);} $rows['options']=$wpdb->get_results("SELECT option_name,option_value FROM {$wpdb->options} WHERE option_name LIKE 'gml_%' OR option_name='cron' ORDER BY option_name",ARRAY_A);return hash('sha256',json_encode($rows));}
++function preview_probe($key,$source=NEW_SOURCE,$texts=['fr'=>FRENCH_MANUAL]){global $wpdb;$queries=[];$tap=static function($sql)use(&$queries){$queries[]=$sql;return $sql;};add_filter('query',$tap);$t=microtime(true);$r=GML_Manual_Publish::preview([$key],$source,$texts);$elapsed=(microtime(true)-$t)*1000;$error=$wpdb->last_error!=='';$returned=count((array)$wpdb->last_result);remove_filter('query',$tap);$shared=array_values(array_filter($queries,static function($q){return strpos($q,'SELECT DISTINCT m.id,m.resource_key')!==false;}));return [$r,['elapsed_ms'=>round($elapsed,3),'queries'=>count($queries),'shared_query_executions'=>count($shared),'shared_query_limit_1001'=>count($shared)&&strpos($shared[0],'LIMIT 1001')!==false,'db_read_error'=>$error,'last_result_rows'=>$returned,'error_code'=>is_wp_error($r)?$r->get_error_code():null,'message'=>is_wp_error($r)?$r->get_error_message():null,'snapshot_ref_count'=>is_wp_error($r)?null:count($r['references']),'snapshot_hash_count'=>is_wp_error($r)?null:count($r['state']['hashes'])],$shared[0]??''];}
++function seed_refs_probe($hash,$text,$count,$status='complete',$global=null){global $wpdb;$m=GML_Resource_Manifest_Store::manifest_table();$s=GML_Resource_Manifest_Store::relation_table();$now=current_time('mysql');$g=$global??GML_Resource_Manifest_Manager::global_generation();$prefix='probe'.wp_generate_password(5,false);for($start=0;$start<$count;$start+=200){$values=[];$args=[];for($i=$start;$i<min($count,$start+200);$i++){$values[]='(%s,%s,%d,%s,%s,1,%s,%d,1,%s,%s,%s)';array_push($args,'post:page:'.(2000000+$i),'post',2000000+$i,hash('sha256',$prefix.$i),hash('sha256','synthetic revision '.$i),hash('sha256','synthetic manifest '.$i),$g,$status,$now,$now);}if($wpdb->query($wpdb->prepare("INSERT INTO $m (resource_key,resource_type,object_id,source_url_hash,source_revision,manifest_generation,manifest_fingerprint,global_generation,required_count,discovery_state,created_at,updated_at) VALUES ".implode(',',$values),$args))===false)throw new RuntimeException('Synthetic reference setup failed');} $ids=$wpdb->get_col("SELECT id FROM $m WHERE object_id>=2000000 ORDER BY id");foreach(array_chunk($ids,200) as $chunk){$v=[];$args=[];foreach($chunk as $rid){$v[]='(%d,1,%s,%s,%s,0,%s)';array_push($args,(int)$rid,$hash,$text,'text',$now);}if($wpdb->query($wpdb->prepare("INSERT INTO $s (resource_id,manifest_generation,source_hash,source_text,context_type,critical,created_at) VALUES ".implode(',',$v),$args))===false)throw new RuntimeException('Synthetic membership setup failed');}return count($ids);}
++function activate_probe($key,$scope='new_assets'){$p=GML_Manual_Publish::preview([$key],NEW_SOURCE,['fr'=>FRENCH_MANUAL],'text',$scope);if(is_wp_error($p))throw new RuntimeException($p->get_error_message());$r=GML_Manual_Publish::prepare([$key],NEW_SOURCE,['fr'=>FRENCH_MANUAL],'text',$p['token'],$scope);check_path(!is_wp_error($r),'small scope can activate before growth');return $p;}
++function publish_probe($id){wp_update_post(['ID'=>$id,'post_content'=>str_replace(OLD_SOURCE,NEW_SOURCE,get_post_field('post_content',$id))]);check_path(refresh_path($id)===true,'native inventory refresh follows source revision');}
++function classify_need_probe($snapshot){$needed=[];foreach($snapshot['state']['hashes'] as $h)foreach($snapshot['languages'] as $l){$match=false;foreach($snapshot['tm'] as $row)if($row['source_hash']===$h&&$row['source_lang']===$snapshot['source_lang']&&$row['target_lang']===$l&&in_array($row['status'],['auto','manual'],true)&&trim($row['translated_text'])!=='')$match=true;if(!$match)$needed[]=['hash'=>$h,'language'=>$l,'planned_source'=>$h===$snapshot['state']['source_hash']];}return $needed;}
++function fill_probe(){ $r=GML_Manual_Publish::review();return GML_Manual_Publish::fill(['es'=>'Texto manual de prueba.','de'=>'Manuell gepruefter Testtext.','ru'=>'Проверенный вручную тестовый текст.'],$r['token']); }
++function finish_probe(){ $r=GML_Manual_Publish::review();return GML_Manual_Publish::finish($r['token']); }
++function child_probe($mode,$key,$text,$name,$hold=false){$env=getenv();$env['GML_TEST_NO_ACTIVATE']='1';if($hold)$env['GML_OBSERVE_HOLD']='1';$pipes=[];$proc=proc_open([PHP_BINARY,__FILE__,$mode,$key,$text,$name],[1=>['file',$GLOBALS['barriers'].'/'.$name.'.out','w'],2=>['file',$GLOBALS['barriers'].'/'.$name.'.err','w']],$pipes,null,$env);if(!is_resource($proc))throw new RuntimeException('Cannot create test PHP child');return $proc;}
++function await_probe($file){$until=microtime(true)+15;while(!is_file($file)&&microtime(true)<$until)usleep(20000);if(!is_file($file))throw new RuntimeException('Missing bounded barrier '.$file);}
++if($case==='large-new'||$case==='large-full'){
++ seed_refs_probe($navhash,$nav,1001);$before=digest_probe();$scope=$case==='large-full'?'full_page':'new_assets';$p=GML_Manual_Publish::preview([$resource->get_key()],NEW_SOURCE,['fr'=>FRENCH_MANUAL],'text',$scope);check_path(!is_wp_error($p)&&count($p['references'])===0,'single declared text is not blocked by 1001 old navigation references');check_path(digest_probe()===$before&&GML_Manual_Publish::state()===null,'large preview remains read-only');$saved=GML_Manual_Publish::prepare([$resource->get_key()],NEW_SOURCE,['fr'=>FRENCH_MANUAL],'text',$p['token'],$scope);check_path(!is_wp_error($saved)&&is_array(GML_Manual_Publish::state()),'large scope can prepare');$manual=tm_path(md5(NEW_SOURCE));
++ if($scope==='new_assets'){$row=tm_path($navhash,'de');check_path(GML_Translation_Memory::delete_by_id($row['id'],GML_Translation_Memory::edit_token($row)),'baseline old gap can be introduced through native TM');check_path(GML_Manual_Publish::blocked_hashes([$navhash],$resource)===[],'new-assets mode lets existing baseline text follow normal AI rules');frontend_path($id,['de']);(new Path_Worker())->process_batch();check_path(count($GLOBALS['calls'])===1&&in_array($navhash,$GLOBALS['calls'][0]['hashes'],true)&&target_calls($GLOBALS['calls'])===0,'old shared asset can translate while declared new text spends nothing');}
++ else{$state=GML_Manual_Publish::state();unset($state['scope']);$wpdb->update($wpdb->options,['option_value'=>serialize($state)],['option_name'=>GML_Manual_Publish::OPTION]);check_path(GML_Manual_Publish::scope(GML_Manual_Publish::state())==='full_page'&&GML_Manual_Publish::blocked_hashes([$navhash],$resource)===[$navhash],'legacy protection without scope stays full-page');}
++ check_path(finish_probe()===true&&tm_path(md5(NEW_SOURCE))===$manual,'unused candidate safely finishes despite large old reference set');
++}elseif($case==='declared-limit'){
++ seed_refs_probe(md5(NEW_SOURCE),NEW_SOURCE,1001);$before=digest_probe();[$r,$info]=preview_probe($resource->get_key());check_path(is_wp_error($r)&&$r->get_error_code()==='gml_manual_shared_limit'&&!$info['db_read_error'],'actual declared-text write impact keeps a distinct 1000-resource limit');check_path(digest_probe()===$before&&GML_Manual_Publish::state()===null,'real write limit creates no manual row or protection');$obs=$info;
++}elseif($case==='read-fail'){
++ $before=digest_probe();$fault=static function($sql){return strpos($sql,'SELECT DISTINCT m.id,m.resource_key')!==false?'SELECT * FROM test_deliberately_missing_shared_probe':$sql;};$quiet=$wpdb->suppress_errors(true);add_filter('query',$fault);[$r,$info]=preview_probe($resource->get_key());remove_filter('query',$fault);$wpdb->suppress_errors($quiet);check_path(is_wp_error($r)&&$r->get_error_code()==='gml_manual_shared_read_failed'&&$info['db_read_error'],'SQL failure has its own safe diagnostic');check_path(strpos($r->get_error_message(),'test_deliberately')===false&&digest_probe()===$before,'read error neither leaks SQL nor writes business data');$obs=$info;
++}elseif($case==='old-generation'){
++ $ghost='Deliberately injected historical source member.';$wpdb->insert($s,['resource_id'=>$manifest->id,'manifest_generation'=>0,'source_hash'=>md5($ghost),'source_text'=>$ghost,'context_type'=>'text','critical'=>0,'created_at'=>current_time('mysql')]);seed_refs_probe(md5($ghost),$ghost,1001);$before=digest_probe();$r=GML_Manual_Publish::preview([$resource->get_key()],NEW_SOURCE,['fr'=>FRENCH_MANUAL]);check_path(!is_wp_error($r)&&!in_array(md5($ghost),$r['state']['hashes'],true)&&!in_array(md5($ghost),$r['state']['baseline_hashes'],true),'selected membership ignores injected older generations');check_path(digest_probe()===$before,'defensive generation read is inert');
++}elseif($case==='growth-unused'){
++ activate_probe($resource->get_key());$manual=tm_path(md5(NEW_SOURCE));seed_refs_probe($navhash,$nav,1001);$r=GML_Manual_Publish::review();check_path(!is_wp_error($r)&&GML_Manual_Publish::state()!==null,'old shared growth does not hide active review');check_path(finish_probe()===true&&tm_path(md5(NEW_SOURCE))===$manual,'old reference growth cannot trap cancellation of unused declared text');
++}elseif($case==='growth-declared'){
++ activate_probe($resource->get_key());seed_refs_probe(md5(NEW_SOURCE),NEW_SOURCE,1001);$r=GML_Manual_Publish::review();check_path(!is_wp_error($r)&&$r['references_truncated']&&count($r['remaining'])===3,'growing declared text stays inspectable with exact language gaps');$fill=GML_Manual_Publish::fill(['de'=>'Manuelle Testuebersetzung.'],$r['token']);check_path(is_wp_error($fill)&&$fill->get_error_code()==='gml_manual_shared_limit','new manual write still refuses unreviewably broad declared-text impact');check_path(is_wp_error(finish_probe())&&GML_Manual_Publish::state()!==null,'missing live languages still cannot force finish');foreach(['es','de','ru'] as $lang)GML_Translation_Memory::insert_missing_batch([['source_hash'=>md5(NEW_SOURCE),'source_text'=>NEW_SOURCE,'source_lang'=>'en','target_lang'=>$lang,'context_type'=>'text','translated_text'=>strtoupper($lang).' approved synthetic text.','status'=>'manual']]);check_path(finish_probe()===true,'already completed guard can finish without a new broad write');
++}elseif($case==='active-read-fail'){
++ activate_probe($resource->get_key());$state=GML_Manual_Publish::state();$before=digest_probe();$fault=static function($sql){return strpos($sql,'SELECT DISTINCT m.id,m.resource_key')!==false?'SELECT * FROM test_deliberately_missing_shared_probe':$sql;};$quiet=$wpdb->suppress_errors(true);add_filter('query',$fault);$review=GML_Manual_Publish::review();require_once ABSPATH.'wp-admin/includes/template.php';$_POST=[];ob_start();(new GML_Manual_Publish_Admin())->render();$html=ob_get_clean();remove_filter('query',$fault);$wpdb->suppress_errors($quiet);check_path(is_wp_error($review)&&$review->get_error_code()==='gml_manual_shared_read_failed','active detail read failure is classified safely');check_path(strpos($html,'Protection active')!==false&&strpos($html,'gml_manual_shared_read_failed')!==false&&strpos($html,'<form')===false,'native render keeps active status and disables unsafe forms on read failure');check_path(GML_Manual_Publish::state()===$state&&digest_probe()===$before,'diagnostic failure never clears guard or overwrites data');
++}elseif($case==='cas-new-ref'){
++ $p=GML_Manual_Publish::preview([$resource->get_key()],NEW_SOURCE,['fr'=>FRENCH_MANUAL]);seed_refs_probe(md5(NEW_SOURCE),NEW_SOURCE,1);$before=digest_probe();$r=GML_Manual_Publish::prepare([$resource->get_key()],NEW_SOURCE,['fr'=>FRENCH_MANUAL],'text',$p['token']);check_path(is_wp_error($r)&&$r->get_error_code()==='gml_manual_conflict'&&GML_Manual_Publish::state()===null&&tm_path(md5(NEW_SOURCE))===null,'declared-text new shared reference still invalidates old confirmation');check_path(digest_probe()===$before,'write CAS conflict preserves other data');
++}elseif($case==='history-finish'||$case==='history-queued'){
++ $retired=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'Synthetic retired reference','post_content'=>'<p>'.OLD_SOURCE.'</p>']);$rr=GML_Resource_Identity::for_post($retired);check_path(GML_Resource_Manifest_Store::save_complete($rr,nodes_path($retired))===true,'native extra resource records old source');activate_probe($resource->get_key(),'full_page');publish_probe($id);$destination=home_url('/synthetic-retired-destination/');check_path(GML_Resource_Manifest_Store::record_state($rr,'permanent_redirect',['destination'=>$destination,'chain'=>[$rr->get_source_url(),$destination]])===true,'native redirect retains older-generation relationships');check_path(!is_wp_error(fill_probe()),'declared text manually completes in four languages');$row=tm_path(md5(OLD_SOURCE),'de');check_path(GML_Translation_Memory::delete_by_id($row['id'],GML_Translation_Memory::edit_token($row)),'native operator removes only historical old tuple');$raw=(int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $s WHERE source_hash=%s",md5(OLD_SOURCE)));$current=(int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $s s JOIN $m m ON m.id=s.resource_id AND m.manifest_generation=s.manifest_generation WHERE s.source_hash=%s",md5(OLD_SOURCE)));check_path($raw>0&&$current===0,'old source is retained history rather than current membership');
++ if($case==='history-queued'){$wpdb->insert($q,['source_hash'=>md5(OLD_SOURCE),'source_text'=>OLD_SOURCE,'source_lang'=>'en','target_lang'=>'de','context_type'=>'text','status'=>'failed','attempts'=>3,'priority'=>7,'created_at'=>current_time('mysql')]);$before=queue_path();$r=GML_Manual_Publish::review();check_path(count($r['remaining'])===1&&$r['remaining'][0]['origin']==='queued'&&is_wp_error(GML_Manual_Publish::finish($r['token'])),'unfinished historical queue tuple still prevents release');check_path(queue_path()===$before,'failed attempts and priority are never retried or reset by finish');}
++ else{$r=GML_Manual_Publish::review();check_path($r['remaining']===[]&&GML_Manual_Publish::finish($r['token'])===true,'historical-only missing tuple no longer blocks complete finish');check_path((int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $s WHERE source_hash=%s",md5(OLD_SOURCE)))===$raw,'finish does not delete retained history or shared assets');}
++}elseif($case==='finish-gap'){
++ activate_probe($resource->get_key());publish_probe($id);$r=GML_Manual_Publish::review();$langs=array_column($r['remaining'],'target_lang');sort($langs);check_path($langs===['de','es','ru']&&is_wp_error(GML_Manual_Publish::finish($r['token'])),'FR-only has three explicit live language gaps and cannot finish');$row=tm_path($navhash,'de');check_path(GML_Translation_Memory::delete_by_id($row['id'],GML_Translation_Memory::edit_token($row)),'old baseline gap can exist independently');$r=GML_Manual_Publish::review();check_path(count($r['remaining'])===3,'new-assets finish does not absorb baseline old translation debt');check_path(!is_wp_error(fill_probe())&&finish_probe()===true,'four new translations can finish while old asset follows ordinary rules');
++}elseif($case==='durable-discovery'||$case==='manifest-rollback'){
++ activate_probe($resource->get_key());$extra='Unplanned new synthetic body text must stay protected.';$body=str_replace(OLD_SOURCE,NEW_SOURCE,$base_body).'<p>'.$extra.'</p>';wp_update_post(['ID'=>$id,'post_content'=>$body]);
++ if($case==='manifest-rollback'){$state=GML_Manual_Publish::state();$fault=static function($sql)use($s){return strpos($sql,"INSERT INTO $s ")!==false?'SELECT deliberately_failed_membership_write()':$sql;};$quiet=$wpdb->suppress_errors(true);add_filter('query',$fault);$failed=refresh_path($id);remove_filter('query',$fault);$wpdb->suppress_errors($quiet);check_path(is_wp_error($failed)&&GML_Manual_Publish::state()===$state,'manifest failure rolls back newly observed identities in its same transaction');check_path(refresh_path($id)===true,'successful manifest refresh records new identity even without frontend translation');}
++ else{frontend_path($id);check_path(refresh_path($id)===true,'protected discovery and inventory both succeed');}
++ check_path(in_array(md5($extra),GML_Manual_Publish::state()['hashes'],true),'observed new identity is durably remembered');wp_update_post(['ID'=>$id,'post_content'=>str_replace('<p>'.$extra.'</p>','',get_post_field('post_content',$id))]);check_path(refresh_path($id)===true,'later current manifest can remove extra text');$wpdb->insert($q,['source_hash'=>md5($extra),'source_text'=>$extra,'source_lang'=>'en','target_lang'=>'de','context_type'=>'text','status'=>'pending','attempts'=>0,'priority'=>8,'created_at'=>current_time('mysql')]);frontend_path($control,['fr']);(new Path_Worker())->process_batch();check_path(count($GLOBALS['calls'])===1&&!in_array(md5($extra),$GLOBALS['calls'][0]['hashes'],true)&&target_calls($GLOBALS['calls'])===0,'removed new identity cannot escape through a previously queued callback');check_path(is_wp_error(finish_probe()),'unresolved remembered queue remains protected after removal');
++}elseif($case==='observe-concurrency'||$case==='finish-observe-race'){
++ activate_probe($resource->get_key());$key=$resource->get_key();$a='First concurrent observed synthetic source.';$b='Second concurrent observed synthetic source.';$review=GML_Manual_Publish::review();$one=child_probe('observe-child',$key,$a,'one',true);await_probe($barriers.'/observe-held');
++ if($case==='observe-concurrency'){$two=child_probe('observe-child',$key,$b,'two');await_probe($barriers.'/observe-attempt-two');usleep(100000);}
++ else{$two=child_probe('finish-child',$key,$review['token'],'two');await_probe($barriers.'/finish-waiting-manifest');}
++ file_put_contents($barriers.'/observe-release','1');check_path(proc_close($one)===0&&proc_close($two)===0,'two real PHP processes complete without deadlock');$state=GML_Manual_Publish::state();$second=json_decode(file_get_contents($barriers.'/two.json'),true);
++ if($case==='observe-concurrency')check_path(in_array(md5($a),$state['hashes'],true)&&in_array(md5($b),$state['hashes'],true)&&$second['error']===null,'serialized observation preserves both new identities');
++ else check_path(is_array($state)&&in_array(md5($a),$state['hashes'],true)&&$second['error']==='gml_manual_incomplete','late finish fence sees concurrent observation and keeps protection');
++ check_path(tm_path(md5(NEW_SOURCE))['translated_text']===FRENCH_MANUAL,'concurrent observation never overwrites prepared human text');
++}elseif($case==='same-second-source'||$case==='late-source-cas'){
++ $p=GML_Manual_Publish::preview([$resource->get_key()],NEW_SOURCE,['fr'=>FRENCH_MANUAL]);$source_revision=$resource->get_source_revision();$changed='<p>Changed source content with unchanged modified timestamps.</p>';
++ if($case==='same-second-source'){$wpdb->update($wpdb->posts,['post_content'=>$changed],['ID'=>$id]);clean_post_cache($id);}
++ else{$once=false;$tap=static function($sql)use(&$once,$wpdb,$id,$changed){if(!$once&&strpos($sql,'SELECT * FROM '.$wpdb->posts.' WHERE ID=')!==false&&strpos($sql,'FOR UPDATE')!==false){$once=true;$child=child_probe('post-child',(string)$id,$changed,'three');if(proc_close($child)!==0)throw new RuntimeException('Concurrent source writer failed');}return $sql;};add_filter('query',$tap);}
++ $r=GML_Manual_Publish::prepare([$resource->get_key()],NEW_SOURCE,['fr'=>FRENCH_MANUAL],'text',$p['token']);if($case==='late-source-cas')remove_filter('query',$tap);check_path(is_wp_error($r)&&GML_Manual_Publish::state()===null&&tm_path(md5(NEW_SOURCE))===null,'current source content CAS refuses same-timestamp content drift');check_path(GML_Resource_Identity::for_post($id)->get_source_revision()===$source_revision,'additional editor CAS does not change the global source revision algorithm');
++ }elseif($case==='observe-write-fail'){
++ activate_probe($resource->get_key());$state=GML_Manual_Publish::state();$extra='New source observed during a simulated guard storage error.';$fault=static function($sql){return preg_match('/^UPDATE/i',$sql)&&strpos($sql,GML_Manual_Publish::OPTION)!==false?'SELECT deliberately_failed_observation_write()':$sql;};$quiet=$wpdb->suppress_errors(true);add_filter('query',$fault);$r=(new GML_Translator())->discover(['nodes'=>[['hash'=>md5($extra),'text'=>$extra,'context_type'=>'text']],'resource'=>$resource],'de');remove_filter('query',$fault);$wpdb->suppress_errors($quiet);check_path($r['enqueue_result']===false&&queue_path()===[]&&GML_Manual_Publish::state()===$state,'observation write failure queues nothing and preserves existing protection');frontend_path($control,['fr']);(new Path_Worker())->process_batch();check_path(count($GLOBALS['calls'])===1&&target_calls($GLOBALS['calls'])===0,'unrelated work still progresses after local observation failure');
++ }elseif($case==='identity-limit'){
++ activate_probe($resource->get_key());$many=[];for($i=0;$i<1001;$i++)$many[]=md5('Synthetic observation overflow '.$i);$r=GML_Manual_Publish::observe_resource($resource,$many);check_path(is_wp_error($r)&&GML_Manual_Publish::state()['scope_fault']==='identity_limit','identity overflow persists a bounded fail-closed marker');check_path(GML_Manual_Publish::blocked_hashes([md5(CONTROL_SOURCE)])===[md5(CONTROL_SOURCE)]&&GML_Manual_Publish::exclusion_sql()===' AND 1=0','unknown oversized scope fails closed without changing AI settings');check_path(is_wp_error(GML_Manual_Publish::review()),'overflow never force-releases protection');
++}else throw new RuntimeException('Unknown refinement case');
++check_path(flags_path()===$flags&&flags_storage_path()===$stored_flags&&GML_Translation_State::work_enabled(),'global AI and language settings remain enabled and byte-identical');check_path($GLOBALS['gml_test_http_calls']===0,'no real HTTP/provider request');echo 'REFINE_RESULT '.json_encode(['case'=>$case,'checks'=>$GLOBALS['checks'],'observation'=>$obs,'calls'=>$GLOBALS['calls'],'http'=>0],JSON_UNESCAPED_UNICODE)."\n";
+--- a/tests/database/run.sh
++++ b/tests/database/run.sh
+@@ -203,6 +203,11 @@
+         run_scenario php "$ROOT/manual-publish/protection.php" "$manual_case"
+         expected_scenarios=$((expected_scenarios + 1))
+     done
++    for refinement_case in large-new large-full declared-limit read-fail old-generation growth-unused growth-declared active-read-fail cas-new-ref history-finish history-queued finish-gap durable-discovery manifest-rollback observe-concurrency finish-observe-race same-second-source late-source-cas observe-write-fail identity-limit; do
++        rm -f "$GML_MANUAL_TEST_BARRIERS"/*
++        run_scenario php "$ROOT/manual-publish/refinement.php" "$refinement_case"
++        expected_scenarios=$((expected_scenarios + 1))
++    done
+     rm -r "$GML_MANUAL_TEST_BARRIERS"
+     unset GML_MANUAL_TEST_BARRIERS
+ fi

@@ -1,0 +1,19 @@
+{
+  "state": "complete",
+  "removed_containers": [
+    "gmla1231221-browser",
+    "gmla1231221-full",
+    "gmla1231221-candidate",
+    "gmla1231221-source",
+    "gmla1231221-php",
+    "gmla1231221-db"
+  ],
+  "named_volumes": [],
+  "removed_network": "gmla1231221",
+  "remaining_containers": [],
+  "db_auth_remaining": false,
+  "ui_remaining": false,
+  "manual_finish_executed": false,
+  "shared_images_or_other_projects_changed": false,
+  "production_access": false
+}

@@ -1,0 +1,7 @@
+{
+  "changed": [
+    "gml-translation-core/tests/database/css-registration.php",
+    "gml-translate/admin/class-admin-settings.php"
+  ],
+  "matched": 341
+}

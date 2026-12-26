@@ -1,0 +1,3794 @@
+[
+  {
+    "case": "flow",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "assigned archive and ancestors are invalidated"
+      },
+      {
+        "pass": true,
+        "label": "assigned archive and ancestors are invalidated"
+      },
+      {
+        "pass": true,
+        "label": "assigned archive and ancestors are invalidated"
+      },
+      {
+        "pass": true,
+        "label": "unrelated hierarchy stays unchanged"
+      },
+      {
+        "pass": true,
+        "label": "new excerpt replaces old member through existing worker"
+      },
+      {
+        "pass": true,
+        "label": "new excerpt replaces old member through existing worker"
+      },
+      {
+        "pass": true,
+        "label": "new excerpt replaces old member through existing worker"
+      },
+      {
+        "pass": true,
+        "label": "second published article enters ancestor inventory"
+      },
+      {
+        "pass": true,
+        "label": "removed relation exits ancestor inventory"
+      },
+      {
+        "pass": true,
+        "label": "restored relation re-enters ancestor inventory"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 24,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "hierarchy",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "assigned archive and ancestors are invalidated"
+      },
+      {
+        "pass": true,
+        "label": "assigned archive and ancestors are invalidated"
+      },
+      {
+        "pass": true,
+        "label": "assigned archive and ancestors are invalidated"
+      },
+      {
+        "pass": true,
+        "label": "unrelated hierarchy stays unchanged"
+      },
+      {
+        "pass": true,
+        "label": "new excerpt replaces old member through existing worker"
+      },
+      {
+        "pass": true,
+        "label": "new excerpt replaces old member through existing worker"
+      },
+      {
+        "pass": true,
+        "label": "new excerpt replaces old member through existing worker"
+      },
+      {
+        "pass": true,
+        "label": "second published article enters ancestor inventory"
+      },
+      {
+        "pass": true,
+        "label": "removed relation exits ancestor inventory"
+      },
+      {
+        "pass": true,
+        "label": "restored relation re-enters ancestor inventory"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 26,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "deferred",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "deferred relationship/publication invalidates before count flush"
+      },
+      {
+        "pass": true,
+        "label": "actual delayed count write invalidates the new snapshot again"
+      },
+      {
+        "pass": true,
+        "label": "count flush has a new CAS fence"
+      },
+      {
+        "pass": true,
+        "label": "deferred counts and members converge"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 10,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "routes",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "old/new ancestors and known descendants are fenced"
+      },
+      {
+        "pass": true,
+        "label": "old/new ancestors and known descendants are fenced"
+      },
+      {
+        "pass": true,
+        "label": "old/new ancestors and known descendants are fenced"
+      },
+      {
+        "pass": true,
+        "label": "old/new ancestors and known descendants are fenced"
+      },
+      {
+        "pass": true,
+        "label": "old/new ancestors and known descendants are fenced"
+      },
+      {
+        "pass": true,
+        "label": "descendant canonical route changes"
+      },
+      {
+        "pass": true,
+        "label": "cache history retains old and current descendant URLs"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 5,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "status",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "unpublished article leaves all ancestors"
+      },
+      {
+        "pass": true,
+        "label": "republishing restores ancestor member"
+      },
+      {
+        "pass": true,
+        "label": "permanent deletion removes ancestor member"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 16,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "lookup-fault",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent source operation returns normally"
+      },
+      {
+        "pass": true,
+        "label": "database failure stops the source write instead of silently losing invalidation"
+      },
+      {
+        "pass": true,
+        "label": "database failure is diagnosable"
+      },
+      {
+        "pass": true,
+        "label": "fault recovery can finish unused preparation without global AI restart"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 4,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "read-fault",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent source operation returns normally"
+      },
+      {
+        "pass": true,
+        "label": "database failure stops the source write instead of silently losing invalidation"
+      },
+      {
+        "pass": true,
+        "label": "database failure is diagnosable"
+      },
+      {
+        "pass": true,
+        "label": "fault recovery can finish unused preparation without global AI restart"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 0,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": false
+  },
+  {
+    "case": "write-fault",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent source operation returns normally"
+      },
+      {
+        "pass": true,
+        "label": "database failure stops the source write instead of silently losing invalidation"
+      },
+      {
+        "pass": true,
+        "label": "database failure is diagnosable"
+      },
+      {
+        "pass": true,
+        "label": "fault recovery can finish unused preparation without global AI restart"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 3,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "dirty-fault",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent source operation returns normally"
+      },
+      {
+        "pass": true,
+        "label": "database failure stops the source write instead of silently losing invalidation"
+      },
+      {
+        "pass": true,
+        "label": "database failure is diagnosable"
+      },
+      {
+        "pass": true,
+        "label": "fault recovery can finish unused preparation without global AI restart"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 3,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "after-fault",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "post-write failure never writes old source back"
+      },
+      {
+        "pass": true,
+        "label": "failed invalidation retains durable dirty work"
+      },
+      {
+        "pass": true,
+        "label": "existing worker repairs failed invalidation after DB recovery"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 7,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "recovery",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "fixture reproduces legacy complete manifest with mismatched live revision"
+      },
+      {
+        "pass": true,
+        "label": "bounded existing recovery recognizes the live revision mismatch"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 8,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "race-edit",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent worker reaches render barrier"
+      },
+      {
+        "pass": true,
+        "label": "independent worker exits normally"
+      },
+      {
+        "pass": true,
+        "label": "older real PHP renderer cannot commit after a concurrent source/route change"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 7,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "race-routes",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent worker reaches render barrier"
+      },
+      {
+        "pass": true,
+        "label": "independent worker exits normally"
+      },
+      {
+        "pass": true,
+        "label": "older real PHP renderer cannot commit after a concurrent source/route change"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 5,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "race-writers",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent worker reaches render barrier"
+      },
+      {
+        "pass": true,
+        "label": "independent worker reaches render barrier"
+      },
+      {
+        "pass": true,
+        "label": "independent worker exits normally"
+      },
+      {
+        "pass": true,
+        "label": "independent worker exits normally"
+      },
+      {
+        "pass": true,
+        "label": "independent source operation returns normally"
+      },
+      {
+        "pass": true,
+        "label": "concurrent writers retain both committed excerpts without lost dirty hints"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 8,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "race-fault",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "independent worker reaches render barrier"
+      },
+      {
+        "pass": true,
+        "label": "independent worker exits normally"
+      },
+      {
+        "pass": true,
+        "label": "render begun after the pre-write fence is rejected despite the post-write manifest failure"
+      },
+      {
+        "pass": true,
+        "label": "recovery keeps the actual committed new excerpt"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 7,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "private",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "private taxonomy changes do not rewrite public archive manifests"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 0,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  },
+  {
+    "case": "fanout",
+    "checks": [
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "native resource preview succeeds"
+      },
+      {
+        "pass": true,
+        "label": "native local protection starts with all four languages enabled"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "high fanout fixture term created"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "fixture inventory is current"
+      },
+      {
+        "pass": true,
+        "label": "high fanout retains a bounded dirty hint list"
+      },
+      {
+        "pass": true,
+        "label": "high fanout does not reset whole-site backfill"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "overflow manifest remains durably stale"
+      },
+      {
+        "pass": true,
+        "label": "existing bounded recovery eventually processes overflow archives"
+      },
+      {
+        "pass": true,
+        "label": "existing manual/auto TM rows are byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no AI enqueue or old queue rewrite"
+      },
+      {
+        "pass": true,
+        "label": "global AI and four-language options stay enabled and byte-identical"
+      },
+      {
+        "pass": true,
+        "label": "no global content generation bump"
+      },
+      {
+        "pass": true,
+        "label": "zero provider transport attempts"
+      }
+    ],
+    "source_fixture_requests": 404,
+    "provider_attempts": 0,
+    "page_cache_generation_changed": true
+  }
+]

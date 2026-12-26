@@ -1,0 +1,14 @@
+{
+  "versions": {
+    "wp": "7.1.4",
+    "php": "8.3.33",
+    "db": "10.6.28",
+    "plugin": "2.11.2-rc.23-local.10"
+  },
+  "internal_network": true,
+  "host_ports": {},
+  "db_oom_killed": false,
+  "litespeed_installed": false,
+  "production_access": false,
+  "real_provider_transport_blocked": true
+}

@@ -1,0 +1,46 @@
+{
+  "css-registration": {
+    "pass": true,
+    "pass_lines": 22
+  },
+  "cache-proof-capture": {
+    "pass": true,
+    "pass_lines": 108
+  },
+  "cache-worker-verification": {
+    "pass": true,
+    "pass_lines": 65
+  },
+  "cache-generation-race": {
+    "pass": true,
+    "pass_lines": 11
+  },
+  "cache-confirmation": {
+    "pass": true,
+    "pass_lines": 20
+  },
+  "inventory-cache-effects": {
+    "pass": true,
+    "pass_lines": 8
+  },
+  "page-scheduling-cache": {
+    "pass": true,
+    "pass_lines": 13
+  },
+  "test-cache-proof-fields": {
+    "pass": true,
+    "pass_lines": 21
+  },
+  "test-cache-proof-normalization": {
+    "pass": true,
+    "pass_lines": 0
+  },
+  "test-cache-proof-inspection": {
+    "pass": true,
+    "pass_lines": 0
+  },
+  "test-page-readiness-policy": {
+    "pass": true,
+    "pass_lines": 0
+  }
+}

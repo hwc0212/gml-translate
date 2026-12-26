@@ -1,0 +1,58 @@
+{
+  "gml-translate/admin/class-resource-review-admin.php": {
+    "unchanged_from_local8": true,
+    "sha256": "684b4dcdcfe72d7fdf76797eff6dd900fd9a46cea324ec297fa8ea58b5ce5e24"
+  },
+  "gml-translate/admin/class-manual-publish-admin.php": {
+    "unchanged_from_local8": true,
+    "sha256": "0c8b37002516e19683f29a0552e71c0d44b75f44aec711731fc6b9cdf660f100"
+  },
+  "gml-translate/includes/class-output-buffer.php": {
+    "unchanged_from_local8": true,
+    "sha256": "a61f84ab02351c88ebd3755d4e4efd3c2265d50d98a145287ac832feecbe9837"
+  },
+  "gml-translate/includes/class-queue-processor.php": {
+    "unchanged_from_local8": true,
+    "sha256": "b7936eae0d6aefd1415f37730e3552f3e0047ff8b2236678cfbaacaf10f23947"
+  },
+  "gml-translate/includes/class-publication-gate.php": {
+    "unchanged_from_local8": true,
+    "sha256": "4b9a60a894f393873af98baf9e1846a784393061702708a7f101602b5a69c29a"
+  },
+  "gml-translation-core/src/class-cache-proof.php": {
+    "unchanged_from_local8": true,
+    "sha256": "a32164fa3b6d6184c785ac179ba6b46d2eca0f1b99f091630a148cd37af80974"
+  },
+  "gml-translation-core/src/class-html-parser.php": {
+    "unchanged_from_local8": true,
+    "sha256": "f0482ec1ef2765cfeaefbcc57daefae26c5cfd030724fc43b463e7097175332e"
+  },
+  "gml-translation-core/src/class-manual-translation.php": {
+    "unchanged_from_local8": true,
+    "sha256": "7dce7e3355788dbfb6199af0b8ec03977141f0152ddd777243dc8527ee5d297e"
+  },
+  "gml-translation-core/src/class-manual-publish.php": {
+    "unchanged_from_local8": true,
+    "sha256": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7"
+  },
+  "gml-translation-core/src/class-manual-resource-publish.php": {
+    "unchanged_from_local8": true,
+    "sha256": "ab2dd7fe2814ad64f4f10479f9aa3921714a591cb6deb9236590f656ba6fcf0d"
+  },
+  "gml-translation-core/src/class-translation-memory.php": {
+    "unchanged_from_local8": true,
+    "sha256": "77d52f4cb2cadf3bd6c47287a7e1fa4ddf6ab0f868cdb7a6844816b5d277633c"
+  },
+  "gml-translation-core/src/class-resource-readiness.php": {
+    "unchanged_from_local8": true,
+    "sha256": "28f4a02a873cb71088cdc41486a4e8b35b3cf84d65bfc24921e3485bf37bb997"
+  },
+  "gml-translation-core/src/class-resource-manifest-store.php": {
+    "unchanged_from_local8": true,
+    "sha256": "6d31c37d82f8b7c383fdd704914e1cefd23d84e9d38b1ee584b08fcde2d33d81"
+  },
+  "gml-translation-core/src/class-resource-manifest-manager.php": {
+    "unchanged_from_local8": true,
+    "sha256": "004824d95498c2d65f10fff96662406e79df47b8e4403f6eb6a6008ff292ba40"
+  }
+}

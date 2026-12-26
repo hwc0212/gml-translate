@@ -1,0 +1,441 @@
+{
+  "web": [
+    {
+      "case": "brun1",
+      "start": "10:20:31",
+      "finish": "10:23:10",
+      "seconds": 158.9,
+      "first_all_new": 34.4,
+      "initial_stale": 24,
+      "last_new": 27,
+      "event": {
+        "time": 1797992431,
+        "hook": "customize_save_after",
+        "reason": "custom_css_only",
+        "settings": [
+          "custom_css[lab-catalog]"
+        ],
+        "truncated": false,
+        "before": 2,
+        "after": 2
+      },
+      "global_versions": [
+        2,
+        2,
+        2
+      ],
+      "backfill_same": true,
+      "state_same": true,
+      "tm_same": true,
+      "queue": [
+        2,
+        2,
+        2
+      ],
+      "cache": [
+        404540525,
+        404540527,
+        404540527
+      ],
+      "internal": [
+        40,
+        42,
+        60
+      ],
+      "outbox": [
+        0,
+        10,
+        0
+      ],
+      "polls": 18,
+      "requests": 486,
+      "positive": 432,
+      "negative": 54,
+      "failures": [],
+      "ls": {
+        "hit": 321,
+        "miss": 165
+      },
+      "inner": {
+        "sealed": 65,
+        "pref-count/0": 65,
+        "conditions/0/0/0": 65,
+        "can_store": 22,
+        "stored": 22,
+        "hit": 100
+      },
+      "miss_hit": 100,
+      "batches": 14,
+      "completed": 10,
+      "outcome": "verified",
+      "transport_errors": []
+    },
+    {
+      "case": "brun2",
+      "start": "10:23:50",
+      "finish": "10:26:18",
+      "seconds": 148.4,
+      "first_all_new": 29.9,
+      "initial_stale": 24,
+      "last_new": 27,
+      "event": {
+        "time": 1797992630,
+        "hook": "customize_save_after",
+        "reason": "custom_css_only",
+        "settings": [
+          "custom_css[lab-catalog]"
+        ],
+        "truncated": false,
+        "before": 2,
+        "after": 2
+      },
+      "global_versions": [
+        2,
+        2,
+        2
+      ],
+      "backfill_same": true,
+      "state_same": true,
+      "tm_same": true,
+      "queue": [
+        2,
+        2,
+        2
+      ],
+      "cache": [
+        404540527,
+        404540529,
+        404540529
+      ],
+      "internal": [
+        60,
+        62,
+        80
+      ],
+      "outbox": [
+        0,
+        10,
+        0
+      ],
+      "polls": 18,
+      "requests": 486,
+      "positive": 432,
+      "negative": 54,
+      "failures": [],
+      "ls": {
+        "hit": 321,
+        "miss": 165
+      },
+      "inner": {
+        "sealed": 65,
+        "pref-count/0": 65,
+        "conditions/0/0/0": 65,
+        "can_store": 22,
+        "stored": 22,
+        "hit": 100
+      },
+      "miss_hit": 100,
+      "batches": 14,
+      "completed": 10,
+      "outcome": "verified",
+      "transport_errors": []
+    },
+    {
+      "case": "crun1",
+      "start": "10:20:44",
+      "finish": "10:23:07",
+      "seconds": 142.9,
+      "first_all_new": 19.2,
+      "initial_stale": 24,
+      "last_new": 27,
+      "event": {
+        "time": 1797992444,
+        "hook": "customize_save_after",
+        "reason": "custom_css_only",
+        "settings": [
+          "custom_css[lab-catalog]"
+        ],
+        "truncated": false,
+        "before": 2,
+        "after": 2
+      },
+      "global_versions": [
+        2,
+        2,
+        2
+      ],
+      "backfill_same": true,
+      "state_same": true,
+      "tm_same": true,
+      "queue": [
+        2,
+        2,
+        2
+      ],
+      "cache": [
+        1358872152,
+        1358872154,
+        1358872154
+      ],
+      "internal": [
+        20,
+        22,
+        40
+      ],
+      "outbox": [
+        0,
+        10,
+        0
+      ],
+      "polls": 18,
+      "requests": 486,
+      "positive": 432,
+      "negative": 54,
+      "failures": [],
+      "ls": {
+        "hit": 321,
+        "miss": 165
+      },
+      "inner": {
+        "sealed": 63,
+        "pref-count/0": 63,
+        "conditions/0/0/0": 63,
+        "can_store": 20,
+        "stored": 20,
+        "hit": 102
+      },
+      "miss_hit": 102,
+      "batches": 14,
+      "completed": 10,
+      "outcome": "verified",
+      "transport_errors": []
+    },
+    {
+      "case": "crun2",
+      "start": "10:23:09",
+      "finish": "10:25:32",
+      "seconds": 142.3,
+      "first_all_new": 20.1,
+      "initial_stale": 24,
+      "last_new": 27,
+      "event": {
+        "time": 1797992589,
+        "hook": "customize_save_after",
+        "reason": "custom_css_only",
+        "settings": [
+          "custom_css[lab-catalog]"
+        ],
+        "truncated": false,
+        "before": 2,
+        "after": 2
+      },
+      "global_versions": [
+        2,
+        2,
+        2
+      ],
+      "backfill_same": true,
+      "state_same": true,
+      "tm_same": true,
+      "queue": [
+        2,
+        2,
+        2
+      ],
+      "cache": [
+        1358872154,
+        1358872156,
+        1358872156
+      ],
+      "internal": [
+        40,
+        42,
+        60
+      ],
+      "outbox": [
+        0,
+        10,
+        0
+      ],
+      "polls": 18,
+      "requests": 486,
+      "positive": 432,
+      "negative": 54,
+      "failures": [],
+      "ls": {
+        "hit": 321,
+        "miss": 165
+      },
+      "inner": {
+        "sealed": 63,
+        "pref-count/0": 63,
+        "conditions/0/0/0": 63,
+        "can_store": 20,
+        "stored": 20,
+        "hit": 102
+      },
+      "miss_hit": 102,
+      "batches": 14,
+      "completed": 10,
+      "outcome": "verified",
+      "transport_errors": []
+    },
+    {
+      "case": "dfault",
+      "start": "10:21:05",
+      "finish": "10:23:14",
+      "seconds": 128.4,
+      "first_all_new": 50.6,
+      "initial_stale": 24,
+      "last_new": 27,
+      "event": {
+        "time": 1797992466,
+        "hook": "customize_save_after",
+        "reason": "custom_css_cache_error",
+        "settings": [
+          "custom_css[lab-catalog]"
+        ],
+        "truncated": false,
+        "before": 2,
+        "after": 2
+      },
+      "global_versions": [
+        2,
+        2,
+        2
+      ],
+      "backfill_same": true,
+      "state_same": true,
+      "tm_same": true,
+      "queue": [
+        2,
+        2,
+        2
+      ],
+      "cache": [
+        1896534397,
+        1896534398,
+        1896534399
+      ],
+      "internal": [
+        20,
+        20,
+        42
+      ],
+      "outbox": [
+        0,
+        0,
+        0
+      ],
+      "polls": 8,
+      "requests": 216,
+      "positive": 192,
+      "negative": 24,
+      "failures": [],
+      "ls": {
+        "hit": 105,
+        "miss": 111
+      },
+      "inner": {
+        "sealed": 51,
+        "pref-count/0": 51,
+        "conditions/0/0/0": 51,
+        "can_store": 22,
+        "stored": 22,
+        "hit": 60
+      },
+      "miss_hit": 60,
+      "batches": 15,
+      "completed": 10,
+      "outcome": "verified",
+      "transport_errors": []
+    }
+  ],
+  "direct": {
+    "aorigin-first.json": [
+      27,
+      27,
+      {
+        "pref-count/1": 20,
+        "conditions/0/0/1": 20
+      }
+    ],
+    "aorigin-repeat.json": [
+      27,
+      27,
+      {
+        "pref-count/1": 20,
+        "conditions/0/0/1": 20
+      }
+    ],
+    "borigin-before2.json": [
+      27,
+      27,
+      {
+        "pref-count/0": 20,
+        "conditions/0/0/0": 20,
+        "can_store": 20,
+        "stored": 20
+      }
+    ],
+    "borigin-first.json": [
+      27,
+      27,
+      {
+        "pref-count/0": 20,
+        "conditions/0/0/0": 20,
+        "can_store": 20,
+        "stored": 20
+      }
+    ],
+    "borigin-repeat.json": [
+      27,
+      27,
+      {
+        "hit": 20
+      }
+    ],
+    "borigin-repeat2.json": [
+      27,
+      27,
+      {
+        "hit": 20
+      }
+    ],
+    "brun1-origin-new.json": [
+      27,
+      27,
+      {
+        "pref-count/0": 20,
+        "conditions/0/0/0": 20,
+        "can_store": 20,
+        "stored": 20
+      }
+    ],
+    "brun1-origin-warm.json": [
+      27,
+      27,
+      {
+        "hit": 20
+      }
+    ],
+    "brun2-origin-new.json": [
+      27,
+      27,
+      {
+        "pref-count/0": 20,
+        "conditions/0/0/0": 20,
+        "can_store": 20,
+        "stored": 20
+      }
+    ],
+    "brun2-origin-warm.json": [
+      27,
+      27,
+      {
+        "hit": 20
+      }
+    ]
+  },
+  "fault_cron_runs": 14
+}

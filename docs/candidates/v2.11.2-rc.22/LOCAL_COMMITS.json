@@ -1,0 +1,18 @@
+{
+  "gml-translate": {
+    "branch": "codex/2.11.2-rc.5-review",
+    "commit": "690a36dab3726e626b93277a53e1908d038ae8a2",
+    "clean": true
+  },
+  "gml-translation-core": {
+    "branch": "codex/0.9.17-review",
+    "commit": "e264ba26983d661e82f693f1ebff94e58d7b49f9",
+    "clean": true
+  },
+  "pushed": false,
+  "merged": false,
+  "deployed": false,
+  "production_access": false,
+  "formal_release_directory_written": false,
+  "delivery_scope": "local temporary review artifacts"
+}

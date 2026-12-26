@@ -1,0 +1,20 @@
+{
+  "installed_and_frozen_runtime_match_zip": true,
+  "runtime_files": 96,
+  "core_files": 50,
+  "internal_network": true,
+  "published_ports": [],
+  "environment": {
+    "wordpress": "7.1.4",
+    "php": "8.3.37",
+    "libxml": "2.15.2",
+    "litespeed": "7.9.4",
+    "gml": "2.11.2-rc.21",
+    "external_http_blocked": true,
+    "wp_cron_disabled": true
+  },
+  "production_access": false,
+  "package_sha256": "f3417b133c89e9776d7f5468eff7a00bfee351835d71e4766c22484b6680db9a",
+  "core_unchanged": false,
+  "schema": "3.7.0"
+}

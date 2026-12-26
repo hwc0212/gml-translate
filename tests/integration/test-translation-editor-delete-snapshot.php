@@ -16,7 +16,7 @@ gml_test_assert(
     strpos( $script, "edit_snapshot: tr.attr('data-edit-snapshot')" ) !== false,
     'browser sends the displayed translation snapshot with delete'
 );
-gml_test_assert( strpos( $editor, "delete_by_id( \$id, \$expected )" ) !== false, 'AJAX delete requires and forwards the snapshot' );
+gml_test_assert( strpos( $editor, "delete_by_id( \$id, \$expected, \$guard )" ) !== false, 'AJAX delete requires and forwards the snapshot' );
 gml_test_assert( strpos( $memory, 'SELECT * FROM $table WHERE id=%d FOR UPDATE' ) !== false, 'Core locks and rereads the row before delete' );
 gml_test_assert( substr_count( $memory, 'self::edit_token(' ) >= 3, 'Core compares full-row tokens before and during the transaction' );
 

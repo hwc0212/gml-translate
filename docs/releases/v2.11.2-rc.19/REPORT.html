@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GML rc.19 本地候选</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:1100px;margin:36px auto;padding:0 20px;color:#142334}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;border:1px solid #ddd}.shot{max-height:1000px;overflow:auto}</style><h1>GML rc.19 本地候选</h1><p><strong>未处理生产108条、279或11525，未push/部署。noindex页无canonical时的自动公开证明限制仍保留。</strong></p><p><a href="gml-translate-2.11.2-rc.19.zip">候选安装包</a> · <a href="RESULTS.json">结构化验收</a> · <a href="SOURCE_DIFFS.zip">本轮源码差异</a></p><pre>GML Translate rc.19：继承 noindex 与 LiteSpeed 通知汇总
+2026-12-01（北京时间）｜本地隔离候选，未生产部署、push 或更新 PR
+
+结论
+本轮复现并修复了“SEOPress 分类法继承的 noindex 未被 GML 读取”和“每个 GML URL 请求产生一条 LiteSpeed 成功提示”。没有改 SEOPress/LiteSpeed 源码、源文、索引阈值或 AI/重试策略。Core与锁文件保持0.9.28 / schema3.7.0。
+用户复测提供了现网 rc.18、LiteSpeed7.9.4 和108条异常仍在的观察；本轮没有远程读取生产 PHP/数据库，也没有拿到 Windows 原报告。下面是自有源码与合成隔离站证据，不把可解释现场的路径当作已证明现场同因。旧108条、标签279及11525均未处理。
+
+一、基线与已证实的原因
+起点：Translate 4070638878f50cf5528863c309f93aa7de7c7de4，工作树干净；Core 1cab46cf750b0f9dad5a90d8089c824699bd6390，工作树干净。现行开发分支未切换，gml-seo未改。
+隔离站先实际安装原始rc.18 ZIP。两个真实Woo产品标签没有任何 _seopress_robots_index 元数据，但SEOPress分类法选项 seopress_titles_tax_titles.product_tag.noindex=1，Titles模块启用。SEOPress后台会将该继承项显示为已勾选且禁用；匿名HTML为noindex。rc.18的metadata_is_noindex只读单对象meta，因此GML仍返回resource_indexable=true。基线7项通过，见BASELINE.json。此前rc.18验收覆盖的是显式term meta=yes，未覆盖继承设置。
+LiteSpeed7.9.4中API::purge_url调用Purge::purge_url，默认为每个URL保存成功通知。签名GML dispatch实际提交5个URL后，native Admin_Display保存了5条Purge url提示。参考ZIP与其解压目录的API/Purge/Admin_Display代码一致；没有依靠CSS或全局静默来复现。
+
+二、最小修改
+1. includes/class-publication-gate.php：在既有源索引策略中加入资源自身身份对应的活跃SEOPress配置：全局、taxonomy、单篇post type以及CPT archive。使用TitleOption的公开读取器，不借当前管理员页面的queried_object，不写meta/options。Titles模块关闭、服务不可用时不套用残留继承设置；原有单对象noindex、站点可见性及可信源地图路径不变。
+   这不只是换提示文字：同一既有策略同时服务Review、Page Progress、最小inventory AJAX、前台资格及cache proof。新规则使继承noindex也退出GML索引资格；原页面robots归属SEOPress，未强行index或输出canonical。
+2. includes/class-litespeed-cache-adapter.php：只在GML签名dispatch这一调用期间，用LiteSpeed7.9.4+原生第三参数quiet替代其自身成功提示回调，finally恢复原监听器。其他URL监听器仍执行；嵌套的其他URL、普通手动清理、警告和错误保持原行为。没有定义LITESPEED_PURGE_SILENT、移除全部通知或改成purge all。未知/旧API保留原action和提示，兼容回退不伪称已汇总。
+3. 同一PHP worker请求内的GML提交观察写入一个非autoload的有限记录gml_cache_request_notice，不是待执行任务、审计历史或第二队列。计数覆盖全部提交；最多保留20条路径详情，忽略query/fragment。交付失败单列，成功仅为requested。原有URL范围、资源tag、HMAC、token、锁、重试和公开校验/ack路径保留。
+4. admin/class-external-cache-admin.php：管理员在GML页面只看到一条“最近一批”汇总，详情折叠，有失败时为warning；其他后台页面不重复GML摘要。默认生效，没有新增开关。时间明确表示历史观察，不宣称全站/所有CDN已更新。旧版已保存的LiteSpeed提示不会被追溯删除，可能仍按其原机制显示一次。
+5. gml-translate.php：版本rc.19；多语言关闭时管理员只读诊断也能挂上同一来源策略。没有恢复AI、扫描或全站回填。
+差异：SOURCE_DIFFS.zip（只含本轮Translate源码和测试）；共享Core50文件和锁均未变。
+
+三、实际验收与证据
+隔离环境：新建NAS internal-only网络，无公开端口、无生产数据。WordPress7.1.4、PHP8.3.37、Woo10.5.3、SEOPress9.7.4、LiteSpeed Cache7.9.4、OpenLiteSpeed镜像1.9.4-lsphp83、MariaDB10.6。WP-Cron自动触发关闭，邮件阻断，外部HTTP阻断且网络不通外界，无真实Key/模型请求。截图站点时区为UTC。
+- rc.18真实包基线：7项。
+- 继承策略真实WP数据库：11项。覆盖三语、无本地meta的taxonomy继承、单标签覆盖、其他taxonomy不串用、全局noindex、Titles模块关闭、singular product与archive各自作用域、默认博客首页不误读当前商品的singular规则。测试临时修改的是合成站配置并finally恢复，未改生产。
+- 最终ZIP投递/数据检查：10项。5个实际GML调用中4次通过原生服务器投递、1次由测试HTTP拦截器模拟失败；汇总4成功/1失败，成功仍是requested，原生逐条GML通知为0，原有TM整行摘要一致、队列仍0且暂停值前后相同。模拟故障不是真实网络或提供商故障。
+- 最终ZIP浏览器：24项，含SEOPress继承勾选/禁用、三语Review、带缓存副作用确认的正常单资源纯清单动作、最小AJAX三语source_indexable=false、外部新鲜度未确认明示、一个摘要/五条详情/失败warning、其他LiteSpeed错误警告和手动purge提示保留、其他后台无GML摘要。英德西俄匿名页面200、noindex、无hreflang，控制台无JS异常。
+- 原生热缓存：10项。真实旧内容HIT → 测试站正常人工保存一条合成DE译文（其他TM不变）→ 清理前仍为旧HIT → 静默提交后MISS为新内容 → 下一次HIT仍为新内容。全程noindex；原worker实际执行并产生批次摘要，没有伪用旧摘要替代执行证据。
+- 可索引正例公开证明：5项。独立合成普通页面通过requested→verified，正常响应及后续真实LS HIT携带一份有效GML proof；没有把noindex标签的失败校验当作此正例。
+- 静默边界单元：14项；旧API回退3项。覆盖其他监听器、嵌套其他URL、native拒绝、异常后恢复、查询参数不进入摘要、20条详情之外的计数/失败仍保留。
+- 160个PHP语法、35个产品integration脚本及2个Core unit脚本通过。已有适配器的403/429/5xx/重定向、超时、挑战页、旧证明、并发版本和缺失API检查仍通过。本轮没有重跑rc.18的126场景/2495项整库套件，不把其历史结果算作rc.19 CI或本轮验收。
+- ZIP CRC、96个运行文件与本地/实际安装/冻结源码逐字节一致，Core50文件仍匹配锁，详见VERIFICATION.json。GitHub CI本轮未触发。
+
+四、明确保留的一项既有限制
+SEOPress9.7.4在noindex时主动不输出canonical（options-titles-metas.php的既有分支）。Core::fields仍要求恰好一条canonical，因此这类标签没有可签发的完整proof，校验返回missing_render_proof，不能触发成功ack或显示全部验证完成。
+rc.18基线匿名HTML同样canonical=0、proof=0，所以这是本轮确认的既有限制，不是通知汇总引入。真实页面已观察到新内容HIT，只证明本次该网址的缓存变化，不能替代Core自动ack。可索引正例证明原验证路径仍有效。
+本候选没有强行补canonical、改变SEOPress规则或放松proof门禁。若要支持这种SEO-owner抑制canonical的页面，应另做小范围Core兼容设计及安全回归；本轮未实现，不将其隐藏在“全部通过”后。继承noindex的生产来源、生产匿名robots及缓存证明仍需获准后核对。
+
+五、测试夹具与证据局限
+第一次LiteSpeed通知读取误用了普通option键，已改为官方Admin_Display::get_option；未把空数组当成没有提示。原生消息消费后可返回整数-1，夹具按其原约定处理空标记。WordPress持久化布尔值读取为字符串1，比较前后值与实际暂停状态。一次测试nonce最初未绑定浏览器session，修正为绑定合成session后正常通过，产品nonce校验未放宽。最初原生worker检查缺少CLI服务器上下文，修正测试上下文且断言attempted_urls&gt;0；没有仅凭残留摘要称worker执行。
+独立策略矩阵改变测试站全局设置会使其旧清单stale；最终浏览器使用正常、明确确认缓存副作用的单资源刷新恢复该合成清单。此行为不是对现场108条的修复证明。真实热缓存测试修改的是合成译文，非生产内容。未做移动布局矩阵、超大站负载、其他SEO插件继承选项或全部CDN节点验收。
+
+六、影响、安全、性能与回滚
+只读来源策略不调用模型、网络、扫描或写入，bulk对象/meta仍批量预热，配置读取走既有WordPress option缓存。没有增加每条前台远程调用。通知记录是每次提交一个小型非autoload写入，详情最多20条；只在管理员GML页面读取并转义输出。无新增设置、schema、Cron或权限放宽。完整卸载沿用现有gml_选项清理，普通卸载保留数据。
+原逐URL/资源tag清理仍执行；“汇总通知”不减少/扩大清理范围，也不是零缓存副作用。纯清单刷新仍可能轮换全站内部GML HTML cache generation并登记当前/历史资源URL outbox；未来适配器可能消费其他积压资源。不得把本轮方案描述成“三语刷新、完全不开缓存维护”。
+回滚到rc.18只替换正常插件包，schema/Core无需回退；新通知观察记录可保留且旧版忽略。代码回滚不能撤销已投递purge、手工保存、清单、readiness或outbox变化。生产恢复/全缓存层回退本轮未演练。
+
+七、生产前置条件与停止线
+本轮停在本地候选：未连接生产SSH/数据库、未安装生产插件、未刷新279/11525、未清生产缓存、未重译、未提交询盘、未动广告或GTM。
+后续先只读确认279的实际SEOPress来源（模块、global/taxonomy与本地meta），再对照原页和三语匿名响应。安装候选与处理一个标签须分别明确授权和评估备份、旧outbox范围；不能承诺安装只影响一个标签。
+若再获准修复旧原文，仅选一个真实resource_key并核对当前ID，使用既有权威纯清单动作，明确接受内部cache generation/资源outbox影响、保持AI暂停、复用原译文。先核验原文/hash/长度、三语策略和匿名输出，再决定其余35个；未确认前不全站刷新。安装rc.19本身不恢复旧NULL源文。
+安装包：gml-translate-2.11.2-rc.19.zip，463265 bytes。
+SHA-256：657ca658e364c48e60b9aa1612e6ce5f4982ab2897844bb26bb65c94b29adb6b
+当前结论：两项候选改进本地通过；公开证明无canonical的边界如实保留；生产未修复/未部署，GitHub未更新；自有测试容器已停止，保留隔离数据和证据。
+</pre><h2>继承noindex的SEOPress编辑页</h2><p><a href="inherited-seopress.png">查看原始截图</a></p><div class="shot"><img src="inherited-seopress.png" alt="继承noindex的SEOPress编辑页"></div><h2>GML三语读取同一来源策略</h2><p><a href="inherited-gml-review.png">查看原始截图</a></p><div class="shot"><img src="inherited-gml-review.png" alt="GML三语读取同一来源策略"></div><h2>一个请求摘要及失败详情（故障为合成注入）</h2><p><a href="cache-request-summary.png">查看原始截图</a></p><div class="shot"><img src="cache-request-summary.png" alt="一个请求摘要及失败详情（故障为合成注入）"></div><h2>其他警告、错误和手动成功通知均保留</h2><p><a href="unrelated-notices-preserved.png">查看原始截图</a></p><div class="shot"><img src="unrelated-notices-preserved.png" alt="其他警告、错误和手动成功通知均保留"></div></html>

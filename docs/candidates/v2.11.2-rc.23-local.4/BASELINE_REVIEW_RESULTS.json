@@ -1,0 +1,72 @@
+{
+  "cached-job-prepare": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"prepare_error\":null,\"guard_created\":true,\"callback_while_protected\":{\"calls\":[],\"http\":0},\"persisted_job_state\":\"waiting\",\"unrelated_work_still_pending\":1,\"finish_error\":\"gml_manual_busy\"}\n",
+    "stderr": "[11-Dec-2026 04:04:42 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL pending manual request blocks activation after lease acquisition even with a warm cache in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(104): check_path(false, 'pending manual ...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "job-between-check-and-lease": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"prepare_error\":null,\"guard_created\":true,\"callback_while_protected\":{\"calls\":[],\"http\":0},\"persisted_job_state\":\"waiting\",\"unrelated_work_still_pending\":1,\"finish_error\":\"gml_manual_busy\"}\n",
+    "stderr": "[11-Dec-2026 04:04:48 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL pending manual request blocks activation after lease acquisition even with a warm cache in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(104): check_path(false, 'pending manual ...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "cached-job-finish": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"finish_error\":null,\"guard_kept\":false}\n",
+    "stderr": "[11-Dec-2026 04:04:54 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL finish rechecks accepted manual work from storage rather than an old option cache in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(114): check_path(false, 'finish rechecks...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "pending-read-error": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n",
+    "stderr": "[11-Dec-2026 04:04:59 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL unreadable explicit request state fails closed with a safe storage error in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(138): check_path(false, 'unreadable expl...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "pending-read-error-finish": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n",
+    "stderr": "[11-Dec-2026 04:05:04 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL unreadable explicit request state fails closed with a safe storage error in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(138): check_path(false, 'unreadable expl...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "pending-malformed": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n",
+    "stderr": "[11-Dec-2026 04:05:08 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL unreadable explicit request state fails closed with a safe storage error in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(138): check_path(false, 'unreadable expl...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "expired-pending": {
+    "exit": 0,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_RESULT {\"case\":\"expired-pending\",\"checks\":[{\"pass\":true,\"label\":\"fixture manifest is current\"},{\"pass\":true,\"label\":\"fixture manifest is current\"},{\"pass\":true,\"label\":\"global AI and all four ordinary languages remain enabled\"},{\"pass\":true,\"label\":\"initial target has complete public translations in all four languages\"},{\"pass\":true,\"label\":\"a real accepted job is available for expiry fixture\"},{\"pass\":true,\"label\":\"an expired request does not become an eternal protection lock\"},{\"pass\":true,\"label\":\"unused preparation can finish after request expiry without resuming it\"},{\"pass\":true,\"label\":\"expiry is observed without rewriting or deleting request history\"},{\"pass\":true,\"label\":\"global AI and four-language configuration remain byte-identical and enabled\"},{\"pass\":true,\"label\":\"no real HTTP\\/provider request\"}],\"observation\":[],\"calls\":[],\"http\":0}\n",
+    "stderr": ""
+  },
+  "legacy-pending-recovery": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"job_state\":\"waiting\",\"job_error\":\"\",\"calls\":[]}\n",
+    "stderr": "[11-Dec-2026 04:05:20 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL legacy overlapping explicit request exits locally instead of waiting on its guard in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(152): check_path(false, 'legacy overlapp...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "four-language-workers": {
+    "exit": 0,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_RESULT {\"case\":\"four-language-workers\",\"checks\":[{\"pass\":true,\"label\":\"fixture manifest is current\"},{\"pass\":true,\"label\":\"fixture manifest is current\"},{\"pass\":true,\"label\":\"global AI and all four ordinary languages remain enabled\"},{\"pass\":true,\"label\":\"initial target has complete public translations in all four languages\"},{\"pass\":true,\"label\":\"four-language protection starts with no synthetic translation placeholders\"},{\"pass\":true,\"label\":\"current live source is refreshed under protection\"},{\"pass\":true,\"label\":\"concurrent worker has no real HTTP call\"},{\"pass\":true,\"label\":\"concurrent worker has no real HTTP call\"},{\"pass\":true,\"label\":\"concurrent worker has no real HTTP call\"},{\"pass\":true,\"label\":\"concurrent worker has no real HTTP call\"},{\"pass\":true,\"label\":\"four competing workers run unrelated mock work but none can spend on any protected language\"},{\"pass\":true,\"label\":\"protected queue status, priority and attempts remain unchanged\"},{\"pass\":true,\"label\":\"protected queue status, priority and attempts remain unchanged\"},{\"pass\":true,\"label\":\"protected queue status, priority and attempts remain unchanged\"},{\"pass\":true,\"label\":\"protected queue status, priority and attempts remain unchanged\"},{\"pass\":true,\"label\":\"fresh confirmation completes only the remaining human languages\"},{\"pass\":true,\"label\":\"four completed languages finish without scheduling provider work\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"four late callbacks after Finish reuse stored human text and send no mock provider request\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for es\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for de\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for ru\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for fr\"},{\"pass\":true,\"label\":\"global AI and four-language configuration remain byte-identical and enabled\"},{\"pass\":true,\"label\":\"no real HTTP\\/provider request\"}],\"observation\":[],\"calls\":[],\"http\":0}\n",
+    "stderr": ""
+  },
+  "four-language-fill": {
+    "exit": 0,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_RESULT {\"case\":\"four-language-fill\",\"checks\":[{\"pass\":true,\"label\":\"fixture manifest is current\"},{\"pass\":true,\"label\":\"fixture manifest is current\"},{\"pass\":true,\"label\":\"global AI and all four ordinary languages remain enabled\"},{\"pass\":true,\"label\":\"initial target has complete public translations in all four languages\"},{\"pass\":true,\"label\":\"four-language protection starts with no synthetic translation placeholders\"},{\"pass\":true,\"label\":\"current live source is refreshed under protection\"},{\"pass\":true,\"label\":\"four same-snapshot editors have exactly one successful writer\"},{\"pass\":true,\"label\":\"competing fill reports a safe busy or conflict result\"},{\"pass\":true,\"label\":\"competing fill reports a safe busy or conflict result\"},{\"pass\":true,\"label\":\"competing fill reports a safe busy or conflict result\"},{\"pass\":true,\"label\":\"competing fill reports a safe busy or conflict result\"},{\"pass\":true,\"label\":\"winning human text is stored exactly with manual status\"},{\"pass\":true,\"label\":\"losing fills cannot overwrite or partially save other language rows\"},{\"pass\":true,\"label\":\"fresh confirmation completes only the remaining human languages\"},{\"pass\":true,\"label\":\"fresh completion preserves the concurrent winner and timestamps\"},{\"pass\":true,\"label\":\"four completed languages finish without scheduling provider work\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"post-finish callback has no real HTTP call\"},{\"pass\":true,\"label\":\"four late callbacks after Finish reuse stored human text and send no mock provider request\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for es\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for de\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for ru\"},{\"pass\":true,\"label\":\"manual text and public eligibility remain correct for fr\"},{\"pass\":true,\"label\":\"global AI and four-language configuration remain byte-identical and enabled\"},{\"pass\":true,\"label\":\"no real HTTP\\/provider request\"}],\"observation\":[],\"calls\":[],\"http\":0}\n",
+    "stderr": ""
+  },
+  "fill-form-conflict": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"copy_preserved\":false,\"guard_kept\":true}\n",
+    "stderr": "[11-Dec-2026 04:05:43 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL failed fill keeps escaped submitted human text available to copy without refilling a changed snapshot in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(211): check_path(false, 'failed fill kee...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "fill-form-other-editor": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"copy_preserved\":false,\"guard_kept\":true}\n",
+    "stderr": "[11-Dec-2026 04:05:49 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL failed fill keeps escaped submitted human text available to copy without refilling a changed snapshot in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(211): check_path(false, 'failed fill kee...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "fill-form-escape": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"copy_preserved\":false,\"guard_kept\":true}\n",
+    "stderr": "[11-Dec-2026 04:05:54 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL failed fill keeps escaped submitted human text available to copy without refilling a changed snapshot in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(211): check_path(false, 'failed fill kee...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  },
+  "fill-form-new-guard": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\nREVIEW_OBSERVATION {\"copy_preserved\":false,\"guard_kept\":true}\n",
+    "stderr": "[11-Dec-2026 04:06:00 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL failed fill keeps escaped submitted human text available to copy without refilling a changed snapshot in /work/gml-translation-core/tests/database/manual-publish/common.php:15\nStack trace:\n#0 /work/gml-translation-core/tests/database/manual-publish/review.php(211): check_path(false, 'failed fill kee...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/manual-publish/common.php on line 15\n"
+  }
+}

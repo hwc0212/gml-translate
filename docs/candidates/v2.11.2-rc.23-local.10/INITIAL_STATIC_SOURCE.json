@@ -1,0 +1,5 @@
+{
+  "exit": 1,
+  "stdout": "",
+  "stderr": "ERROR: Core source must be a committed Git checkout.\n"
+}

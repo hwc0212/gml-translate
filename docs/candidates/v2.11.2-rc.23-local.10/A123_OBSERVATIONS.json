@@ -1,0 +1,283 @@
+{
+  "stable": {
+    "case": "stable",
+    "changed_fields": [],
+    "before_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "after_background_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "target_empty_before_post": true,
+    "refs_before": 1,
+    "refs_before_post": 1,
+    "controller_result": "manual_saved",
+    "immediate_saved_readiness": "stale",
+    "final_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "b68882e833b84750c9507dfee3d2bc3bf93e2cbb8b6dd9837aca9411dd799072",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 143,
+      "critical_missing_count": 0
+    },
+    "four_language_target_rows": [
+      {
+        "target_lang": "de",
+        "status": "manual",
+        "translated_text": "DE approved synthetic target"
+      },
+      {
+        "target_lang": "es",
+        "status": "manual",
+        "translated_text": "ES approved synthetic target"
+      },
+      {
+        "target_lang": "fr",
+        "status": "manual",
+        "translated_text": "sont des points de départ pour une demande de configuration, pas la preuve que leurs conditions de fonctionnement sont identiques."
+      },
+      {
+        "target_lang": "ru",
+        "status": "manual",
+        "translated_text": "RU approved synthetic target"
+      }
+    ]
+  },
+  "derived-six": {
+    "case": "derived-six",
+    "changed_fields": [],
+    "before_summary": {
+      "machine_status": "stale",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "eb3f2021cf6272eaee900e57e096899bf7942bcb25f7533ede90a3efa60e4679",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 136,
+      "critical_missing_count": 0
+    },
+    "after_background_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "target_empty_before_post": true,
+    "refs_before": 1,
+    "refs_before_post": 1,
+    "controller_result": "manual_saved",
+    "immediate_saved_readiness": "stale",
+    "final_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "b68882e833b84750c9507dfee3d2bc3bf93e2cbb8b6dd9837aca9411dd799072",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 143,
+      "critical_missing_count": 0
+    }
+  },
+  "no-op": {
+    "case": "no-op",
+    "changed_fields": [],
+    "before_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "after_background_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "target_empty_before_post": true,
+    "refs_before": 1,
+    "refs_before_post": 1,
+    "controller_result": "manual_saved",
+    "immediate_saved_readiness": "stale",
+    "final_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "b68882e833b84750c9507dfee3d2bc3bf93e2cbb8b6dd9837aca9411dd799072",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 143,
+      "critical_missing_count": 0
+    }
+  },
+  "live-six": {
+    "case": "live-six",
+    "changed_fields": [
+      "resources.0.edit_epoch"
+    ],
+    "before_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "eb3f2021cf6272eaee900e57e096899bf7942bcb25f7533ede90a3efa60e4679",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 136,
+      "critical_missing_count": 0
+    },
+    "after_background_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "target_empty_before_post": true,
+    "refs_before": 1,
+    "refs_before_post": 1,
+    "controller_result": "gml_inventory_conflict"
+  },
+  "winner": {
+    "case": "winner",
+    "changed_fields": [
+      "resources.0.edit_epoch",
+      "tm"
+    ],
+    "before_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "after_background_summary": {
+      "machine_status": "stale",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "target_empty_before_post": false,
+    "refs_before": 1,
+    "refs_before_post": 1,
+    "controller_result": "gml_inventory_conflict"
+  },
+  "source-change": {
+    "case": "source-change",
+    "changed_fields": [
+      "queue",
+      "resources",
+      "resource_key",
+      "manifest_generation",
+      "source_revision"
+    ],
+    "before_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "after_background_summary": {
+      "machine_status": "stale",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "target_empty_before_post": true,
+    "refs_before": 1,
+    "refs_before_post": 0,
+    "controller_result": "gml_inventory_conflict"
+  },
+  "new-reference": {
+    "case": "new-reference",
+    "changed_fields": [
+      "resources.1"
+    ],
+    "before_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "after_background_summary": {
+      "machine_status": "incomplete",
+      "manifest_generation": 1,
+      "manifest_fingerprint": "6eac04e9914c75aa86c8f315a5af04dcaff7a231ab1ac823d5e3371370f0e21c",
+      "translation_generation": 1,
+      "translation_fingerprint": "d9ed8d97ae69635c21ae13c54f9c4ad9d1f34ed379add41ba087bc696b32cf58",
+      "review_revision": 0,
+      "required_count": 151,
+      "translated_count": 142,
+      "critical_missing_count": 0
+    },
+    "target_empty_before_post": true,
+    "refs_before": 1,
+    "refs_before_post": 2,
+    "controller_result": "gml_inventory_conflict"
+  }
+}

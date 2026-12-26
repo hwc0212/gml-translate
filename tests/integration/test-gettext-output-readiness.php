@@ -39,4 +39,9 @@ $probe = new GML_Gettext_Output_Readiness_Probe();
 gml_test_assert( $probe->rendered_readiness( $render, 'es' ), 'output readiness counts the request-local gettext translation' );
 gml_test_assert( ! $probe->rendered_readiness( $render, 'de' ), 'gettext readiness registration cannot cross target languages' );
 
+$before = $GLOBALS['wpdb']->queries ?? [];
+$unknown = $filter->filter_gettext('Unrendered registration metadata', 'Unrendered registration metadata', 'default');
+$filter->flush_pending();
+gml_test_assert($unknown === 'Unrendered registration metadata', 'unknown gettext is left for the rendered HTML path');
+gml_test_assert(($GLOBALS['wpdb']->queries ?? []) === $before, 'legacy flush cannot create unrendered queue work');
 echo "OK test-gettext-output-readiness\n";

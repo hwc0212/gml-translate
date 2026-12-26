@@ -1,0 +1,32 @@
+{
+  "setup": {
+    "exit": 0,
+    "stdout": "WordPress 7.1.4 / MariaDB 10.6.28-MariaDB-ubu2204 ready\n",
+    "stderr": ""
+  },
+  "original-local6": {
+    "exit": 0,
+    "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.6\",\"active\":true}\n",
+    "stderr": ""
+  },
+  "original-identity": {
+    "exit": 0,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.6\",\"verified_package_files\":99,\"verified_core_files\":52,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Manual_Resource_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-resource-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\",\"GML_Cache_Proof\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-cache-proof.php\",\"GML_LiteSpeed_Cache_Adapter\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-litespeed-cache-adapter.php\"},\"upgrade_retained_data\":false,\"woocommerce_installed\":false}\n",
+    "stderr": ""
+  },
+  "known-same-count-case": {
+    "exit": 255,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n",
+    "stderr": "[18-Dec-2026 03:47:29 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL assigned archive and ancestors are invalidated in /work/gml-translation-core/tests/database/taxonomy-sync.php:7\nStack trace:\n#0 /work/gml-translation-core/tests/database/taxonomy-sync.php(51): ts_check(false, 'assigned archiv...')\n#1 {main}\n  thrown in /work/gml-translation-core/tests/database/taxonomy-sync.php on line 7\n"
+  },
+  "restore-local7": {
+    "exit": 0,
+    "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.7\",\"active\":true}\n",
+    "stderr": ""
+  },
+  "restored-identity": {
+    "exit": 0,
+    "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.7\",\"verified_package_files\":99,\"verified_core_files\":52,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Manual_Resource_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-resource-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\",\"GML_Cache_Proof\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-cache-proof.php\",\"GML_LiteSpeed_Cache_Adapter\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-litespeed-cache-adapter.php\"},\"upgrade_retained_data\":false,\"woocommerce_installed\":false}\n",
+    "stderr": ""
+  }
+}

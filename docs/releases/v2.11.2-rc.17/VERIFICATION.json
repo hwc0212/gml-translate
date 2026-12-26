@@ -1,0 +1,20 @@
+{
+  "frozen_database_runtime_matches_zip": true,
+  "installed_native_runtime_matches_zip": true,
+  "runtime_files": 96,
+  "core_files": 50,
+  "internal_network": true,
+  "native_published_ports": {},
+  "local_runtime_matches_zip": true,
+  "core_commit_clean": true,
+  "core_commit": "47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e",
+  "package_sha256": "a7eef46d7be9090d5542d2e9daa476dbfd58adcdcb261097de4ae36cf362eab1",
+  "production_access": false,
+  "screens_visually_checked": [
+    "inventory-attention.png",
+    "inventory-manual-before.png",
+    "inventory-review-after.png",
+    "inventory-unknown-390.png",
+    "inventory-front-de.png"
+  ]
+}

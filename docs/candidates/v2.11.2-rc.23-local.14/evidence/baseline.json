@@ -1,0 +1,189 @@
+{
+  "fault-publish": {
+    "op": "fault",
+    "at": 1797991987.2473,
+    "end": 1797991987.334696,
+    "global0": 2,
+    "global1": 2,
+    "cache0": 123508030,
+    "cache1": 123508031,
+    "same_backfill": true,
+    "new_backfill": {
+      "status": "complete",
+      "phase": "complete",
+      "cursor": 0,
+      "updated_at": 1797991828,
+      "reason": "sidebars_widgets"
+    },
+    "event": {
+      "time": 1797991987,
+      "hook": "customize_save_after",
+      "reason": "custom_css_cache_error",
+      "settings": [
+        "custom_css[lab-catalog]"
+      ],
+      "truncated": false,
+      "before": 2,
+      "after": 2
+    },
+    "pointer": [
+      -1,
+      16
+    ],
+    "draft_state": [
+      2,
+      true
+    ],
+    "css_saved": true,
+    "text_saved": false,
+    "events": [
+      [
+        "transition",
+        [
+          "customize_changeset",
+          "new",
+          "draft"
+        ],
+        2,
+        123508030,
+        1797991987.259632
+      ],
+      [
+        "save_post",
+        [
+          "customize_changeset",
+          "draft",
+          false
+        ],
+        2,
+        123508031,
+        1797991987.265619
+      ],
+      [
+        "transition",
+        [
+          "customize_changeset",
+          "draft",
+          "publish"
+        ],
+        2,
+        123508031,
+        1797991987.269012
+      ],
+      [
+        "css_setting",
+        [
+          "WP_Customize_Custom_CSS_Setting"
+        ],
+        2,
+        123508031,
+        1797991987.28301
+      ],
+      [
+        "transition",
+        [
+          "custom_css",
+          "new",
+          "publish"
+        ],
+        2,
+        123508031,
+        1797991987.292128
+      ],
+      [
+        "save_post",
+        [
+          "custom_css",
+          "publish",
+          false
+        ],
+        2,
+        123508031,
+        1797991987.299969
+      ],
+      [
+        "theme_mods",
+        [
+          "custom_css_post_id"
+        ],
+        2,
+        123508031,
+        1797991987.302347
+      ],
+      [
+        "transition",
+        [
+          "revision",
+          "new",
+          "inherit"
+        ],
+        2,
+        123508031,
+        1797991987.313458
+      ],
+      [
+        "save_post",
+        [
+          "revision",
+          "inherit",
+          false
+        ],
+        2,
+        123508031,
+        1797991987.314792
+      ],
+      [
+        "customize_save_after",
+        [],
+        2,
+        123508031,
+        1797991987.318882
+      ],
+      [
+        "transition",
+        [
+          "customize_changeset",
+          "publish",
+          "trash"
+        ],
+        2,
+        123508031,
+        1797991987.328328
+      ],
+      [
+        "save_post",
+        [
+          "customize_changeset",
+          "trash",
+          true
+        ],
+        2,
+        123508031,
+        1797991987.331416
+      ],
+      [
+        "save_post",
+        [
+          "customize_changeset",
+          "publish",
+          true
+        ],
+        2,
+        123508031,
+        1797991987.334554
+      ]
+    ],
+    "injected": 1,
+    "outbox": 0,
+    "diagnostic_safe": true
+  },
+  "no-intent": {
+    "transport": [],
+    "pending": [],
+    "completed": 0,
+    "status": "idle",
+    "last_error": "public_fetch_failed",
+    "http_paths": [],
+    "at": 1797991994.257557
+  }
+}

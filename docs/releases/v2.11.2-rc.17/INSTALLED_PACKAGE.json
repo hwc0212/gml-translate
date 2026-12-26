@@ -1,0 +1,106 @@
+{
+  "package_sha256": "a7eef46d7be9090d5542d2e9daa476dbfd58adcdcb261097de4ae36cf362eab1",
+  "installed_runtime_files": 96,
+  "all_bytes_matched": true,
+  "reset": "reset one synthetic manual fixture only",
+  "recalc": "{\"written\":2}",
+  "before": {
+    "fixture": {
+      "ids": {
+        "native-source": 5,
+        "shared-source": 6,
+        "legacy-source": 7
+      },
+      "resource_id": 1,
+      "resource_key": "post:page:5",
+      "missing_hash": "77ffadf434189703493017fa2380e413",
+      "legacy_key": "post:page:7",
+      "legacy_hash": "3d616b62e937f102e048c9b8c698b3ea",
+      "protected_hash": "4d4bfc3a685967c757ef79387ff36366"
+    },
+    "manual": null,
+    "queue": 0,
+    "policy": {
+      "resource_key": "post:page:5",
+      "target_lang": "de",
+      "url": "http://gml-source.test:8080/de/native-source/",
+      "route_valid": true,
+      "machine_status": "incomplete",
+      "review_status": "blocked",
+      "snapshot_matches": false,
+      "review_required": false,
+      "public_eligible": false,
+      "reason": "below_page_threshold",
+      "review_revision": 0,
+      "manifest_generation": 1,
+      "global_generation": 2,
+      "translation_generation": 1,
+      "page_readiness": {
+        "ready": false,
+        "threshold": 98,
+        "required_count": 5,
+        "translated_count": 4,
+        "resolved_count": 4,
+        "keep_source_count": 0,
+        "unresolved_count": 1,
+        "auto_count": 0,
+        "manual_count": 4,
+        "resolved_percent": 80,
+        "critical_unresolved_count": 0,
+        "critical_fields": [],
+        "percent": 80,
+        "critical_missing_count": 0,
+        "held_count": 0,
+        "unknown_source_count": 0,
+        "source_bytes": 162,
+        "translated_bytes": 137,
+        "resolved_bytes": 137,
+        "reason": "below_page_threshold"
+      }
+    },
+    "protected": "DE Confirmed synthetic motor detail.",
+    "cache_outbox": [
+      {
+        "option_id": 162,
+        "name": "gml_cache_cluster_dirty_1",
+        "token": "94deaf19-fa6d-409d-a29c-6835712d82e2",
+        "resource_id": 1,
+        "resource_key": "post:page:5",
+        "urls": [
+          "http://gml-source.test:8080/native-source/",
+          "http://gml-source.test:8080/de/native-source/",
+          "http://gml-source.test:8080/fr/native-source/"
+        ],
+        "blocked": false
+      },
+      {
+        "option_id": 167,
+        "name": "gml_cache_cluster_dirty_2",
+        "token": "94deaf19-fa6d-409d-a29c-6835712d82e2",
+        "resource_id": 2,
+        "resource_key": "post:page:6",
+        "urls": [
+          "http://gml-source.test:8080/shared-source/",
+          "http://gml-source.test:8080/de/shared-source/",
+          "http://gml-source.test:8080/fr/shared-source/"
+        ],
+        "blocked": false
+      },
+      {
+        "option_id": 171,
+        "name": "gml_cache_cluster_dirty_3",
+        "token": "73328fb4-45c0-4673-b84a-18482ac391c7",
+        "resource_id": 3,
+        "resource_key": "post:page:7",
+        "urls": [
+          "http://gml-source.test:8080/legacy-source/",
+          "http://gml-source.test:8080/de/legacy-source/",
+          "http://gml-source.test:8080/fr/legacy-source/"
+        ],
+        "blocked": false
+      }
+    ],
+    "version": "2.11.2-rc.17",
+    "db_version": "3.7.0"
+  }
+}

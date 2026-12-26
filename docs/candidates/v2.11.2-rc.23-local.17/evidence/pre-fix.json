@@ -1,0 +1,108 @@
+{
+  "initial-check": {
+    "test-language-negotiation": {
+      "exit": 1,
+      "pass_lines": 0,
+      "failure": [
+        "FAIL: language negotiation and redirect failures: language priority en-US,en;q=0.9,fr;q=0.6, language priority fr;q=0, language priority fr;q=1.5,de;q=0.4, language priority de;q=0.9,fr;q=0.7,de;q=0.2, language priority fra,de;q=0.5, language priority fr-CA,fr;q=0,de;q=0.4, POST /, GET /?s=fixtures, GET /?p=41, GET /?wc-ajax=get_refreshed_fragments, GET /?utm_source=fixture, GET /shop/, preserve /other/, preserve /shop/wp-login.php?redirect_to=home, preserve /shop/wp-cron.php, preserve /shop/wp-json?context=view, preserve /shop/details/?wc-ajax=checkout, preserve /shop/?rest_route=%2Fwp%2Fv2, preserve /shop/?action=logout, preserve /shop/feeds/feed/, preserve /shop/media/spec.avif?size=2, pr"
+      ]
+    },
+    "worker-integrity": {
+      "exit": 255,
+      "pass_lines": 4,
+      "failure": [
+        "FAIL: recover calls=1 status=completed sample=0",
+        "FAIL: claim calls=1 status=completed sample=0",
+        "FAIL: changed calls=1 status=completed sample=0",
+        "FAIL: tm calls=1 status=completed sample=0",
+        "FAIL: count calls=1 status=completed sample=0",
+        "FAIL: mismatch calls=1 status=pending sample=1",
+        "FAIL: worker protects items during recover, claim, changed, tm, count, mismatch"
+      ]
+    },
+    "provider-budget": {
+      "exit": 255,
+      "pass_lines": 20,
+      "failure": [
+        "FAIL: gemini empty_duplicate never returns partial items"
+      ]
+    },
+    "cache-worker-verification": {
+      "exit": 255,
+      "pass_lines": 20,
+      "failure": [
+        "FAIL: failed legacy confirmation retains token with bounded ack retry"
+      ]
+    }
+  },
+  "explicit-red": {
+    "explicit-integrity": {
+      "exit": 255,
+      "pass_lines": 18,
+      "failure": [
+        "FAIL: stale error= calls=0 status=pending state=accepted injected=0",
+        "FAIL: read error= calls=0 status=pending state=accepted injected=0",
+        "FAIL: expired error= calls=1 status=completed state=generating injected=0",
+        "FAIL: candidate_write error= calls=1 status=failed state=candidate injected=1",
+        "FAIL: explicit request integrity stale, read, expired, candidate_write"
+      ]
+    }
+  },
+  "read-red": {
+    "cache-worker-verification": {
+      "exit": 255,
+      "pass_lines": 20,
+      "failure": [
+        "FAIL: preserve progress after cache read failure scan"
+      ]
+    }
+  },
+  "red": {
+    "code": 0,
+    "duration": 847.13,
+    "pass_lines": 2890,
+    "markers": 314,
+    "warnings": 2,
+    "errors": 0,
+    "required": [
+      "276"
+    ]
+  },
+  "remap-red": {
+    "provider-budget": {
+      "exit": 255,
+      "pass_lines": 33,
+      "failure": [
+        "FAIL: gemini identifies the original queue item after deduplication or splitting"
+      ]
+    }
+  },
+  "extra-red": {
+    "test-language-negotiation": {
+      "exit": 1,
+      "pass_lines": 0,
+      "failure": [
+        "FAIL: language negotiation and redirect failures: preserve /shop/sitemap_index.xml, preserve /shop/robots.txt, preserve /shop/app.js.map, preserve /shop/status.json, preserve /shop/wp-sitemap.xml?test=1, plain REST route must not exclude all subdirectory links"
+      ]
+    },
+    "worker-integrity": {
+      "exit": 255,
+      "pass_lines": 16,
+      "failure": [
+        "FAIL: old_source calls=1 status=completed sample=0",
+        "FAIL: worker protects items during old_source"
+      ]
+    }
+  },
+  "end": {
+    "code": 0,
+    "duration": 958.37,
+    "pass_lines": 2950,
+    "markers": 316,
+    "warnings": 2,
+    "errors": 0,
+    "required": [
+      "278"
+    ]
+  }
+}

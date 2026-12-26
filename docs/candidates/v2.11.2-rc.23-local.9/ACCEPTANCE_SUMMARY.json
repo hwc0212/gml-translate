@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-21",
+  "candidate": "2.11.2-rc.23-local.9",
+  "core": "0.9.38",
+  "sha256": "49386eafabe10fac300fff1236b7278f20f3a8a4039fcfb93208238c03d099ac",
+  "database_scenarios": 257,
+  "cross_resource_subset": {
+    "scenarios": 37,
+    "assertions": 1156
+  },
+  "native_litespeed_checks": 52,
+  "browser_checks": 22,
+  "browser_errors": [],
+  "php_lint_files": 318,
+  "offline_scripts": 42,
+  "A081": {
+    "scenarios": 13,
+    "assertions": 136,
+    "runtime_changed": false,
+    "production_root_cause_proved": false
+  },
+  "runtime_source_overlay": false,
+  "production_access": false,
+  "pushed": false,
+  "merged": false,
+  "deployed": false,
+  "body_digest_fix": false,
+  "github_ci_for_this_candidate": false
+}

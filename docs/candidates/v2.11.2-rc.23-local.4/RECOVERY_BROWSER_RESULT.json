@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "setup": "MARKER wordpress_bootstrap_loaded\nUI fixtures ready; global AI on, no WooCommerce required",
+  "stdout": "{\"checks\": [{\"pass\": true, \"label\": \"second browser saves the German human row\"}, {\"pass\": true, \"label\": \"stale first browser fill is rejected\"}, {\"pass\": true, \"label\": \"rejected fill preserves all three submitted drafts as recovery copies\"}, {\"pass\": true, \"label\": \"recovery copies are readonly and have no submission name\"}, {\"pass\": true, \"label\": \"other editor German remains readonly and unchanged\"}, {\"pass\": true, \"label\": \"old draft is never replayed into the fresh confirmation form\"}, {\"pass\": true, \"label\": \"invalid markup is rejected but preserved as text\"}, {\"pass\": true, \"label\": \"recovery copy cannot execute submitted JavaScript\"}, {\"pass\": true, \"label\": \"failed validation preserves both stored human rows and protection\"}, {\"pass\": true, \"label\": \"fresh explicit confirmation saves only remaining missing translations\"}, {\"pass\": true, \"label\": \"completed candidate permits explicit safe Finish\"}, {\"pass\": true, \"label\": \"two-browser recovery flow has no JavaScript exceptions\"}], \"errors\": []}\n",
+  "stderr": ""
+}

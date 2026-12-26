@@ -1,0 +1,20 @@
+{
+  "translate_runtime_commit": "e7100b63d93a6b1d31d1523bb74d9b68e8b2de70",
+  "translate_branch": "codex/2.11.2-rc.5-review",
+  "core_commit": "d5a1a3eb077b362e921b43c99800f183c49287ec",
+  "core_version": "0.9.32",
+  "core_branch": "codex/0.9.17-review",
+  "inherited_prerequisite_commit": "c99411492e9eef794504e23130ed676cdeb2b5dd",
+  "core_lock_sha256": "b5aec4d744d31d34c7d2836b91dcab70b0594873e52a14a7419fec91dcf3edfd",
+  "zip": "gml-translate-2.11.2-rc.23-local.3.zip",
+  "zip_sha256": "d3f17342bdb2ce18bd16248af8e0c5a463ee7f2844fadd59b2fd89ecbe0f0dd2",
+  "runtime_files_match_committed_product": 98,
+  "core_files_match_committed_core": 51,
+  "zip_extra_provenance_file": "LOCAL-BUILD.json; frozen pre-commit record",
+  "zip_rebuilt": false,
+  "source_changed_since_acceptance": false,
+  "test_fixture_whitespace_only_change": "remove final blank line from setup.php; no runtime change",
+  "git_push_authorized": true,
+  "remote_verification": "recorded in the PR delivery comment after push",
+  "no_merge_or_deployment": true
+}

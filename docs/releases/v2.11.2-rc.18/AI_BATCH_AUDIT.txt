@@ -1,0 +1,18 @@
+GML 长文本与重试源码核对（2026-12-01）
+范围：Core 0.9.28（与本轮起点 0.9.27 相同的 provider/queue/budget 实现）；只读核查及已有离线 mock 回归。本轮没有修改这部分行为、保存真实提供商 Key、调用真实模型或恢复生产队列。
+
+已有能力，不应重复报成尚未实现：
+1. class-translation-queue-processor.php 选择批次时按源字节限制：批次预算24,576 bytes、单项上限沿用Translator的32,768 bytes；首个合法单项可独立处理，不能把批次预算误写成所有单项绝对上限。
+2. class-translation-budget.php 按源字节、目标语言展开系数、条目数量、SEO类型估算输出预算。8,192 output tokens是本地安全上限，不是供应商模型最大能力；单次翻译恢复上限12次调用、总输出32,768 tokens、90秒。worker另有8次请求/时间/输入总量围栏。
+3. class-translation-ai-client.php::translate_group遇output_limit，先在本地上限内提高预算，再按条目二分；两半全部通过解析/质量检查才返回持久化层。达到预算即停。单个超长片段不会自动做语义切片，失败会明确终止供人工复核。
+4. parse_batch_output拒绝错序前导、重复/越界编号和缺项；Gemini MAX_TOKENS与OpenAI-style finish_reason=length均不接受截断结果。
+5. worker将已耗尽有界恢复的output_limit记为终止失败，不经fallback/下一Cron重复同一过大请求。TM missing-only、manual/held保护及保存前现值复核保留；暂停/租约/作用域变化由既有请求围栏检查。
+6. provider-budget.php离线用normal/raise/split、always_limit、malformed/partial/duplicate、timeout及恢复后错误变化夹具验证；worker-continuation/worker-recovery等验证暂停、预算、已有TM及后续恢复。最终完整回归日志另见DATABASE_RESULTS.txt。
+
+需要第二批单独设计/复现的稳健性范围，不据历史output_limit/network_error直接认定当前Bug：
+A. 长单段目前无语义拆分/重组。若增强，须保持源hash、HTML/单位/占位符、顺序和整体人工保护，不能仅切字符后拼接；应先用离线mock覆盖扩展语言、单片失败和人工编辑并发。
+B. network_error发生时，远端是否实际完成通常无法仅凭本地超时确认；现有通用客户端没有可通用于所有提供商的任务查询/幂等确认接口。本地TM去重不等于提供商只计费一次，不能承诺网络超时exactly-once。
+C. register_backoff将连续瞬态错误计数上限置为8、退避最长约一小时；计数达到8并不意味着永久停止自动重试。普通条目失败3次和output_limit终止策略不能拿来证明所有瞬态网络失败都有跨Cron硬终止上限。是否增加累计重试/费用预算和人工重启规则属于下一批策略变更，应先做明确mock复现，再决定兼容行为。
+D. connection test只验证小请求，不能证明所有长批次成功。当前现场错误的精确请求/响应、重试次数、提供商版本和执行日志未取得。
+
+结论：本轮不改提供商或重试策略，不把历史四篇文章的手工完成写成新版本故障。下一批可优先验证长单段切片方案及瞬态错误累计预算；生产执行与付费调用仍需单独安排。

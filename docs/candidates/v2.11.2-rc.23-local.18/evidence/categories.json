@@ -1,0 +1,726 @@
+{
+  "PUBLICATION_RESULT": [
+    {
+      "case": "cancel",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "case": "flow",
+      "passed": 182,
+      "failed": 0
+    },
+    {
+      "case": "queued",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "cas",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "workers",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "inflight",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "late",
+      "passed": 124,
+      "failed": 0
+    },
+    {
+      "case": "terms",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "case": "permissions",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "fault",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "fields",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "limit",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "provider-busy",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "capture-fault",
+      "passed": 9,
+      "failed": 0
+    }
+  ],
+  "PATH_RESULT": [
+    {
+      "case": "flow",
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "case": "queued-retry",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "case": "unexpected-shared",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "case": "cancel",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "case": "conflicts-failure",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "case": "busy",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "case": "inflight",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "case": "concurrent-prepare",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "admin-provider",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "identity-effects",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "case": "multi-resource",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "configuration-storage",
+      "passed": 15,
+      "failed": 0
+    }
+  ],
+  "REFINE_RESULT": [
+    {
+      "case": "large-new",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "large-full",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "case": "declared-limit",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "read-fail",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "old-generation",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "growth-unused",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "growth-declared",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "case": "active-read-fail",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "cas-new-ref",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "history-finish",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "case": "history-queued",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "case": "finish-gap",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "case": "durable-discovery",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "case": "manifest-rollback",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "observe-concurrency",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "finish-observe-race",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "same-second-source",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "late-source-cas",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "observe-write-fail",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "identity-limit",
+      "passed": 10,
+      "failed": 0
+    }
+  ],
+  "REVIEW_RESULT": [
+    {
+      "case": "cached-job-prepare",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "job-between-check-and-lease",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "cached-job-finish",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "worker-job-between-check-and-lease",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "worker-pending-read-error",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "case": "worker-pending-malformed",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "case": "pending-read-error",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "pending-read-error-finish",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "pending-malformed",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "case": "expired-pending",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "legacy-pending-recovery",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "case": "four-language-workers",
+      "passed": 28,
+      "failed": 0
+    },
+    {
+      "case": "four-language-fill",
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "case": "fill-form-conflict",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "fill-form-other-editor",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "case": "fill-form-escape",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "case": "fill-form-new-guard",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "prepare-form-context",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "case": "prepare-form-other-guard",
+      "passed": 9,
+      "failed": 0
+    }
+  ],
+  "CROSS_RESOURCE_RESULT": [
+    {
+      "case": "valid",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "valid308",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "chain",
+      "passed": 53,
+      "failed": 0
+    },
+    {
+      "case": "missing-relation",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "case": "bad-chain",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "source-generation",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "target-generation",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "stale-source",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "stale-target",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "wrong-destination",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "case": "foreign",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "case": "loop",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "case": "temporary",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "case": "source200",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "case": "extra-hop",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "target404",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "target500",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "wrong-language",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "wrong-canonical",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "wrong-robots",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "no-proof",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "bad-signature",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "old-proof",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "body-change",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "header-robots",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "noindex-target",
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "case": "flight-target",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "flight-source",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "flight-relation",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "case": "worker-flow",
+      "passed": 39,
+      "failed": 0
+    },
+    {
+      "case": "progress-target",
+      "passed": 51,
+      "failed": 0
+    },
+    {
+      "case": "guard-target",
+      "passed": 73,
+      "failed": 0
+    },
+    {
+      "case": "guard-sql",
+      "passed": 43,
+      "failed": 0
+    },
+    {
+      "case": "guard-commit",
+      "passed": 43,
+      "failed": 0
+    },
+    {
+      "case": "guard-lease",
+      "passed": 45,
+      "failed": 0
+    },
+    {
+      "case": "guard-blocker",
+      "passed": 74,
+      "failed": 0
+    },
+    {
+      "case": "manual-preserved",
+      "passed": 35,
+      "failed": 0
+    }
+  ],
+  "EDIT_FENCE_RESULT": [
+    {
+      "case": "stable",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "derived",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "other-language",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "other-text",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "winner",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "aba",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "source",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "shared",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "source-cache-only",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "legacy",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "ack",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "read-error",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "write-error",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "between-checks",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "case": "invalidation-race",
+      "passed": 0,
+      "failed": 0
+    }
+  ],
+  "TAXONOMY_RESULT": [
+    {
+      "case": "flow",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "case": "hierarchy",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "case": "deferred",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "routes",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "case": "status",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "case": "lookup-fault",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "read-fault",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "write-fault",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "dirty-fault",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "after-fault",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "case": "recovery",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "case": "race-edit",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "case": "race-routes",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "case": "race-writers",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "case": "race-fault",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "private",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "case": "fanout",
+      "passed": 633,
+      "failed": 0
+    },
+    {
+      "case": "retry-dependency",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "case": "retry-dependency-sql",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "case": "retry-source-read-sql",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "case": "retry-lookup-race",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "case": "route-after-read-fault",
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "case": "route-before-read-fault",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "case": "source-write-fault",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "case": "readiness-write-fault",
+      "passed": 22,
+      "failed": 0
+    }
+  ]
+}

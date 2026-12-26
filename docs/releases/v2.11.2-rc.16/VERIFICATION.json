@@ -1,0 +1,20 @@
+{
+  "core_commit": "68258450b93da33ebc3d6e58658bfd99ef8a0eb4",
+  "package": {
+    "version": "2.11.2-rc.16",
+    "file": "gml-translate-2.11.2-rc.16.zip",
+    "sha256": "52ef2624084b08124301e34baf9cc8830128f265f0af144af6ab4840ce42e0a1",
+    "bytes": 453629,
+    "entries": 107,
+    "core_files": 50,
+    "core_version": "0.9.26",
+    "core_commit": "68258450b93da33ebc3d6e58658bfd99ef8a0eb4"
+  },
+  "php_lint": 153,
+  "product_integration_scripts": 34,
+  "core_unit_scripts": 2,
+  "database_scenarios": 124,
+  "database_assertions": 2395,
+  "worker_assertions": 45,
+  "database_final_marker": true
+}
