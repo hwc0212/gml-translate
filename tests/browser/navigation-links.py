@@ -48,7 +48,7 @@ def check_page(browser, base):
         'homeUrl': home + '/', 'homePath': base, 'currentLang': 'de', 'sourceLang': 'en',
         'languages': ['en', 'de'], 'knownLanguages': ['en', 'de', 'fr'],
         'excludedPaths': [unquote(base) + '/assets', unquote(base) + '/media', unquote(base) + '/api'],
-        'filePattern': r'\.(?:avif|bmp|gif|ico|jpe?g|png|svg|tiff?|webp|pdf|zip|7z|gz|rar|tar|css|m?js|woff2?|ttf|otf|eot|mp[34]|m4a|mov|webm|ogg|wav|csv|xlsx?|docx?|pptx?)$',
+        'filePattern': r'\.(?:avif|bmp|gif|ico|jpe?g|png|svg|tiff?|webp|pdf|zip|7z|gz|rar|tar|css|m?js|woff2?|ttf|otf|eot|mp[34]|m4a|mov|webm|ogg|wav|csv|xlsx?|docx?|pptx?|xml|txt|map|json|webmanifest)$',
     })
 
     def insert(mode):

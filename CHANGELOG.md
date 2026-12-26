@@ -1,3 +1,11 @@
+## 2.11.2-rc.23-local.17 — local review candidate, 2026-12-26
+
+- Restrict browser language negotiation to a clean home request and share the navigation exclusions with redirects.
+- Stop provider dispatch on unreliable queue and translation reads. Keep explicit work separate from automatic saves, verify candidate persistence and retain sample scope on database errors.
+- Validate every batch response identifier and map quality errors to the original item after recovery or deduplication.
+- Preserve cache delivery progress on read failures and bound final acknowledgement retries for legacy adapters.
+- Sync GML Translation Core 0.9.48.
+
 ## 2.11.2-rc.23-local.11-capture.3 — private inspection diagnostics, 2026-12-22
 
 - Distinguish explicit cache hits, skipped or incomplete sealing, storage errors, missing records and expiry. Leave inconclusive probes unclassified.

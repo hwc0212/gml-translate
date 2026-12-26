@@ -235,5 +235,30 @@
     "name": "protocol-empty-suffix",
     "url": "//example.test{base}/product/?#",
     "expected": "https://example.test{base}/de/product/?#"
+  },
+  {
+    "name": "sitemap",
+    "url": "{base}/wp-sitemap.xml?ver=3",
+    "keep": true
+  },
+  {
+    "name": "robots",
+    "url": "{base}/robots.txt",
+    "keep": true
+  },
+  {
+    "name": "map",
+    "url": "{base}/site.js.map",
+    "keep": true
+  },
+  {
+    "name": "manifest",
+    "url": "{base}/site.webmanifest",
+    "keep": true
+  },
+  {
+    "name": "config",
+    "url": "{base}/assets-file.json#v1",
+    "keep": true
   }
 ]

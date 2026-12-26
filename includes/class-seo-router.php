@@ -236,66 +236,15 @@ class GML_SEO_Router {
             return $location;
         }
 
-        // Detect current language from request URI
-        $request_path = strtok( $_SERVER['REQUEST_URI'] ?? '/', '?' );
-        $pat = class_exists( 'GML_Language_Utils' )
-            ? GML_Language_Utils::language_pattern( $this->languages )
-            : implode( '|', array_map( 'preg_quote', $this->languages ) );
-        $current_lang = class_exists( 'GML_URL_Helper' )
-            ? GML_URL_Helper::detect_language( $request_path, $this->languages )
-            : null;
-        if ( ! $current_lang && preg_match( '#^/(' . $pat . ')(/|$)#', $request_path, $m ) ) {
-            $current_lang = $m[1];
-        }
-        if ( ! $current_lang ) {
-            return $location; // not on a translated page
-        }
+        if ( ! is_string( $location ) || $location === '' ) return $location;
+        $current = GML_URL_Helper::detect_language( $_SERVER['REQUEST_URI'] ?? '/', $this->languages );
+        if ( ! $current ) return $location;
 
-        // Parse the redirect location
-        $redirect_path = null;
-        $is_absolute = preg_match( '#^https?://#i', $location ) || strpos( $location, '//' ) === 0;
-        if ( $is_absolute ) {
-            $redirect_path = class_exists( 'GML_URL_Helper' )
-                ? GML_URL_Helper::internal_absolute_path( $location )
-                : null;
-            if ( $redirect_path === null ) {
-                return $location;
-            }
-        } elseif ( isset( $location[0] ) && $location[0] === '/' ) {
-            $redirect_path = $location;
-        }
-
-        if ( $redirect_path === null ) {
-            return $location;
-        }
-
-        if ( class_exists( 'GML_URL_Helper' ) ) {
-            $redirect_path = GML_URL_Helper::strip_home_path( $redirect_path );
-        }
-
-        // Skip admin/login/API/static resource paths
-        if ( preg_match( '#^/(wp-admin|wp-login\.php|wp-json|wp-cron|wp-content|wp-includes)(/|$)#i', $redirect_path ) ) {
-            return $location;
-        }
-
-        // Skip static file redirects
-        if ( preg_match( '/\.(?:css|js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|otf|mp4|webm|mp3|pdf|zip|xml|txt|map)(\?|$)/i', $redirect_path ) ) {
-            return $location;
-        }
-
-        // Skip if redirect already has a language prefix
-        if ( ( class_exists( 'GML_URL_Helper' ) && GML_URL_Helper::detect_language( $redirect_path, $this->languages ) )
-            || preg_match( '#^/(' . $pat . ')(/|$)#', $redirect_path ) ) {
-            return $location;
-        }
-
-        // Add language prefix
-        $new_path = '/' . $current_lang . '/' . ltrim( $redirect_path, '/' );
-
-        if ( $is_absolute ) {
-            return home_url( $new_path );
-        }
-        return class_exists( 'GML_URL_Helper' ) ? GML_URL_Helper::to_root_relative_path( $new_path ) : $new_path;
+        $languages = GML_Language_Utils::local_configured_codes( true, false );
+        return GML_URL_Helper::localize_navigation_url(
+            $location, '/' . $current . '/', GML_Language_Utils::language_pattern( $languages ),
+            GML_URL_Helper::navigation_excluded_paths()
+        );
     }
 
     // ── Language URL helpers ──────────────────────────────────────────────────
