@@ -1,0 +1,6 @@
+{
+  "temporary_containers_removed": 4,
+  "isolated_network_removed": true,
+  "ephemeral_db_removed": true,
+  "temporary_database_credential_removed": true
+}

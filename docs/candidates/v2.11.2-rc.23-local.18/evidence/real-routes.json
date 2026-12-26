@@ -1,0 +1,137 @@
+{
+  "results": {
+    "fr": [
+      302,
+      "/fr/",
+      ""
+    ],
+    "en-first": [
+      200,
+      "",
+      "GML test catalog – Sample lab description"
+    ],
+    "zero": [
+      200,
+      "",
+      "GML test catalog – Sample lab description"
+    ],
+    "malformed": [
+      302,
+      "/de/",
+      ""
+    ],
+    "priority": [
+      302,
+      "/de/",
+      ""
+    ],
+    "attribution": [
+      200,
+      "",
+      "GML test catalog – Sample lab description"
+    ],
+    "search": [
+      200,
+      "",
+      "Search Results for “guide” – GML test catalog"
+    ],
+    "post": [
+      200,
+      "",
+      "GML test catalog – Sample lab description"
+    ],
+    "explicit": [
+      200,
+      "",
+      "FR GML test catalog – Sample lab description"
+    ],
+    "article": [
+      200,
+      "",
+      "Selection guide – GML test catalog"
+    ],
+    "existing": [
+      200,
+      "",
+      "GML test catalog – Sample lab description"
+    ],
+    "bot": [
+      200,
+      "",
+      "GML test catalog – Sample lab description"
+    ],
+    "de": [
+      200,
+      "",
+      "DE GML test catalog – Sample lab description"
+    ],
+    "es": [
+      200,
+      "",
+      "ES GML test catalog – Sample lab description"
+    ],
+    "ru": [
+      200,
+      "",
+      "RU GML test catalog – Sample lab description"
+    ],
+    "doubled": [
+      301,
+      "/",
+      ""
+    ],
+    "triple": [
+      301,
+      "/",
+      ""
+    ]
+  },
+  "stable": true,
+  "canonical_control": [
+    {
+      "path": "//",
+      "lang": "fr",
+      "status": 301,
+      "wp": true,
+      "to_root": true,
+      "gml_cookie": false
+    },
+    {
+      "path": "//",
+      "lang": "en",
+      "status": 301,
+      "wp": true,
+      "to_root": true,
+      "gml_cookie": false
+    },
+    {
+      "path": "///",
+      "lang": "fr",
+      "status": 301,
+      "wp": true,
+      "to_root": true,
+      "gml_cookie": false
+    },
+    {
+      "path": "///",
+      "lang": "en",
+      "status": 301,
+      "wp": true,
+      "to_root": true,
+      "gml_cookie": false
+    }
+  ],
+  "initial_200_assumption": [
+    [
+      "doubled",
+      301,
+      "/"
+    ],
+    [
+      "triple",
+      301,
+      "/"
+    ]
+  ],
+  "failures": []
+}

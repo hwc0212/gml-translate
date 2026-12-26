@@ -1,0 +1,101 @@
+{
+  "before": {
+    "version": "2.11.2-rc.23-local.17",
+    "plugin_active": true,
+    "content": {
+      "gml_index": [
+        4,
+        "759b9d569ecf9438fbf6146939e6c77a227b66087f73a886c7ebec2ee67d57b9"
+      ],
+      "gml_queue": [
+        4,
+        "7083cfc513ffe563c5c76e383467b5d65bcc708cfab08879ea7aa90607184ac7"
+      ],
+      "gml_resource_manifests": [
+        1,
+        "bcc40c66d175a3f42d5fbb41dde26bc772b6da1a568123ad96b7ce77c807e718"
+      ],
+      "gml_resource_strings": [
+        1,
+        "dd69875d7ea98989dbde07fee82aba5841180e743cfb9de4c1399f3466a0b383"
+      ],
+      "gml_resource_readiness": [
+        5,
+        "5f59178f0a50b1737fc4bb5677d5ad52c2dd216755de77eff93ff4e353151589"
+      ],
+      "gml_translation_paused": "1",
+      "gml_multilingual_enabled": "1",
+      "gml_ai_translation_enabled": "1",
+      "gml_languages": [
+        {
+          "code": "fr",
+          "enabled": true
+        },
+        {
+          "code": "de",
+          "enabled": true
+        },
+        {
+          "code": "es",
+          "enabled": true
+        },
+        {
+          "code": "ru",
+          "enabled": true
+        }
+      ],
+      "gml_source_lang": "en",
+      "gml_db_version": "3.7.0"
+    }
+  },
+  "after": {
+    "version": "2.11.2-rc.23-local.18",
+    "plugin_active": true,
+    "content": {
+      "gml_index": [
+        4,
+        "759b9d569ecf9438fbf6146939e6c77a227b66087f73a886c7ebec2ee67d57b9"
+      ],
+      "gml_queue": [
+        4,
+        "7083cfc513ffe563c5c76e383467b5d65bcc708cfab08879ea7aa90607184ac7"
+      ],
+      "gml_resource_manifests": [
+        1,
+        "bcc40c66d175a3f42d5fbb41dde26bc772b6da1a568123ad96b7ce77c807e718"
+      ],
+      "gml_resource_strings": [
+        1,
+        "dd69875d7ea98989dbde07fee82aba5841180e743cfb9de4c1399f3466a0b383"
+      ],
+      "gml_resource_readiness": [
+        5,
+        "5f59178f0a50b1737fc4bb5677d5ad52c2dd216755de77eff93ff4e353151589"
+      ],
+      "gml_translation_paused": "1",
+      "gml_multilingual_enabled": "1",
+      "gml_ai_translation_enabled": "1",
+      "gml_languages": [
+        {
+          "code": "fr",
+          "enabled": true
+        },
+        {
+          "code": "de",
+          "enabled": true
+        },
+        {
+          "code": "es",
+          "enabled": true
+        },
+        {
+          "code": "ru",
+          "enabled": true
+        }
+      ],
+      "gml_source_lang": "en",
+      "gml_db_version": "3.7.0"
+    }
+  },
+  "changed": []
+}

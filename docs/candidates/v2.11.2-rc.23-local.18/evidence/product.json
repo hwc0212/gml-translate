@@ -1,0 +1,212 @@
+{
+  "suite": {
+    "test-admin-settings-registration.php": [
+      0,
+      0,
+      0
+    ],
+    "test-ai-transport-security.php": [
+      0,
+      0,
+      0
+    ],
+    "test-autoloader.php": [
+      0,
+      0,
+      0
+    ],
+    "test-breadcrumb-and-comparison.php": [
+      0,
+      0,
+      0
+    ],
+    "test-cache-request-notices.php": [
+      0,
+      0,
+      0
+    ],
+    "test-cpt-rewrite-fallback.php": [
+      0,
+      0,
+      0
+    ],
+    "test-crawler-safety.php": [
+      0,
+      0,
+      0
+    ],
+    "test-form-ui-production-dom.php": [
+      0,
+      0,
+      0
+    ],
+    "test-form-ui-translation.php": [
+      0,
+      0,
+      0
+    ],
+    "test-gallery-caption.php": [
+      0,
+      0,
+      0
+    ],
+    "test-gallery-thumb-alt.php": [
+      0,
+      0,
+      0
+    ],
+    "test-gettext-output-readiness.php": [
+      0,
+      0,
+      0
+    ],
+    "test-import-mutation-contract.php": [
+      0,
+      0,
+      0
+    ],
+    "test-installer-contract.php": [
+      0,
+      0,
+      0
+    ],
+    "test-language-detector-bootstrap.php": [
+      0,
+      0,
+      0
+    ],
+    "test-language-negotiation.php": [
+      0,
+      0,
+      0
+    ],
+    "test-language-packs.php": [
+      0,
+      0,
+      0
+    ],
+    "test-language-switcher-404.php": [
+      0,
+      0,
+      0
+    ],
+    "test-language-switcher-buffer-safety.php": [
+      0,
+      0,
+      0
+    ],
+    "test-litespeed-cache-adapter.php": [
+      0,
+      0,
+      0
+    ],
+    "test-multilingual-seo-subdirectory.php": [
+      0,
+      0,
+      0
+    ],
+    "test-navigation-links.php": [
+      0,
+      0,
+      0
+    ],
+    "test-pagination-language-context.php": [
+      0,
+      0,
+      0
+    ],
+    "test-parser-exclusions.php": [
+      0,
+      0,
+      0
+    ],
+    "test-parser-safety.php": [
+      0,
+      0,
+      0
+    ],
+    "test-publication-gate.php": [
+      0,
+      0,
+      0
+    ],
+    "test-queue-cache-safety.php": [
+      0,
+      0,
+      0
+    ],
+    "test-readiness-blocker-label.php": [
+      0,
+      0,
+      0
+    ],
+    "test-resource-review-admin.php": [
+      0,
+      0,
+      0
+    ],
+    "test-resource-review-shadow-only.php": [
+      0,
+      0,
+      0
+    ],
+    "test-rule-limits.php": [
+      0,
+      0,
+      0
+    ],
+    "test-sitemap-publication-transformer.php": [
+      0,
+      0,
+      0
+    ],
+    "test-switcher-candidates.php": [
+      0,
+      0,
+      0
+    ],
+    "test-switcher-navigation-only.php": [
+      0,
+      0,
+      0
+    ],
+    "test-switcher-progress.php": [
+      0,
+      0,
+      0
+    ],
+    "test-translation-editor-delete-snapshot.php": [
+      0,
+      0,
+      0
+    ],
+    "test-translation-readiness.php": [
+      0,
+      0,
+      0
+    ],
+    "test-translation-state.php": [
+      0,
+      0,
+      0
+    ],
+    "test-uninstall-contract.php": [
+      0,
+      0,
+      0
+    ],
+    "test-upgrade-entrypoint.php": [
+      0,
+      0,
+      0
+    ]
+  },
+  "verify": [
+    0,
+    "OK gml-translation-core 0.9.49 (77aa3baeb85d)\n"
+  ],
+  "lint": [
+    0,
+    "333\n"
+  ]
+}
