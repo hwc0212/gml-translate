@@ -176,6 +176,71 @@
     "keep": true
   },
   {
+    "name": "action-array",
+    "url": "{base}/?%61ction%5B%5D=submit",
+    "keep": true
+  },
+  {
+    "name": "php-dotted-rest-key",
+    "url": "{base}/?rest.route=%2Fwp",
+    "keep": true
+  },
+  {
+    "name": "php-spaced-rest-key",
+    "url": "{base}/article/?x=1&rest+route=%2Fwp",
+    "keep": true
+  },
+  {
+    "name": "php-leading-space-key",
+    "url": "{base}/?%20wc-ajax=get_refreshed_fragments",
+    "keep": true
+  },
+  {
+    "name": "php-nul-key",
+    "url": "{base}/?feed%00custom=rss",
+    "keep": true
+  },
+  {
+    "name": "similar-nonservice-key",
+    "url": "{base}/article/?action_type=info&ref=%2Fwp%2Fapi#section",
+    "expected": "{base}/de/article/?action_type=info&ref=%2Fwp%2Fapi#section"
+  },
+  {
+    "name": "repeated-separator-language",
+    "url": "{home}//fr/contact/",
+    "keep": true
+  },
+  {
+    "name": "ambiguous-protocol-separator",
+    "url": "///example.test{base}/contact/",
+    "keep": true
+  },
+  {
+    "name": "repeated-separator-service",
+    "url": "{base}//wp-json/v1",
+    "keep": true
+  },
+  {
+    "name": "repeated-separator-custom-rest",
+    "url": "{home}//api/cart",
+    "keep": true
+  },
+  {
+    "name": "encoded-path-separator",
+    "url": "{base}/%2Fwp-json/v1",
+    "keep": true
+  },
+  {
+    "name": "encoded-backslash",
+    "url": "{base}/article%5ccontact/",
+    "keep": true
+  },
+  {
+    "name": "repeated-separator-in-query",
+    "url": "{base}/article/?next=https://example.test/page%2F1#part//2",
+    "expected": "{base}/de/article/?next=https://example.test/page%2F1#part//2"
+  },
+  {
     "name": "disabled-language",
     "url": "{base}/fr/about/",
     "keep": true

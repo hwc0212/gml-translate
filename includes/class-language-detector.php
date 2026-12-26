@@ -70,9 +70,11 @@ class GML_Language_Detector {
         // A query can select a different document or carry attribution. Never
         // discard it, forward it to another origin, or turn a POST into a GET.
         $uri = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
-        if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'GET' || $uri === '' || strpos( $uri, '?' ) !== false
-            || rtrim( $uri, '/' ) !== GML_URL_Helper::get_home_path()
-            || ! is_front_page() ) {
+        if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'GET' || $uri === '' || strpos( $uri, '?' ) !== false ) {
+            return;
+        }
+        $home_path = GML_URL_Helper::get_home_path();
+        if ( ( $uri !== $home_path && $uri !== $home_path . '/' ) || ! is_front_page() ) {
             return;
         }
 

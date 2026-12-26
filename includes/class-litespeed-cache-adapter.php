@@ -283,8 +283,12 @@ final class GML_LiteSpeed_Cache_Adapter {
             // must finish delivering LS purge headers before public verification.
             return [ 'state' => 'requested', 'requested_at' => time(), 'next_due' => time() + 5, 'scope' => 'anonymous_public_url_only' ];
         }
+        global $wpdb;
         $resource = GML_Resource_Identity::resolve( $cluster['resource_key'] );
+        // A failed lookup cannot establish that a live URL has been retired.
+        if ( ! empty( $wpdb->last_error ) ) return [ 'error' => 'cache_resource_unavailable' ];
         $current_urls = $resource ? GML_Page_Cache::cluster_urls( $resource ) : [];
+        if ( ! empty( $wpdb->last_error ) ) return [ 'error' => 'cache_resource_unavailable' ];
         $languages = GML_Language_Utils::configured_codes( true, true );
         $source = get_option( 'gml_source_lang', 'en' );
         $lang = GML_URL_Helper::detect_language( GML_URL_Helper::strip_home_path( wp_parse_url( $url, PHP_URL_PATH ) ), $languages ) ?: $source;

@@ -311,6 +311,7 @@
             var href = element.getAttribute(attribute);
             // Relative paths, queries and fragments resolve against the current page.
             if (!href || !/^(https?:\/\/|\/)/i.test(href)) return;
+            if (/^(?:https?:)?\/\/\//i.test(href)) return;
             if (/[\x00-\x20\x7f\\]/.test(href) || /\/(?:\.|%2e){1,2}(?:\/|[?#]|$)/i.test(href)) return;
             if (element.matches('a[download]')) return;
             if (element.closest('.gml-language-switcher, .gml-dropdown-teleported, [translate="no" i], .notranslate, code, pre, svg, script, style, noscript, textarea, iframe')) return;
@@ -323,6 +324,8 @@
             }
             if (!/^https?:$/.test(url.protocol) || url.origin !== home.origin || url.username || url.password) return;
             var path = url.pathname;
+            // Match Core's guard before decoding or stripping the site path.
+            if (/\/\/|%(?:2f|5c)/i.test(path)) return;
             if (homePath && path !== homePath && path.indexOf(homePath + '/') !== 0) return;
             var checkedPath;
             try {
@@ -340,7 +343,9 @@
             if (/(?:^|\/)feed(?:\/|$)/i.test(relative) || (filePattern && filePattern.test(relative))) return;
             var serviceQuery = false;
             url.searchParams.forEach(function (value, name) {
-                if (/^(wc-ajax|action|rest_route|feed)$/i.test(name)) serviceQuery = true;
+                // Match PHP's top-level parse_str keys, including array names.
+                var key = name.split(/[\x00\[]/, 1)[0].replace(/^ +/, '').replace(/[ .]/g, '_');
+                if (/^(wc-ajax|action|rest_route|feed)$/i.test(key)) serviceQuery = true;
             });
             if (serviceQuery) return;
 

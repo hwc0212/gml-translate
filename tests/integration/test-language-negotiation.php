@@ -38,7 +38,8 @@ $_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'fr';
 $_SERVER['HTTP_USER_AGENT'] = 'FixtureBrowser';
 foreach ( [ '', '/shop' ] as $base ) {
     GML_Translate_Test_State::$home_url = 'https://example.com' . $base;
-    foreach ( [ [ 'GET','/',true ], [ 'POST','/',false ], [ 'GET','/?s=fixtures',false ],
+    foreach ( [ [ 'GET','/',true ], [ 'GET','',$base !== '' ], [ 'GET','//',false ], [ 'GET','///',false ],
+        [ 'POST','/',false ], [ 'GET','/?s=fixtures',false ],
         [ 'GET','/?p=41',false ], [ 'GET','/?wc-ajax=get_refreshed_fragments',false ],
         [ 'GET','/?utm_source=fixture',false ], [ 'GET','/article/',false ] ] as $case ) {
         list( $method, $path, $redirect ) = $case;
@@ -54,13 +55,16 @@ $_SERVER['REQUEST_URI'] = '/shop/fr/catalog/';
 $router = new GML_SEO_Router();
 foreach ( [ '/other/', '/shop/wp-login.php?redirect_to=home', '/shop/wp-cron.php', '/shop/wp-json?context=view',
     '/shop/details/?wc-ajax=checkout', '/shop/?rest_route=%2Fwp%2Fv2', '/shop/?action=logout',
+    '/shop//wp-json/v1', 'https://example.com/shop//de/contact/', '/shop/%2fwp-json/v1', '/shop/path%5Cfile/',
+    '/shop/?action%5B%5D=submit', '/shop/?rest+route=/wp', '/shop/?rest.route=/wp', '/shop/?feed%00x=rss',
     '/shop/feeds/feed/', '/shop/media/spec.avif?size=2', '/shop/file.pdf#page=3',
     '/shop/sitemap_index.xml', '/shop/robots.txt', '/shop/app.js.map', '/shop/status.json', '/shop/wp-sitemap.xml?test=1',
     '/shop/de?item=1', '/shop/de#guide', '/shop/%64e/manual/', '/shop/fr/', '/shop/en/',
     'https://elsewhere.test/other/', 'https://example.com/outside/' ] as $path ) {
     $check( $router->preserve_lang_in_redirect( $path ) === $path, 'preserve ' . $path );
 }
-foreach ( [ '/shop/article/?a=2#news', 'https://example.com/shop/checkout/?step=2' ] as $path ) {
+foreach ( [ '/shop/article/?a=2#news', 'https://example.com/shop/checkout/?step=2',
+    '/shop/article/?action_type=info&ref=https://example.com/page%2F1#part//2' ] as $path ) {
     $check( $router->preserve_lang_in_redirect( $path ) === str_replace( '/shop/', '/shop/fr/', $path ), 'local ' . $path );
 }
 $GLOBALS['plain_rest'] = true;

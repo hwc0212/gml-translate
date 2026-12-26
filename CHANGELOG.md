@@ -1,3 +1,12 @@
+## 2.11.2-rc.23-local.18 — local review candidate, 2026-12-26
+
+- Retire expired or conflicting explicit requests before ordinary dispatch. Commit review candidates together with their queue and job markers.
+- Serialize retry registration with worker selection. Respect paused samples, the current language pair and candidates awaiting review.
+- Reject invisible provider output and malformed numbering on single-item recovery as well as batches.
+- Retain cache work on token or scheduling read errors. Require a reliable resource lookup before confirming a retired URL.
+- Keep ambiguous home paths, encoded separators and service query parameters out of language rewrites.
+- Sync GML Translation Core 0.9.49.
+
 ## 2.11.2-rc.23-local.17 — local review candidate, 2026-12-26
 
 - Restrict browser language negotiation to a clean home request and share the navigation exclusions with redirects.
