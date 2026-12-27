@@ -1226,10 +1226,13 @@ class GML_Admin_Settings {
                     <span><?php echo esc_html( $sample['paused'] ? __( 'Sample paused', 'gml-translate' ) : __( 'Sample scheduled', 'gml-translate' ) ); ?></span>
                 <?php endif; ?>
             </p>
-            <?php if ( $sample['snapshot'] ): ?>
+            <?php if ( $sample['snapshot'] ):
+                $action_snapshot = $sample['valid'] && ! $sample['paused'] && $sample['remaining']
+                    ? $sample['pause_snapshot'] : $sample['snapshot'];
+            ?>
                 <form method="post" class="gml-translation-actions" style="margin-bottom:12px">
                     <?php wp_nonce_field( 'gml_translation_action', 'gml_translation_nonce' ); ?>
-                    <input type="hidden" name="gml_sample_snapshot" value="<?php echo esc_attr( $sample['snapshot'] ); ?>">
+                    <input type="hidden" name="gml_sample_snapshot" value="<?php echo esc_attr( $action_snapshot ); ?>">
                     <?php if ( ! $sample['valid'] ): ?>
                         <p><?php printf( esc_html__( 'Saved queue IDs: %1$d. Unfinished: %2$d.', 'gml-translate' ), (int) $sample['total'], count( $sample['unfinished'] ) ); ?></p>
                         <p><?php esc_html_e( 'Releasing the sample returns every unfinished item to Failed, including valid items. Completed work and translations stay intact. This does not start AI or resume ordinary work.', 'gml-translate' ); ?></p>
