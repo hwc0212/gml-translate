@@ -1,3 +1,10 @@
+## 2.11.2-rc.23-local.20 — local review candidate, 2026-12-27
+
+- Bind retry approvals to the saved registration. Releasing a blocked sample also closes any expired overlapping request in the same transaction.
+- Check scheduling and persist dispatch ownership before an explicit provider call. Revalidate ownership on provider errors and fallback, and require review for an interrupted request with an unknown outcome.
+- Recheck the language configuration before saving. Commit missing translations, explicit job state and queue completion together. Keep manual edits and successor requests intact.
+- Sync GML Translation Core 0.9.51.
+
 ## 2.11.2-rc.23-local.19 — local review candidate, 2026-12-26
 
 - Validate historical retry samples against the current language pair. Administrators can explicitly release blocked samples without starting AI. The action returns unfinished rows to Failed and preserves completed rows and translations.
