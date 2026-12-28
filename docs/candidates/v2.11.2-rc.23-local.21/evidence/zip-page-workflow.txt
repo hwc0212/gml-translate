@@ -1,0 +1,41 @@
+MARKER wordpress_bootstrap_loaded
+PASS: page workflow additive schema installed
+PASS: exact current resource manifest saved
+PASS: 49 current assets inserted
+PASS: 98 percent resource is SEO eligible without global language totals
+PASS: official quality hold applied to fixture
+PASS: quality hold does not pass SEO policy
+PASS: explicit item accepted while background paused
+PASS: single explicit job uses one existing worker provider batch
+PASS: manual request never resumes background queue
+PASS: manual missing-only generation saved
+PASS: other pending work was untouched
+PASS: existing auto can request a candidate
+PASS: existing auto receives candidate instead of overwrite
+PASS: candidate generation preserves every existing TM field
+PASS: manual edit uses protected mutation
+PASS: old form cannot overwrite newer manual text
+PASS: manual status preserved
+PASS: manual save records durable resource-cluster invalidation
+PASS: known source view counted
+PASS: repeated refresh deduplicated
+PASS: forged arbitrary resource rejected
+PASS: disabled language rejected
+PASS: source-language demand retained for target priority
+PASS: demand recording never calls AI
+PASS: disabled demand is excluded from scheduling
+PASS: anonymous users cannot request paid AI
+PASS: anonymous users cannot save translations
+PASS: unauthorized request cannot change a job
+PASS: hard AI-off blocks explicit paid work
+PASS: stale source snapshot cannot enqueue explicit work
+PASS: job write fault is reported
+PASS: job write failure rolls back queue status, priority and attempts
+PASS: failed transaction leaves no active job
+PASS: nontransactional queue is refused without partial writes
+PASS: concurrent editor advances the translation snapshot
+PASS: stale editor cannot delete a newer translation
+PASS: stale delete preserves the newer translation
+PASS: current editor snapshot can delete the intended translation
+PASS: confirmed current delete removes only the intended translation
+OK page workflow integration

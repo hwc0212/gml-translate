@@ -1,0 +1,39 @@
+MARKER wordpress_bootstrap_loaded
+PASS: isolated tables
+PASS: current inventory
+PASS: explicit request fr
+MARKER wordpress_bootstrap_loaded
+PASS: contending explicit request refused
+PASS: concurrent manual edit accepted
+PASS: no HTTP during competing action
+CHECK fr failed manual
+PASS: human edit preserved fr
+PASS: AI on, normal queue stays paused
+PASS: seeded manual
+PASS: explicit request es
+MARKER wordpress_bootstrap_loaded
+PASS: contending explicit request refused
+PASS: concurrent manual edit accepted
+PASS: no HTTP during competing action
+CHECK es failed manual
+PASS: human edit preserved es
+PASS: AI on, normal queue stays paused
+PASS: explicit request de
+MARKER wordpress_bootstrap_loaded
+PASS: contending explicit request refused
+PASS: second process disables target
+PASS: no HTTP during competing action
+CHECK de failed none
+PASS: disabled in a second process, late result rejected
+PASS: AI on, normal queue stays paused
+PASS: seeded manual
+PASS: explicit request ru
+MARKER wordpress_bootstrap_loaded
+PASS: contending explicit request refused
+PASS: pause kept
+PASS: no HTTP during competing action
+CHECK ru candidate manual
+PASS: separate review candidate only
+PASS: AI on, normal queue stays paused
+PASS: one mock call per language only
+PASS: no external HTTP

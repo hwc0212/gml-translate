@@ -1,0 +1,31 @@
+MARKER wordpress_bootstrap_loaded
+PASS: retry fixture ready
+PASS: ordinary item has a current reference
+PASS: stale source blocked without unpausing
+PASS: reject incomplete or ambiguous sample 0
+PASS: reject incomplete or ambiguous sample 1
+PASS: reject incomplete or ambiguous sample 2
+PASS: reject incomplete or ambiguous sample 3
+PASS: reject incomplete or ambiguous sample 4
+PASS: reject incomplete or ambiguous sample 5
+PASS: mixed sample never runs its valid subset
+PASS: only fenced release offered for a blocked sample
+PASS: administrator required
+PASS: valid nonce required
+PASS: worker lease blocks recovery
+PASS: explicit work preserved
+PASS: stale confirmation cannot affect changed rows
+PASS: row/marker failure 0 rolls back
+PASS: row/marker failure 1 rolls back
+PASS: row/marker failure 2 rolls back
+PASS: row/marker failure 3 rolls back
+PASS: explicit return to failed is atomic and preserves terminal rows
+PASS: replayed form has no effect
+PASS: explicitly release orphan marker
+PASS: valid numeric string id remains compatible
+PASS: failed normal-scope write does not lift pause
+PASS: ordinary provider failure cannot rewrite paused sample
+PASS: valid sample can resume
+PASS: only resumed item runs once
+PASS: no outbound requests
+PASS: limited sample compatibility and recovery

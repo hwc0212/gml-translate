@@ -1,0 +1,96 @@
+MARKER wordpress_bootstrap_loaded
+PASS: retry concurrency fixture ready
+PASS: current source
+PASS: queue fixture
+PASS: first limited sample registered
+PASS: first sample released
+PASS: identical ids registered again
+PASS: prior confirmation cannot unpause a later registration of the same IDs
+PASS: old release cannot cancel a later registration
+PASS: release failure rolls back expired job and sample together
+PASS: expired overlapping job cannot deadlock release on a paused site
+PASS: current source
+PASS: queue fixture
+PASS: unreadable generating metadata leaves job and queue untouched
+PASS: unreadable generating metadata leaves job and queue untouched
+PASS: current source
+PASS: queue fixture
+PASS: unschedulable request does not leave an accepted job
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS dispatch_write calls=0 state=accepted queue=pending attempts=0 tm=none
+PASS: failed dispatch-state write yields before provider I/O
+PASS: dispatch recovers once after storage repair
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS disabled calls=1 state=failed queue=failed attempts=3 tm=none
+PASS: disabled target cannot accept a late automatic translation
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS stale_job calls=1 state=accepted queue=processing attempts=0 tm=none
+PASS: a successor request with the same ID retains its state
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+PASS: concurrent manual edit saved
+OBS human calls=1 state=failed queue=failed attempts=3 tm=manual
+PASS: human edit wins human
+PASS: current source
+PASS: queue fixture
+PASS: manual seed
+PASS: explicit request accepted
+PASS: concurrent manual edit saved
+OBS human_existing calls=1 state=failed queue=failed attempts=3 tm=manual
+PASS: human edit wins human_existing
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS expired calls=1 state=failed queue=failed attempts=3 tm=none
+PASS: expired retirement is not overwritten by generic failure handling
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS save_job calls=1 state=failed queue=failed attempts=3 tm=none
+PASS: job, queue and translation roll back together save_job
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS save_queue calls=1 state=failed queue=failed attempts=3 tm=none
+PASS: job, queue and translation roll back together save_queue
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS interrupted calls=0 state=failed queue=failed attempts=3 tm=none
+PASS: abandoned dispatch needs review before reissue
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS legacy_interrupted calls=0 state=failed queue=failed attempts=3 tm=none
+PASS: abandoned dispatch needs review before reissue
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS cold_config calls=1 state=failed queue=failed attempts=3 tm=none
+PASS: disabled target cannot accept a late automatic translation
+PASS: current source
+PASS: queue fixture
+PASS: manual seed
+PASS: explicit request accepted
+OBS candidate_disabled calls=1 state=failed queue=failed attempts=3 tm=manual
+PASS: disabled target receives no new candidate
+PASS: current source
+PASS: queue fixture
+PASS: explicit request accepted
+OBS replaced_error calls=1 state=accepted queue=processing attempts=0 tm=none
+PASS: a successor request with the same ID retains its state
+PASS: current source
+PASS: queue fixture
+PASS: stale pause cannot stop a replacement sample
+PASS: running sample form carries its pause confirmation
+PASS: pause remains effective during work in the same sample
+PASS: replacement during pause write keeps its own settings
+PASS: no external HTTP calls
+PASS: retry and explicit concurrency boundaries

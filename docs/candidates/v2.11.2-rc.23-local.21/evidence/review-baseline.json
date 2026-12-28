@@ -1,0 +1,12 @@
+{
+  "mode": "baseline",
+  "tests": [
+    "old script replaced in-progress draft",
+    "old status request not bound to a task",
+    "no script error or network requests"
+  ],
+  "errors": [],
+  "outbound": 0,
+  "browser": "159.0.8154.112",
+  "preserved": false
+}

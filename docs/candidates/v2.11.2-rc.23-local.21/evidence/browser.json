@@ -1,0 +1,18 @@
+{
+  "nav": 2164,
+  "gallery": 20,
+  "admin": [
+    {
+      "action": "restore_sample",
+      "enabled": true,
+      "offline": true
+    },
+    {
+      "action": "resume_sample",
+      "enabled": true,
+      "offline": true
+    }
+  ],
+  "errors": [],
+  "version": "159.0.8154.112"
+}

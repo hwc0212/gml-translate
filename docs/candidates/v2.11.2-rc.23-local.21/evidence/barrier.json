@@ -1,0 +1,308 @@
+[
+  {
+    "version": "2.11.2-rc.23-local.17",
+    "action": "seed",
+    "valid": true,
+    "reason": "",
+    "paused_before": true,
+    "mock": [],
+    "ordinary": true,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "failed",
+        "attempts": "3"
+      },
+      {
+        "source_lang": "fr",
+        "status": "pending",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.20",
+    "action": "resume",
+    "valid": false,
+    "reason": "source_changed",
+    "paused_before": true,
+    "resume": "invalid_sample",
+    "next_sample": 0,
+    "mock": [],
+    "ordinary": true,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "failed",
+        "attempts": "3"
+      },
+      {
+        "source_lang": "fr",
+        "status": "pending",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "view",
+    "valid": false,
+    "reason": "source_changed",
+    "paused_before": true,
+    "release_buttons": 1,
+    "resume_buttons": 0,
+    "mock": [],
+    "ordinary": true,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "failed",
+        "attempts": "3"
+      },
+      {
+        "source_lang": "fr",
+        "status": "pending",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "competitor",
+    "valid": false,
+    "reason": "source_changed",
+    "paused_before": true,
+    "result": "sample_busy",
+    "attempted_selection": 0,
+    "mock": [],
+    "ordinary": true,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "failed",
+        "attempts": "3"
+      },
+      {
+        "source_lang": "fr",
+        "status": "pending",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "owner-recover",
+    "valid": false,
+    "reason": "source_changed",
+    "paused_before": true,
+    "result": true,
+    "mock": [],
+    "ordinary": true,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "failed",
+        "attempts": "3"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 0,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "cron",
+    "valid": false,
+    "reason": "",
+    "paused_before": true,
+    "mock": [],
+    "ordinary": true,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "failed",
+        "attempts": "3"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 0,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "select",
+    "valid": false,
+    "reason": "",
+    "paused_before": true,
+    "next_sample": 1,
+    "mock": [],
+    "ordinary": false,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "pending",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "view",
+    "valid": true,
+    "reason": "",
+    "paused_before": true,
+    "release_buttons": 0,
+    "resume_buttons": 1,
+    "mock": [],
+    "ordinary": false,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "pending",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "competitor",
+    "valid": true,
+    "reason": "",
+    "paused_before": true,
+    "result": "sample_busy",
+    "attempted_selection": 0,
+    "mock": [],
+    "ordinary": false,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "pending",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "owner-resume",
+    "valid": true,
+    "reason": "",
+    "paused_before": true,
+    "result": true,
+    "mock": [],
+    "ordinary": false,
+    "paused": false,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "pending",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 1,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "cron",
+    "valid": true,
+    "reason": "",
+    "paused_before": false,
+    "mock": [
+      [
+        "en",
+        "it"
+      ]
+    ],
+    "ordinary": false,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "completed",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 0,
+    "http": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.21",
+    "action": "cron",
+    "valid": false,
+    "reason": "",
+    "paused_before": true,
+    "mock": [],
+    "ordinary": false,
+    "paused": true,
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "completed",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "0"
+      }
+    ],
+    "marker": 0,
+    "http": 0
+  }
+]

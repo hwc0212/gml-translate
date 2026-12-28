@@ -1,0 +1,23 @@
+MARKER wordpress_bootstrap_loaded
+PASS: paused sample exposes an enabled Resume Sample command
+PASS: content scan is independent of a limited sample
+PASS: global and per-language normal controls remain available with a sample
+PASS: schedule failure leaves the sample paused
+PASS: schedule failure retains exactly the approved sample IDs
+PASS: unauthorized user cannot resume a sample
+PASS: invalid nonce cannot resume the sample
+PASS: sample resume cannot bypass the provider circuit breaker
+PASS: disabled multilingual cannot be bypassed by resuming a sample
+PASS: missing provider key cannot be bypassed by resuming a sample
+PASS: resume waits for an in-flight batch to finish
+PASS: oversized sample scope cannot be resumed
+PASS: rejected resume attempts never rewrite queue rows or saved translations
+PASS: nonce-protected sample resume succeeds after global and language pause
+PASS: sample resume preserves ordinary language pauses
+PASS: resume keeps sample scope and schedules before unpausing
+PASS: partially processed sample retains its remaining work after pause
+PASS: the same sample can be paused and resumed repeatedly
+PASS: resuming does not repeat completed sample items
+PASS: sample completion clears its marker and automatically pauses the queue
+PASS: work outside the approved sample never runs
+PASS: no automatic full-queue follow-up or real API request occurs

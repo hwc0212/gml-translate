@@ -1,0 +1,20 @@
+{
+  "plugin": "a07207c3f853a76258049fe79e7ce374c92cb24c",
+  "core": "240e983373a646196a8e91c80a5b2c38ea92bc7c",
+  "core_version": "0.9.52",
+  "files": 101,
+  "verified_core_files": 53,
+  "sha256": "90aa171ab6268957b6b9563175ee7cbe38091bb2723193b667d99c8d83037c7c",
+  "baselines": {
+    "19": {
+      "sha256": "3f45c36da5815758dbcdefabb274410e3a33055403aa3cebdfcb716547c3f2c5",
+      "ui": "fbb22003a64f6e920cc02284775310b8fec5e51e1d651d65eb2806f70ef703e2",
+      "controller": "cfc84091b22653a4f20cd04c33c8f38f29b24a70b02f84273e1641c4d89d3fa6"
+    },
+    "20": {
+      "sha256": "30f83df0517acc31a9aae105459220fc96bde7380c37254f669f684d6151f3ac",
+      "ui": "fbb22003a64f6e920cc02284775310b8fec5e51e1d651d65eb2806f70ef703e2",
+      "controller": "cfc84091b22653a4f20cd04c33c8f38f29b24a70b02f84273e1641c4d89d3fa6"
+    }
+  }
+}
