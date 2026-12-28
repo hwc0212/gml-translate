@@ -1,0 +1,14 @@
+{
+  "gml-translate": {
+    "code": "b7f2f294610e2f715ebd104f8a5bc9b70a4115a4",
+    "baseline": "d2be0e59f92f670ea5ac8e91d99dfd27780c3b00",
+    "delta": "9 files changed, 211 insertions(+), 70 deletions(-)",
+    "reverse_check": true
+  },
+  "gml-translation-core": {
+    "code": "a75f577b9f418641557d6230a841e1dd0f8da7c6",
+    "baseline": "58fa769dfffde993c6f6fd7ae2adac78372b8405",
+    "delta": "7 files changed, 434 insertions(+), 60 deletions(-)",
+    "reverse_check": true
+  }
+}

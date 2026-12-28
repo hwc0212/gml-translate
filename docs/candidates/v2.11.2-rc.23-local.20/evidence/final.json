@@ -1,0 +1,16 @@
+{
+  "code": 0,
+  "duration": 865.69,
+  "pass_lines": 3147,
+  "markers": 318,
+  "warnings": 0,
+  "errors": 0,
+  "required": [
+    "280"
+  ],
+  "suite": "Core tests/database/run.sh",
+  "sha256_installer": "30f83df0517acc31a9aae105459220fc96bde7380c37254f669f684d6151f3ac",
+  "product_commit": "b7f2f294610e2f715ebd104f8a5bc9b70a4115a4",
+  "core_commit": "a75f577b9f418641557d6230a841e1dd0f8da7c6",
+  "tested": "committed source checkouts, separate ZIP tests in focused.json"
+}

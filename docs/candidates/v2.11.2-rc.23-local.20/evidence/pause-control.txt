@@ -1,0 +1,11 @@
+MARKER wordpress_bootstrap_loaded
+PASS: retry concurrency fixture ready
+PASS: current source
+PASS: queue fixture
+FAIL: stale pause cannot stop a replacement sample
+PASS: pause remains effective during work in the same sample
+[27-Dec-2026 01:21:05 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL: pause checks in /work/gml-translation-core/tests/database/bootstrap.php:10
+Stack trace:
+#0 /harness/pause.php(81): gml_db_assert(false, 'pause checks')
+#1 {main}
+  thrown in /work/gml-translation-core/tests/database/bootstrap.php on line 10

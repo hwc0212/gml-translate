@@ -1,0 +1,4 @@
+PASS language-switcher.js
+PASS page-demand.js
+PASS page-workflow.js
+PASS translation-editor.js

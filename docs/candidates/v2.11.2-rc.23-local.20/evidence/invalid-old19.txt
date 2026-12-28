@@ -1,0 +1,6 @@
+MARKER wordpress_bootstrap_loaded
+PASS: retry concurrency fixture ready
+PASS: current source
+PASS: queue fixture
+PASS: unreadable generating metadata leaves job and queue untouched
+PASS: unreadable generating metadata leaves job and queue untouched

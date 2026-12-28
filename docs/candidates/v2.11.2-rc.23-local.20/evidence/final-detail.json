@@ -1,0 +1,976 @@
+{
+  "group_totals": {
+    "PUBLICATION": {
+      "cases": 14,
+      "checks": 433,
+      "false_checks": 0
+    },
+    "PATH": {
+      "cases": 12,
+      "checks": 191,
+      "false_checks": 0
+    },
+    "REFINE": {
+      "cases": 20,
+      "checks": 208,
+      "false_checks": 0
+    },
+    "REVIEW": {
+      "cases": 19,
+      "checks": 222,
+      "false_checks": 0
+    },
+    "CROSS_RESOURCE": {
+      "cases": 37,
+      "checks": 1160,
+      "false_checks": 0
+    },
+    "EDIT_FENCE": {
+      "cases": 15,
+      "checks": 0,
+      "false_checks": 0
+    },
+    "TAXONOMY": {
+      "cases": 25,
+      "checks": 1068,
+      "false_checks": 0
+    }
+  },
+  "groups": {
+    "PUBLICATION": [
+      {
+        "case": "cancel",
+        "checks": 12,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "flow",
+        "checks": 182,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "queued",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "cas",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "workers",
+        "checks": 13,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "inflight",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "late",
+        "checks": 124,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "terms",
+        "checks": 11,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "permissions",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "fault",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "fields",
+        "checks": 17,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "limit",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "provider-busy",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "capture-fault",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      }
+    ],
+    "PATH": [
+      {
+        "case": "flow",
+        "checks": 24,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "queued-retry",
+        "checks": 18,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "unexpected-shared",
+        "checks": 16,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "cancel",
+        "checks": 14,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "conflicts-failure",
+        "checks": 14,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "busy",
+        "checks": 11,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "inflight",
+        "checks": 14,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "concurrent-prepare",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "admin-provider",
+        "checks": 17,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "identity-effects",
+        "checks": 21,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "multi-resource",
+        "checks": 17,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "configuration-storage",
+        "checks": 15,
+        "false_checks": 0,
+        "http": 0
+      }
+    ],
+    "REFINE": [
+      {
+        "case": "large-new",
+        "checks": 13,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "large-full",
+        "checks": 11,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "declared-limit",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "read-fail",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "old-generation",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "growth-unused",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "growth-declared",
+        "checks": 11,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "active-read-fail",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "cas-new-ref",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "history-finish",
+        "checks": 15,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "history-queued",
+        "checks": 15,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "finish-gap",
+        "checks": 12,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "durable-discovery",
+        "checks": 12,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "manifest-rollback",
+        "checks": 13,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "observe-concurrency",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "finish-observe-race",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "same-second-source",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "late-source-cas",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "observe-write-fail",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "identity-limit",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      }
+    ],
+    "REVIEW": [
+      {
+        "case": "cached-job-prepare",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "job-between-check-and-lease",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "cached-job-finish",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "worker-job-between-check-and-lease",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "worker-pending-read-error",
+        "checks": 7,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "worker-pending-malformed",
+        "checks": 7,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "pending-read-error",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "pending-read-error-finish",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "pending-malformed",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "expired-pending",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "legacy-pending-recovery",
+        "checks": 14,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "four-language-workers",
+        "checks": 28,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "four-language-fill",
+        "checks": 27,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "fill-form-conflict",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "fill-form-other-editor",
+        "checks": 11,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "fill-form-escape",
+        "checks": 10,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "fill-form-new-guard",
+        "checks": 17,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "prepare-form-context",
+        "checks": 8,
+        "false_checks": 0,
+        "http": 0
+      },
+      {
+        "case": "prepare-form-other-guard",
+        "checks": 9,
+        "false_checks": 0,
+        "http": 0
+      }
+    ],
+    "CROSS_RESOURCE": [
+      {
+        "case": "valid",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "valid308",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "chain",
+        "checks": 53,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "missing-relation",
+        "checks": 23,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "bad-chain",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "source-generation",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "target-generation",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "stale-source",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "stale-target",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "wrong-destination",
+        "checks": 23,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "foreign",
+        "checks": 23,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "loop",
+        "checks": 23,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "temporary",
+        "checks": 23,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "source200",
+        "checks": 23,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "extra-hop",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "target404",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "target500",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "wrong-language",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "wrong-canonical",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "wrong-robots",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "no-proof",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "bad-signature",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "old-proof",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "body-change",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "header-robots",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "noindex-target",
+        "checks": 33,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "flight-target",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "flight-source",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "flight-relation",
+        "checks": 13,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "worker-flow",
+        "checks": 39,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "progress-target",
+        "checks": 51,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "guard-target",
+        "checks": 73,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "guard-sql",
+        "checks": 43,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "guard-commit",
+        "checks": 43,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "guard-lease",
+        "checks": 45,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "guard-blocker",
+        "checks": 74,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      },
+      {
+        "case": "manual-preserved",
+        "checks": 35,
+        "false_checks": 0,
+        "real_provider_transport": 0
+      }
+    ],
+    "EDIT_FENCE": [
+      {
+        "case": "stable",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": true,
+        "target_preserved": true
+      },
+      {
+        "case": "derived",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": true,
+        "target_preserved": true
+      },
+      {
+        "case": "other-language",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "other-text",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "winner",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "aba",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "source",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "shared",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "source-cache-only",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "legacy",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": true,
+        "target_preserved": true
+      },
+      {
+        "case": "ack",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": true,
+        "target_preserved": true
+      },
+      {
+        "case": "read-error",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "write-error",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "between-checks",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      },
+      {
+        "case": "invalidation-race",
+        "checks": 0,
+        "false_checks": 0,
+        "accepted": false,
+        "target_preserved": true
+      }
+    ],
+    "TAXONOMY": [
+      {
+        "case": "flow",
+        "checks": 23,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "hierarchy",
+        "checks": 25,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "deferred",
+        "checks": 17,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "routes",
+        "checks": 22,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "status",
+        "checks": 16,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "lookup-fault",
+        "checks": 17,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "read-fault",
+        "checks": 17,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "write-fault",
+        "checks": 17,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "dirty-fault",
+        "checks": 17,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "after-fault",
+        "checks": 16,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "recovery",
+        "checks": 15,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "race-edit",
+        "checks": 16,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "race-routes",
+        "checks": 18,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "race-writers",
+        "checks": 20,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "race-fault",
+        "checks": 17,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "private",
+        "checks": 14,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "fanout",
+        "checks": 633,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "retry-dependency",
+        "checks": 18,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "retry-dependency-sql",
+        "checks": 18,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "retry-source-read-sql",
+        "checks": 18,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "retry-lookup-race",
+        "checks": 16,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "route-after-read-fault",
+        "checks": 24,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "route-before-read-fault",
+        "checks": 17,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "source-write-fault",
+        "checks": 15,
+        "false_checks": 0,
+        "provider_attempts": 0
+      },
+      {
+        "case": "readiness-write-fault",
+        "checks": 22,
+        "false_checks": 0,
+        "provider_attempts": 0
+      }
+    ]
+  },
+  "markers": [
+    "MARKER database_schema_ready",
+    "MARKER product_activated",
+    "MARKER required_scenarios_ran=280"
+  ],
+  "synthetic_db_log": {
+    "transaction test triggers": 8,
+    "injected query failure": 5,
+    "legacy schema fixture already lacks queue_hash_lang": 1
+  },
+  "key_results": [
+    "PASS: current queue owner can recover abandoned processing rows",
+    "PASS: paused sample exposes an enabled Resume Sample command",
+    "PASS: worker rereads the paused sample under lease and selects only current-source retries",
+    "PASS: worker lease blocks recovery",
+    "PASS: stale confirmation cannot affect changed rows",
+    "PASS: ordinary provider failure cannot rewrite paused sample",
+    "PASS: only resumed item runs once",
+    "PASS: explicit request schema available",
+    "PASS: explicit request integrity ",
+    "PASS: unreadable generating metadata leaves job and queue untouched",
+    "PASS: unreadable generating metadata leaves job and queue untouched",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: concurrent manual edit saved",
+    "PASS: explicit request accepted",
+    "PASS: concurrent manual edit saved",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: explicit request accepted",
+    "PASS: stale pause cannot stop a replacement sample",
+    "PASS: crashed worker lease remains owner-fenced until expiry",
+    "PASS: crashed worker lease remains owner-fenced until expiry",
+    "PASS: manual edit uses protected mutation",
+    "PASS: seven old rows generate only once",
+    "PASS: old failure history is preserved",
+    "PASS: repeated explicit request does not duplicate assets"
+  ],
+  "other_errors": {
+    "PHP Parse error": 0,
+    "PHP Notice": 0,
+    "PHP Warning": 0,
+    "PHP Fatal error": 0,
+    "FAIL:": 0,
+    "PHP Deprecated": 0
+  },
+  "digest_of_unpublished_test_log": "3a04e8e1477c84311aa6ea2f243cbef8881ac92307d4efa305f3a343b50c87e9"
+}

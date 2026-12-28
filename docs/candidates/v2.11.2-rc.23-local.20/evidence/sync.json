@@ -1,0 +1,22 @@
+{
+  "tracked_source_files_checked": 408,
+  "runtime_files": 101,
+  "unpack_match": true,
+  "zip": "30f83df0517acc31a9aae105459220fc96bde7380c37254f669f684d6151f3ac",
+  "internal_network": true,
+  "members": 2,
+  "published_ports": [
+    "",
+    ""
+  ],
+  "php": "8.3.33",
+  "setup": "WordPress 7.2 / MariaDB 10.6.28-MariaDB-ubu2204 ready",
+  "control_and_repo_suite_same_except_bootstrap": true,
+  "fixtures": {
+    "cross3.php": "c9e61233bd7c5ddfbc4f80b6de7da75af4f4eb94c5250ce2a20fe6b5114c3070",
+    "auditvalid.php": "6789bfa0567b1201785a1c9adab09ca171eaa534fd2a3ef4f80577820800a17c",
+    "auditupgrade.php": "a0ede7a8155bb7c29aa8828d6763b0cd002fac9bf0c3c599a212a770d9e5e97b",
+    "auditcases.php": "cc9b34eb2c49e3eed9cde8a8c4125b3075c006000370c135d0f0a04c2cffb802",
+    "invalid.php": "3b33d6563edd04985dcf6b9257c4487ac8d46c3bd09cd3fa4f1379807a9eb363"
+  }
+}

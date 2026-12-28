@@ -1,0 +1,25 @@
+MARKER wordpress_bootstrap_loaded
+PASS: legacy sample upgrade does not silently start ordinary pending work
+PASS: single-language start is available while a sample exists
+PASS: single-language start after global pause does not resume other languages
+PASS: normal start does not resume a paused failure sample
+PASS: another language can start independently without stopping the first
+PASS: language pause affects only that language
+PASS: Start All includes all enabled languages but never a disabled language
+PASS: Start All preserves the approved sample IDs
+PASS: Start All never resets failed rows
+PASS: Start All installs a recurring worker rather than a single batch
+PASS: sample can run with normal languages paused
+PASS: sample runs independently of ordinary language pauses
+PASS: sample completion does not stop explicitly started normal work
+PASS: normal work continues after the failure sample finishes
+PASS: paused ordinary Spanish work is not included with its failure sample
+PASS: disabled language is not processed
+PASS: historical failed row stays failed throughout normal work
+PASS: Pause All removes recurring worker events
+PASS: scope regressions make no paid API requests
+PASS: explicit start upgrades an existing one-shot event to recurring work
+PASS: pausing the last normal language removes idle worker polling
+PASS: independent sample can resume while normal scope has no active languages
+PASS: sample pause keeps its IDs but removes idle polling when normal work is paused
+PASS: sample pause requires administrator permission
