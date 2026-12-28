@@ -20,6 +20,10 @@ final class GML_Page_Workflow_Admin {
             'task'=>__('Task','gml-translate'),'submitting'=>__('Submitting...','gml-translate'),
             'provider'=>__('Provider configuration requires attention.','gml-translate'),
             'candidate'=>__('Candidate ready. Compare with the saved translation, then explicitly save your choice.','gml-translate'),
+            'proposal'=>__('AI candidate (not saved)','gml-translate'),
+            'apply'=>__('Use candidate in editor','gml-translate'),
+            'confirm'=>__('Replace the text in this editor with the AI candidate? This does not save it.','gml-translate'),
+            'draft'=>__('Unsaved edits kept. Save or copy your drafts before refreshing for current results.','gml-translate'),
             'waiting'=>__('Check WordPress Cron and provider cooldown; refresh for current status.','gml-translate'),
             'states'=>['accepted'=>__('Accepted','gml-translate'),'waiting'=>__('Waiting','gml-translate'),'generating'=>__('Generating','gml-translate'),'candidate'=>__('Candidate','gml-translate'),'saved'=>__('Saved','gml-translate'),'failed'=>__('Failed','gml-translate'),'expired'=>__('Expired','gml-translate'),'idle'=>__('Idle','gml-translate')]
         ]]);
@@ -37,9 +41,27 @@ final class GML_Page_Workflow_Admin {
             wp_send_json_success(['state'=>'resolved','reload'=>true,'message'=>__('Page decision saved. Translation assets and background pause are unchanged.','gml-translate')]);
         }
         if($operation==='status') {
-            $job=GML_Manual_Translation::job();
+            $request = sanitize_text_field( wp_unslash( $_POST['request_id'] ?? '' ) );
+            $pending = GML_Manual_Translation::pending_id_from_storage( $job );
+            $changed = [ 'code'=>'task_changed', 'message'=>__('The active task changed. Refresh to review.','gml-translate') ];
+            if ( is_wp_error( $pending ) || ! $id || ! $expected || ! $request || (int) ( $job['id'] ?? 0 ) !== $id
+                || ( $job['request_id'] ?? null ) !== $request || ( $job['snapshot'] ?? null ) !== $expected ) {
+                wp_send_json_error( $changed, 409 );
+            }
+            // A completed job outlives the proposed text and its review snapshot.
+            $text = '';
+            if ( ( $job['state'] ?? '' ) === 'candidate' ) {
+                $snapshot = GML_Manual_Translation::snapshot( $id );
+                $proposal = get_option( 'gml_translation_candidate_' . $id, [] );
+                if ( ! $snapshot || ! hash_equals( $expected, GML_Manual_Translation::token( $snapshot ) )
+                    || ( $proposal['snapshot'] ?? null ) !== $expected || ( $proposal['request_id'] ?? null ) !== $request
+                    || ! is_string( $proposal['text'] ?? null ) || $proposal['text'] !== ( $job['candidate'] ?? null ) ) {
+                    wp_send_json_error( $changed, 409 );
+                }
+                $text = $proposal['text'];
+            }
             if(($job['expires']??0)<time() && in_array($job['state']??'',['accepted','waiting','generating'],true)) $job['state']='expired';
-            $status=['id'=>$job['id']??0,'state'=>$job['state']??'idle','candidate'=>$job['candidate']??'',
+            $status=['id'=>$id,'request_id'=>$request,'state'=>$job['state']??'idle','candidate'=>$text,
                 'error'=>$job['error']??'','next_run'=>wp_next_scheduled(GML_Queue_Processor::CRON_HOOK),
                 'cooldown'=>GML_Queue_Processor::get_backoff(),'circuit'=>GML_Queue_Processor::circuit_is_open()];
             wp_send_json_success($status);
@@ -73,10 +95,12 @@ final class GML_Page_Workflow_Admin {
             if(!$lock) wp_send_json_error(['message'=>__('Worker busy. Try again after the current request.','gml-translate')],409);
             try {
                 $snapshot=GML_Manual_Translation::snapshot($id);
-                $conflict=!$snapshot || !hash_equals($expected,GML_Manual_Translation::token($snapshot));
+                $pending = GML_Manual_Translation::pending_id_from_storage();
+                $conflict=is_wp_error($pending) || $pending===$id || !$snapshot || !hash_equals($expected,GML_Manual_Translation::token($snapshot));
                 global $wpdb;
                 $ok=$conflict?false:$wpdb->update($wpdb->prefix.'gml_queue',['status'=>'failed','attempts'=>3,'priority'=>-1],['id'=>$id]);
             } finally { GML_Atomic_Option_Lock::release(GML_Queue_Processor::LOCK_OPTION,$lock); }
+            if(is_wp_error($pending) || $pending===$id) wp_send_json_error(['message'=>__('Check the current explicit request before deferring this item.','gml-translate')],409);
             if($conflict) wp_send_json_error(['message'=>__('The source or translation changed. Refresh and review it again.','gml-translate')],409);
             if($ok===false) wp_send_json_error(['message'=>__('Could not defer item.','gml-translate')],500);
             GML_Translation_Activity::record('item_deferred',['queue_id'=>$id,'actor'=>get_current_user_id()]);
@@ -398,7 +422,10 @@ final class GML_Page_Workflow_Admin {
                 if(!empty($snapshot['tm'])) echo '<details><summary>'.esc_html__('Saved translation','gml-translate').' ('.esc_html($snapshot['tm']['status']).')</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;">'.esc_html($snapshot['tm']['translated_text']).'</pre></details>';
                 echo '<textarea name="translation" class="large-text" rows="4" aria-label="'.esc_attr__('Translation','gml-translate').'">'.esc_textarea($snapshot['tm']['translated_text']??'').'</textarea>';
                 $candidate=(array)get_option('gml_translation_candidate_'.(int)$row->id,[]);
-                if(!empty($candidate['text'])) echo '<details><summary>'.esc_html__('AI candidate (not saved)','gml-translate').'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;">'.esc_html($candidate['text']).'</pre></details>';
+                if ( ( $candidate['snapshot'] ?? null ) === $token && is_string( $candidate['text'] ?? null ) && $candidate['text'] !== '' ) {
+                    echo '<details class="gml-workflow-proposal"><summary>'.esc_html__('AI candidate (not saved)','gml-translate').'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;">'.esc_html($candidate['text']).'</pre>';
+                    echo '<button type="button" class="button gml-use-proposal">'.esc_html__('Use candidate in editor','gml-translate').'</button></details>';
+                }
                 if(($snapshot['tm']['status']??'')==='pending') echo '<label><input type="checkbox" name="release_hold" value="1"> '.esc_html__('I reviewed this held text and explicitly release it as manual.','gml-translate').'</label><br>';
                 echo '<button class="button">'.esc_html__('Save Manual Translation','gml-translate').'</button></form>';
                 $this->form_start('ai',$fields);

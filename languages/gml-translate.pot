@@ -247,6 +247,9 @@ msgstr ""
 msgid "Check WordPress Cron and provider cooldown; refresh for current status."
 msgstr ""
 
+msgid "Check the current explicit request before deferring this item."
+msgstr ""
+
 msgid "Choose a configured language."
 msgstr ""
 
@@ -1144,6 +1147,9 @@ msgstr ""
 msgid "Render Error"
 msgstr ""
 
+msgid "Replace the text in this editor with the AI candidate? This does not save it."
+msgstr ""
+
 msgid "Request failed. Refresh and try again."
 msgstr ""
 
@@ -1744,7 +1750,13 @@ msgstr ""
 msgid "Unreviewed"
 msgstr ""
 
+msgid "Unsaved edits kept. Save or copy your drafts before refreshing for current results."
+msgstr ""
+
 msgid "Usage Methods"
+msgstr ""
+
+msgid "Use candidate in editor"
 msgstr ""
 
 msgid "Use same path only when equivalent URLs exist on both sites. Homepage mode is omitted from inner-page hreflang."

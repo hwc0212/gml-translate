@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.21 — local review candidate, 2026-12-28
+
+- Recheck AI availability on retry resumption and the review snapshot before provider attempts. Reject stale results after inventory changes and stop replay after a failed terminal write.
+- Keep new proposals during cleanup. Bind review polls to one request, require an explicit action to copy candidates and preserve unsaved drafts.
+- Sync GML Translation Core 0.9.52.
+
 ## 2.11.2-rc.23-local.20 — local review candidate, 2026-12-27
 
 - Bind retry approvals and pause controls to the saved registration. Releasing a blocked sample also closes any expired overlapping request in the same transaction.

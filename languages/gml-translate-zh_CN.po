@@ -247,6 +247,9 @@ msgstr "候选保护项"
 msgid "Check WordPress Cron and provider cooldown; refresh for current status."
 msgstr "请检查 WordPress Cron 和服务商冷却状态，刷新查看结果。"
 
+msgid "Check the current explicit request before deferring this item."
+msgstr "请先核对当前单条翻译请求，再延后处理此条。"
+
 msgid "Choose a configured language."
 msgstr "请选择已配置的语言。"
 
@@ -1144,6 +1147,9 @@ msgstr "Remove this language?"
 msgid "Render Error"
 msgstr "渲染错误"
 
+msgid "Replace the text in this editor with the AI candidate? This does not save it."
+msgstr "用 AI 候选译文替换编辑框中的内容吗？确认后仍需手动保存。"
+
 msgid "Request failed. Refresh and try again."
 msgstr "请求失败，请刷新后重试。"
 
@@ -1744,8 +1750,14 @@ msgstr "未解决"
 msgid "Unreviewed"
 msgstr "未审核"
 
+msgid "Unsaved edits kept. Save or copy your drafts before refreshing for current results."
+msgstr "已保留未保存的修改。请先保存或复制草稿，再刷新查看最新结果。"
+
 msgid "Usage Methods"
 msgstr "Usage Methods"
+
+msgid "Use candidate in editor"
+msgstr "将候选译文填入编辑框"
 
 msgid "Use same path only when equivalent URLs exist on both sites. Homepage mode is omitted from inner-page hreflang."
 msgstr "仅当两个站点存在对应 URL 时使用同路径。首页模式不会加入内页 hreflang。"
