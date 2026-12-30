@@ -1,0 +1,38 @@
+keys 0 24 MARKER wordpress_bootstrap_loaded
+PASS: four unique numbered captions, exact order
+PASS: partial lookup exact es
+PASS: complete lookup exact es
+PASS: partial lookup exact de
+PASS: complete lookup exact de
+PASS: partial lookup exact ru
+PASS: complete lookup exact ru
+PASS: fixed gallery delta 2
+PASS: rotated gallery caption count 2 other delta -2
+DELTA [2,-2,[["New caption 0","data-caption"],["New caption 1","data-caption"]],[["Related product A","body"],["Related product B","body"]]]
+PASS: rotated gallery caption count 2 other delta -1
+DELTA [2,-1,[["New caption 0","data-caption"],["New caption 1","data-caption"]],[["Related product B","body"]]]
+PASS: rotated gallery caption count 2 other delta 1
+DELTA [2,1,[["New caption 0","data-caption"],["New caption 1","data-caption"],["Related product C","body"]],[]]
+PASS: fixed gallery delta 3
+PASS: rotated gallery caption count 3 other delta -2
+DELTA [3,-2,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"]],[["Related product A","body"],["Related product B","body"]]]
+PASS: rotated gallery caption count 3 other delta -1
+DELTA [3,-1,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"]],[["Related product B","body"]]]
+PASS: rotated gallery caption count 3 other delta 1
+DELTA [3,1,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"],["Related product C","body"]],[]]
+PASS: fixed gallery delta 4
+PASS: rotated gallery caption count 4 other delta -2
+DELTA [4,-2,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"],["New caption 3","data-caption"]],[["Related product A","body"],["Related product B","body"]]]
+PASS: rotated gallery caption count 4 other delta -1
+DELTA [4,-1,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"],["New caption 3","data-caption"]],[["Related product B","body"]]]
+PASS: rotated gallery caption count 4 other delta 1
+DELTA [4,1,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"],["New caption 3","data-caption"],["Related product C","body"]],[]]
+PASS: fixed gallery delta 5
+PASS: rotated gallery caption count 5 other delta -2
+DELTA [5,-2,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"],["New caption 3","data-caption"],["New caption 4","data-caption"]],[["Related product A","body"],["Related product B","body"]]]
+PASS: rotated gallery caption count 5 other delta -1
+DELTA [5,-1,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"],["New caption 3","data-caption"],["New caption 4","data-caption"]],[["Related product B","body"]]]
+PASS: rotated gallery caption count 5 other delta 1
+DELTA [5,1,[["New caption 0","data-caption"],["New caption 1","data-caption"],["New caption 2","data-caption"],["New caption 3","data-caption"],["New caption 4","data-caption"],["Related product C","body"]],[]]
+PASS: no queue, transport or AI change
+[WooCommerce translation-domain timing notice in test bootstrap]

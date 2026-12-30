@@ -1,0 +1,4 @@
+Browser 156.0.8078.79
+OK logged into disposable WordPress
+OK Finish only selected batch 12154
+{"checks": 2, "pageErrors": [], "blockedExternalOrigins": 1}

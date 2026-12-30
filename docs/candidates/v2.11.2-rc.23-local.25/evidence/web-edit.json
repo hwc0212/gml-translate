@@ -1,0 +1,65 @@
+{
+  "phase": "edit",
+  "version": "2.11.2-rc.23-local.25",
+  "active": true,
+  "AI": true,
+  "languages": [
+    "es",
+    "de",
+    "ru",
+    "fr"
+  ],
+  "groups": [
+    {
+      "objects": [
+        12213,
+        12215,
+        11695,
+        511
+      ],
+      "scope": [
+        "full_page",
+        "full_page",
+        "new_assets",
+        "full_page"
+      ],
+      "missing": 32,
+      "hashes": 9,
+      "unregistered": 0
+    },
+    {
+      "objects": [
+        10441
+      ],
+      "scope": [
+        "new_assets"
+      ],
+      "missing": 8,
+      "hashes": 2,
+      "unregistered": 0
+    },
+    {
+      "objects": [
+        12154
+      ],
+      "scope": [
+        "new_assets"
+      ],
+      "missing": 8,
+      "hashes": 2,
+      "unregistered": 0
+    }
+  ],
+  "original_guard_match": true,
+  "original_guard_digest": "96ead8c0dc29945795f909a637ee2bfa169424c8756711c8b77e8fb72fdc566c",
+  "guard_digest": "71a27eff445c755434caec972934adb46ca0f8ca9889f88a8a23da006d0ed9fc",
+  "baseline_digest": "9c1775f950b45bdfa135f19a0c4ca73fd16c44c3af5b65f08ba7b1a63c136d8d",
+  "tm_count": 4,
+  "tm_digest": "9c1775f950b45bdfa135f19a0c4ca73fd16c44c3af5b65f08ba7b1a63c136d8d",
+  "technical_flag_blocked": false,
+  "shared_blocked": true,
+  "queue": 0,
+  "http_after_boot": 0,
+  "zip_files_match": 101,
+  "zip_sha256": "3b963dc959a2922ea3e6abffd390bb64910ebae44ba955355c2cb6543e3a7753"
+}

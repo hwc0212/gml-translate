@@ -1,0 +1,29 @@
+MARKER wordpress_bootstrap_loaded
+WordPress 7.2, WooCommerce 10.5.3, PHP 8.3.33, MariaDB 10.6.28
+PASS: saved WP product 10441
+PASS: real Woo product 10441 editable
+PASS: current inventory 10441
+PASS: saved WP product 12154
+PASS: real Woo product 12154 editable
+PASS: current inventory 12154
+PASS: saved WP post 12213
+PASS: saved WP post 12215
+PASS: saved WP page 11695
+PASS: current inventory 11695
+PASS: existing human es
+PASS: existing human de
+PASS: existing human ru
+PASS: existing human fr
+PASS: local.21 rejects product even without a batch
+PASS: local.21 existing batch preview
+PASS: local.21 existing batch activated
+PASS: planned term 511 bound
+PASS: publish previously guarded 12213
+PASS: current inventory 12213
+PASS: publish previously guarded 12215
+PASS: current inventory 12215
+PASS: legacy category has current inventory
+PASS: old v2 four resources
+PASS: local.21 blocks second preview
+PASS: old batch untouched
+[WooCommerce translation-domain timing notice in test bootstrap]

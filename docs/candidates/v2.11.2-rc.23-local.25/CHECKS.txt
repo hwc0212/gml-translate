@@ -1,0 +1,8 @@
+Installer SHA-256 and 101 files verified
+8 runtime files, 83 PHP, 4 JS, 40 integration scripts
+MARKER required_scenarios_ran=288 including 42 migration scenarios
+Manual write checks, actual four-language cross-process save, 25 synthetic caption positions
+WooCommerce PhotoSwipe, 8 prior mismatches, 20/20 final matches
+Browser checks 27 State checkpoints 10 Original translations, guard, AI and queue preserved
+Two active guards and all four manual rows preserved across 24 / 25 / 24 / 25
+PASS

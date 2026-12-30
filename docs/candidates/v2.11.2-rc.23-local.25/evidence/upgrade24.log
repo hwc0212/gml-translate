@@ -1,0 +1,53 @@
+batchseed 0 26 MARKER wordpress_bootstrap_loaded
+PASS: real prior ZIP
+PASS: saved WP product 10441
+PASS: real Woo product 10441 editable
+PASS: current inventory 10441
+PASS: preview prior 10441
+PASS: activate prior 10441
+PASS: saved WP product 12154
+PASS: real Woo product 12154 editable
+PASS: current inventory 12154
+PASS: preview prior 12154
+PASS: activate prior 12154
+PASS: current inventory 10441
+PASS: current inventory 12154
+PASS: shared in prior es
+PASS: stored prior es
+PASS: shared in prior de
+PASS: stored prior de
+PASS: shared in prior ru
+PASS: stored prior ru
+PASS: shared in prior fr
+PASS: stored prior fr
+PASS: two owners still block shared
+PASS: read-only batch review with shared hash
+PASS: read-only batch review with shared hash
+PASS: four stored manual rows
+PASS: AI on and no queue or transport
+UPGRADE ["2.11.2-rc.23-local.24","9550e72f8f3a8892b5411fade4e4514ef42934f25135cddb135cdadf1ce1afc0","081bd901c080fd87c696e4bc4e0430d76fdf78d7a253135476b40b048661fd83"]
+[WooCommerce translation-domain timing notice in test bootstrap]
+
+batchstate 0 5 MARKER wordpress_bootstrap_loaded
+PASS: two owners still block shared
+PASS: read-only batch review with shared hash
+PASS: read-only batch review with shared hash
+PASS: four stored manual rows
+PASS: AI on and no queue or transport
+UPGRADE ["2.11.2-rc.23-local.25","9550e72f8f3a8892b5411fade4e4514ef42934f25135cddb135cdadf1ce1afc0","081bd901c080fd87c696e4bc4e0430d76fdf78d7a253135476b40b048661fd83"]
+
+batchstate 0 5 MARKER wordpress_bootstrap_loaded
+PASS: two owners still block shared
+PASS: read-only batch review with shared hash
+PASS: read-only batch review with shared hash
+PASS: four stored manual rows
+PASS: AI on and no queue or transport
+UPGRADE ["2.11.2-rc.23-local.24","9550e72f8f3a8892b5411fade4e4514ef42934f25135cddb135cdadf1ce1afc0","081bd901c080fd87c696e4bc4e0430d76fdf78d7a253135476b40b048661fd83"]
+
+batchstate 0 5 MARKER wordpress_bootstrap_loaded
+PASS: two owners still block shared
+PASS: read-only batch review with shared hash
+PASS: read-only batch review with shared hash
+PASS: four stored manual rows
+PASS: AI on and no queue or transport
+UPGRADE ["2.11.2-rc.23-local.25","9550e72f8f3a8892b5411fade4e4514ef42934f25135cddb135cdadf1ce1afc0","081bd901c080fd87c696e4bc4e0430d76fdf78d7a253135476b40b048661fd83"]
