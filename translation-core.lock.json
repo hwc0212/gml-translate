@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.55",
+    "version": "0.9.56",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "68341743ade30750e9cbfc963ca130af534f40fe"
+        "commit": "b6b601af5c5a9ad4fc2d5eed735a9f657cf18a80"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -17,7 +17,7 @@
         "src/class-exclusion-rules.php": "efed3399e6da52c8b4321f0da8491eac045b905234c8925e5d99df8cf06bbbdb",
         "src/class-gemini-response.php": "40e0c208831ad0aa31f2c2cc309138d6e64db43b9632a876cf6230ccb8fca3af",
         "src/class-glossary.php": "e7eb427ec70b21777dc918d04717235da56423f1390630df167e9cb933eeab34",
-        "src/class-html-parser.php": "7f296b7e29bdb63147e67d0238cdde1630f11db38739fd44d0b95ad026a6d2a6",
+        "src/class-html-parser.php": "913b70fa3367c348dd09fe1b984351d19a1714dab1fcd8fddee5ea2737873156",
         "src/class-installer.php": "494fa5a83e0e5bc19a1876ef93c79fd73cd9ff780fa220a5e60f049ee005d3b1",
         "src/class-item-resolution.php": "47e80d1f7329f3cd05ebacba738e30d31616427ea77566c85e224f5c47362a36",
         "src/class-language-utils.php": "686c593e130abe1d2fc75abdeed439c888b7113990fc353f5e9cb1caf9a4cdab",
@@ -55,7 +55,7 @@
         "src/class-translation-state.php": "3c98754b8f52f061933aec6387982f46c8ba5d5c524ed7ef59e6246852d7851f",
         "src/class-translation-text.php": "eee60aca7a9020ad33d89965af98de1404164f21a914ebcd5a9e7c4ab622120f",
         "src/class-translation-uninstaller.php": "632c7dc5b31569dad5d76ba259a2aa720de31d940397c3999117e65c5a292761",
-        "src/class-translator.php": "6baca4d2f0da6f3f913093f2a9dbef0f123048b1593602115b732f071f3a2562",
+        "src/class-translator.php": "87db5a364178a06a344852428b3502d4d429b95537fe08f92b047beb4b991c67",
         "src/class-url-helper.php": "4f1e3ab1f321e97deb104ac3132e7b70a6ce5279bc07d635413c12244ba35471",
         "src/interface-ai-provider.php": "7afed51ba778f14300dd5f3812e974e78454a9596fc04a45bf315c64cdf048ab",
         "src/interface-resource-translation-provider.php": "295459ad2e18c9d2f235f5819a15614240063d99211229b72b3ec2f5fd8dd549",

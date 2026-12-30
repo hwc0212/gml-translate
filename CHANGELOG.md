@@ -1,3 +1,10 @@
+## 2.11.2-rc.23-local.25 — local review candidate, 2026-12-30
+
+- Invalidate the affected request-local translation and full dictionary marker after compatibility writes. Reload stored manual translations when an automatic candidate was skipped.
+- Match the actual extracted key for text with form-feed boundaries. Do not borrow a neighboring translation or change existing source hashes.
+- Preserve ordinary ampersands and numeric comparisons in WooCommerce caption text, retaining attribute escaping and guarding HTML consumers against markup.
+- Sync GML Translation Core 0.9.56. No database migration, automatic retries or changes to manual batch scope.
+
 ## 2.11.2-rc.23-local.24 — local review candidate, 2026-12-30
 
 - Keep supported card indentation changes equivalent while detecting dropped links, switched destinations and text moved outside either link. Earlier proofs for these cards need a fresh render.

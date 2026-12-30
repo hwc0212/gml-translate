@@ -28,6 +28,14 @@ foreach ( [ 'Bildunterschrift 20/40/60 g/h', 'Подпись 20/40/60 г/ч', 'T
     gml_test_assert( $lightbox->getElementById( 'caption' )->textContent === $target, 'caption survives attribute and PhotoSwipe HTML contexts' );
     gml_test_assert( preg_replace( '/data-caption="[^"]*"/', 'data-caption=""', $rendered ) === str_replace( $source, '', $html ), 'all bytes outside the caption stay unchanged' );
 }
+// WooCommerce's textContent callback displays a second encoding layer
+// literally. Older HTML consumers must still receive text, never markup.
+foreach ( [ 'Vista lateral & detalle 1', 'R&D', 'Débit <500 µS/cm >5', 'A "quote" & 50%' ] as $target ) {
+    $attr = caption_dom( caption_render( $html, [ $source => $target ] ) )->getElementsByTagName( 'img' )->item( 0 )->getAttribute( 'data-caption' );
+    gml_test_assert( $attr === $target, 'plain text caption matches the stored value' );
+    $box = caption_dom( '<div id="box">' . $attr . '</div>' )->getElementById( 'box' );
+    gml_test_assert( $box->textContent === $target && $box->getElementsByTagName( '*' )->length === 0, 'legacy HTML consumer sees text only' );
+}
 foreach ( [ [], [ $source => '' ], [ $source => $source ], [ $source => '<b></b>' ] ] as $map ) {
     gml_test_assert( caption_render( $html, $map ) === $html, 'missing, empty or textless translation retains the source' );
 }

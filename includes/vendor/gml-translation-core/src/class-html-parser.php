@@ -148,11 +148,19 @@ class GML_HTML_Parser {
             // Match the actual inventory key, including when that entry was
             // kept or missing and another ordinary phrase has a translation.
             $named = strpos( $raw, '&Tab;' ) !== false || strpos( $raw, '&NewLine;' ) !== false;
-            if ( $named ) {
-                $literal = str_replace( [ '&Tab;', '&NewLine;' ], [ '&amp;Tab;', '&amp;NewLine;' ], $raw );
-                $literal = trim( html_entity_decode( $literal, ENT_QUOTES | ENT_HTML5, 'UTF-8' ), $edges );
+            // Some libxml versions also retain form feeds. walk() uses PHP's
+            // default trim, so such a key can have its own manual translation.
+            $form_feed = strpos( $decoded, "\f" ) !== false;
+            if ( $named || $form_feed ) {
                 if ( ! isset( $node_keys ) ) $node_keys = array_fill_keys( array_column( $parsed['nodes'] ?? [], 'text' ), true );
-                if ( isset( $node_keys[$literal] ) ) $key = $literal;
+                $exact = trim( $decoded );
+                if ( isset( $node_keys[$exact] ) ) $key = $exact;
+                if ( $named ) {
+                    $literal = str_replace( [ '&Tab;', '&NewLine;' ], [ '&amp;Tab;', '&amp;NewLine;' ], $raw );
+                    $literal = html_entity_decode( $literal, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+                    if ( isset( $node_keys[trim( $literal )] ) ) $key = trim( $literal );
+                    elseif ( isset( $node_keys[trim( $literal, $edges )] ) ) $key = trim( $literal, $edges );
+                }
             }
             if ( ! array_key_exists( $key, $safe_replacements ) ) continue;
             // Trim and restore from the same representation. A separator such
@@ -161,9 +169,9 @@ class GML_HTML_Parser {
             $leading = strlen( $decoded ) - strlen( ltrim( $decoded, $edges ) );
             $trailing = strlen( $decoded ) - strlen( rtrim( $decoded, $edges ) );
             $replacement = $safe_replacements[$key];
-            // A human translation may already include the named separators.
-            if ( $named && $leading ) $replacement = ltrim( $replacement, $edges );
-            if ( $named && $trailing ) $replacement = rtrim( $replacement, $edges );
+            // A human translation may already include the source separators.
+            if ( ( $named || $form_feed ) && $leading ) $replacement = ltrim( $replacement, $edges );
+            if ( ( $named || $form_feed ) && $trailing ) $replacement = rtrim( $replacement, $edges );
             $part = substr( $decoded, 0, $leading ) . $replacement
                 . ( $trailing ? substr( $decoded, -$trailing ) : '' );
         }
@@ -248,14 +256,18 @@ class GML_HTML_Parser {
         }, $tokenise, $replacements, $context );
     }
 
-    /** PhotoSwipe consumes this attribute as HTML, so encode its text layer too. */
+    /** Keep captions safe for both HTML and textContent lightbox consumers. */
     private function translated_caption_value( $raw, array $replacements ) {
         $key = trim( html_entity_decode( $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
         if ( $key === '' || ! array_key_exists( $key, $replacements ) || $replacements[ $key ] === $key ) return $raw;
         $value = html_entity_decode( (string) $replacements[ $key ], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
         $value = trim( GML_Translation_Text::clean_markdown_wrappers( GML_Translation_Text::plain_text( $value ) ) );
         if ( $value === '' ) return $raw;
-        $text = htmlspecialchars( $value, ENT_NOQUOTES | ENT_HTML5, 'UTF-8' );
+        // Escape the attribute once. On the inner layer encode only possible
+        // markup or entity openers: HTML consumers interpret those, whereas
+        // textContent would display a double-encoded "&" or "<500" literally.
+        $text = preg_replace( '/&(?=#|[A-Za-z][A-Za-z0-9])/', '&amp;', $value );
+        $text = preg_replace( '/<(?![0-9])/', '&lt;', $text );
         return htmlspecialchars( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
     }
 
