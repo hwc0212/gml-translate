@@ -1,3 +1,10 @@
+## 2.11.2-rc.23-local.22 — local review candidate, 2026-12-29
+
+- Add independent resource protection batches with per-batch review, remaining items and safe Finish. Preserve legacy manual preparations.
+- Protect new assets on published WooCommerce products. Keep shared identities blocked until all covering batches finish.
+- Use the maintenance-free admin entry for batch controls. Finish added batches and verify the original guard before reverting to local.21.
+- Sync GML Translation Core 0.9.53.
+
 ## 2.11.2-rc.23-local.21 — local review candidate, 2026-12-28
 
 - Recheck AI availability on retry resumption and the review snapshot before provider attempts. Reject stale results after inventory changes and stop replay after a failed terminal write.

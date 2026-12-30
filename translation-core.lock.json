@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.52",
+    "version": "0.9.53",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "240e983373a646196a8e91c80a5b2c38ea92bc7c"
+        "commit": "4af516d4e6fc954ecf621cf32d08fb31471ad0c0"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -21,8 +21,8 @@
         "src/class-installer.php": "494fa5a83e0e5bc19a1876ef93c79fd73cd9ff780fa220a5e60f049ee005d3b1",
         "src/class-item-resolution.php": "47e80d1f7329f3cd05ebacba738e30d31616427ea77566c85e224f5c47362a36",
         "src/class-language-utils.php": "686c593e130abe1d2fc75abdeed439c888b7113990fc353f5e9cb1caf9a4cdab",
-        "src/class-manual-publish.php": "05c96320f1b64f329a22e58ab7f749bd03f054d0b6e8ac9f256c7c5b7afaeec7",
-        "src/class-manual-resource-publish.php": "335526d064f67e762dccc61b82ec44b6ac0393dcf05c9befebe852008d4f4c98",
+        "src/class-manual-publish.php": "a333be12174bada5aeb8b69377e849ee87680bf7f148149815705cde9985cfbd",
+        "src/class-manual-resource-publish.php": "94197ebc72803cf19fbba3a5d810857007646a488e6ec7e1f3c7a8318fb3edd0",
         "src/class-manual-translation.php": "750af648ab31356652dc8c4f40356f20d401fd40014f070b2cc2975361c611d7",
         "src/class-output-buffer.php": "e49c5492530d98c88888f9d0bf6a5dc8053742d3412f12f2cd4191927ce1df5d",
         "src/class-page-cache.php": "e29f48633735f46e32f5bc491370b43b9529a5a5fa88a24cbde2a4db29904265",
@@ -41,7 +41,7 @@
         "src/class-translation-activity.php": "437cd283216c63cf6bfe9c68e7b52e7450ab84fda5e328d5e84ef593dcb425ce",
         "src/class-translation-ai-client.php": "693ab6efd42af312cbf7f223b4266f946c7151752261d4f33f5fe18df1780032",
         "src/class-translation-budget.php": "5335d11da98d0afcdc09023272b7b06c19aada8cdc7afb3c4746cf0bdc6c8c8b",
-        "src/class-translation-content-crawler.php": "c2b0d618377d800bf6165fe640bbabfb1bf3ff1589a3c70eccd483c6293cb582",
+        "src/class-translation-content-crawler.php": "5bc73750b7c31615ee838760ba42dce19be002f30a4f5c1d40955bcc9e1f0505",
         "src/class-translation-controls.php": "754f505e88e3d6479f19382e896d9353cd6a0848c363f5a7095818b6cc4845a3",
         "src/class-translation-credentials.php": "81bc36c6f9ed2432386b4f615d8af0c3cb11ee43a7beadc5e3e84cffed3094a1",
         "src/class-translation-editor.php": "39ee937dc14fc91d0d19b533cf305a4ceed6b53d1e33d12a6641f571479b8b7a",

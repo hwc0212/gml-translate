@@ -10,11 +10,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: GML Translate language pack builder\n"
 
+msgid "%1$d selected resources; %2$d protected source identities; %3$d stored references of the declared text."
+msgstr "%1$d selected resources; %2$d protected source identities; %3$d stored references of the declared text."
+
 msgid "%d external language sites are shown in the language switcher and excluded from this AI queue."
 msgstr "%d external language sites are shown in the language switcher and excluded from this AI queue."
 
+msgid "%d inventory-language items requiring source or translation review"
+msgstr "%d inventory-language items requiring source or translation review"
+
+msgid "%d known protected source identities. Further fields are recorded before translation work; the source limit still applies."
+msgstr "%d known protected source identities. Further fields are recorded before translation work; the source limit still applies."
+
+msgid "%d legacy resources have no recorded queue time."
+msgstr "%d legacy resources have no recorded queue time."
+
+msgid "%d remaining"
+msgstr "%d remaining"
+
 msgid "%d stored records for this asset"
 msgstr "%d stored records for this asset"
+
+msgid "%d unresolved asset-language pairs have no active queue record. Verified original text and unavailable original text are counted separately below."
+msgstr "%d unresolved asset-language pairs have no active queue record. Verified original text and unavailable original text are counted separately below."
 
 msgid "%s are new since the last successful connection test."
 msgstr "%s are new since the last successful connection test."
@@ -34,11 +52,20 @@ msgstr "A limited translation sample is active. Resume that sample before starti
 msgid "A limited translation sample is still running."
 msgstr "A limited translation sample is still running."
 
+msgid "A pending item has exhausted its attempts."
+msgstr "A pending item has exhausted its attempts."
+
+msgid "A pending item uses a different source language. Check the current source before retrying."
+msgstr "A pending item uses a different source language. Check the current source before retrying."
+
 msgid "A pending-list entry, claimed readiness row or site-wide lock does not confirm this page is currently running. Absence from the list does not prove completion."
 msgstr "A pending-list entry, claimed readiness row or site-wide lock does not confirm this page is currently running. Absence from the list does not prove completion."
 
 msgid "A quality hold must be reviewed before publication."
 msgstr "A quality hold must be reviewed before publication."
+
+msgid "A queue record already exists; this is not an unqueued source."
+msgstr "A queue record already exists; this is not an unqueued source."
 
 msgid "A successful test clears the breaker but does not resume the queue automatically."
 msgstr "A successful test clears the breaker but does not resume the queue automatically."
@@ -106,8 +133,14 @@ msgstr "Action"
 msgid "Actions"
 msgstr "操作"
 
+msgid "Activate resource protection"
+msgstr "Activate resource protection"
+
 msgid "Active Languages:"
 msgstr "Active Languages:"
+
+msgid "Active protection batches"
+msgstr "Active protection batches"
 
 msgid "Add Rule"
 msgstr "Add Rule"
@@ -124,6 +157,9 @@ msgstr "Add language switcher to your site using shortcode:"
 msgid "Add languages in the Settings tab first."
 msgstr "Add languages in the Settings tab first."
 
+msgid "Add missing translations in the inventory editor for every required language. Protection stays active until this batch passes the completion check."
+msgstr "Add missing translations in the inventory editor for every required language. Protection stays active until this batch passes the completion check."
+
 msgid "Add to Menu"
 msgstr "Add to Menu"
 
@@ -135,6 +171,9 @@ msgstr "Advanced settings saved!"
 
 msgid "Affected pages"
 msgstr "Affected pages"
+
+msgid "Affected resource snapshots:"
+msgstr "Affected resource snapshots:"
 
 msgid "After Menu"
 msgstr "After Menu"
@@ -148,14 +187,29 @@ msgstr "Align right"
 msgid "All"
 msgstr "All"
 
+msgid "All %d references"
+msgstr "All %d references"
+
 msgid "All Languages"
 msgstr "所有語言"
+
+msgid "All active batches"
+msgstr "All active batches"
 
 msgid "All local languages"
 msgstr "All local languages"
 
 msgid "All states"
 msgstr "All states"
+
+msgid "Allow internal GML page-cache generation changes and resource URL cache outbox entries. Configured adapters may later purge public resource tags and current/historical URLs."
+msgstr "Allow internal GML page-cache generation changes and resource URL cache outbox entries. Configured adapters may later purge public resource tags and current/historical URLs."
+
+msgid "Allow one private, short-lived capture of public body fragments and download its report."
+msgstr "Allow one private, short-lived capture of public body fragments and download its report."
+
+msgid "Allow public resource-tag and current/historical URL purges and public checks for this resource."
+msgstr "Allow public resource-tag and current/historical URL purges and public checks for this resource."
 
 msgid "Allow the queue and crawler to generate new translations"
 msgstr "Allow the queue and crawler to generate new translations"
@@ -211,20 +265,38 @@ msgstr "Automatic Position"
 msgid "Automatically redirect first-time visitors to their preferred language based on browser settings."
 msgstr "Automatically redirect first-time visitors to their preferred language based on browser settings."
 
+msgid "Back to Manual Publishing"
+msgstr "Back to Manual Publishing"
+
 msgid "Back to review queue"
 msgstr "Back to review queue"
 
 msgid "Basic Usage"
 msgstr "Basic Usage"
 
+msgid "Batch"
+msgstr "Batch"
+
+msgid "Batch finished. Reload the protection list."
+msgstr "Batch finished. Reload the protection list."
+
 msgid "Before Menu"
 msgstr "Before Menu"
+
+msgid "Before reverting to local.21, finish all added batches and verify that only the original protection remains."
+msgstr "Before reverting to local.21, finish all added batches and verify that only the original protection remains."
 
 msgid "Blocked"
 msgstr "Blocked"
 
+msgid "Blocked sample released. Unfinished items returned to Failed. No AI calls were requested."
+msgstr "Blocked sample released. Unfinished items returned to Failed. No AI calls were requested."
+
 msgid "Button Preview"
 msgstr "Button Preview"
+
+msgid "CSS cache registration"
+msgstr "CSS cache registration"
 
 msgid "CSS selector"
 msgstr "CSS selector"
@@ -244,11 +316,26 @@ msgstr "Candidate ready. Compare with the saved translation, then explicitly sav
 msgid "Candidate token"
 msgstr "Candidate token"
 
+msgid "Capture and download inspection"
+msgstr "Capture and download inspection"
+
 msgid "Check WordPress Cron and provider cooldown; refresh for current status."
 msgstr "Check WordPress Cron and provider cooldown; refresh for current status."
 
+msgid "Check completeness and finish protection"
+msgstr "Check completeness and finish protection"
+
+msgid "Check the current explicit request before deferring this item."
+msgstr "Check the current explicit request before deferring this item."
+
+msgid "Check the current stored translations below. These submitted values are copy-only and are not filled into or submitted with the new confirmation."
+msgstr "Check the current stored translations below. These submitted values are copy-only and are not filled into or submitted with the new confirmation."
+
 msgid "Choose a configured language."
 msgstr "Choose a configured language."
+
+msgid "Choose a resource ID above, or open Needs Attention from Page Progress, to inspect manifest-only items. Translation queue results do not establish inventory completeness."
+msgstr "Choose a resource ID above, or open Needs Attention from Page Progress, to inspect manifest-only items. Translation queue results do not establish inventory completeness."
 
 msgid "Choose the AI engine for translation."
 msgstr "Choose the AI engine for translation."
@@ -286,6 +373,21 @@ msgstr "Confirm Refresh"
 msgid "Confirm that you reviewed the current translation snapshot."
 msgstr "Confirm that you reviewed the current translation snapshot."
 
+msgid "Confirm the reviewed resource scope first."
+msgstr "Confirm the reviewed resource scope first."
+
+msgid "Confirm the shared impact and cache effects."
+msgstr "Confirm the shared impact and cache effects."
+
+msgid "Confirm the shared translation and cache effects first."
+msgstr "Confirm the shared translation and cache effects first."
+
+msgid "Confirmed. No AI was started or retried. Existing translations were kept."
+msgstr "Confirmed. No AI was started or retried. Existing translations were kept."
+
+msgid "Confirmed. No AI was started or retried; existing manual and automatic text was kept. Review current protection and readiness below."
+msgstr "Confirmed. No AI was started or retried; existing manual and automatic text was kept. Review current protection and readiness below."
+
 msgid "Content Scan"
 msgstr "Content Scan"
 
@@ -301,6 +403,9 @@ msgstr "Context"
 msgid "Could not defer item."
 msgstr "Could not defer item."
 
+msgid "Counts below are resource-language references; shared assets may appear on several resources. This view performs no scan, refresh, enqueue or cache maintenance."
+msgstr "Counts below are resource-language references; shared assets may appear on several resources. This view performs no scan, refresh, enqueue or cache maintenance."
+
 msgid "Coverage"
 msgstr "Coverage"
 
@@ -309,6 +414,9 @@ msgstr "Critical"
 
 msgid "Critical content: keeping source may publish untranslated SEO, product, payment or safety information. Verify this exact source and page before confirming."
 msgstr "Critical content: keeping source may publish untranslated SEO, product, payment or safety information. Verify this exact source and page before confirming."
+
+msgid "Critical fields: unresolved content remains."
+msgstr "Critical fields: unresolved content remains."
 
 msgid "Critical items still need a translation or an explicit source decision."
 msgstr "Critical items still need a translation or an explicit source decision."
@@ -324,6 +432,33 @@ msgstr "Current Failed Items"
 
 msgid "Current actionable"
 msgstr "Current actionable"
+
+msgid "Current complete inventory."
+msgstr "Current complete inventory."
+
+msgid "Current inventory is missing or stale. Protection cannot finish yet."
+msgstr "Current inventory is missing or stale. Protection cannot finish yet."
+
+msgid "Current inventory issues"
+msgstr "Current inventory issues"
+
+msgid "Current inventory items — independent of the AI queue"
+msgstr "Current inventory items — independent of the AI queue"
+
+msgid "Current live / queued missing translations:"
+msgstr "Current live / queued missing translations:"
+
+msgid "Current local configuration"
+msgstr "Current local configuration"
+
+msgid "Current queue actions"
+msgstr "Current queue actions"
+
+msgid "Current resource key"
+msgstr "Current resource key"
+
+msgid "Current target"
+msgstr "Current target"
 
 msgid "Current-version SEO readiness"
 msgstr "Current-version SEO readiness"
@@ -342,6 +477,9 @@ msgstr "Decision"
 
 msgid "Decision not saved. Refresh and check the source, quality hold, critical confirmation and permissions."
 msgstr "Decision not saved. Refresh and check the source, quality hold, critical confirmation and permissions."
+
+msgid "Declared text and new assets (existing text follows normal AI rules)"
+msgstr "Declared text and new assets (existing text follows normal AI rules)"
 
 msgid "DeepSeek API Key"
 msgstr "DeepSeek API Key"
@@ -397,6 +535,9 @@ msgstr "Display language switcher"
 msgid "Dropdown Alignment"
 msgstr "Dropdown Alignment"
 
+msgid "Each page is a fresh snapshot. Up to 20 tuples per page, 20 references per source and 240 characters per verified preview. Unavailable means no verified text within the inspected records. This view does not certify that protection can end."
+msgstr "Each page is a fresh snapshot. Up to 20 tuples per page, 20 references per source and 240 characters per verified preview. Unavailable means no verified text within the inspected records. This view does not certify that protection can end."
+
 msgid "Edit"
 msgstr "編輯"
 
@@ -421,6 +562,9 @@ msgstr "Enable the multilingual site and configure AI Translation first."
 msgid "Enter a valid HTTPS URL on a different host for %s. Language routing was not changed."
 msgstr "Enter a valid HTTPS URL on a different host for %s. Language routing was not changed."
 
+msgid "Enter manual translation"
+msgstr "Enter manual translation"
+
 msgid "Enter your API Key above and save settings"
 msgstr "Enter your API Key above and save settings"
 
@@ -432,6 +576,12 @@ msgstr "Error category"
 
 msgid "Event"
 msgstr "Event"
+
+msgid "Every used resource needs its current complete inventory and valid live/queued translations. Unused drafts/category plans may be cancelled only before entering publication/creation and without unresolved shared work. Do not publish a cancelled draft without preparing it again. Future source edits after Finish follow normal AI rules."
+msgstr "Every used resource needs its current complete inventory and valid live/queued translations. Unused drafts/category plans may be cancelled only before entering publication/creation and without unresolved shared work. Do not publish a cancelled draft without preparing it again. Future source edits after Finish follow normal AI rules."
+
+msgid "Exact new source text (plain text, maximum 8192 bytes)"
+msgstr "Exact new source text (plain text, maximum 8192 bytes)"
 
 msgid "Example URL"
 msgstr "Example URL"
@@ -460,11 +610,20 @@ msgstr "排除規則"
 msgid "Exclusion rules saved!"
 msgstr "Exclusion rules saved!"
 
+msgid "Existing baseline text continues normal AI processing. Known new assets remain protected if removed from a later render. Protection has no automatic expiry."
+msgstr "Existing baseline text continues normal AI processing. Known new assets remain protected if removed from a later render. Protection has no automatic expiry."
+
 msgid "Expired"
 msgstr "Expired"
 
+msgid "Explicit diagnostic read, not cache maintenance. Reads one current resource/language URL without login cookies or redirects. Unpaired reports identify explicit cache HIT signals, seal progress, storage errors or expiry when observed. An inconclusive result stays unknown. No purge or second request is made. Private fragments expire after 20 seconds and are removed on normal completion; abnormal termination can leave expired storage for WordPress cleanup. The download contains public page text near the first difference; review and redact it before sharing. Captured HTML, form attributes and credentials are not added to public proof or normal logs. Queue state is not changed."
+msgstr "Explicit diagnostic read, not cache maintenance. Reads one current resource/language URL without login cookies or redirects. Unpaired reports identify explicit cache HIT signals, seal progress, storage errors or expiry when observed. An inconclusive result stays unknown. No purge or second request is made. Private fragments expire after 20 seconds and are removed on normal completion; abnormal termination can leave expired storage for WordPress cleanup. The download contains public page text near the first difference; review and redact it before sharing. Captured HTML, form attributes and credentials are not added to public proof or normal logs. Queue state is not changed."
+
 msgid "External Site URL"
 msgstr "External Site URL"
+
+msgid "External cache: requests and public verification"
+msgstr "External cache: requests and public verification"
 
 msgid "External domain or subdomain"
 msgstr "External domain or subdomain"
@@ -487,8 +646,17 @@ msgstr "Filter"
 msgid "Finish Sample"
 msgstr "Finish Sample"
 
+msgid "Finish or cancel safely"
+msgstr "Finish or cancel safely"
+
+msgid "First publication"
+msgstr "First publication"
+
 msgid "First-party page demand"
 msgstr "First-party page demand"
+
+msgid "First-publication resource, including newly observed fields."
+msgstr "First-publication resource, including newly observed fields."
 
 msgid "Footer"
 msgstr "Footer"
@@ -502,8 +670,14 @@ msgstr "Footer - Left"
 msgid "Footer - Right"
 msgstr "Footer - Right"
 
+msgid "For published products, preview the current inventory before editing. Protection covers new assets in all configured languages. Existing translations and global AI settings stay unchanged."
+msgstr "For published products, preview the current inventory before editing. Protection covers new assets in all configured languages. Existing translations and global AI settings stay unchanged."
+
 msgid "Full name instead of language code"
 msgstr "Full name instead of language code"
+
+msgid "Full selected pages (includes old shared assets)"
+msgstr "Full selected pages (includes old shared assets)"
 
 msgid "GML Language Switcher"
 msgstr "GML Language Switcher"
@@ -519,6 +693,9 @@ msgstr "GML Switcher"
 
 msgid "GML Translate"
 msgstr "GML Translate"
+
+msgid "GML Translate could not load includes/class-language-detector.php. Automatic browser language detection is unavailable. Check file permissions or reinstall the complete plugin package."
+msgstr "GML Translate could not load includes/class-language-detector.php. Automatic browser language detection is unavailable. Check file permissions or reinstall the complete plugin package."
 
 msgid "GML Translate preview: this translation is not public and is forced to noindex."
 msgstr "GML Translate preview: this translation is not public and is forced to noindex."
@@ -541,6 +718,9 @@ msgstr "Get your Gemini API Key from"
 msgid "Get your key from"
 msgstr "Get your key from"
 
+msgid "Global AI stays enabled. Choose the protection scope before confirming. The declared text is protected in every language, including existing queued/retry work. This screen does not publish source content or automatically translate other languages."
+msgstr "Global AI stays enabled. Choose the protection scope before confirming. The declared text is protected in every language, including existing queued/retry work. This screen does not publish source content or automatically translate other languages."
+
 msgid "Global generation"
 msgstr "Global generation"
 
@@ -562,6 +742,12 @@ msgstr "Go to"
 msgid "HTTPS only. Configure the reciprocal language link on the other website."
 msgstr "HTTPS only. Configure the reciprocal language link on the other website."
 
+msgid "Hash | source | target"
+msgstr "Hash | source | target"
+
+msgid "Hashes identify assets; do not translate them. Use the existing inventory manual editor for extra new strings. Missing languages are not filled automatically. Completing only English/French does not finish a live four-language preparation."
+msgstr "Hashes identify assets; do not translate them. Use the existing inventory manual editor for extra new strings. Missing languages are not filled automatically. Completing only English/French does not finish a live four-language preparation."
+
 msgid "Header"
 msgstr "Header"
 
@@ -576,6 +762,9 @@ msgstr "Header - Right"
 
 msgid "Held"
 msgstr "Held"
+
+msgid "Held translation: use the existing review controls."
+msgstr "Held translation: use the existing review controls."
 
 msgid "Historical or stale source: rescan current content before translating."
 msgstr "Historical or stale source: rescan current content before translating."
@@ -595,6 +784,12 @@ msgstr "Human Review is unavailable because one or more required database tables
 msgid "Human Review requires all participating database tables to use InnoDB."
 msgstr "Human Review requires all participating database tables to use InnoDB."
 
+msgid "I accept the displayed protection scope and reviewed shared write references, existing translations and cache effects. New references can share these assets; stored translations will not be replaced."
+msgstr "I accept the displayed protection scope and reviewed shared write references, existing translations and cache effects. New references can share these assets; stored translations will not be replaced."
+
+msgid "I confirm this shared translation may update the listed resources and their cache outbox. Existing translations will not be overwritten."
+msgstr "I confirm this shared translation may update the listed resources and their cache outbox. Existing translations will not be overwritten."
+
 msgid "I explicitly approve this critical item in its original language on this page."
 msgstr "I explicitly approve this critical item in its original language on this page."
 
@@ -607,6 +802,9 @@ msgstr "I reviewed this held text and explicitly release it as manual."
 msgid "Idle"
 msgstr "Idle"
 
+msgid "Idle describes the AI translation queue only. Inventory integrity, current-version readiness, source noindex and external cache verification are separate. Start All Pending does not repair missing original text."
+msgstr "Idle describes the AI translation queue only. Inventory integrity, current-version readiness, source noindex and external cache verification are separate. Start All Pending does not repair missing original text."
+
 msgid "Incomplete"
 msgstr "Incomplete"
 
@@ -615,6 +813,15 @@ msgstr "Incomplete measurement: %d source lengths are not recorded."
 
 msgid "Industry-specific terminology that generic AI might translate incorrectly"
 msgstr "Industry-specific terminology that generic AI might translate incorrectly"
+
+msgid "Inspect current inventory issues (read only)"
+msgstr "Inspect current inventory issues (read only)"
+
+msgid "Inspect one response: first body-fragment difference"
+msgstr "Inspect one response: first body-fragment difference"
+
+msgid "Inspect remaining translations (read only)"
+msgstr "Inspect remaining translations (read only)"
 
 msgid "Invalid decision."
 msgstr "Invalid decision."
@@ -625,11 +832,38 @@ msgstr "Invalid provider request (HTTP 400)"
 msgid "Invalid provider response"
 msgstr "Invalid provider response"
 
+msgid "Invalid request token."
+msgstr "Invalid request token."
+
+msgid "Invalid translation or source exceeds the existing Translation Memory text limit."
+msgstr "Invalid translation or source exceeds the existing Translation Memory text limit."
+
 msgid "Inventory and readiness diagnostics"
 msgstr "Inventory and readiness diagnostics"
 
 msgid "Inventory and readiness work"
 msgstr "Inventory and readiness work"
+
+msgid "Inventory anomaly: source unavailable; cannot translate or queue this reference."
+msgstr "Inventory anomaly: source unavailable; cannot translate or queue this reference."
+
+msgid "Inventory diagnostics below cover only current complete stored manifests. The full inventory is not yet stable; these subset counts do not clear other resources or establish SEO readiness."
+msgstr "Inventory diagnostics below cover only current complete stored manifests. The full inventory is not yet stable; these subset counts do not clear other resources or establish SEO readiness."
+
+msgid "Inventory diagnostics could not be read. No zero-count or completeness conclusion is available."
+msgstr "Inventory diagnostics could not be read. No zero-count or completeness conclusion is available."
+
+msgid "Inventory integrity: source text is unavailable; do not translate the hash or automatically Keep source."
+msgstr "Inventory integrity: source text is unavailable; do not translate the hash or automatically Keep source."
+
+msgid "Inventory issues — read only"
+msgstr "Inventory issues — read only"
+
+msgid "Inventory source text is unavailable. Refresh authoritative inventory before translating; do not translate the hash."
+msgstr "Inventory source text is unavailable. Refresh authoritative inventory before translating; do not translate the hash."
+
+msgid "Inventory: current-version evaluation is required."
+msgstr "Inventory: current-version evaluation is required."
 
 msgid "Is Dropdown"
 msgstr "Is Dropdown"
@@ -648,6 +882,9 @@ msgstr "Keeps settings, encrypted provider credentials, language configuration, 
 
 msgid "Kept source decisions"
 msgstr "Kept source decisions"
+
+msgid "Kept unchanged. Use the normal translation editor to deliberately edit an existing row."
+msgstr "Kept unchanged. Use the normal translation editor to deliberately edit an existing row."
 
 msgid "Language"
 msgstr "Language"
@@ -682,17 +919,35 @@ msgstr "Language site routing could not be saved. Check database writes and try 
 msgid "Language switcher settings saved!"
 msgstr "Language switcher settings saved!"
 
+msgid "Language-level AI queue:"
+msgstr "Language-level AI queue:"
+
+msgid "Languages"
+msgstr "Languages"
+
 msgid "Languages to translate into."
 msgstr "Languages to translate into."
 
 msgid "Last AI Worker Activity"
 msgstr "Last AI Worker Activity"
 
+msgid "Last URL observation (may be historical)"
+msgstr "Last URL observation (may be historical)"
+
 msgid "Last Worker Activity"
 msgstr "Last Worker Activity"
 
+msgid "Last error observation (may be historical)"
+msgstr "Last error observation (may be historical)"
+
+msgid "Last worker run / state"
+msgstr "Last worker run / state"
+
 msgid "Last worker: %1$d saved, %2$d skipped, %3$d failed. Exit: %4$s. Next due: %5$s."
 msgstr "Last worker: %1$d saved, %2$d skipped, %3$d failed. Exit: %4$s. Next due: %5$s."
+
+msgid "Latest GML cache request batch: %1$d URL requests submitted; %2$d submissions failed."
+msgstr "Latest GML cache request batch: %1$d URL requests submitted; %2$d submissions failed."
 
 msgid "Legacy rows may show their original queue time when an exact failure time was not stored. Credentials and raw provider responses are never displayed."
 msgstr "Legacy rows may show their original queue time when an exact failure time was not stored. Credentials and raw provider responses are never displayed."
@@ -700,8 +955,23 @@ msgstr "Legacy rows may show their original queue time when an exact failure tim
 msgid "Length coverage:"
 msgstr "Length coverage:"
 
+msgid "Length measurement: some source lengths are unavailable."
+msgstr "Length measurement: some source lengths are unavailable."
+
+msgid "Limited retry blocked"
+msgstr "Limited retry blocked"
+
 msgid "Limited sample: %1$s, %2$d of %3$d items remaining."
 msgstr "Limited sample: %1$s, %2$d of %3$d items remaining."
+
+msgid "Limited sample: %1$s. Remaining: %2$d of %3$d."
+msgstr "Limited sample: %1$s. Remaining: %2$d of %3$d."
+
+msgid "Live / queued missing translations:"
+msgstr "Live / queued missing translations:"
+
+msgid "Live means a matching manifest generation anywhere on this site, including shared or stale resources. It does not confirm public visibility. Queued includes pending, processing and failed records even outside current languages. Both origins can apply to one tuple. History alone does not block."
+msgstr "Live means a matching manifest generation anywhere on this site, including shared or stale resources. It does not confirm public visibility. Queued includes pending, processing and failed records even outside current languages. Both origins can apply to one tuple. History alone does not block."
 
 msgid "Live preview — updates automatically"
 msgstr "Live preview — updates automatically"
@@ -736,6 +1006,21 @@ msgstr "Manifest state:"
 msgid "Manual"
 msgstr "Manual"
 
+msgid "Manual Publishing"
+msgstr "Manual Publishing"
+
+msgid "Manual text (blank keeps it missing)"
+msgstr "Manual text (blank keeps it missing)"
+
+msgid "Manual text preparation"
+msgstr "Manual text preparation"
+
+msgid "Manual translation from current inventory"
+msgstr "Manual translation from current inventory"
+
+msgid "Manual translation saved. Current readiness will be evaluated; no AI task was created."
+msgstr "Manual translation saved. Current readiness will be evaluated; no AI task was created."
+
 msgid "Manual translation saved. Related pages are being refreshed."
 msgstr "Manual translation saved. Related pages are being refreshed."
 
@@ -753,6 +1038,9 @@ msgstr "Missing fields:"
 
 msgid "Missing page text was queued and prioritized. Existing failures require explicit recovery. The background pause setting is unchanged."
 msgstr "Missing page text was queued and prioritized. Existing failures require explicit recovery. The background pause setting is unchanged."
+
+msgid "Missing queue IDs: %d. Only the remaining approved rows can run."
+msgstr "Missing queue IDs: %d. Only the remaining approved rows can run."
 
 msgid "Missing token"
 msgstr "Missing token"
@@ -775,11 +1063,23 @@ msgstr "Needs Attention"
 msgid "Network error"
 msgstr "Network error"
 
+msgid "New assets only"
+msgstr "New assets only"
+
+msgid "New assets only. Existing published content follows normal rules."
+msgstr "New assets only. Existing published content follows normal rules."
+
+msgid "New independent resource batch"
+msgstr "New independent resource batch"
+
 msgid "Next"
 msgstr "Next"
 
 msgid "Next recorded site-wide inventory event:"
 msgstr "Next recorded site-wide inventory event:"
+
+msgid "Next scheduled continuation / hourly recovery"
+msgstr "Next scheduled continuation / hourly recovery"
 
 msgid "Next →"
 msgstr "Next →"
@@ -808,11 +1108,23 @@ msgstr "No languages configured yet."
 msgid "No matching current items. Historical failures are retained in History."
 msgstr "No matching current items. Historical failures are retained in History."
 
+msgid "No matching manifest references"
+msgstr "No matching manifest references"
+
+msgid "No matching translation queue entries. This does not establish inventory completeness; see current inventory items above. Historical failures remain in History."
+msgstr "No matching translation queue entries. This does not establish inventory completeness; see current inventory items above. Historical failures remain in History."
+
 msgid "No queue item is being discarded and no retry attempt is consumed. Processing will resume automatically after %s."
 msgstr "No queue item is being discarded and no retry attempt is consumed. Processing will resume automatically after %s."
 
+msgid "No queue row"
+msgstr "No queue row"
+
 msgid "No review decisions have been recorded."
 msgstr "No review decisions have been recorded."
+
+msgid "No translation queue entry"
+msgstr "No translation queue entry"
 
 msgid "No translations found."
 msgstr "找不到翻譯。"
@@ -820,11 +1132,26 @@ msgstr "找不到翻譯。"
 msgid "No valid limited sample is available for an enabled language."
 msgstr "No valid limited sample is available for an enabled language."
 
+msgid "Non-current source"
+msgstr "Non-current source"
+
+msgid "Non-current target"
+msgstr "Non-current target"
+
 msgid "None"
 msgstr "None"
 
 msgid "None (Use shortcode/widget/function)"
 msgstr "None (Use shortcode/widget/function)"
+
+msgid "None at this snapshot. Unused declared text can be cancelled safely."
+msgstr "None at this snapshot. Unused declared text can be cancelled safely."
+
+msgid "None in this snapshot. Check the current inventory before finishing."
+msgstr "None in this snapshot. Check the current inventory before finishing."
+
+msgid "None recorded"
+msgstr "None recorded"
 
 msgid "Not configured"
 msgstr "Not configured"
@@ -837,6 +1164,12 @@ msgstr "Not held"
 
 msgid "Not measured"
 msgstr "Not measured"
+
+msgid "Not published/created yet. Confirm below to activate protection."
+msgstr "Not published/created yet. Confirm below to activate protection."
+
+msgid "Not published/created yet; protection is active."
+msgstr "Not published/created yet; protection is active."
 
 msgid "Not ready on this page"
 msgstr "Not ready on this page"
@@ -862,14 +1195,23 @@ msgstr "Note"
 msgid "Note: After adding glossary rules, clear the translation cache for affected languages to re-translate with the new rules."
 msgstr "Note: After adding glossary rules, clear the translation cache for affected languages to re-translate with the new rules."
 
+msgid "Oldest recorded pending version"
+msgstr "Oldest recorded pending version"
+
 msgid "On"
 msgstr "On"
 
 msgid "One external language site is shown in the language switcher and excluded from this AI queue."
 msgstr "One external language site is shown in the language switcher and excluded from this AI queue."
 
+msgid "One or more saved queue IDs no longer exist."
+msgstr "One or more saved queue IDs no longer exist."
+
 msgid "Only configured local target languages can be reviewed."
 msgstr "Only configured local target languages can be reviewed."
+
+msgid "Only current complete manifests are listed here. A pending or stale inventory must be checked in Page Progress. Missing source cannot be translated or resolved by guessing."
+msgstr "Only current complete manifests are listed here. A pending or stale inventory must be checked in Page Progress. Missing source cannot be translated or resolved by guessing."
 
 msgid "Only redirects on the homepage. Returning visitors keep their chosen language via cookie. Bots/crawlers are never redirected."
 msgstr "Only redirects on the homepage. Returning visitors keep their chosen language via cookie. Bots/crawlers are never redirected."
@@ -889,6 +1231,9 @@ msgstr "OpenAI API Key"
 msgid "OpenAI Model"
 msgstr "OpenAI Model"
 
+msgid "Optional new category plan — leave name/slug/description empty to omit"
+msgstr "Optional new category plan — leave name/slug/description empty to omit"
+
 msgid "Optional note"
 msgstr "Optional note"
 
@@ -903,6 +1248,9 @@ msgstr "Optional. Only the official dashscope.aliyuncs.com HTTPS host is accepte
 
 msgid "Original Language"
 msgstr "來源語言"
+
+msgid "Other protected identities can be shared by more resources; this is not a list or count of all affected URLs. Manual writes retain the existing readiness/review and cache invalidation mechanisms. They do not force indexability or confirm public cache freshness."
+msgstr "Other protected identities can be shared by more resources; this is not a list or count of all affected URLs. Manual writes retain the existing readiness/review and cache invalidation mechanisms. They do not force indexability or confirm public cache freshness."
 
 msgid "Other queue items and content scanning are on hold. The queue pauses automatically when this sample finishes."
 msgstr "Other queue items and content scanning are on hold. The queue pauses automatically when this sample finishes."
@@ -925,6 +1273,9 @@ msgstr "PHP Version"
 msgid "PROGRESS"
 msgstr "PROGRESS"
 
+msgid "Page %1$d of %2$d"
+msgstr "Page %1$d of %2$d"
+
 msgid "Page %1$s of %2$s (%3$s total)"
 msgstr "Page %1$s of %2$s (%3$s total)"
 
@@ -936,6 +1287,9 @@ msgstr "Page Mapping"
 
 msgid "Page Progress"
 msgstr "Page Progress"
+
+msgid "Page Progress / refresh current inventory"
+msgstr "Page Progress / refresh current inventory"
 
 msgid "Page Translation Progress"
 msgstr "Page Translation Progress"
@@ -982,6 +1336,12 @@ msgstr "Pending Segments"
 msgid "Pending current-version evaluation"
 msgstr "Pending current-version evaluation"
 
+msgid "Pending registration. Failed attempts: %1$d. Next eligible retry: %2$s. The resource count below excludes this pending registration."
+msgstr "Pending registration. Failed attempts: %1$d. Next eligible retry: %2$s. The resource count below excludes this pending registration."
+
+msgid "Pending resource ID"
+msgstr "Pending resource ID"
+
 msgid "Permanently delete all plugin data"
 msgstr "Permanently delete all plugin data"
 
@@ -999,6 +1359,21 @@ msgstr "Plugin Version:"
 
 msgid "Plugin data will be retained if GML Translate is deleted."
 msgstr "Plugin data will be retained if GML Translate is deleted."
+
+msgid "Prepare manual text and activate protection"
+msgstr "Prepare manual text and activate protection"
+
+msgid "Prepare manual translations and protect local AI work"
+msgstr "Prepare manual translations and protect local AI work"
+
+msgid "Preview and confirm the exact source, manual texts and shared impact first."
+msgstr "Preview and confirm the exact source, manual texts and shared impact first."
+
+msgid "Preview resources and category plan"
+msgstr "Preview resources and category plan"
+
+msgid "Preview source, translations and shared impact"
+msgstr "Preview source, translations and shared impact"
 
 msgid "Previous"
 msgstr "Previous"
@@ -1021,17 +1396,41 @@ msgstr "Product names that should have specific translations per market"
 msgid "Progress and retries now use current site content. Stored failures from removed or replaced content remain available for audit, but do not reduce current progress or consume retry quota."
 msgstr "Progress and retries now use current site content. Stored failures from removed or replaced content remain available for audit, but do not reduce current progress or consume retry quota."
 
+msgid "Protect drafts, planned categories and published resources"
+msgstr "Protect drafts, planned categories and published resources"
+
+msgid "Protect drafts, planned categories or published resources"
+msgstr "Protect drafts, planned categories or published resources"
+
 msgid "Protected Terms (Never Translate)"
 msgstr "Protected Terms (Never Translate)"
 
 msgid "Protected content difference (not saved)"
 msgstr "Protected content difference (not saved)"
 
+msgid "Protected resources"
+msgstr "Protected resources"
+
 msgid "Protected term changed or removed"
 msgstr "Protected term changed or removed"
 
 msgid "Protected terms saved!"
 msgstr "Protected terms saved!"
+
+msgid "Protection active"
+msgstr "Protection active"
+
+msgid "Protection can end only when current inventories are valid and every live or queued protected tuple has a stored translation. Unused unqueued prepared text may be left in the library. No queue is resumed, retried or prioritized. After finishing, future source edits follow normal AI rules."
+msgstr "Protection can end only when current inventories are valid and every live or queued protected tuple has a stored translation. Unused unqueued prepared text may be left in the library. No queue is resumed, retried or prioritized. After finishing, future source edits follow normal AI rules."
+
+msgid "Protection details could not be read. Protection was not removed; no unsafe save or force finish is offered."
+msgstr "Protection details could not be read. Protection was not removed; no unsafe save or force finish is offered."
+
+msgid "Protection scope"
+msgstr "Protection scope"
+
+msgid "Protection scope and current inventory"
+msgstr "Protection scope and current inventory"
 
 msgid "Provider configuration failed; verify the saved connection, then resume."
 msgstr "Provider configuration failed; verify the saved connection, then resume."
@@ -1069,17 +1468,35 @@ msgstr "Provider timeout"
 msgid "Provider transport failed"
 msgstr "Provider transport failed"
 
+msgid "Providers"
+msgstr "Providers"
+
 msgid "Public"
 msgstr "Public"
 
+msgid "Public / Private is GML publication eligibility, not an HTTP status or a cache-freshness guarantee."
+msgstr "Public / Private is GML publication eligibility, not an HTTP status or a cache-freshness guarantee."
+
 msgid "Public State"
 msgstr "Public State"
+
+msgid "Published resource keys, one per line (maximum 10)"
+msgstr "Published resource keys, one per line (maximum 10)"
+
+msgid "Queue #%1$d · %2$s (%3$s) · context %4$s · priority %5$s · attempts %6$s"
+msgstr "Queue #%1$d · %2$s (%3$s) · context %4$s · priority %5$s · attempts %6$s"
+
+msgid "Queue / action"
+msgstr "Queue / action"
 
 msgid "Queue Missing Text and Prioritize"
 msgstr "Queue Missing Text and Prioritize"
 
 msgid "Queue Status"
 msgstr "Queue Status"
+
+msgid "Queue history"
+msgstr "Queue history"
 
 msgid "Queue:"
 msgstr "Queue:"
@@ -1095,6 +1512,12 @@ msgstr "Qwen Model"
 
 msgid "Rate limit or quota exceeded"
 msgstr "Rate limit or quota exceeded"
+
+msgid "Read-only snapshot after this operation (UTC). Table rows remain the earlier view; anonymous cache freshness is separate."
+msgstr "Read-only snapshot after this operation (UTC). Table rows remain the earlier view; anonymous cache freshness is separate."
+
+msgid "Readiness detail:"
+msgstr "Readiness detail:"
 
 msgid "Readiness row:"
 msgstr "Readiness row:"
@@ -1123,8 +1546,17 @@ msgstr "Recorded page retry time:"
 msgid "Rectangle"
 msgstr "Rectangle"
 
+msgid "References truncated (first 20)"
+msgstr "References truncated (first 20)"
+
 msgid "Refresh Page Cache"
 msgstr "Refresh Page Cache"
+
+msgid "Refresh inventory only — all configured languages"
+msgstr "Refresh inventory only — all configured languages"
+
+msgid "Registration status could not be read."
+msgstr "Registration status could not be read."
 
 msgid "Reject Current Snapshot"
 msgstr "Reject Current Snapshot"
@@ -1135,20 +1567,44 @@ msgstr "Rejected"
 msgid "Rejection reason"
 msgstr "Rejection reason"
 
+msgid "Release blocked sample without AI"
+msgstr "Release blocked sample without AI"
+
+msgid "Releasing the sample returns every unfinished item to Failed, including valid items. Completed work and translations stay intact. This does not start AI or resume ordinary work."
+msgstr "Releasing the sample returns every unfinished item to Failed, including valid items. Completed work and translations stay intact. This does not start AI or resume ordinary work."
+
+msgid "Reload this batch"
+msgstr "Reload this batch"
+
+msgid "Remaining protected translations (read only)"
+msgstr "Remaining protected translations (read only)"
+
 msgid "Remove"
 msgstr "Remove"
 
 msgid "Remove this language?"
 msgstr "Remove this language?"
 
+msgid "Removed unpublished draft"
+msgstr "Removed unpublished draft"
+
 msgid "Render Error"
 msgstr "Render Error"
+
+msgid "Replace the text in this editor with the AI candidate? This does not save it."
+msgstr "Replace the text in this editor with the AI candidate? This does not save it."
 
 msgid "Request failed. Refresh and try again."
 msgstr "Request failed. Refresh and try again."
 
 msgid "Request failed. Refresh the status before retrying."
 msgstr "Request failed. Refresh the status before retrying."
+
+msgid "Request submitted"
+msgstr "Request submitted"
+
+msgid "Requested means submitted to the adapter. Verified covers the normal anonymous URL response only; private cache and every CDN edge are not confirmed. Retry may purge public resource tags and current/historical URLs. After six failures, automatic retries stop until an explicit retry or a new resource version. It does not start AI translation."
+msgstr "Requested means submitted to the adapter. Verified covers the normal anonymous URL response only; private cache and every CDN edge are not confirmed. Retry may purge public resource tags and current/historical URLs. After six failures, automatic retries stop until an explicit retry or a new resource version. It does not start AI translation."
 
 msgid "Requires a valid key for the selected provider. Turning this off never removes or hides saved translations."
 msgstr "Requires a valid key for the selected provider. Turning this off never removes or hides saved translations."
@@ -1165,11 +1621,20 @@ msgstr "Resolved coverage"
 msgid "Resource"
 msgstr "Resource"
 
+msgid "Resource / language"
+msgstr "Resource / language"
+
 msgid "Resource ID"
 msgstr "Resource ID"
 
+msgid "Resource evidence (up to 20 pending resources)"
+msgstr "Resource evidence (up to 20 pending resources)"
+
 msgid "Resource pending shows whether this resource is waiting in the incremental queue. It clears when a worker claims the resource. Check the manifest and machine reasons for snapshot validity."
 msgstr "Resource pending shows whether this resource is waiting in the incremental queue. It clears when a worker claims the resource. Check the manifest and machine reasons for snapshot validity."
+
+msgid "Resources pending"
+msgstr "Resources pending"
 
 msgid "Resume Sample"
 msgstr "Resume Sample"
@@ -1183,6 +1648,12 @@ msgstr "Retry All remains disabled to protect API quota. Retry one language at a
 msgid "Retry at most 25 failed items for this language? Watch the result before retrying another sample."
 msgstr "Retry at most 25 failed items for this language? Watch the result before retrying another sample."
 
+msgid "Retry cache maintenance"
+msgstr "Retry cache maintenance"
+
+msgid "Reuses stored translations; does not queue missing translations or start retries. A failed refresh may need manual follow-up."
+msgstr "Reuses stored translations; does not queue missing translations or start retries. A failed refresh may need manual follow-up."
+
 msgid "Review"
 msgstr "Review"
 
@@ -1194,6 +1665,15 @@ msgstr "Review History"
 
 msgid "Review Items"
 msgstr "Review Items"
+
+msgid "Review and finish one batch at a time. Shared sources stay protected while any batch covers them."
+msgstr "Review and finish one batch at a time. Shared sources stay protected while any batch covers them."
+
+msgid "Review batch"
+msgstr "Review batch"
+
+msgid "Review current inventory"
+msgstr "Review current inventory"
 
 msgid "Review one machine-complete resource and language at a time. Source or translation changes automatically make the old decision stale."
 msgstr "Review one machine-complete resource and language at a time. Source or translation changes automatically make the old decision stale."
@@ -1215,6 +1695,9 @@ msgstr "Review stored failure history"
 
 msgid "Review the 20 most recent failed items"
 msgstr "Review the 20 most recent failed items"
+
+msgid "Review the selected batch first."
+msgstr "Review the selected batch first."
 
 msgid "Reviewer"
 msgstr "Reviewer"
@@ -1288,14 +1771,26 @@ msgstr "Save Protected Terms"
 msgid "Save Uninstall Preference"
 msgstr "Save Uninstall Preference"
 
+msgid "Save manual translation"
+msgstr "Save manual translation"
+
+msgid "Save missing manual translations"
+msgstr "Save missing manual translations"
+
 msgid "Saved"
 msgstr "Saved"
 
 msgid "Saved key is unreadable. Re-enter it."
 msgstr "Saved key is unreadable. Re-enter it."
 
+msgid "Saved post/page keys or published WooCommerce products (post:product:ID, new assets only), one per line. Maximum 10 including the category plan."
+msgstr "Saved post/page keys or published WooCommerce products (post:product:ID, new assets only), one per line. Maximum 10 including the category plan."
+
 msgid "Saved provider: %1$s; model: %2$s."
 msgstr "Saved provider: %1$s; model: %2$s."
+
+msgid "Saved queue IDs: %1$d. Unfinished: %2$d."
+msgstr "Saved queue IDs: %1$d. Unfinished: %2$d."
 
 msgid "Saved translation"
 msgstr "Saved translation"
@@ -1315,6 +1810,15 @@ msgstr "Schedule overdue"
 msgid "Scheduled"
 msgstr "Scheduled"
 
+msgid "Scope"
+msgstr "Scope"
+
+msgid "Scope: declared text and newly observed assets, in every configured language."
+msgstr "Scope: declared text and newly observed assets, in every configured language."
+
+msgid "Scope: full selected pages, including old shared assets."
+msgstr "Scope: full selected pages, including old shared assets."
+
 msgid "Seamless (inherit theme)"
 msgstr "Seamless (inherit theme)"
 
@@ -1326,6 +1830,12 @@ msgstr "搜尋翻譯..."
 
 msgid "Select source language and target languages"
 msgstr "Select source language and target languages"
+
+msgid "Selected"
+msgstr "Selected"
+
+msgid "Separate readiness rebuild: next drain / hourly recovery:"
+msgstr "Separate readiness rebuild: next drain / hourly recovery:"
 
 msgid "Settings"
 msgstr "設定"
@@ -1366,14 +1876,41 @@ msgstr "Sorry, you are not allowed to review translations."
 msgid "Source / Context"
 msgstr "Source / Context"
 
+msgid "Source / metadata"
+msgstr "Source / metadata"
+
 msgid "Source Term"
 msgstr "Source Term"
 
 msgid "Source Text"
 msgstr "原文"
 
+msgid "Source and references"
+msgstr "Source and references"
+
 msgid "Source hash"
 msgstr "Source hash"
+
+msgid "Source hash (identifier only):"
+msgstr "Source hash (identifier only):"
+
+msgid "Source identities can be shared across other pages. This is not an exhaustive affected-URL list. Existing saved translations are reused; this screen creates no translation, AI work or cache purge. Normal content, inventory and manual translation saves retain their existing cache/readiness side effects."
+msgstr "Source identities can be shared across other pages. This is not an exhaustive affected-URL list. Existing saved translations are reused; this screen creates no translation, AI work or cache purge. Normal content, inventory and manual translation saves retain their existing cache/readiness side effects."
+
+msgid "Source indexing policy: indexable under the current resource checks; search-engine indexing is not guaranteed."
+msgstr "Source indexing policy: indexable under the current resource checks; search-engine indexing is not guaranteed."
+
+msgid "Source indexing policy: noindex or excluded. Completing translations does not override this policy."
+msgstr "Source indexing policy: noindex or excluded. Completing translations does not override this policy."
+
+msgid "Source length measurement is incomplete. Verify the current inventory before assessing coverage."
+msgstr "Source length measurement is incomplete. Verify the current inventory before assessing coverage."
+
+msgid "Source length unavailable; no zero-length resolution was inferred."
+msgstr "Source length unavailable; no zero-length resolution was inferred."
+
+msgid "Source or translation changed. Existing translations were kept. Refresh and review the current item."
+msgstr "Source or translation changed. Existing translations were kept. Refresh and review the current item."
 
 msgid "Source segment exceeds the size limit"
 msgstr "Source segment exceeds the size limit"
@@ -1383,6 +1920,18 @@ msgstr "Source text"
 
 msgid "Source token"
 msgstr "Source token"
+
+msgid "Source unavailable / inventory integrity"
+msgstr "Source unavailable / inventory integrity"
+
+msgid "Source unavailable — authoritative inventory refresh required."
+msgstr "Source unavailable — authoritative inventory refresh required."
+
+msgid "Source unavailable; the original cannot be reviewed here. Do not guess. Review scope before refreshing the authoritative inventory."
+msgstr "Source unavailable; the original cannot be reviewed here. Do not guess. Review scope before refreshing the authoritative inventory."
+
+msgid "Source verified; no active queue entry. Review permits a manual translation."
+msgstr "Source verified; no active queue entry. Review permits a manual translation."
 
 msgid "Square"
 msgstr "Square"
@@ -1432,6 +1981,9 @@ msgstr "Stored readiness evaluation:"
 msgid "Style:"
 msgstr "Style:"
 
+msgid "Submitted translations — recovery copy"
+msgstr "Submitted translations — recovery copy"
+
 msgid "Submitting..."
 msgstr "Submitting..."
 
@@ -1440,6 +1992,9 @@ msgstr "System Information"
 
 msgid "System Status"
 msgstr "System Status"
+
+msgid "TM missing"
+msgstr "TM missing"
 
 msgid "TRANSLATED"
 msgstr "TRANSLATED"
@@ -1492,6 +2047,9 @@ msgstr "The current queue is empty; %d current text segments are not queued. Rev
 msgid "The current resource manifest is unavailable."
 msgstr "The current resource manifest is unavailable."
 
+msgid "The current source is unavailable, a related snapshot changed, or a translation already exists. Refresh and review; no replacement is permitted here."
+msgstr "The current source is unavailable, a related snapshot changed, or a translation already exists. Refresh and review; no replacement is permitted here."
+
 msgid "The current source or translation snapshot needs readiness evaluation."
 msgstr "The current source or translation snapshot needs readiness evaluation."
 
@@ -1506,6 +2064,15 @@ msgstr "The current translation snapshot was rejected and the reason was recorde
 
 msgid "The current-content inventory is rebuilding. Until it completes, queue controls use legacy totals and public language readiness remains withheld."
 msgstr "The current-content inventory is rebuilding. Until it completes, queue controls use legacy totals and public language readiness remains withheld."
+
+msgid "The declared text has at least 1001 shared resources. The list below is limited; new manual writes remain blocked by the review limit. Existing protection is active and may be finished only after all current required translations are stored."
+msgstr "The declared text has at least 1001 shared resources. The list below is limited; new manual writes remain blocked by the review limit. Existing protection is active and may be finished only after all current required translations are stored."
+
+msgid "The inventory could not be read. This is not evidence that no items need attention."
+msgstr "The inventory could not be read. This is not evidence that no items need attention."
+
+msgid "The original text exceeds the existing Translation Memory limit. No text will be truncated or saved here."
+msgstr "The original text exceeds the existing Translation Memory limit. No text will be truncated or saved here."
 
 msgid "The request could not be recorded."
 msgstr "The request could not be recorded."
@@ -1528,11 +2095,20 @@ msgstr "The review decision could not be saved. No partial decision was kept."
 msgid "The review transaction could not complete. No success was recorded."
 msgstr "The review transaction could not complete. No success was recorded."
 
+msgid "The sample could not be read reliably. Reload before making changes."
+msgstr "The sample could not be read reliably. Reload before making changes."
+
+msgid "The sample needs one enabled local target language."
+msgstr "The sample needs one enabled local target language."
+
 msgid "The saved AI connection could not be verified."
 msgstr "The saved AI connection could not be verified."
 
 msgid "The saved API key cannot be decrypted on this site. Re-enter and save the key. No API request was sent; existing translations are unaffected."
 msgstr "The saved API key cannot be decrypted on this site. Re-enter and save the key. No API request was sent; existing translations are unaffected."
+
+msgid "The saved IDs are invalid or exceed the sample limit. Check the stored list before proceeding."
+msgstr "The saved IDs are invalid or exceed the sample limit. Check the stored list before proceeding."
 
 msgid "The source or translation changed. Refresh and review it again."
 msgstr "The source or translation changed. Refresh and review it again."
@@ -1567,14 +2143,23 @@ msgstr "This WordPress site (subdirectory)"
 msgid "This cache action is no longer available. No translations or queue items were deleted."
 msgstr "This cache action is no longer available. No translations or queue items were deleted."
 
+msgid "This can affect old shared text on other resources. Existing full-page protection is kept; no upgrade silently narrows it."
+msgstr "This can affect old shared text on other resources. Existing full-page protection is kept; no upgrade silently narrows it."
+
 msgid "This decision is stored for the exact manifest and target-language translation generation shown below. It does not publish the page in Phase 2C."
 msgstr "This decision is stored for the exact manifest and target-language translation generation shown below. It does not publish the page in Phase 2C."
+
+msgid "This is the latest worker request, not the whole backlog. At most 20 URL details are shown; totals include all submissions. Submission is not public-cache verification. Other plugins’ notices, warnings and errors remain separate. URL query strings are omitted here."
+msgstr "This is the latest worker request, not the whole backlog. At most 20 URL details are shown; totals include all submissions. Submission is not public-cache verification. Other plugins’ notices, warnings and errors remain separate. URL query strings are omitted here."
 
 msgid "This is useful for:"
 msgstr "This is useful for:"
 
 msgid "This local language is disabled."
 msgstr "This local language is disabled."
+
+msgid "This oversized recovery display is truncated. The original form input limit still applies."
+msgstr "This oversized recovery display is truncated. The original form input limit still applies."
 
 msgid "This queue processes AI translation text only. Inventory discovery and SEO readiness use separate background work. Idle does not mean all background work is complete."
 msgstr "This queue processes AI translation text only. Inventory discovery and SEO readiness use separate background work. Idle does not mean all background work is complete."
@@ -1587,6 +2172,9 @@ msgstr "This resolves the item for this page; it does not count as translated. A
 
 msgid "This resource or its Review decision changed after the page was loaded. Refresh and review the current snapshot before deciding."
 msgstr "This resource or its Review decision changed after the page was loaded. Refresh and review the current snapshot before deciding."
+
+msgid "This saves a real shared manual translation. It does not create an AI queue entry or approve the page."
+msgstr "This saves a real shared manual translation. It does not create an AI queue entry or approve the page."
 
 msgid "This snapshot is not machine-complete. Approval and rejection remain disabled until its current manifest is complete."
 msgstr "This snapshot is not machine-complete. Approval and rejection remain disabled until its current manifest is complete."
@@ -1642,6 +2230,9 @@ msgstr "Translation Tone"
 msgid "Translation activation blocked"
 msgstr "Translation activation blocked"
 
+msgid "Translation completeness: unresolved items remain; inspect their sources first."
+msgstr "Translation completeness: unresolved items remain; inspect their sources first."
+
 msgid "Translation controls updated."
 msgstr "Translation controls updated."
 
@@ -1669,14 +2260,23 @@ msgstr "Translation item coverage"
 msgid "Translation item coverage describes a stored content inventory. Current-version SEO readiness is evaluated separately; 100% does not by itself establish index readiness."
 msgstr "Translation item coverage describes a stored content inventory. Current-version SEO readiness is evaluated separately; 100% does not by itself establish index readiness."
 
+msgid "Translation item coverage describes a stored content inventory. Current-version SEO readiness is evaluated separately; 100% does not by itself establish index readiness. Language-level AI queue state is shared across resources and does not mean this page or its protected text is being processed."
+msgstr "Translation item coverage describes a stored content inventory. Current-version SEO readiness is evaluated separately; 100% does not by itself establish index readiness. Language-level AI queue state is shared across resources and does not mean this page or its protected text is being processed."
+
 msgid "Translation items"
 msgstr "Translation items"
+
+msgid "Translation memory and queue"
+msgstr "Translation memory and queue"
 
 msgid "Translation request could not be encoded"
 msgstr "Translation request could not be encoded"
 
 msgid "Translation request exceeds the safety limit"
 msgstr "Translation request exceeds the safety limit"
+
+msgid "Translation review: held content requires explicit review."
+msgstr "Translation review: held content requires explicit review."
 
 msgid "Translation safety pause is active."
 msgstr "Translation safety pause is active."
@@ -1692,6 +2292,12 @@ msgstr "Type"
 
 msgid "Type DELETE to enable complete removal"
 msgstr "Type DELETE to enable complete removal"
+
+msgid "Type FINISH"
+msgstr "Type FINISH"
+
+msgid "Type FINISH to review safe removal of protection."
+msgstr "Type FINISH to review safe removal of protection."
 
 msgid "Type REFRESH to confirm"
 msgstr "Type REFRESH to confirm"
@@ -1720,6 +2326,9 @@ msgstr "URL matches regex"
 msgid "URL starts with"
 msgstr "URL starts with"
 
+msgid "Unconfigured / unsupported cache engine or API"
+msgstr "Unconfigured / unsupported cache engine or API"
+
 msgid "Uninstall Data"
 msgstr "Uninstall Data"
 
@@ -1744,17 +2353,44 @@ msgstr "Unresolved"
 msgid "Unreviewed"
 msgstr "Unreviewed"
 
+msgid "Unsaved edits kept. Save or copy your drafts before refreshing for current results."
+msgstr "Unsaved edits kept. Save or copy your drafts before refreshing for current results."
+
 msgid "Usage Methods"
 msgstr "Usage Methods"
 
+msgid "Use candidate in editor"
+msgstr "Use candidate in editor"
+
+msgid "Use plain category plan fields."
+msgstr "Use plain category plan fields."
+
 msgid "Use same path only when equivalent URLs exist on both sites. Homepage mode is omitted from inner-page hreflang."
 msgstr "Use same path only when equivalent URLs exist on both sites. Homepage mode is omitted from inner-page hreflang."
+
+msgid "Use the read-only link from the active resource batch."
+msgstr "Use the read-only link from the active resource batch."
 
 msgid "User #%d"
 msgstr "User #%d"
 
 msgid "Value"
 msgstr "Value"
+
+msgid "Verification differences name the changed fields and SHA-256 digests only. Rendered/observed times are recorded when available; no page text is stored. A historical error does not describe every pending URL."
+msgstr "Verification differences name the changed fields and SHA-256 digests only. Rendered/observed times are recorded when available; no page text is stored. A historical error does not describe every pending URL."
+
+msgid "Verified source / unqueued"
+msgstr "Verified source / unqueued"
+
+msgid "View declared-text shared write references"
+msgstr "View declared-text shared write references"
+
+msgid "View details"
+msgstr "View details"
+
+msgid "View missing identities (first 20)"
+msgstr "View missing identities (first 20)"
 
 msgid "Visit your site with language prefix, e.g.:"
 msgstr "Visit your site with language prefix, e.g.:"
@@ -1813,20 +2449,44 @@ msgstr "and add the \"GML Language Switcher\" widget."
 msgid "attempts"
 msgstr "attempts"
 
+msgid "blocking"
+msgstr "blocking"
+
 msgid "current failed items"
 msgstr "current failed items"
 
 msgid "days"
 msgstr "days"
 
+msgid "empty"
+msgstr "empty"
+
+msgid "explicit Keep-source references"
+msgstr "explicit Keep-source references"
+
 msgid "failed"
 msgstr "failed"
+
+msgid "history only"
+msgstr "history only"
+
+msgid "manual inventory editor"
+msgstr "manual inventory editor"
+
+msgid "missing"
+msgstr "missing"
+
+msgid "non-empty"
+msgstr "non-empty"
 
 msgid "not queued"
 msgstr "not queued"
 
 msgid "pending"
 msgstr "pending"
+
+msgid "references / source unavailable"
+msgstr "references / source unavailable"
 
 msgid "stored failed items"
 msgstr "stored failed items"
@@ -1836,6 +2496,15 @@ msgstr "stored history"
 
 msgid "tables exist"
 msgstr "tables exist"
+
+msgid "unqueued assets / source unavailable"
+msgstr "unqueued assets / source unavailable"
+
+msgid "verified source / unqueued assets"
+msgstr "verified source / unqueued assets"
+
+msgid "withheld"
+msgstr "withheld"
 
 msgid "← Previous"
 msgstr "← Previous"
