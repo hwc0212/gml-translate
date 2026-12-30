@@ -249,7 +249,7 @@ final class GML_LiteSpeed_Cache_Adapter {
         }
         $code = (int) wp_remote_retrieve_response_code( $response );
         if ( $code !== 200 ) return [ 'error' => 'public_http_' . $code, 'diagnostic' => self::public_context( $url, $chain, $response ) ];
-        if ( stripos( wp_remote_retrieve_header( $response, 'content-type' ), 'text/html' ) === false ) return [ 'error' => 'public_not_html' ];
+        if ( ! GML_Cache_Proof::is_html_type( wp_remote_retrieve_header( $response, 'content-type' ) ) ) return [ 'error' => 'public_not_html' ];
         $diagnostic = [];
         $error = GML_Cache_Proof::verify( wp_remote_retrieve_body( $response ), $expected, wp_remote_retrieve_header( $response, 'x-robots-tag' ), $diagnostic );
         $current = self::migration( $cluster );
@@ -330,7 +330,7 @@ final class GML_LiteSpeed_Cache_Adapter {
             return [ 'state' => 'verified', 'requested_at' => $previous['requested_at'], 'verified_at' => time(), 'scope' => 'anonymous_dynamic_sitemap' ];
         }
         if ( ! $expected || ! in_array( $url, $current_urls, true ) ) return [ 'error' => 'historical_url_unverified' ];
-        if ( stripos( wp_remote_retrieve_header( $response, 'content-type' ), 'text/html' ) === false ) return [ 'error' => 'public_not_html' ];
+        if ( ! GML_Cache_Proof::is_html_type( wp_remote_retrieve_header( $response, 'content-type' ) ) ) return [ 'error' => 'public_not_html' ];
         $diagnostic = [];
         $error = GML_Cache_Proof::verify( $body, $expected, wp_remote_retrieve_header( $response, 'x-robots-tag' ), $diagnostic );
         // A mutation while the public request was in flight invalidates its proof.

@@ -127,15 +127,44 @@ class GML_HTML_Parser {
         $parts = preg_split( '/(<!--GMLURL_[0-9]+_[a-f0-9]{32}-->)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
         foreach ( $parts as &$part ) {
             if ( isset( $tokens[$part] ) ) continue;
-            $decoded = html_entity_decode( $part, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-            $key = trim( $decoded );
+            // libxml accepts numeric whitespace that PHP's HTML5 decoder
+            // leaves encoded (notably CR). Resolve only these references in
+            // the raw node, before decoding entities once, so &amp;#32; stays text.
+            $raw = $part;
+            if ( strpos( $raw, '&#' ) !== false ) {
+                $raw = preg_replace_callback(
+                    '/&#(?:0*+(9|1[023]|32)(?![0-9])|[xX]0*+([9aAcCdD]|20)(?![0-9a-fA-F]));?/',
+                    static function ( $match ) {
+                        return chr( isset( $match[2] ) ? hexdec( $match[2] ) : (int) $match[1] );
+                    },
+                    $raw
+                );
+                if ( $raw === null ) continue;
+            }
+            $decoded = html_entity_decode( $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+            $edges = " \t\n\r\0\x0B\f";
+            $key = trim( $decoded, $edges );
+            // DOMDocument may preserve these HTML5-only names literally.
+            // Match the actual inventory key, including when that entry was
+            // kept or missing and another ordinary phrase has a translation.
+            $named = strpos( $raw, '&Tab;' ) !== false || strpos( $raw, '&NewLine;' ) !== false;
+            if ( $named ) {
+                $literal = str_replace( [ '&Tab;', '&NewLine;' ], [ '&amp;Tab;', '&amp;NewLine;' ], $raw );
+                $literal = trim( html_entity_decode( $literal, ENT_QUOTES | ENT_HTML5, 'UTF-8' ), $edges );
+                if ( ! isset( $node_keys ) ) $node_keys = array_fill_keys( array_column( $parsed['nodes'] ?? [], 'text' ), true );
+                if ( isset( $node_keys[$literal] ) ) $key = $literal;
+            }
             if ( ! array_key_exists( $key, $safe_replacements ) ) continue;
             // Trim and restore from the same representation. A separator such
             // as &#32; is whitespace only after decoding. Copy only the two
             // whitespace edges, never the decoded source text or markup.
-            $leading = strlen( $decoded ) - strlen( ltrim( $decoded ) );
-            $trailing = strlen( $decoded ) - strlen( rtrim( $decoded ) );
-            $part = substr( $decoded, 0, $leading ) . $safe_replacements[$key]
+            $leading = strlen( $decoded ) - strlen( ltrim( $decoded, $edges ) );
+            $trailing = strlen( $decoded ) - strlen( rtrim( $decoded, $edges ) );
+            $replacement = $safe_replacements[$key];
+            // A human translation may already include the named separators.
+            if ( $named && $leading ) $replacement = ltrim( $replacement, $edges );
+            if ( $named && $trailing ) $replacement = rtrim( $replacement, $edges );
+            $part = substr( $decoded, 0, $leading ) . $replacement
                 . ( $trailing ? substr( $decoded, -$trailing ) : '' );
         }
         unset( $part );

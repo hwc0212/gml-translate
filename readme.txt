@@ -4,7 +4,7 @@ Tags: translate, multilingual, ai, hreflang, language switcher
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.11.2-rc.23-local.23
+Stable tag: 2.11.2-rc.23-local.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,10 @@ All data is retained by default, including saved and manual translations, settin
 Valid language URLs remain accessible while translation is incomplete. Missing text uses the source language, and the page shows a translation-in-progress notice. Search publication follows the current page-by-language readiness policy (98 percent by default, with critical content and review protections); incomplete pages remain noindex and outside hreflang/sitemaps until ready.
 
 == Changelog ==
+
+= 2.11.2-rc.23-local.24 =
+* Bind both post-card links to their labels and shared destination in cache verification.
+* Check repeated robots headers and reject ambiguous HTML types. Preserve numeric text separators and block AI when the manual registry is blank. Bundle Translation Core 0.9.55.
 
 = 2.11.2-rc.23-local.23 =
 * Verify supported Oxygen post-card titles and actions separately when HTML indentation changes.

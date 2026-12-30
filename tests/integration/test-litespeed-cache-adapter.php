@@ -12,6 +12,8 @@ class GML_Resource_Identity{public static function resolve($key){return empty($G
 class GML_Sitemap{public static function owns_sitemaps(){return true;}public static function verify_public_xml($body){return $body==='signed-current-xml';}}
 class GML_Page_Cache{public static function cluster_urls($resource){return ['https://example.com/page/','https://example.com/de/page/'];}}
 class GML_Cache_Proof{
+ // This transport double uses only bare HTML and JSON. The real MIME parser is exercised by Core and migration tests.
+ public static function is_html_type($type){return $type==='text/html';}
  public static $error='';public static $version=1;
  public static function snapshot($r,$lang,$url){return ['version'=>self::$version];}
  public static function verify($html,$expected,$robots){return self::$error;}

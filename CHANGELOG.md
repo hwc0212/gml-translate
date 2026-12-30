@@ -1,3 +1,11 @@
+## 2.11.2-rc.23-local.24 — local review candidate, 2026-12-30
+
+- Keep supported card indentation changes equivalent while detecting dropped links, switched destinations and text moved outside either link. Earlier proofs for these cards need a fresh render.
+- Reject conflicting or non-HTML media types and evaluate every repeated robots header during anonymous verification.
+- Match named tab and newline inventory keys and preserve numeric CR and form-feed separators at translated text boundaries without a second entity decode.
+- Block AI work on a stored but blank manual registry while retaining ordinary behavior when absent. No batch rewrite or automatic retry.
+- Sync GML Translation Core 0.9.55.
+
 ## 2.11.2-rc.23-local.23 — local review candidate, 2026-12-30
 
 - Split plain Oxygen post-card title and action labels in cache proofs only for the supported adjacent, same-destination pair. Preserve ordinary inline word separators and signed content checks.

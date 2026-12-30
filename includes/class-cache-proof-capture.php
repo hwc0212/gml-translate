@@ -196,7 +196,7 @@ final class GML_Cache_Proof_Capture {
             $response = wp_remote_get( $url, [ 'timeout' => 10, 'redirection' => 0, 'cookies' => [],
                 'user-agent' => GML_LiteSpeed_Cache_Adapter::PUBLIC_AGENT, 'headers' => [ 'X-GML-Proof-Capture' => $id ], 'limit_response_size' => 2097153 ] );
             if ( is_wp_error( $response ) ) return new WP_Error( 'capture_fetch_failed' );
-            if ( wp_remote_retrieve_response_code( $response ) !== 200 || stripos( wp_remote_retrieve_header( $response, 'content-type' ), 'text/html' ) === false ) return new WP_Error( 'capture_requires_current_html_200', 'Select the current destination resource for a redirect. This tool never follows or approves a migration.' );
+            if ( wp_remote_retrieve_response_code( $response ) !== 200 || ! GML_Cache_Proof::is_html_type( wp_remote_retrieve_header( $response, 'content-type' ) ) ) return new WP_Error( 'capture_requires_current_html_200', 'Select the current destination resource for a redirect. This tool never follows or approves a migration.' );
             $record = self::fresh_record( $key );
             $signals = self::cache_signals( $response );
             if ( ! is_array( $record ) || ! isset( $record['input'] ) || $expires <= time() || ( $record['expires'] ?? null ) !== $expires ) {

@@ -32,10 +32,31 @@ foreach ( [
     gml_test_assert( $out === '<html><body><p><a href="/item/?x=1&amp;y=2">Collegamento</a>' . $space
         . 'Testo &amp; altro' . $space . '<em>Fine</em></p></body></html>', 'preserve both decoded edges ' . $i );
 }
-foreach ( [ '&nbsp;', '&#160;', '&amp;#32;', ', ', '— ' ] as $i => $prefix ) {
+foreach ( [ '&#13;' => "\r", '&#x00D;' => "\r", '&#12;' => "\f", '&#x0c;' => "\f", '&#9;&#13;&#10;' => "\t\r\n", '&#32' => ' ' ] as $gap => $edge ) {
+    $p = $parser->parse( '<p><a>Link text</a>' . $gap . 'Second phrase' . $gap . '<em>End text</em></p>' );
+    gml_test_assert( array_column( $p['nodes'], 'text' ) === [ 'Link text', 'Second phrase', 'End text' ], 'numeric edge keys ' . $gap );
+    $p['replacements'] = [ 'Second phrase' => 'Testo & altro' ];
+    gml_test_assert( $parser->rebuild( $p ) === '<p><a>Link text</a>' . $edge . 'Testo &amp; altro' . $edge . '<em>End text</em></p>', 'preserve numeric edges ' . $gap );
+}
+foreach ( [ '&nbsp;', '&#160;', '&amp;#32;', '&#320;', '&#x20a;', ', ', '— ' ] as $i => $prefix ) {
     $html = '<html><body><a href="/item/">Link text</a>' . $prefix . 'Next words</body></html>';
     $p = $parser->parse( $html );
     $p['replacements'] = [ 'Link text' => 'Collegamento', 'Next words' => 'Different text' ];
     gml_test_assert( $parser->rebuild( $p ) === str_replace( 'Link text', 'Collegamento', $html ), 'no invented match for prefix ' . $i );
+}
+foreach ( [ '&Tab;' => "\t", '&NewLine;' => "\n" ] as $gap => $edge ) {
+    $node = $gap . 'Second phrase' . $gap;
+    $p = $parser->parse( '<p><a>Link text</a>' . $node . '<em>End text</em></p><p>Second phrase</p>' );
+    $actual = $p['nodes'][1]['text'];
+    $p['replacements'] = [ 'Second phrase' => 'Ordinary text' ];
+    if ( $actual !== 'Second phrase' ) {
+        gml_test_assert( strpos( $parser->rebuild( $p ), '</a>' . $node . '<em>' ) !== false, 'missing named key does not borrow a translation ' . $gap );
+        $p['replacements'][$actual] = $actual;
+        gml_test_assert( strpos( $parser->rebuild( $p ), '</a>' . $node . '<em>' ) !== false, 'explicit keep for named key ' . $gap );
+    }
+    foreach ( [ 'Testo', $gap . 'Testo' . $gap ] as $manual ) {
+        $p['replacements'][$actual] = $manual;
+        gml_test_assert( strpos( $parser->rebuild( $p ), '</a>' . $edge . 'Testo' . $edge . '<em>' ) !== false, 'exact name and one separator ' . $gap );
+    }
 }
 echo "OK test-parser-safety\n";

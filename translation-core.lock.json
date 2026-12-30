@@ -1,10 +1,10 @@
 {
     "schemaVersion": 1,
     "package": "gml-translation-core",
-    "version": "0.9.54",
+    "version": "0.9.55",
     "source": {
         "repository": "https://github.com/hwc0212/gml-translation-core",
-        "commit": "d77d3416491414a70b292e87e8b314573cccf487"
+        "commit": "68341743ade30750e9cbfc963ca130af534f40fe"
     },
     "vendorRoot": "includes/vendor/gml-translation-core",
     "files": {
@@ -13,15 +13,15 @@
         "src/class-authoritative-renderer.php": "35a828a0132e9db1510dc1a8973aa8aecaabd04c7b4234ccddb9fc00cee8366e",
         "src/class-breadcrumb-jsonld.php": "bbaefabe9d3d448e1db1524b6692c858621cc958b1d54c23e1512e3a487d2046",
         "src/class-cache-proof-inspection.php": "e16379c87fc090f3e2dc3a540654ec9765344ccf1ffc806dc62bb7f95bc4085d",
-        "src/class-cache-proof.php": "f2c918e6f17e3e2c2cb4b38c30b36aae8436b7f504f5501823972a11f84acdbe",
+        "src/class-cache-proof.php": "2fa4e8df956481ddaf2a61b2d7ce46994e422f0d06eb642472bc7e0f3d8ab9c5",
         "src/class-exclusion-rules.php": "efed3399e6da52c8b4321f0da8491eac045b905234c8925e5d99df8cf06bbbdb",
         "src/class-gemini-response.php": "40e0c208831ad0aa31f2c2cc309138d6e64db43b9632a876cf6230ccb8fca3af",
         "src/class-glossary.php": "e7eb427ec70b21777dc918d04717235da56423f1390630df167e9cb933eeab34",
-        "src/class-html-parser.php": "c6b9d69686b97cbed566e063d45547c81458dae2d0972e00b0ce55fe9df5aa6e",
+        "src/class-html-parser.php": "7f296b7e29bdb63147e67d0238cdde1630f11db38739fd44d0b95ad026a6d2a6",
         "src/class-installer.php": "494fa5a83e0e5bc19a1876ef93c79fd73cd9ff780fa220a5e60f049ee005d3b1",
         "src/class-item-resolution.php": "47e80d1f7329f3cd05ebacba738e30d31616427ea77566c85e224f5c47362a36",
         "src/class-language-utils.php": "686c593e130abe1d2fc75abdeed439c888b7113990fc353f5e9cb1caf9a4cdab",
-        "src/class-manual-publish.php": "a333be12174bada5aeb8b69377e849ee87680bf7f148149815705cde9985cfbd",
+        "src/class-manual-publish.php": "52f1bbb359bdc5b4694633d8219a5dfa4ca554fc7c5d5ce6a1120b5b909d8f5e",
         "src/class-manual-resource-publish.php": "94197ebc72803cf19fbba3a5d810857007646a488e6ec7e1f3c7a8318fb3edd0",
         "src/class-manual-translation.php": "750af648ab31356652dc8c4f40356f20d401fd40014f070b2cc2975361c611d7",
         "src/class-output-buffer.php": "e49c5492530d98c88888f9d0bf6a5dc8053742d3412f12f2cd4191927ce1df5d",
