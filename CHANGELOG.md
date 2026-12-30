@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.23 — local review candidate, 2026-12-30
+
+- Split plain Oxygen post-card title and action labels in cache proofs only for the supported adjacent, same-destination pair. Preserve ordinary inline word separators and signed content checks.
+- Restore decoded whitespace at translated text edges, including numeric HTML spaces next to links. Keep markup and translation keys intact.
+- Sync GML Translation Core 0.9.54. Existing queue budgets, manual batches, publication policy and schema remain unchanged.
+
 ## 2.11.2-rc.23-local.22 — local review candidate, 2026-12-29
 
 - Add independent resource protection batches with per-batch review, remaining items and safe Finish. Preserve legacy manual preparations.
