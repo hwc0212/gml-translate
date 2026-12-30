@@ -1,0 +1,15 @@
+MARKER wordpress_bootstrap_loaded
+PASS: fresh request: first unique asset released, shared and second still protected
+PASS: second incomplete product remains active
+PASS: human es
+PASS: human de
+PASS: human ru
+PASS: human fr
+PASS: second independent Finish
+PASS: exact original singleton shape, UUID, four entries, actor, hashes and baselines preserved
+PASS: after final shared owner releases, no residual product guard in uncaptured request
+PASS: AI on, no automatic work or external calls
+PASS: unchanged baseline es
+PASS: unchanged baseline de
+PASS: unchanged baseline ru
+PASS: unchanged baseline fr

@@ -1,0 +1,11 @@
+{
+  "browser": "156.0.8078.79",
+  "local23": {
+    "html": "<p><a href=\"/washer/\">Compatibilità con la lavatrice</a>&#13;water connections</p>",
+    "actual": "Compatibilità con la lavatrice water connections"
+  },
+  "final": {
+    "html": "<p><a href=\"/washer/\">Compatibilità con la lavatrice</a>\nraccordi acqua</p>",
+    "actual": "Compatibilità con la lavatrice raccordi acqua"
+  }
+}

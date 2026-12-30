@@ -1,0 +1,24 @@
+MARKER wordpress_bootstrap_loaded
+PASS: two PHP prepare processes for one product: one winner
+PASS: disjoint batch can activate later
+PASS: native product save prevents cross-batch Finish while lease held
+PASS: four concurrent source observations commit
+PASS: locked merges retain every observation and old batch
+PASS: changed owner invalidates earlier Finish token
+PASS: current inventory 10441
+PASS: current inventory 12154
+PASS: saved WP page 13901
+PASS: current inventory 13901
+PASS: current inventory 13901
+PASS: valid explicit snapshot bound to current shared inventory
+Explicit ["worker_busy","worker_busy","manual_publish_protected","manual_publish_protected"]
+PASS: four concurrent explicit requests cannot reserve protected work
+PASS: isolated explicit retry test leaves protected failures unchanged
+Mock calls ["6b3570c923e026328bb2e60873634c6e"]
+PASS: four concurrent workers only call positive unrelated mock once
+PASS: 12 protected pending/failed tuples unchanged, including attempts and priorities
+PASS: unused but queued unresolved identity keeps batch protected
+PASS: concurrent shared manual insert: one winner and no overwrite
+PASS: simulated DB write failure rolls back all batches
+PASS: unreadable registry fails closed for direct and SQL paths
+PASS: old batch and global AI unchanged, no HTTP

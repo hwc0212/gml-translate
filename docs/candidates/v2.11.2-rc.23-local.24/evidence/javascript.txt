@@ -1,0 +1,4 @@
+checked language-switcher.js
+checked page-demand.js
+checked page-workflow.js
+checked translation-editor.js
