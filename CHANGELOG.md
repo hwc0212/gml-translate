@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.26 — local review candidate, 2026-12-30
+
+- Fail closed when translation memory or the gettext dictionary cannot be read. Skip discovery enqueue on read failure, avoid signing and caching the fallback, and let the next request read the dictionary normally.
+- Report bounded output reasons on incomplete responses and in cache diagnostics. Keep the 1 MiB input limit, memory safeguards and existing publication policy.
+- Sync GML Translation Core 0.9.57. No schema migration or external cache purge.
+
 ## 2.11.2-rc.23-local.25 — local review candidate, 2026-12-30
 
 - Invalidate the affected request-local translation and full dictionary marker after compatibility writes. Reload stored manual translations when an automatic candidate was skipped.

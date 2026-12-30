@@ -184,6 +184,9 @@ class GML_Gettext_Filter {
     private function load_dictionary() {
         $translator = new GML_Translator();
         $this->dict = $translator->get_dictionary( $this->target_lang );
+        if ( $translator->full_dictionary_read_failed() ) {
+            GML_Translation_Output_Buffer::register_gettext_failure( $this->target_lang );
+        }
     }
 
     /** Compatibility for callers of the old request-local shutdown callback. */

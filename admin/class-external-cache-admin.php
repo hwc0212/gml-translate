@@ -57,6 +57,33 @@ final class GML_External_Cache_Admin {
         if ( ! GML_Resource_Cache_Worker::retry( absint( $_POST['resource_id'] ) ) ) wp_die( 'Worker busy or retry could not be scheduled.', '', [ 'response' => 409 ] );
         wp_safe_redirect( admin_url( 'admin.php?page=gml-translate&tab=pages' ) ); exit;
     }
+    private static function output_diagnostics( array $error ) {
+        $labels = [
+            'dictionary_read' => __( 'Translation memory could not be read. Check database availability. Missing translations have not been inferred from the failed query.', 'gml-translate' ),
+            'html_limit' => __( 'Input HTML exceeded 1 MiB (1,048,576 bytes). Compare the uncompressed template and the signed-in toolbar.', 'gml-translate' ),
+            'memory_limit' => __( 'Insufficient PHP memory for safe translation. Check available memory during rendering.', 'gml-translate' ),
+            'inventory_version' => __( 'The inventory version check did not pass. Check the database upgrade status.', 'gml-translate' ),
+            'render_error' => __( 'HTML processing stopped unexpectedly. Check the server log for the same request.', 'gml-translate' ),
+            'publication_policy' => __( 'Public eligibility could not be confirmed. Check inventory, review and readiness for the same version.', 'gml-translate' ),
+        ];
+        $reason = $error['diagnostic']['output_reason'] ?? '';
+        $known = is_string( $reason ) && isset( $labels[$reason] );
+        echo '<details class="gml-output-diagnostics" style="margin:12px 0;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;border-left:4px solid #2271b1"' . ( $known ? ' open' : '' ) . '>';
+        echo '<summary><strong>' . esc_html__( 'Output protection', 'gml-translate' ) . '</strong></summary>';
+        if ( $known ) {
+            echo '<p>' . esc_html__( 'Last error response reported', 'gml-translate' ) . ' <code>' . esc_html( $reason ) . '</code> &mdash; ' . esc_html( $labels[$reason] ) . '</p>';
+        } else {
+            echo '<p>' . esc_html__( 'No output reason was recorded for the last error. This does not confirm a healthy response.', 'gml-translate' ) . '</p>';
+        }
+        echo '<p>' . esc_html__( 'SEO readiness describes the saved version. A response can still be protected. Compare its time and language with the saved version. A cached response may show an earlier result.', 'gml-translate' ) . '</p>';
+        echo '<p>' . esc_html__( 'Look for output_reason in resource evidence or a single-response report, or data-gml-output-reason on the robots meta tag. This hint cannot verify a response.', 'gml-translate' ) . '</p>';
+        echo '<table class="widefat striped"><tbody>';
+        foreach ( $labels as $code => $description ) {
+            echo '<tr><th scope="row"><code>' . esc_html( $code ) . '</code></th><td>' . esc_html( $description ) . '</td></tr>';
+        }
+        echo '</tbody></table></details>';
+    }
+
     public static function render() {
         if ( ! current_user_can( 'manage_options' ) ) return;
         $diagnostic = GML_Resource_Cache_Worker::diagnostics();
@@ -87,6 +114,7 @@ final class GML_External_Cache_Admin {
         echo '<dt>' . esc_html__( 'Last error observation (may be historical)', 'gml-translate' ) . '</dt><dd>' . esc_html( $error ? $date( $error['time'] ?? 0 ) . ' / ' . ( $error['error'] ?? '' ) : __( 'None recorded', 'gml-translate' ) ) . '</dd></dl>';
         echo '<p>' . esc_html__( 'Verification differences name the changed fields and SHA-256 digests only. Rendered/observed times are recorded when available; no page text is stored. A historical error does not describe every pending URL.', 'gml-translate' ) . '</p>';
         echo '<details><summary>' . esc_html__( 'Resource evidence (up to 20 pending resources)', 'gml-translate' ) . '</summary><pre style="max-height:24em;overflow:auto;white-space:pre-wrap">' . esc_html( wp_json_encode( $diagnostic, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ) . '</pre></details>';
+        self::output_diagnostics( $error );
         self::capture_form();
         if ( ! $diagnostic['pending_count'] ) { echo '</details>'; return; }
         echo '<form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="gml_cache_retry">';

@@ -200,7 +200,14 @@ final class GML_Cache_Proof_Capture {
             $record = self::fresh_record( $key );
             $signals = self::cache_signals( $response );
             if ( ! is_array( $record ) || ! isset( $record['input'] ) || $expires <= time() || ( $record['expires'] ?? null ) !== $expires ) {
-                return self::missing_pair( $record, self::fresh_record( $receipt ), $expires, $signals );
+                $failure = self::missing_pair( $record, self::fresh_record( $receipt ), $expires, $signals );
+                $reason = GML_Cache_Proof::unpaired_output_reason( wp_remote_retrieve_body( $response ) );
+                if ( $reason !== '' ) {
+                    $data = $failure->get_error_data();
+                    $data['capture']['output_reason'] = $reason;
+                    $failure->add_data( $data );
+                }
+                return $failure;
             }
             if ( ( $record['expected'] ?? null ) !== $expected || ! is_string( $record['proof_sha256'] ?? null )
                 || ! is_array( $record['stages'] ?? null ) || ! isset( $record['input']['trace']['parts'], $record['input']['trace']['paths'] ) ) {
