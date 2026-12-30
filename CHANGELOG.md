@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.27 — local review candidate, 2026-12-30
+
+- Flag a dangling Russian preposition after a complete English inline continuation before accepting automated output. Keep valid link lead-ins and existing translations intact.
+- On explicit cache retry, reset the failed request timestamp and diagnostic while retaining the last worker error and successful peer receipts for the same URL and version. Continue to verify every required response before acknowledgement.
+- Sync GML Translation Core 0.9.58. No change to body digest normalization, publication thresholds or automatic retry limits.
+
 ## 2.11.2-rc.23-local.26 — local review candidate, 2026-12-30
 
 - Fail closed when translation memory or the gettext dictionary cannot be read. Skip discovery enqueue on read failure, avoid signing and caching the fallback, and let the next request read the dictionary normally.

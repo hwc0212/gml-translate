@@ -4,7 +4,7 @@ Tags: translate, multilingual, ai, hreflang, language switcher
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.11.2-rc.23-local.26
+Stable tag: 2.11.2-rc.23-local.27
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,9 @@ All data is retained by default, including saved and manual translations, settin
 Valid language URLs remain accessible while translation is incomplete. Missing text uses the source language, and the page shows a translation-in-progress notice. Search publication follows the current page-by-language readiness policy (98 percent by default, with critical content and review protections); incomplete pages remain noindex and outside hreflang/sitemaps until ready.
 
 == Changelog ==
+
+= 2.11.2-rc.23-local.27 =
+* Hold suspected extra trailing words in English-to-Russian inline continuations for review. Keep stored translations untouched. Preserve completed adapter receipts on same-version cache retries and separate stale diagnostics from new attempts. Bundle Translation Core 0.9.58.
 
 = 2.11.2-rc.23-local.26 =
 * Prevent failed translation dictionary reads from being treated as missing text or stored as verified pages. Report output protection reasons without recording page text. Keep the 1 MiB input limit. Bundle Translation Core 0.9.57.
