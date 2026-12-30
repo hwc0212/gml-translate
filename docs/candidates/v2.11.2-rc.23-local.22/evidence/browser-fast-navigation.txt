@@ -1,0 +1,4 @@
+Earlier interim ZIP only, quick admin navigation during upload before adding any new batches.
+BROWSER upgrade 1
+{"checks": 4, "pageErrors": ["Transition was aborted because of invalid state. Page already revealed"], "blockedExternalOrigins": 1}
+Navigation wait changed in the test harness only. See browser-upgrade.txt for the final build.

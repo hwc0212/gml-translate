@@ -1,0 +1,24 @@
+{
+  "translate_code": "4375c985e8147be120ebd7ed6851f0c41b478f0b",
+  "core_tree_pairs": [
+    {
+      "tested": "53b666aed7bf51ed70a2ffb5cfbedef6980f6d2c",
+      "github": "ee9edc8fc575c6632979ea2b19a03e3ad7f7a1ac",
+      "tree": "3874d687a480f465722d22c91dd47fc8680715f3"
+    },
+    {
+      "tested": "41fd0f69874020559d4cc7dd85424fd21dcdb917",
+      "github": "ebb9e8315f83f866e8772f820b36ef9f1fb8c082",
+      "tree": "9742f05c56169cc4cc96c6a6eaf33c0583a4d9c6"
+    },
+    {
+      "tested": "8ff327f72d73483f4950987268ec09090e88edc0",
+      "github": "4af516d4e6fc954ecf621cf32d08fb31471ad0c0",
+      "tree": "1b9f45a2f84231d3d0eaa7cb4ceaa94565a537f8"
+    }
+  ],
+  "installer_sha256": "cfce99677402ac41528fd04922279dc8ce83ea2f6f1b06a63b59133a08098f3a",
+  "lock_diff_from_nas": "source.commit only, lock is not distributed in the plugin ZIP",
+  "installer_files_checked_against_git": 101,
+  "core_files_verified": 53
+}
