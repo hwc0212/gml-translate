@@ -1,0 +1,5 @@
+Browser 156.0.8078.79
+OK logged into disposable WordPress
+OK local.21 from original installer activated
+OK legacy resources visible after seed
+{"checks": 3, "pageErrors": [], "blockedExternalOrigins": 1}

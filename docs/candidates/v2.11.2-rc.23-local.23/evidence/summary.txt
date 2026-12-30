@@ -1,0 +1,27 @@
+sample 15: observed byte 99, index 37, before count 54, after count 57, five stages equal; verified
+sample 17: observed byte 99, index 40, before count 57, after count 60, five stages equal; verified
+sample 45: observed byte 99, index 57, before count 74, after count 77, five stages equal; verified
+82-part synthetic control identical across versions
+Chromium 1707 px: 3 matching cards, 8px gap, plain inline gap 5.09375 to 0px
+Chromium 390 px: 3 matching cards, 8px gap, plain inline gap 5.09375 to 0px
+11 worker/adapter scenarios, 6 direct URLs and one identity change: passed (mock I/O)
+3 proof test scripts passed
+Same 9 source key sets. Decimal and hex spaces restored. Italian link text checked in Chromium.
+Bidirectional proof compatibility matrix, 20/20
+Migration 37 scenarios 1405 assertions including repeated per-request guards. Languages ['en', 'es', 'de', 'ru', 'fr', 'it']
+Database cache 8 302
+Woo rotation 109 assertions, strict and counterfactual separated
+SEO 20
+68 database scenarios and 40 product integrations
+published-baseline 26
+published-multi 52
+published-release 14
+wctypes 13
+concurrency 21
+boundaries 25
+v1 11
+mixed 17
+boot 4
+NAS CLI origin verified. 83/83 PHP, four JS and 53 locked Core files.
+Web checkpoints (all 14): original protection, AI, baseline translations, empty AI queue, package hashes OK
+Chromium 11 runs, 42 checks, zero page errors. Active and final rollback to .22 verified

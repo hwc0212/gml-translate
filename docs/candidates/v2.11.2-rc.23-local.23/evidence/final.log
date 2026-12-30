@@ -1,0 +1,80 @@
+1d3d4f66d0d67d9a7f487fb6043d8d2bc9d8aeab0e24fc8e31ff65d169f16ad4
+tests/replay.php exit=0
+REPLAY {"sample":15,"lang":"en","removed_gaps":3,"digests":{"seal_input":"51eb3fb3d3eff1461308bbd07578de2a041476f342e698c4f900b3152ec68356","seal_marker_output":"51eb3fb3d3eff1461308bbd07578de2a041476f342e698c4f900b3152ec68356","buffer_before":"51eb3fb3d3eff1461308bbd07578de2a041476f342e698c4f900b3152ec68356","buffer_after":"51eb3fb3d3eff1461308bbd07578de2a041476f342e698c4f900b3152ec68356","anonymous_readback":"51eb3fb3d3eff1461308bbd07578de2a041476f342e698c4f900b3152ec68356"},"segment_count":57,"first_difference":null,"verify":"","changed_fields":[]}
+REPLAY {"sample":17,"lang":"en","removed_gaps":3,"digests":{"seal_input":"186139a6d44949a112ffbc803b5c07cee7639df33413bce69cd6bd3a5293d4ab","seal_marker_output":"186139a6d44949a112ffbc803b5c07cee7639df33413bce69cd6bd3a5293d4ab","buffer_before":"186139a6d44949a112ffbc803b5c07cee7639df33413bce69cd6bd3a5293d4ab","buffer_after":"186139a6d44949a112ffbc803b5c07cee7639df33413bce69cd6bd3a5293d4ab","anonymous_readback":"186139a6d44949a112ffbc803b5c07cee7639df33413bce69cd6bd3a5293d4ab"},"segment_count":60,"first_difference":null,"verify":"","changed_fields":[]}
+REPLAY {"sample":45,"lang":"en","removed_gaps":3,"digests":{"seal_input":"ca904ee969186141e4427fc45e69b8071816dc9a5caa3175644f12a9ff9cae2d","seal_marker_output":"ca904ee969186141e4427fc45e69b8071816dc9a5caa3175644f12a9ff9cae2d","buffer_before":"ca904ee969186141e4427fc45e69b8071816dc9a5caa3175644f12a9ff9cae2d","buffer_after":"ca904ee969186141e4427fc45e69b8071816dc9a5caa3175644f12a9ff9cae2d","anonymous_readback":"ca904ee969186141e4427fc45e69b8071816dc9a5caa3175644f12a9ff9cae2d"},"segment_count":77,"first_difference":null,"verify":"","changed_fields":[]}
+REPLAY {"sample":"non-card control","lang":"en","removed_gaps":0,"digests":{"seal_input":"1672e2f2e9092d682e6ff3bac8a198ff5056bc70e24673e69b5a1469eef447a9","seal_marker_output":"1672e2f2e9092d682e6ff3bac8a198ff5056bc70e24673e69b5a1469eef447a9","buffer_before":"1672e2f2e9092d682e6ff3bac8a198ff5056bc70e24673e69b5a1469eef447a9","buffer_after":"1672e2f2e9092d682e6ff3bac8a198ff5056bc70e24673e69b5a1469eef447a9","anonymous_readback":"1672e2f2e9092d682e6ff3bac8a198ff5056bc70e24673e69b5a1469eef447a9"},"segment_count":82,"first_difference":null,"verify":"","changed_fields":[]}
+tests/inline.php exit=0
+CASE ["literal",["Washer compatibility","water connections"],"Compatibilità con la lavatrice raccordi acqua"]
+CASE ["joined",["Washer compatibility","water connections"],"Compatibilità con la lavatriceraccordi acqua"]
+CASE ["decimal",["Washer compatibility","water connections"],"Compatibilità con la lavatrice raccordi acqua"]
+CASE ["hex",["Washer compatibility","water connections"],"Compatibilità con la lavatrice raccordi acqua"]
+CASE ["mixed",["Washer compatibility","water connections"],"Compatibilità con la lavatrice \n \traccordi acqua"]
+CASE ["nbsp",["Washer compatibility"," water connections"],"Compatibilità con la lavatrice water connections"]
+CASE ["comma",["Washer compatibility",", water connections"],"Compatibilità con la lavatrice, raccordi acqua"]
+CASE ["postcomma",["Washer compatibility","water connections"],"Compatibilità con la lavatrice, raccordi acqua"]
+CASE ["literal-entity",["Washer compatibility","&#32;water connections"],"Compatibilità con la lavatrice&#32;water connections"]
+tests/worker.php exit=0
+WORKER {"scenario":"happy","states":[[0,"requested",0,""],[1,"requested",0,""],[2,"requested",0,""],[3,"requested",0,""],[4,"requested",0,""],[5,"requested",0,""],[null,null,1,""]],"submits":6,"targets":["en","de","es","fr","it","ru"],"acks":[["original",6]]}
+WORKER {"scenario":"stale","states":[[0,"retry",0,"redirect_inventory_unverified"]],"submits":0,"targets":[],"acks":[]}
+WORKER {"scenario":"temporary","states":[[0,"requested",0,""],[0,"retry",0,"public_http_302"]],"submits":1,"targets":[],"acks":[]}
+WORKER {"scenario":"wrong-target","states":[[0,"requested",0,""],[0,"retry",0,"redirect_destination_mismatch"]],"submits":1,"targets":[],"acks":[]}
+WORKER {"scenario":"prose","states":[[0,"requested",0,""],[0,"retry",0,"render_fields_changed"]],"submits":1,"targets":["en"],"acks":[]}
+WORKER {"scenario":"flight","states":[[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""],[0,"requested",0,""]],"submits":8,"targets":["en","en","en","en","en","en","en","en"],"acks":[]}
+WORKER {"scenario":"bad-proof","states":[[0,"requested",0,""],[0,"retry",0,"invalid_render_signature"]],"submits":1,"targets":["en"],"acks":[]}
+WORKER {"scenario":"ack-race","states":[[0,"requested",0,""],[1,"requested",0,""],[2,"requested",0,""],[3,"requested",0,""],[4,"requested",0,""],[5,"requested",0,""],[6,"retry",0,"cache_confirmation_failed"]],"submits":6,"targets":["en","de","es","fr","it","ru"],"acks":[]}
+WORKER {"scenario":"lease-race","states":[[0,"requested",0,""],[1,"requested",0,""],[2,"requested",0,""],[3,"requested",0,""],[4,"requested",0,""],[5,"requested",0,""],[5,"requested",0,""]],"submits":6,"targets":["en","de","es","fr","it","ru"],"acks":[]}
+WORKER {"scenario":"after-first","states":[[0,"requested",0,""],[1,"requested",0,""],[0,"requested",0,""],[1,"requested",0,""],[2,"requested",0,""],[3,"requested",0,""],[4,"requested",0,""],[5,"requested",0,""],[null,null,1,""]],"submits":8,"targets":["en","en","de","es","fr","it","ru"],"acks":[["original",7]]}
+WORKER {"scenario":"retry-budget","states":[[0,"requested",0,""],[0,"retry",0,"render_fields_changed"],[0,"requested",0,"render_fields_changed"],[0,"retry",0,"render_fields_changed"],[0,"requested",0,"render_fields_changed"],[0,"retry",0,"render_fields_changed"],[0,"requested",0,"render_fields_changed"],[0,"retry",0,"render_fields_changed"],[0,"requested",0,"render_fields_changed"],[0,"retry",0,"render_fields_changed"],[0,"requested",0,"render_fields_changed"],[0,"failed",0,"render_fields_changed"],[0,"failed",0,"render_fields_changed"],[0,"requested",0,"render_fields_changed"],[1,"requested",0,"render_fields_changed"],[2,"requested",0,"render_fields_changed"],[3,"requested",0,"render_fields_changed"],[4,"requested",0,"render_fields_changed"],[5,"requested",0,"render_fields_changed"],[null,null,1,"render_fields_changed"]],"submits":12,"targets":["en","en","en","en","en","en","en","de","es","fr","it","ru"],"acks":[["original",12]]}
+DIRECT ["en","de","es","fr","it","ru"]
+IDENTITY {"blocked":[0,"failed",0,"render_fields_changed"],"reactivated":[0,"requested",0,"render_fields_changed"],"recheck":[0,"retry",0,"render_fields_changed"],"acks":[]}
+tests/test-page-readiness-policy.php exit=0
+PASS 98 exact page
+PASS 97.9 is not rounded up
+PASS 100 complete
+PASS navigation cannot hide missing body
+PASS critical missing
+PASS quality held
+PASS stale snapshot
+PASS current human rejection
+PASS global 37 cannot block ready page
+PASS global 99 cannot publish incomplete page
+PASS configured threshold
+11 policy cases passed
+PASS 92 auto + 6 manual + 2 source is 98 translated and 100 resolved
+PASS 97.9 resolved cannot round up
+PASS 98 resolved exact threshold
+PASS resolved coverage cannot bypass hold
+PASS measured source lengths report zero unknown items
+PASS unknown length remains visible and still blocks partial readiness
+PASS absent measurement is null and preserves complete-snapshot behavior
+tests/test-cache-proof-normalization.php exit=0
+OK normalized signed cache fields (95 checks)
+tests/test-format-quality.php exit=0
+OK format quality cases=55
+tests/test-cache-proof-fields.php exit=0
+PASS: one real head title is accepted
+PASS: one SVG title cannot replace or duplicate the head title
+PASS: two actual head titles remain rejected
+PASS: SVG-only title cannot satisfy a missing document title
+PASS: five symbol titles are legitimate body content
+PASS: missing head and SVG title is rejected
+PASS: HTML case and title entities retain their meaning
+PASS: SVG accessible labels remain part of the body digest
+PASS: SVG text changes still change the body digest
+PASS: description is taken from head, not SVG or body metadata
+PASS: robots cannot come from SVG or body metadata
+PASS: body canonical cannot override or duplicate the document canonical
+PASS: body-only description and robots are not invented as document metadata
+PASS: body canonical cannot satisfy a missing head canonical
+PASS: duplicate head descriptions remain rejected
+PASS: duplicate head canonicals remain rejected
+PASS: all existing document robots authorities remain recorded
+PASS: pre-existing head proof blocks a new seal
+PASS: pre-existing body proof still blocks a new seal
+PASS: oversize input remains rejected
+PASS: document root still supplies normalized language
+RESULT cache_proof_fields total=21 failed=0
+tests/test-cache-proof-inspection.php exit=0
+OK normalized signed cache fields (95 checks)
+OK exact body inspection (159 checks)

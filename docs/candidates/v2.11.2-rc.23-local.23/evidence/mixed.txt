@@ -1,0 +1,18 @@
+MARKER wordpress_bootstrap_loaded
+PASS: v1 directly usable after source change
+PASS: old v1 location excluded from new batches
+PASS: combined product batch preview
+PASS: combined product batch activation with existing text preparation
+PASS: v1 state preserved, declared source blocked
+PASS: v1 insert-only fill in mixed registry
+PASS: v1 fill preserves earlier human FR and product batch
+PASS: v1 safe Finish with product batch active
+PASS: v2 remains intact after v1 Finish
+PASS: normal final Finish returns to no protection
+PASS: saved WP product 12991
+PASS: real Woo product 12991 editable
+PASS: draft product rejected
+PASS: current inventory 12154
+PASS: stale product preview rejected even after new inventory
+PASS: no anonymous access
+PASS: no outbound HTTP

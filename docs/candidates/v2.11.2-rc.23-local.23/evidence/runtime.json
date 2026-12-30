@@ -1,0 +1,17 @@
+{
+  "version": "2.11.2-rc.23-local.23",
+  "wp": "7.2",
+  "php": "8.3.33",
+  "http_off": true,
+  "cron_off": true,
+  "files": {
+    "gml-translate/includes/vendor/gml-translation-core/src/class-cache-proof.php": "f2c918e6f17e3e2c2cb4b38c30b36aae8436b7f504f5501823972a11f84acdbe",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-html-parser.php": "c6b9d69686b97cbed566e063d45547c81458dae2d0972e00b0ce55fe9df5aa6e",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-resource-cache-worker.php": "7a94a3d17924ec2900d672f7e8eab3ca53590c24c09572d5133a45622766404b",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-manual-publish.php": "a333be12174bada5aeb8b69377e849ee87680bf7f148149815705cde9985cfbd",
+    "gml-translate/includes/class-litespeed-cache-adapter.php": "7109473c9fda488f7f223f22b7dd188c9f303035d7fb853e6b95283a515d7e87"
+  },
+  "php_files": 83,
+  "php_pass": 83,
+  "parser": "OK test-parser-safety"
+}

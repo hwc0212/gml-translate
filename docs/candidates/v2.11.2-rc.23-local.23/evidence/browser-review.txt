@@ -1,0 +1,7 @@
+Browser 156.0.8078.79
+OK logged into disposable WordPress
+OK 8 tuples, no write controls
+OK incomplete Finish refused without release
+OK manual French insert via Review
+OK French count decreased by one
+{"checks": 5, "pageErrors": [], "blockedExternalOrigins": 1}

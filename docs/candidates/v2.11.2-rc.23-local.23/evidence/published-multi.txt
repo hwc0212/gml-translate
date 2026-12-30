@@ -1,0 +1,53 @@
+MARKER wordpress_bootstrap_loaded
+PASS: load unchanged four-resource batch with AI on in four languages
+PASS: four original manual rows exist
+PASS: new batch preview post:product:10441
+PASS: post:product:10441 excludes baseline
+PASS: new batch preview post:product:12154
+PASS: post:product:12154 excludes baseline
+PASS: two products can also be previewed together
+PASS: within/across-batch duplicate rejected
+PASS: in-flight provider lock rejects prepare
+PASS: independent WooCommerce preview form
+PASS: activate from native admin form and bind Finish to batch ID
+PASS: stale overlapping two-product request rejected
+PASS: second independent product from disjoint preview
+PASS: existing protection covers 12213
+PASS: existing protection covers 12215
+PASS: existing protection covers 11695
+PASS: existing protection covers 511
+PASS: original guard byte-equivalent nested value
+PASS: ambiguous selection and crossed tokens refused
+PASS: preview and activation preserve AI, TM, cron, queue, inventories, cache options and HTTP count
+PASS: native save 10441
+PASS: native save 12154
+PASS: old token cannot finish after native product save
+PASS: current inventory 10441
+PASS: current inventory 12154
+PASS: review 50337e57-a45b-44a4-8ec7-37b5ca49ed4c
+PASS: per-batch shared + distinct product short description
+PASS: only two new assets by four languages per product
+PASS: read-only details and Finish scoped to ID
+PASS: read-only gap list uses correct batch
+PASS: review 849eccf6-ec39-4a6b-846a-30ca228c7697
+PASS: per-batch shared + distinct product short description
+PASS: only two new assets by four languages per product
+PASS: read-only details and Finish scoped to ID
+PASS: read-only gap list uses correct batch
+PASS: union blocks new assets everywhere, existing baseline not blocked
+PASS: four-language frontend creates no protected job
+PASS: inventory editor post:product:10441 es Shared syn
+PASS: inventory editor post:product:10441 de Shared syn
+PASS: inventory editor post:product:10441 ru Shared syn
+PASS: inventory editor post:product:10441 fr Shared syn
+PASS: inventory editor post:product:10441 fr Distinct s
+PASS: FR-only blocks Finish on ES DE RU
+PASS: inventory editor post:product:10441 es Distinct s
+PASS: inventory editor post:product:10441 de Distinct s
+PASS: inventory editor post:product:10441 ru Distinct s
+PASS: shared manual translation reused, distinct product remains incomplete
+PASS: native Finish removes only first product
+PASS: no other state, queue, TM, cron or cache mutation at Finish
+PASS: stale batch URLs and duplicate Finish rejected
+PASS: old request retains pre-Finish protection
+PASS: human translations unchanged, global AI still on, HTTP zero

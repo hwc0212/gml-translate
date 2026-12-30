@@ -1,0 +1,6 @@
+initial migration harness: 36/37, only manual-preserved failed
+MARKER wordpress_bootstrap_loaded
+[30-Dec-2026 01:08:23 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL native manual preview succeeds: gml_manual_resource A selected published post resource is unavailable.
+The first harness assigned the posts role to all destinations, including manual-preserved.
+The final harness checks that role rejection explicitly and uses an ordinary page for manual-preserved.
+The same package subsequently passed the entire 37-case run.
