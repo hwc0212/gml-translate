@@ -146,6 +146,16 @@ final class GML_Manual_Publish_Admin {
             echo '<tr><td><code style="overflow-wrap:anywhere">' . esc_html( $key ) . '</code><p>' . esc_html( implode( ' + ', $row['origins'] ) ) . '</p>';
             echo esc_html( $row['target_current'] ? __( 'Current target', 'gml-translate' ) : __( 'Non-current target', 'gml-translate' ) );
             if ( ! $row['source_current'] ) echo '<br>' . esc_html__( 'Non-current source', 'gml-translate' );
+            if ( ! $row['target_current'] || ! $row['source_current'] ) {
+                echo '<p>' . esc_html__( 'Blocked by queued work outside the current language pair. Changing languages can make old tasks runnable again.', 'gml-translate' ) . '</p>';
+            }
+            if ( ! empty( $row['batch_member'] ) ) {
+                echo '<p>' . esc_html__( 'Matches inventory in this batch, including dynamic content.', 'gml-translate' ) . '</p>';
+                if ( ! $row['registered'] ) echo '<p>' . esc_html__( 'Protected by inventory membership only. The saved identity list did not include this source.', 'gml-translate' ) . '</p>';
+            } elseif ( isset( $row['batch_member'] ) && in_array( 'live', $row['origins'], true ) ) {
+                echo '<p>' . esc_html__( 'Live reference outside the matching batch scope. This retained source is still protected across the site.', 'gml-translate' ) . '</p>';
+            }
+            if ( $source['state'] === 'unavailable' ) echo '<p>' . esc_html__( 'The source could not be verified. Do not translate the identifier or assume the reference is obsolete.', 'gml-translate' ) . '</p>';
             echo '</td><td><strong>' . esc_html( trim( $source['state'] . ' ' . $source['from'] ) ) . '</strong>';
             if ( $source['text'] !== '' ) echo '<p style="white-space:pre-wrap;overflow-wrap:anywhere">' . esc_html( $source['text'] ) . '</p>';
             if ( $shared['refs'] ) {

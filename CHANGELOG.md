@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.28 — local review candidate, 2026-12-31
+
+- Review and recheck dynamic inventory members covered by the worker before ending a resource batch. Keep unresolved work protected across language changes and shared references. Explain the source of each gap in the read-only view.
+- Preserve short captions in the signed body while verifying matching addresses in labelled email links. Missing address evidence, changed labels and real content differences still block cache acknowledgement.
+- Sync GML Translation Core 0.9.59. No schema migration, queue reset, new automatic retry or change to indexing policy.
+
 ## 2.11.2-rc.23-local.27 — local review candidate, 2026-12-30
 
 - Flag a dangling Russian preposition after a complete English inline continuation before accepting automated output. Keep valid link lead-ins and existing translations intact.
