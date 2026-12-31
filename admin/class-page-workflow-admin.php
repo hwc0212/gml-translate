@@ -96,7 +96,7 @@ final class GML_Page_Workflow_Admin {
             try {
                 $snapshot=GML_Manual_Translation::snapshot($id);
                 $pending = GML_Manual_Translation::pending_id_from_storage();
-                $conflict=is_wp_error($pending) || $pending===$id || !$snapshot || !hash_equals($expected,GML_Manual_Translation::token($snapshot));
+                $conflict=is_wp_error($pending) || $pending===$id || GML_Manual_Holds::frozen($id) || !$snapshot || !hash_equals($expected,GML_Manual_Translation::token($snapshot));
                 global $wpdb;
                 $ok=$conflict?false:$wpdb->update($wpdb->prefix.'gml_queue',['status'=>'failed','attempts'=>3,'priority'=>-1],['id'=>$id]);
             } finally { GML_Atomic_Option_Lock::release(GML_Queue_Processor::LOCK_OPTION,$lock); }
@@ -154,10 +154,7 @@ final class GML_Page_Workflow_Admin {
             $discovered=(new GML_Resource_Manifest_Discovery())->discover($resource,$lang);
             if(is_wp_error($discovered) || $discovered!==true) wp_send_json_error(['message'=>is_wp_error($discovered)?$discovered->get_error_message():'Page discovery failed.'],409);
             $manifest=GML_Resource_Manifest_Store::get_by_key($key);
-            $relations=GML_Resource_Manifest_Store::relation_table();
-            $count=$wpdb->query($wpdb->prepare("UPDATE {$wpdb->prefix}gml_queue q INNER JOIN $relations s ON s.source_hash=q.source_hash
-                SET q.priority=1000 WHERE s.resource_id=%d AND s.manifest_generation=%d AND q.target_lang=%s AND q.status='pending'",
-                $manifest->id,$manifest->manifest_generation,$lang));
+            $count=$manifest ? GML_Manual_Holds::prioritize($manifest,$lang) : false;
             if($count===false) wp_send_json_error(['message'=>'Priority update failed.'],500);
             if(GML_Translation_State::work_enabled()) GML_Queue_Processor::ensure_scheduled();
             wp_send_json_success(['state'=>'prioritized','message'=>__('Missing page text was queued and prioritized. Existing failures require explicit recovery. The background pause setting is unchanged.','gml-translate')]);

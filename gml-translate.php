@@ -3,7 +3,7 @@
  * Plugin Name: GML Translate
  * Plugin URI: https://huwencai.com/gml-translate
  * Description: AI multilingual translation for WordPress with stable language URLs, editable translations, glossary, queue controls, hreflang, and sitemap integration.
- * Version: 2.11.2-rc.23-local.28
+ * Version: 2.11.2-rc.23-local.29
  * Author: huwencai.com
  * Author URI: https://huwencai.com
  * License: GPL v2 or later
@@ -32,7 +32,7 @@ if ( defined( 'GML_TRANSLATION_HOST' ) && GML_TRANSLATION_HOST !== 'standalone' 
 }
 
 // Define plugin constants
-define('GML_VERSION', '2.11.2-rc.23-local.28');
+define('GML_VERSION', '2.11.2-rc.23-local.29');
 define('GML_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('GML_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('GML_PLUGIN_FILE', __FILE__);
@@ -140,7 +140,7 @@ class GML_Translate {
             && ! array_diff( array_keys( $_GET ), [ 'page', 'tab', 'manual_mode', 'manual_remaining', 'manual_batch' ] )
             && ( ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) === 'GET' && ! $_POST )
                 || ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) === 'POST'
-                    && in_array( $_POST['manual_action'] ?? '', [ 'resource_preview', 'resource_prepare', 'finish' ], true ) ) ) ) {
+                    && in_array( $_POST['manual_action'] ?? '', [ 'resource_preview', 'resource_prepare', 'finish', 'hold_preview', 'hold_confirm' ], true ) ) ) ) {
             remove_action( 'admin_init', [ $this, 'maybe_flush_rewrite_rules' ] );
             new GML_Admin_Settings();
             return;

@@ -1,3 +1,9 @@
+## 2.11.2-rc.23-local.29 — local review candidate, 2026-12-31
+
+- Manual Publishing can transfer inactive pending language pairs and separately confirmed external shared sources into independent protection. Current inventory, readiness, queue, references and scope are checked under the existing worker lease.
+- Archive in place, preserve manual translations, skip held work during priority updates and requests, and restore only to active protection. Each transfer reserves its original scope and slot for rollback. Restore before installing local.28.
+- Sync Core 0.9.60. No automatic migration, unarchive, retry, external purge or publication policy change.
+
 ## 2.11.2-rc.23-local.28 — local review candidate, 2026-12-31
 
 - Review and recheck dynamic inventory members covered by the worker before ending a resource batch. Keep unresolved work protected across language changes and shared references. Explain the source of each gap in the read-only view.

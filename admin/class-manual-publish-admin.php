@@ -12,6 +12,14 @@ final class GML_Manual_Publish_Admin {
         $action = is_string( $post['manual_action'] ?? null ) ? sanitize_key( $post['manual_action'] ) : '';
         $translations = isset( $post['manual_text'] ) && is_array( $post['manual_text'] ) ? wp_unslash( $post['manual_text'] ) : [];
         $expected = is_string( $post['manual_snapshot'] ?? null ) ? wp_unslash( $post['manual_snapshot'] ) : '';
+        if ( in_array( $action, [ 'hold_preview', 'hold_confirm' ], true ) ) {
+            $id = $post['manual_batch'] ?? '';
+            if ( ! is_string( $id ) || $id === '' || ( $this->batch !== '' && $this->batch !== $id ) || $this->creating ) return new WP_Error( 'batch', __( 'Select this protection first.', 'gml-translate' ) );
+            if ( $action === 'hold_preview' ) return GML_Manual_Holds::preview( $id );
+            return GML_Manual_Holds::confirm( $id, [
+                'token'=>$expected, 'action'=>$post['hold_word'] ?? '', 'queue'=>$post['hold_queue'] ?? '', 'shared'=>$post['hold_shared'] ?? '',
+            ] );
+        }
         if ( in_array( $action, [ 'resource_preview', 'resource_prepare' ], true ) ) {
             $keys = is_string( $post['manual_resources'] ?? null ) ? preg_split( '/\s+/', trim( wp_unslash( $post['manual_resources'] ) ) ) : [];
             $keys = array_values( array_filter( $keys ) ); $plans = [];
@@ -187,9 +195,9 @@ final class GML_Manual_Publish_Admin {
     }
 
     /** List only registered scope here. Fetch current inventory for the selected batch. */
-    private function batch_list( array $list, $base ) {
-        echo '<div class="gml-batches"><div class="gml-batches-header"><h2>' . esc_html__( 'Active protection batches', 'gml-translate' ) . ' (' . count( $list ) . '/' . GML_Manual_Publish::MAX_BATCHES . ')</h2>';
-        if ( count( $list ) < GML_Manual_Publish::MAX_BATCHES && ! $this->creating ) {
+    private function batch_list( array $list, $base, $reserved = 0 ) {
+        echo '<div class="gml-batches"><div class="gml-batches-header"><h2>' . esc_html__( 'Active protection batches', 'gml-translate' ) . ' (' . count( $list ) . '/' . ( GML_Manual_Publish::MAX_BATCHES - $reserved ) . ')</h2>';
+        if ( count( $list ) + $reserved < GML_Manual_Publish::MAX_BATCHES && ! $this->creating ) {
             echo '<a class="button button-primary" href="' . esc_url( add_query_arg( 'manual_batch', 'new', $base ) ) . '">' . esc_html__( 'New independent resource batch', 'gml-translate' ) . '</a>';
         }
         echo '</div><p>' . esc_html__( 'Review and finish one batch at a time. Shared sources stay protected while any batch covers them.', 'gml-translate' ) . '</p>';
@@ -222,6 +230,56 @@ final class GML_Manual_Publish_Admin {
         echo '</div>';
     }
 
+    private function hold_form( $id, $restore ) {
+        $this->start( 'hold_preview' );
+        echo '<input type="hidden" name="manual_batch" value="' . esc_attr( $id ) . '">';
+        submit_button( $restore ? __( 'Review restoration', 'gml-translate' ) : __( 'Review independent protection', 'gml-translate' ), 'secondary', 'submit', false );
+        echo '</form>';
+    }
+
+    private function hold_list( $held ) {
+        echo '<div class="card" style="max-width:980px;border-left:4px solid #2271b1"><h2>' . esc_html__( 'Independent protection', 'gml-translate' ) . '</h2>';
+        echo '<p>' . esc_html__( 'Only the listed queue pairs and shared identities remain on hold. Other work follows normal rules. No automatic expiry.', 'gml-translate' ) . '</p>';
+        foreach ( $held as $id => $batch ) {
+            $hold = $batch['independent'];
+            echo '<hr><p><strong>' . esc_html( sprintf( __( '%1$d archived tasks · %2$d shared sources', 'gml-translate' ), count( $hold['rows'] ), count( $hold['shared'] ) ) ) . '</strong> &nbsp; ' . esc_html( gmdate( 'Y-m-d H:i', $hold['at'] ) . ' UTC' ) . '</p>';
+            echo '<p>' . esc_html__( 'Reserved for rollback', 'gml-translate' ) . ' ';
+            foreach ( $batch['entries'] as $e ) echo '<code>' . esc_html( ( $e['post_type'] ?? $e['taxonomy'] ) . ' #' . $e['id'] ) . '</code> ';
+            echo '</p><details><summary>' . esc_html__( 'Held identities and original language pairs', 'gml-translate' ) . '</summary><ul>';
+            foreach ( $hold['rows'] as $qid => $row ) echo '<li>' . esc_html( '#' . $qid . ' · ' . $row['from'] . ' → ' . $row['to'] . ' · ' . $row['hash'] ) . '</li>';
+            foreach ( $hold['shared'] as $hash => $refs ) echo '<li>' . esc_html( sprintf( __( '%1$s · all languages · %2$d references at transfer', 'gml-translate' ), $hash, $refs ) ) . '</li>';
+            echo '</ul></details><p></p>';
+            $this->hold_form( $id, true );
+        }
+        echo '<p class="description">' . esc_html__( 'Each hold reserves its original batch slot and resources. Restore all batches here before rolling back to local.28. The older reader applies full original protection and does not support archive controls.', 'gml-translate' ) . '</p></div>';
+    }
+
+    private function hold_review( $plan ) {
+        $restore = $plan['action'] === 'RESTORE';
+        echo '<section class="card gml-hold-review" style="max-width:960px;border-top:4px solid #2271b1"><h2>' . esc_html( $restore ? __( 'Restore original protection', 'gml-translate' ) : __( 'Transfer remaining risks', 'gml-translate' ) ) . '</h2>';
+        echo '<p>' . esc_html( $restore ? __( 'Reapply the entire original batch. Tasks remain protected. Nothing will be translated, resumed or retried.', 'gml-translate' ) : __( 'Complete inventories checked. The original pages will return to normal processing. Only the risks below will stay protected. The original batch slot remains reserved for rollback.', 'gml-translate' ) ) . '</p>';
+        $this->start( 'hold_confirm', $plan['token'] );
+        echo '<input type="hidden" name="manual_batch" value="' . esc_attr( $plan['batch'] ) . '">';
+        if ( $plan['rows'] ) {
+            echo '<h3>' . esc_html__( 'Historical queue', 'gml-translate' ) . '</h3><table class="widefat striped"><thead><tr>';
+            foreach ( [ __( 'Queue ID', 'gml-translate' ), __( 'Pair', 'gml-translate' ), __( 'Source', 'gml-translate' ), __( 'Stored status', 'gml-translate' ) ] as $head ) echo '<th>' . esc_html( $head ) . '</th>';
+            echo '</tr></thead><tbody>';
+            foreach ( $plan['rows'] as $id => $row ) {
+                echo '<tr><td>#' . (int) $id . '</td><td>' . esc_html( $row['from'] . ' → ' . $row['to'] ) . '</td><td>' . esc_html( wp_html_excerpt( $plan['texts'][$id], 140, '…' ) ) . '</td><td>' . esc_html__( 'Pending · 0 attempts', 'gml-translate' ) . '</td></tr>';
+            }
+            echo '</tbody></table><p><label><input type="checkbox" required name="hold_queue" value="1"> ' . esc_html( $restore ? __( 'Restore these tasks under batch protection without scheduling them.', 'gml-translate' ) : __( 'Archive these inactive language pairs in place, even if the language is re-enabled.', 'gml-translate' ) ) . '</label></p>';
+        }
+        if ( $plan['shared'] ) {
+            echo '<h3>' . esc_html__( 'Shared sources · all languages', 'gml-translate' ) . '</h3>';
+            foreach ( $plan['shared'] as $hash => $n ) echo '<p><code>' . esc_html( $hash ) . '</code> ' . esc_html( sprintf( __( '%d external references at transfer · source unavailable', 'gml-translate' ), $n ) ) . '</p>';
+            if ( $plan['refs'] ) echo '<details><summary>' . esc_html__( 'View external resources', 'gml-translate' ) . '</summary><p>' . esc_html( implode( ', ', $plan['refs'] ) ) . '</p></details>';
+            echo '<p><label><input type="checkbox" required name="hold_shared" value="1"> ' . esc_html( $restore ? __( 'Return shared identities to the original batch.', 'gml-translate' ) : __( 'Protect these identifiers on current and future pages without guessing their text.', 'gml-translate' ) ) . '</label></p>';
+        }
+        echo '<p><label>' . esc_html( sprintf( __( 'Type %s to confirm', 'gml-translate' ), $plan['action'] ) ) . ' <input name="hold_word" required autocomplete="off" pattern="' . esc_attr( $plan['action'] ) . '"></label> ';
+        submit_button( $restore ? __( 'Restore protected batch', 'gml-translate' ) : __( 'Transfer and close batch', 'gml-translate' ), 'primary', 'submit', false );
+        echo ' <a href="' . esc_url( $this->remaining_url() ) . '">' . esc_html__( 'Cancel', 'gml-translate' ) . '</a></p></form></section>';
+    }
+
     public function render() {
         if ( ! current_user_can( 'manage_options' ) ) return;
         $this->batch = $_GET['manual_batch'] ?? ( $_POST['manual_batch'] ?? '' );
@@ -230,14 +288,36 @@ final class GML_Manual_Publish_Admin {
         if ( isset( $_GET['manual_remaining'] ) ) { $this->render_remaining(); return; }
         $stored = GML_Manual_Publish::state();
         if ( is_wp_error( $stored ) ) { echo '<p>' . esc_html( $stored->get_error_message() ) . '</p>'; return; }
-        $list = GML_Manual_Publish::batches( $stored );
+        if ( in_array( $_POST['manual_action'] ?? '', [ 'hold_preview', 'hold_confirm' ], true ) ) {
+            $result = $this->request( $_POST );
+            if ( is_wp_error( $result ) ) {
+                echo '<div class="notice notice-error inline"><p>' . esc_html( $result->get_error_message() ) . '</p></div>';
+            } elseif ( is_array( $result ) ) {
+                $this->hold_review( $result );
+                return;
+            } else {
+                echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Protection updated. No translation or retry was requested.', 'gml-translate' ) . '</p></div>';
+            }
+            $this->batch = '';
+            echo '<p><a href="' . esc_url( $this->remaining_url() ) . '">' . esc_html__( 'Reload protection status', 'gml-translate' ) . '</a></p>';
+            return;
+        }
+        $list = GML_Manual_Publish::active_batches( $stored );
+        $held = array_diff_key( GML_Manual_Publish::batches( $stored ), $list );
         $base = add_query_arg( [ 'page' => 'gml-translate', 'tab' => 'manual' ], admin_url( 'admin.php' ) );
+        if ( $held && ! $this->creating && $this->batch === '' ) {
+            $this->hold_list( $held );
+            if ( ! $list ) {
+                if ( count( $held ) < GML_Manual_Publish::MAX_BATCHES ) echo '<p><a class="button" href="' . esc_url( add_query_arg( 'manual_batch', 'new', $base ) ) . '">' . esc_html__( 'New independent resource batch', 'gml-translate' ) . '</a></p>';
+                return;
+            }
+        }
         if ( $list && ! in_array( $_POST['manual_action'] ?? '', [ 'finish', 'resource_prepare' ], true ) ) {
-            $this->batch_list( $list, $base );
+            $this->batch_list( $list, $base, count( $held ) );
         }
         if ( ! empty( $_POST['manual_action'] ) ) echo '<p><a href="' . esc_url( $base ) . '">' . esc_html__( 'All active batches', 'gml-translate' ) . '</a></p>';
         if ( $this->creating ) { $this->batch = ''; $this->render_resources(); return; }
-        if ( count( $list ) > 1 && $this->batch === '' ) return;
+        if ( count( $list ) + count( $held ) > 1 && $this->batch === '' ) return;
         $active = GML_Manual_Publish::select( $stored, $this->batch );
         if ( is_wp_error( $active ) ) { echo '<p>' . esc_html( $active->get_error_message() ) . '</p>'; return; }
         if ( $active ) $this->batch = $active['id'];
@@ -337,6 +417,8 @@ final class GML_Manual_Publish_Admin {
             if(is_wp_error($review)){echo '<div class="notice notice-error"><p>'.esc_html($review->get_error_message()).'</p></div>';return;}
             $this->resource_summary($review);
             if ( $review['remaining'] ) {
+                echo '<p>' . esc_html__( 'If all selected inventories are complete, review historical language tasks and unknown sources used only on other pages. Previewing makes no changes.', 'gml-translate' ) . '</p>';
+                $this->hold_form( $this->batch, false );
                 echo '<p><a class="button" href="' . esc_url( $this->remaining_url( 1 ) ) . '">' . esc_html__( 'Inspect remaining translations (read only)', 'gml-translate' ) . '</a></p>';
             }
             echo '<p>'.esc_html__('Add missing translations in the inventory editor for every required language. Protection stays active until this batch passes the completion check.','gml-translate').'</p>';
