@@ -1,0 +1,16 @@
+{
+  "package": "gml-translate-2.11.2-rc.23-local.13.zip",
+  "bytes": 512730,
+  "sha256": "1c729bfaf3dd687bc8a1a5dad58b41bfa5d1474cbe32adb75ebb54b90baad8ec",
+  "files": 101,
+  "source": "574708288b16d82d5624475f98a1699efd819e3a",
+  "core": "165ac68b4da83d6c50e5f5f21b8646c15be7d304",
+  "core_version": "0.9.45",
+  "core_files": 53,
+  "changed_from_inspect": [
+    "gml-translate/gml-translate.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-cache-proof.php",
+    "gml-translate/includes/vendor/gml-translation-core/src/class-resource-manifest-manager.php",
+    "gml-translate/readme.txt"
+  ]
+}

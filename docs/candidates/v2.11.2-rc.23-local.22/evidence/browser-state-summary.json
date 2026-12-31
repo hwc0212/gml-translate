@@ -1,0 +1,182 @@
+[
+  {
+    "phase": "seed",
+    "group_count": 1,
+    "missing": [
+      32
+    ],
+    "unregistered": [
+      0
+    ],
+    "tm_count": 4,
+    "shared_blocked": false,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "upgraded",
+    "group_count": 1,
+    "missing": [
+      32
+    ],
+    "unregistered": [
+      0
+    ],
+    "tm_count": 4,
+    "shared_blocked": false,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "added",
+    "group_count": 3,
+    "missing": [
+      32,
+      0,
+      0
+    ],
+    "unregistered": [
+      0,
+      0,
+      0
+    ],
+    "tm_count": 4,
+    "shared_blocked": false,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "edit",
+    "group_count": 3,
+    "missing": [
+      32,
+      8,
+      8
+    ],
+    "unregistered": [
+      0,
+      0,
+      0
+    ],
+    "tm_count": 4,
+    "shared_blocked": true,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "manual",
+    "group_count": 3,
+    "missing": [
+      32,
+      7,
+      8
+    ],
+    "unregistered": [
+      0,
+      0,
+      0
+    ],
+    "tm_count": 5,
+    "shared_blocked": true,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "complete-a",
+    "group_count": 3,
+    "missing": [
+      32,
+      0,
+      4
+    ],
+    "unregistered": [
+      0,
+      0,
+      0
+    ],
+    "tm_count": 12,
+    "shared_blocked": true,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "first-finished",
+    "group_count": 2,
+    "missing": [
+      32,
+      4
+    ],
+    "unregistered": [
+      0,
+      0
+    ],
+    "tm_count": 12,
+    "shared_blocked": true,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "complete-b",
+    "group_count": 2,
+    "missing": [
+      32,
+      0
+    ],
+    "unregistered": [
+      0,
+      0
+    ],
+    "tm_count": 16,
+    "shared_blocked": true,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "safe",
+    "group_count": 1,
+    "missing": [
+      32
+    ],
+    "unregistered": [
+      0
+    ],
+    "tm_count": 16,
+    "shared_blocked": false,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  },
+  {
+    "phase": "rollback",
+    "group_count": 1,
+    "missing": [
+      32
+    ],
+    "unregistered": [
+      0
+    ],
+    "tm_count": 16,
+    "shared_blocked": false,
+    "original_guard_match": true,
+    "baseline_preserved": true,
+    "ai": true,
+    "queue": 0
+  }
+]

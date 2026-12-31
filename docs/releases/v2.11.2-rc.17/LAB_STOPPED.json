@@ -1,0 +1,10 @@
+{
+  "stopped": [
+    "gmlsource1130-web",
+    "gmlsource1130-db"
+  ],
+  "all_owned_test_containers_stopped": true,
+  "data_preserved": true,
+  "other_services_touched": false,
+  "production_access": false
+}

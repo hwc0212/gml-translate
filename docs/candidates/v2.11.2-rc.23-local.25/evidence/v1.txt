@@ -1,0 +1,13 @@
+MARKER wordpress_bootstrap_loaded
+PASS: saved WP page 11695
+PASS: current inventory 11695
+PASS: saved WP product 10441
+PASS: real Woo product 10441 editable
+PASS: current inventory 10441
+PASS: saved WP product 12154
+PASS: real Woo product 12154 editable
+PASS: current inventory 12154
+PASS: local.21 text preview
+PASS: local.21 text protection
+PASS: v1 in original format
+[WooCommerce translation-domain timing notice in test bootstrap]

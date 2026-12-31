@@ -1,0 +1,15 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: taxonomy source schema ready
+PASS: 36 distinct synthetic product_tag source references constructed
+PASS: legacy unqueued counter includes 108 source-unavailable asset-language pairs
+PASS: legacy unknown original is not fabricated for de
+PASS: source noindex remains effective for de
+PASS: legacy unknown original is not fabricated for es
+PASS: source noindex remains effective for es
+PASS: legacy unknown original is not fabricated for ru
+PASS: source noindex remains effective for ru
+PASS: rc.17 already lists a selected-resource source gap
+PASS: rc.17 has no unselected global inventory lookup
+OBSERVATION {"resources":36,"unqueued_total":108,"current_queue_count":0,"sample_key":"term:product_tag:2","sample_missing_source":true,"source_index_policy":"noindex"}
+OK rc.17 taxonomy integrity baseline

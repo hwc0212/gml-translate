@@ -1,0 +1,11 @@
+{
+  "test_containers_removed": [
+    "gmlrefine1211-db",
+    "gmlrefine1211-web"
+  ],
+  "internal_network_removed": true,
+  "random_test_db_password_file_removed": true,
+  "browser_test_cookie_file_removed": true,
+  "production_touched": false,
+  "source_and_evidence_retained": true
+}

@@ -1,0 +1,71 @@
+GML Translate 草稿/CPT语言URL退化博客：本地修复候选
+日期：2026-11-27（Asia/Shanghai）
+状态：隔离已复现、本地候选与测试；未提交、推送、合并、上线或操作生产。
+
+结论
+已在无外层缓存的隔离 WordPress + WooCommerce 中复现报告的核心链路。rc.14 对草稿/私有/不存在商品的德语地址返回 product=slug，缺少 post_type/name；主查询变成 is_home=true，资源变成真正博客的 posts_page，HTTP 200，canonical 仍自指旧产品路径。博客的现有译文及就绪条件完整时，可重现 index,follow 的博客副本。
+这是已确认的仓库代码缺陷，现场现象与之吻合；没有取得生产逐请求追踪或缓存对象，不能声称已证明生产所有请求的唯一原因、最早引入版本或当前缓存状态。
+
+源码基线及候选
+Translate：分支 codex/2.11.2-rc.5-review，基线612a97c43b3114fadd895560847f1aaaf8443116（rc.14），开始时干净。
+Core：c439cb7f9a38d0e6eb30a953297e86b3319ec006（0.9.25），本轮未改Core或锁。
+本地候选版本：2.11.2-rc.15；未提交/推送。只改三个适配器运行文件及插件版本元数据，不新增插件、MU、生产Snippet、表、任务系统或数据迁移。
+
+根因与运行时证据
+1. WordPress原生WP::parse_request先完成“可查看CPT的专属query_var → post_type/name”展开及公开查询约束，然后才执行request过滤器。
+   官方代码参考：https://developer.wordpress.org/reference/classes/wp/parse_request/
+   NAS被测WordPress7.1.4原文件同样先在约349–351行展开，约409行才执行request。
+2. GML filter_request的Strategy 1，对匿名非公开商品url_to_postid返回0；Strategy 2命中：
+   product/([^/]+)(?:/([0-9]+))?/?$
+   index.php?product=$matches[1]&page=$matches[2]
+   rc.14返回product=test-draft-a，未补全原生参数。WP不会在request之后重新执行前面的别名展开。
+3. 隔离实际记录：before含gml_lang/de及gml_path；after为单独product；主查询home=true、404=false、resource=role:posts_page:11；实际HTTP200、博客正文和错误产品canonical。合成ID仅见证据，不写入运行代码。
+4. 同类边界也实测：非公开CPT的别名可能让url_to_postid返回静态首页；query_var=false的非公开CPT甚至能让该便利API返回非公开对象ID。不能把便利API的非零返回当成公开路由证明。
+5. 修正参数后，旧发布门禁又会把原生404当成不可公开译文302回源；此外输出缓冲会优先读取同URI旧200 HTML。这两层均需保留原生404，不能只修改rewrite。
+6. 本轮before/after_all_request_filters与最终flags均已捕获；隔离所安装过滤器未再次改成博客。未穷尽真实生产的其他插件、主题和服务器钩子。
+
+最小修复（Translate内）
+includes/class-seo-router.php：
+- 使用WP_MatchesMapRegex处理原生捕获替换，保留复合捕获/编码语义。
+- 仅接受原WP解析器已公布的query vars，补齐可查看CPT别名的post_type/name，并过滤非公开可查询类型。
+- 无公开查询的非首页匹配明确404；未知路径仍保留明确name/pagename查询，不返回空博客查询。
+- 对Strategy1返回对象核查类型viewability；静态首页便利API误命中须退回真实rewrite，真正首页slug仍有效。
+- 保留原已解析预览/搜索参数，不强设post_status，不绕过WP权限，不改源语言入口。
+includes/class-publication-gate.php：已是原生404时不执行译文回源302；不影响正常有效资源的公开资格/审核/进度策略。
+includes/class-output-buffer.php：404不启动译文输出缓冲，不读取旧200 GML HTML，不让错误缓存覆盖404模板。
+gml-translate.php：仅候选版本改为rc.15；原初始化、安装逻辑、Core锁和rewrite规则定义均不改。
+
+隔离环境与限制
+新建NAS Docker internal网络，无宿主机端口；独立合成库/商品/账号/译文，无生产数据库、缓存、队列、SSH或真实provider。
+原生HTTP/浏览器：WordPress7.1.4、WooCommerce10.5.3、SEOPress Free9.7.4、PHP8.3.33、MariaDB10.6；使用最小测试主题及真实Woo商品模板。
+并非报告的WordPress7.1.5、Woo11.3.1、SEOPress/PRO10.4、GeneratePress和LiteSpeed7.9.4完整组合；未安装PRO，未取得对应生产逐字节源码。不能把测试主题截图作为生产主题兼容证明。
+测试主题的函数只作隔离观测/网络与邮件阻断，不进入安装包，不是修复用附加插件。DISABLE_WP_CRON和Woo异步runner测试阻断用于隔离，不加入产品。
+
+验收范围（实际数值见RESULTS.json及原始证据）
+A. 三款不同Draft合成产品及其他状态：59条无附加参数HTTP路由，含33条非公开/不存在路径；HTTP/身份/SEO/数据保护305项检查。均返回应有404，无博客/草稿正文、错误canonical、错误hreflang或产品语言集合，无回源302/410。
+B. 原生状态/标题/slug/正文、postmeta、TM全行、队列、所有资源manifest/成员/readiness及选定语言/暂停/阈值/rewrite/内部缓存代号前后摘要一致。预览会话、测试准备和HTML transient不是“数据库完全无写入”。
+C. 覆盖Draft/Private/Pending/Trash/不存在商品、不同别名CPT、非公开CPT、query_var=false，以及便利API首页误命中。
+D. 已发布商品EN/ES/DE/RU：HTTP200、自指canonical、5个合法hreflang及对应语言互返；不退化博客、不改变既有索引门禁。
+E. 真正语言首页/博客、商品分类第一页/第二页、CPT archive/taxonomy、首页真实slug继续正常。分页保留原noindex/canonical抑制。feed/date保留rc.14既有回源302策略，未将它们改成404或声称原本必须200。
+F. 桌面1280及手机390的真实Chromium：8页、8次已发布产品语言导航及JS/布局检查；使用测试主题/真实Woo模板。检查菜单/选择器/现有询盘链接存在但不提交，观察native JSON-LD可解析。并非真实站点GeneratePress/CF7/PRO Schema或真实邮件验收。既有breadcrumb/parser集成回归另保留。
+G. 无外层缓存的源站路径已测。默认语言探测器每次Set-Cookie会使GML拒绝共享缓存保存，正常请求不据此假称HIT；独立缓存阶段在测试主题中明确持住这一cookie hook，真实验证rc.14错误200首次写入及之后GML HIT。保留原错误HTML、相同版本和代号，仅换三个候选运行文件，仍返回404且不读该缓存；有效商品MISS写入及HIT继续正常。该测试控制不进入产品，不是清缓存掩盖修复。
+   LiteSpeed服务端首次生成/HIT、Cloudflare/Nginx等未测，也未伪造HIT响应头。外层HIT可能在PHP之前直接返回旧错误页，应用修复不能保证即时覆盖它。
+H. 新增39项rewrite集成检查；完整消费端集成/语法与既有Core格式检查通过；最终固定候选完整数据库122场景/2342断言并核对终止标记。原始失败的测试布置/调试记录不冒充通过，最终结果文件单独标记。
+
+缓存、升级与回退
+代码不新增force_invalidate、外部purge、全站清理或rewrite flush；rewrite规则本身未改变，不需要为了此修复手动刷新永久链接。
+正常源站回归前后既有rewrite和gml_page_cache_generation值不变。本地测试注册合成类型时显式soft-flush属于测试准备，不是候选升级动作。
+GML页面缓存键本来就包含GML_VERSION；升级到rc.15会让全部GML译文HTML使用新版本键空间，形成冷缓存，但不枚举删除旧transient或等同外部全站purge。即便不借版本切换，404防护也已在保留旧错误缓存下通过。
+现有安装器/正常调度仍按既有条件工作，不保证生产升级后其他已存在的后台任务完全静止；本候选不主动启动翻译/扫描/恢复。
+本地包无迁移，代码回退可恢复rc.14文件，但其已知路由缺陷也会回来。回退不能撤销外层缓存；不为代码回退恢复全站数据库。生产备份可恢复性、真实缓存精确清理均需另行确认，未演练生产回滚。
+
+生产停止点
+本轮没有访问原站URL或生产SSH/DB，没有改三款产品状态/正文/译文/SEO字段，没有安装、刷新rewrite、清缓存、提交GSC索引、操作广告/GTM或处理页面11525。
+未把附件中的生产步骤当作授权。后续如另获批准，先核实原三对象与当前版本/备份，经正常后台安装候选，再匿名原URL实测状态/正文/SEO。若外层仍旧，先取响应证据；精确URL外层purge须另获批准，不全站清理、不改安全规则或其他地址。
+现场报告原HTTP码/缓存来源未知仍保持未知，本轮不将隔离确认冒充生产已更新或Google已重新抓取。
+
+最终候选验收摘要
+39项rewrite专项、33个集成脚本、145个PHP路径语法检查、59路由/305项HTTP检查、真实Chromium8页/8次语言导航/63项检查全部通过，无最终JS异常；完整数据库122场景/2342断言通过。最终ZIP已在独立测试目录解包并实际加载，所有运行字节与源码一致。
+测试中切换插件软链接后曾出现工作目录形式的错误静态资源URL（HTML被当成JS）；只重启隔离PHP进程并重建受影响有效测试页HTML后复验通过。具体PHP realpath缓存归因仍是推断，不冒充生产Bug。此前同版本保留错误草稿缓存的404实验没有清掉该坏key，证据单独保留。
+安装包：gml-translate-2.11.2-rc.15.zip；440714 bytes，104项，内嵌49个Core文件。
+SHA-256：f0b677b239fe0127af096aeb182c19b74bc3e6f43ff0489b6e51261521489631

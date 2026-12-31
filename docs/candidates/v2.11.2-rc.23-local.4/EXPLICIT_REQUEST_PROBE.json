@@ -1,0 +1,10 @@
+{
+  "environment": "disposable NAS WordPress and MariaDB; actual candidate ZIP",
+  "probe": "warm parent job cache; second PHP process accepts one request; parent requests another identity",
+  "error": "manual_busy",
+  "before_id": 1,
+  "after_id": 1,
+  "overwritten": false,
+  "provider_http_attempts": 0,
+  "conclusion": "The existing explicit-request entry path rejected a second accepted job in this fixture. No additional defect reproduced."
+}

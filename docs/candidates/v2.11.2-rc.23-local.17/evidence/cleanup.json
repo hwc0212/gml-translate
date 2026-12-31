@@ -1,0 +1,7 @@
+{
+  "containers": 6,
+  "network_internal": true,
+  "published_ports": 0,
+  "containers_and_network_absent": true,
+  "test_credentials_removed": true
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "script": "legacy-retry.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 30
+  },
+  {
+    "script": "worker-integrity.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 37
+  },
+  {
+    "script": "explicit-integrity.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 46
+  },
+  {
+    "script": "sample-resume.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 22
+  },
+  {
+    "script": "sample-schedule.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 5
+  },
+  {
+    "script": "queue-scopes.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 24
+  },
+  {
+    "script": "provider-budget.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 113
+  },
+  {
+    "script": "queue-budget.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 18
+  },
+  {
+    "script": "worker-continuation.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 4
+  },
+  {
+    "script": "worker-recovery.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 34
+  },
+  {
+    "script": "cache-confirmation.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 20
+  },
+  {
+    "script": "cache-generation-race.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 11
+  },
+  {
+    "script": "css-registration.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 35
+  },
+  {
+    "script": "cache-response-boundary.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 20
+  },
+  {
+    "script": "cache-worker-verification.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 87
+  },
+  {
+    "script": "cross-resource-cache-redirect.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 2
+  },
+  {
+    "script": "permanent-redirect.php",
+    "exit": 0,
+    "wp": true,
+    "pass_lines": 106
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "node": "v24.24.0",
+  "scripts": [
+    "assets/js/language-switcher.js",
+    "assets/js/page-demand.js",
+    "assets/js/page-workflow.js",
+    "assets/js/translation-editor.js"
+  ],
+  "exit": 0
+}

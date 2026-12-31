@@ -1,0 +1,37 @@
+siblings 0 33 MARKER wordpress_bootstrap_loaded
+PASS: schema
+VERSION 2.11.2-rc.23-local.24
+PASS: correct product permalink
+PASS: synthetic de
+PASS: synthetic es
+PASS: synthetic fr
+PASS: synthetic ru
+LANG ["pending",["en","de","es","fr"],["en","de","es","fr","ru"],["\/product\/synthetic-pending\/","\/de\/product\/synthetic-pending\/","\/es\/product\/synthetic-pending\/","\/fr\/product\/synthetic-pending\/","\/ru\/product\/synthetic-pending\/"]]
+PASS: eligibility adds only ru
+PASS: same inventory generation
+PASS: stale token cannot remove latest intent
+PASS: five exact URLs present
+PASS: internal key rotated en
+PASS: internal key rotated de
+PASS: internal key rotated es
+PASS: internal key rotated fr
+PASS: internal key rotated ru
+PASS: absent adapter keeps new plan unconfirmed
+PASS: correct product permalink
+PASS: synthetic de
+PASS: synthetic es
+PASS: synthetic fr
+PASS: simulate prior acknowledgement
+PASS: synthetic ru
+LANG ["consumed",["en","de","es","fr"],["en","de","es","fr","ru"],["\/product\/synthetic-consumed\/","\/de\/product\/synthetic-consumed\/","\/es\/product\/synthetic-consumed\/","\/fr\/product\/synthetic-consumed\/","\/ru\/product\/synthetic-consumed\/"]]
+PASS: eligibility adds only ru
+PASS: same inventory generation
+PASS: stale token cannot remove latest intent
+PASS: five exact URLs present
+PASS: internal key rotated en
+PASS: internal key rotated de
+PASS: internal key rotated es
+PASS: internal key rotated fr
+PASS: internal key rotated ru
+PASS: absent adapter keeps new plan unconfirmed
+PASS: AI still on and no transport

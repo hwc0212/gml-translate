@@ -1,0 +1,10 @@
+Isolated synthetic product save and review. No live data.
+Intermediate build 1 registered three identities instead of two. The extra identity was the matching internal product type label "simple".
+Intermediate build 2 filtered relationship registration only. Save showed two protected identities for each product.
+Separate review after all translations on the first product had been filled:
+10441 inventory_current=true unregistered_sources=1 remaining=0 scope_fault=none
+12154 inventory_current=true unregistered_sources=1 remaining=4 scope_fault=none
+Both unregistered_sources entries: simple, context text.
+Attempted Finish of 10441 retained all three guards. The new focused assertion also failed on this intermediate build.
+Final build 8ff327f72d73 uses the same internal flag predicate for relationship registration and local post field extraction.
+Decisive checks: wctypes.txt and the unregistered fields in web-edit, web-complete-a and web-first-finished. Each is a separate disposable process.

@@ -1,0 +1,2 @@
+No A081 runtime changes. Manual-save controller, snapshot token, missing-only TM transaction, readiness code and protection classes are byte-identical between local.8 and local.9.
+See ../PROTECTED_INVARIANTS.json for verified per-file SHA-256.

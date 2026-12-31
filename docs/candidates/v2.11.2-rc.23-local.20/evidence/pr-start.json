@@ -1,0 +1,42 @@
+{
+  "gml-translate": {
+    "url": "https://github.com/hwc0212/gml-translate/pull/3",
+    "head": "codex/2.11.2-rc.5-review",
+    "head_sha": "d2be0e59f92f670ea5ac8e91d99dfd27780c3b00",
+    "base": "codex/upgrade-lock-hotfix",
+    "base_sha": "f23a0dfc7a347fe3abe02ceadf7d13a324a7f491",
+    "merged": false,
+    "mergeable": true,
+    "state": "open",
+    "changed_files": 855,
+    "commits": 60,
+    "push": [
+      {
+        "id": 51915803968,
+        "conclusion": "success",
+        "status": "completed"
+      }
+    ],
+    "pull_request": [
+      {
+        "id": 51915810976,
+        "conclusion": "success",
+        "status": "completed"
+      }
+    ]
+  },
+  "gml-translation-core": {
+    "url": "https://github.com/hwc0212/gml-translation-core/pull/1",
+    "head": "codex/0.9.17-review",
+    "head_sha": "58fa769dfffde993c6f6fd7ae2adac78372b8405",
+    "base": "codex/upgrade-lock-hotfix",
+    "base_sha": "63efe6bb5f49a7850cf5df9addbc6feb4591a388",
+    "merged": false,
+    "mergeable": true,
+    "state": "open",
+    "changed_files": 90,
+    "commits": 52,
+    "push": [],
+    "pull_request": []
+  }
+}

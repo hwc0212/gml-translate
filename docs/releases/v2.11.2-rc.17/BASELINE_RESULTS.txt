@@ -1,0 +1,12 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: source fixture installation ready
+PASS: initial complete inventory saved
+PASS: old complete page starts ready
+PASS: pure inventory accepts a new untranslated member
+PASS: actual PHP/SQL policy sees 166 of 167
+PASS: inventory refresh changes neither queue/schedules/controls nor any saved translation
+PASS: rc.16 loses source length and blocks an otherwise small missing item
+PASS: rc.16 Review exposes only the missing hash
+OBSERVATION {"required":167,"translated":166,"unknown":1,"ready":false,"queue":0,"review_source":""}
+OK real WordPress baseline source gap

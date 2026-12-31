@@ -1,0 +1,84 @@
+{
+  "16": {
+    "sha256": "cdc2ad33367fc52010c2b31c5d0f2ad1198f0b762fe7a9044ac27cecd97c294b",
+    "result": {
+      "version": "2.11.2-rc.23-local.16",
+      "selected": 1,
+      "chosen_source": "fr",
+      "resume": true,
+      "mock_calls": [
+        [
+          "fr",
+          "it"
+        ]
+      ],
+      "items": [
+        {
+          "source_lang": "en",
+          "status": "failed",
+          "attempts": "3"
+        },
+        {
+          "source_lang": "fr",
+          "status": "completed",
+          "attempts": "0"
+        }
+      ],
+      "sample_count": 0,
+      "network": 0
+    }
+  },
+  "17": {
+    "sha256": "5127d7bc82911051014ae7aed6ab4fd832d5b0630f81c63afc1eaeef5dc10fa3",
+    "result": {
+      "version": "2.11.2-rc.23-local.17",
+      "selected": 1,
+      "chosen_source": "fr",
+      "resume": true,
+      "mock_calls": [],
+      "items": [
+        {
+          "source_lang": "en",
+          "status": "failed",
+          "attempts": "3"
+        },
+        {
+          "source_lang": "fr",
+          "status": "pending",
+          "attempts": "0"
+        }
+      ],
+      "sample_count": 1,
+      "network": 0
+    }
+  },
+  "18": {
+    "sha256": "b6bff29030563d5e4d238b8152a84bd910a66de27699d3d3552f0b1684ca8561",
+    "result": {
+      "version": "2.11.2-rc.23-local.18",
+      "selected": 1,
+      "chosen_source": "en",
+      "resume": true,
+      "mock_calls": [
+        [
+          "en",
+          "it"
+        ]
+      ],
+      "items": [
+        {
+          "source_lang": "en",
+          "status": "completed",
+          "attempts": "0"
+        },
+        {
+          "source_lang": "fr",
+          "status": "failed",
+          "attempts": "3"
+        }
+      ],
+      "sample_count": 0,
+      "network": 0
+    }
+  }
+}

@@ -3,6 +3,7 @@ require_once __DIR__ . '/../bootstrap-mock.php';
 require_once __DIR__ . '/../../gml-translate.php';
 
 foreach ( [
+	'GML_Language_Detector',
 	'GML_HTML_Parser',
 	'GML_Translator',
 	'GML_Gemini_API',

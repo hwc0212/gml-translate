@@ -1,0 +1,54 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: taxonomy source schema ready
+PASS: 36 distinct synthetic product_tag source references constructed
+PASS: legacy unqueued counter includes 108 source-unavailable asset-language pairs
+PASS: legacy unknown original is not fabricated for de
+PASS: source noindex remains effective for de
+PASS: legacy unknown original is not fabricated for es
+PASS: source noindex remains effective for es
+PASS: legacy unknown original is not fabricated for ru
+PASS: source noindex remains effective for ru
+PASS: rc.17 already lists a selected-resource source gap
+PASS: populated taxonomy inventories upgrade from 3.6 without source guesses
+PASS: 36-resource metadata upgrade does not rewrite translations, readiness, jobs or cache
+PASS: 36 unavailable originals are not labelled translatable for de
+PASS: 36 unavailable originals are not labelled translatable for es
+PASS: 36 unavailable originals are not labelled translatable for ru
+PASS: global read-only inventory lookup pages all 108 references
+PASS: global pagination loses no references and never offers unavailable sources as unqueued work
+PASS: source noindex and source/length diagnostic reasons remain separate for de
+PASS: source noindex and source/length diagnostic reasons remain separate for es
+PASS: source noindex and source/length diagnostic reasons remain separate for ru
+PASS: all integrity reads are inert for queues, assets, schedules and cache
+PASS: all-language source classification uses one aggregate query
+PASS: one authorized synthetic inventory refresh retains its real original
+PASS: single-resource refresh leaves all other 35 inventories and readiness untouched
+PASS: one restored source is classified consistently without overriding noindex for de
+PASS: one restored source is classified consistently without overriding noindex for es
+PASS: one restored source is classified consistently without overriding noindex for ru
+PASS: all 36 real originals are available but not falsely translated for de
+PASS: all 36 real originals are available but not falsely translated for es
+PASS: all 36 real originals are available but not falsely translated for ru
+PASS: 36 explicit source refreshes preserve manual/auto TM and all AI queue/schedule controls
+PASS: all 108 taxonomy-language snapshots retain original noindex
+PASS: six unrelated historical failures do not become current inventory gaps
+PASS: only an explicit real-source Keep-source decision resolves the synthetic item
+PASS: pending, explicit Keep-source and held assets do not inflate translatable unqueued counts
+PASS: history is retained and an active explicit source decision is not a missing translation
+PASS: real manual missing-only save succeeds for de
+PASS: real manual missing-only save succeeds for es
+PASS: real manual missing-only save succeeds for ru
+PASS: normal shared source resource discovered
+PASS: authoritative changed manifest replaces a removed source member
+PASS: only obsolete resource reference exits and its real replacement enters
+PASS: removed reference does not delete shared manual translation assets
+PASS: unrelated normal shared resource remains current and public
+PASS: global diagnostic read failure is not a zero-count success
+PASS: hash-verified queue original remains a valid fallback for corrupt relation metadata
+PASS: hash-mismatched original metadata is reported unavailable rather than translated
+PASS: corrupt original cannot become a hash translation or Keep-source guess
+PASS: taxonomy discovery, diagnosis and manual saves call no model or HTTP provider
+INTEGRITY_COUNTS {"resources":36,"languages":3,"legacy_unqueued":108,"classified_source_unknown_before":108,"classified_translatable_after":108,"aggregate_queries":1}
+OK taxonomy inventory integrity candidate
+[01-Dec-2026 06:05:01 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_SOURCE_DIAGNOSTIC_READ_FAILURE' at line 1 for query GML_TEST_SOURCE_DIAGNOSTIC_READ_FAILURE made by GML_Resource_Manifest_Store::inventory_source_statistics

@@ -1,0 +1,18 @@
+{
+  "mode": "candidate",
+  "tests": [
+    "status bound to request and snapshot",
+    "draft and separate proposal",
+    "cancel keeps draft",
+    "apply fills editor without saving",
+    "wrong request ignored",
+    "late same-row response ignored",
+    "candidate as plain text",
+    "saved task does not reload over draft",
+    "no script error or network requests"
+  ],
+  "errors": [],
+  "outbound": 0,
+  "browser": "159.0.8154.112",
+  "preserved": true
+}

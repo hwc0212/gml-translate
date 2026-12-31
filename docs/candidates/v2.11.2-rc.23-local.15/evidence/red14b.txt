@@ -1,0 +1,4 @@
+MARKER wordpress_bootstrap_loaded
+PASS: schema
+PASS: manifest
+OBSERVED={"cursor":{"state":"failed","offset":7,"providers":{"old":{"state":"failed"}}},"failed_registration":{"return":false,"partial_token":true,"retry":{"state":"pending","attempts":0,"next_due":1797995844}},"hit_base":true,"hit_version":true,"hit_identity":true,"hit_error":"escaped","stored_after_503":true}

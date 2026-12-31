@@ -1,0 +1,7 @@
+{
+  "exit": 0,
+  "scenarios": 126,
+  "assertions": 2495,
+  "frozen_final_runtime": true,
+  "package_sha256": "9971d6f7566631581ad030b6bc8541de36390c47337bad508a1fccb89cb5d281"
+}

@@ -1,0 +1,46 @@
+GML Translate PR #3 / Core PR #1 人工发布复审
+日期：2026-12-11（Asia/Shanghai）
+候选：GML Translate 2.11.2-rc.23-local.4；Core 0.9.33
+
+结论
+已确认并修复两类问题：P1 人工 AI 任务与保护/普通 worker 的交接竞态；P2 被拒表单的人工草稿与 Context 丢失。本轮没有证明人工译文被覆盖或真实模型扣费，也没有把四语并发本来正常的路径写成缺陷。完成候选隔离验收不等于生产已安装/验收。
+
+审查基线
+Translate PR HEAD bf9548d7a70730a39e6a95b972a10e921a996bf8，版本 rc.23-local.3；Core PR HEAD d5a1a3eb077b362e921b43c99800f183c49287ec，0.9.32。起始工作区干净。读取真实源码、锁文件、原 ZIP、PR head/base 与原 Actions 成功记录；没有把线上同版本显示当作 PHP 字节身份。两个 PR 累计包括此前候选，本次增量只改 3 个 Core 运行时文件与 1 个后台文件；字幕/就绪前置修复保留原提交，不重写旧历史。
+
+P1：租约取得后缺少最新人工任务判定
+旧版 Prepare / Finish 在 provider lease 前读取可缓存的 pending_id()；第二 PHP 进程可在前一请求缓存仍为空时接受原生人工 AI 请求。以已有 priority=1000/pending 行复现，清单及队列快照不需要变化。旧版 Prepare 成功建立保护，但保护内显式请求保持 waiting，Finish busy，不相关普通工作被 manual preemption 暂时挡住。没有发生受保护模型调用，未证明永久数据库死锁；请求过期或源漂移可能改变状态。
+普通 worker 还存在初次 request_guard 与取得 lease 之间接受显式 AI 校验的窗口：队列行被当作已有 TM 的普通任务标 completed；下一人工 worker 无可运行行，停在 waiting。没有完成用户明确请求的校验。原 request_guard 已刷新 option cache；缺口是取得租约后、修改队列前未再确认任务模式，不能误报为整条 worker 从不刷新缓存。
+最小修复：在现有 lease 下直接读取现有 JOB option（不信当前 PHP option 缓存），读错/活动元数据损坏则失败关闭；普通 worker 在恢复/选取前核对模式并复用 request_guard，未验证交接时不回写 waiting。有效旧冲突状态由现有 worker 将显式请求终结为 failed/manual_publish_protected，不调用模型，保留保护及队列 attempts/priority。该逻辑不承诺改变原有崩溃 processing 恢复行为。
+
+P2：被拒表单丢失人工输入或 Context
+旧版 Fill 因共享引用/CAS/另一编辑先存/校验失败被拒后，提交的人工作品从页面消失；另一 guard 已建立时，被拒 Prepare 同样不能取回文本；Context 也回到默认 text。最小修复：提供有界、转义、只读、无 name 的可复制恢复区；新的确认表单仍按当前快照生成，不自动回填到另一源文/保护或覆盖他人数据。Prepare 保留已选 Context。原权限、nonce、最大有效输入、确认和缺失写入规则保留。
+
+复现与测试证据
+原 local.3 安装 ZIP 直接安装后的 19 个新场景中，16 个变体按新增断言失败，归于上述两类；3 条正向路径原来就通过（过期请求、四 worker、四语人工竞争写入）。原包无源码 overlay。BASELINE_* 文件保留预期失败，不伪装成成功测试。
+早期 SOURCE_PATCH_PHASE 的 51 场景/620 断言全通过，明确是源码覆盖验证。随后冻结最终 ZIP，正式安装与全套回归结果见最终结果附件，不混用两阶段结果。另核对“两个显式请求覆盖”：在同样 warm cache/第二 PHP 请求夹具中，原有 request 入口返回 manual_busy，原任务未被覆盖；此项未复现额外缺陷。
+
+四语和解除保护语义
+全站 AI/多语言保持 ON，四语配置与暂停等原值逐字不变；受保护目标模型调用为零，不相关合成资源正向 mock 可运行。四个独立 PHP worker 同时启动；四个同快照人工 Fill 竞争时仅一个成功，其他 busy/conflict，刷新确认后补齐，其已存时间戳和内容不变。预备 FR 后正常保存合成新英文，DE/ES/RU 三语缺译明确显示并拒绝 Finish；四语 live/queued 所需项全部有有效译文后才可解除。Finish 不增设 cron、不重试/提优先级/唤醒全队列；迟到旧回调不补发已完成目标。解除后的未来新源修改仍按正常 AI 规则处理，不能声称永久关闭该页 AI。未发布且未入队的预备文本可以安全取消保护，已存人工译文保留。
+
+安全及兼容范围
+不新增表、列、队列、租约、指纹算法、门槛或 force release。不全站暂停 AI，不把哈希翻译/Keep source，不直接删除 guard，不覆盖既有 manual/auto/held。现有源文/人工写入的 readiness/review invalidation、共享内部 cache generation 与资源外部 outbox 副作用保留；本候选不承诺零缓存影响、所有外部缓存已更新或状态整体原子回滚。
+界面恢复区最多12个非空字符串，每个显示最多32768 bytes，超长显示明确截断；有效译文仍按原8192 bytes规则。转义而非执行 HTML，无 name 字段不能随新确认重放。每个 worker 增加一次有索引的现有 option 查询，不做全站扫描；存储不可读时可能保守停止该次 worker，未修改全站开关。
+
+未覆盖及上线前边界
+没有连接生产 SSH/DB、复查整站浏览器、发送询盘/邮件/真实 AI、改缓存/全站配置/广告/GTM。无真实 provider 超时或计费、多节点/Redis故障、真实主题/CDN 全链路验收，不能据此推断生产未保存内容已发布。入口仍限受支持的发布 post 资源（单次最多10个），不扩展首页 role/term 操作；真实共享写入上限1000仍有效。guard不可读、观察身份超限等失败关闭状态没有新增一键强制恢复。保护前已发出的请求不能追回；尚未被选页观察的新公共身份、未来共享与人手编辑仍受原来的可观测性边界约束。未知的生产 HTTP400 不归为本次根因。
+
+审阅、恢复与生产验收
+原 ZIP 与 SHA 保留。停止本候选使用不应直接删除 guard 或盲目降级绕过它；先恢复存储/冲突，正常界面查看四语 live/queued 缺项，在源文尚未使用或有效译文齐备时确认 Finish。若需代码回退，保护和业务数据先备份，在隔离克隆验证旧行为；不能承诺运行时、内容、TM、readiness 与外部缓存一次回滚。正式安装和三页内容操作必须另外按用户授权安排；生产仅做指定资源、已审人工译文、四语门禁与匿名输出/缓存分层验证，不全站重译，不强制 index。本轮不合并或部署。
+
+最终候选验收（已完成）
+- ZIP：gml-translate-2.11.2-rc.23-local.4.zip；SHA-256 596c5ea3b6ff7a55af4a89e91ce8a0a67378eed994faa1b20b850d67964ad9a8；481735 bytes，98 个安装文件、51 个 Core 文件，逐文件 hash 与最终提交/锁核验一致，无本地构建元数据残留。
+- Translate 运行时提交：a8a2c06b6d7d0a0cee27e0a50586fdbf1ee466f2；Core 提交：5a9001abf6774349dbbcab07a31ce98f74ffdff0。
+- NAS 隔离 WordPress 7.1 / PHP 8.3.33 / MariaDB 10.6.28；完整回归 182/182（包括 WooCommerce 10.5.3 对照）。其中人工发布51场景、620断言；最终 ZIP 运行时与 full-source/Core src 逐字一致，测试工具位于独立只读目录，没有从测试 src 加载运行时。
+- 原生 Plugin_Upgrader 安装4路径全通过；升级后正文、既有45条人工译文、队列、全站配置不变。活动local.2保持旧full-page语义；实际local.3生成的保护/人工请求冲突，升级后数据不变，再由既有worker局部终结冲突请求，不调用目标模型、不重试队列。
+- 原生浏览器32/32，含基础15、双窗口恢复12、已发布仅FR三语缺口5；无JavaScript异常。截图来自最终ZIP安装，非设计稿。
+- 离线41/41；PHP语法312/312；Core锁核验通过。真实provider HTTP尝试为0，容器internal网络/无host ports，邮件拦截；不相关正向控制及显式AI校验为mock。
+- 原包基线、早期overlay和最终安装/full日志分别保留，不将其数字重复相加。GitHub新HEAD的CI需在推送后另行核实，不能用原local.3成功记录代替。
+
+合并前结论
+在上述候选与已测范围内，两类阻断/可用性问题已修复，未发现额外未解决阻断项；不表示穷尽所有环境/并发时序。生产版本和三页内容保持原状态，实际业务发布/缓存端到端仍需另行安排。

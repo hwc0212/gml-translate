@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"checks\": [{\"pass\": true, \"label\": \"anonymous German language route remains a real page\"}, {\"pass\": true, \"label\": \"frontend HTML language is German\"}, {\"pass\": true, \"label\": \"frontend reuses the new and previously protected manual translations\"}, {\"pass\": true, \"label\": \"normal readiness recalculation permits the now-complete German page\"}, {\"pass\": true, \"label\": \"translated canonical remains self-referential\"}, {\"pass\": true, \"label\": \"manual German text never leaks into French\"}, {\"pass\": true, \"label\": \"browser has no JavaScript exceptions\"}], \"errors\": []}\n",
+  "stderr": ""
+}

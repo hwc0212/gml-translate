@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"mode\": \"fr-blocked\", \"checks\": [{\"pass\": true, \"label\": \"French completion still shows the other three missing languages\"}, {\"pass\": true, \"label\": \"incomplete Finish rejected without releasing protection\"}, {\"pass\": true, \"label\": \"no browser JavaScript exceptions\"}], \"errors\": [], \"anonymous\": []}\n",
+  "stderr": ""
+}

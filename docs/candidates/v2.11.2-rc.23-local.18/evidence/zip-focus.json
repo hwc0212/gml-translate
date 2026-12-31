@@ -1,0 +1,124 @@
+{
+  "setup": {
+    "exit": 0,
+    "pass_lines": 0,
+    "warnings": 0,
+    "sample": [],
+    "http_blocked": true
+  },
+  "worker-integrity": {
+    "exit": 0,
+    "pass_lines": 37,
+    "warnings": 0,
+    "sample": [
+      "PASS: recover calls=0 status=pending sample=1",
+      "PASS: claim calls=0 status=pending sample=1",
+      "PASS: changed calls=0 status=failed sample=1",
+      "PASS: tm calls=0 status=pending sample=1",
+      "PASS: count calls=1 status=completed sample=1",
+      "PASS: replaced calls=1 status=completed sample=1",
+      "PASS: mismatch calls=0 status=failed sample=0",
+      "PASS: old_source calls=0 status=pending sample=1",
+      "PASS: partial calls=0 status=pending sample=2",
+      "PASS: success calls=1 status=completed sample=0"
+    ],
+    "http_blocked": true
+  },
+  "explicit-integrity": {
+    "exit": 0,
+    "pass_lines": 43,
+    "warnings": 0,
+    "sample": [
+      "PASS: stale error=manual_busy calls=0 status=failed state=accepted injected=0",
+      "PASS: read error=manual_job_read calls=0 status=failed state=none injected=1",
+      "PASS: old_source error=source_conflict calls=0 status=failed state=none injected=0",
+      "PASS: expired error= calls=1 status=failed state=failed injected=0",
+      "PASS: pre_expired error= calls=0 status=failed state=failed injected=0",
+      "PASS: pre_conflict error= calls=0 status=failed state=failed injected=0",
+      "PASS: expiry_storage error= calls=0 status=pending state=accepted injected=1",
+      "PASS: candidate_job error= calls=1 status=failed state=failed injected=1",
+      "PASS: candidate_row error= calls=1 status=failed state=failed injected=1",
+      "PASS: candidate_write error= calls=1 status=failed state=failed injected=1",
+      "PASS: candidate error= calls=1 status=failed state=candidate injected=0",
+      "PASS: missing error= calls=1 status=completed state=saved injected=0"
+    ],
+    "http_blocked": true
+  },
+  "provider-budget": {
+    "exit": 0,
+    "pass_lines": 111,
+    "warnings": 0,
+    "sample": [
+      "OK provider budget",
+      "PASS: gemini identifies the original queue item after deduplication or splitting",
+      "PASS: gemini identifies the original queue item after deduplication or splitting",
+      "PASS: deepseek identifies the original queue item after deduplication or splitting",
+      "PASS: deepseek identifies the original queue item after deduplication or splitting",
+      "OK provider budget regressions"
+    ],
+    "http_blocked": true
+  },
+  "queue-budget": {
+    "exit": 0,
+    "pass_lines": 18,
+    "warnings": 0,
+    "sample": [
+      "OK queue budget regression"
+    ],
+    "http_blocked": true
+  },
+  "cache-worker-verification": {
+    "exit": 0,
+    "pass_lines": 87,
+    "warnings": 0,
+    "sample": [
+      "PASS: rollback retains prior render epoch and no outbox",
+      "PASS: legacy acknowledgement stabilizes the verified epoch without reverting to older metadata",
+      "PASS: new mutation during callback cannot be consumed by old proof",
+      "PASS: legacy bool true keeps contract without claiming anonymous proof",
+      "PASS: preserve progress after cache read failure scan",
+      "PASS: healthy read resumes scan",
+      "PASS: preserve progress after cache read failure cursor",
+      "PASS: healthy read resumes cursor",
+      "PASS: preserve progress after cache read failure retry",
+      "PASS: healthy read resumes retry",
+      "PASS: before_io retains the token and confirmed progress with bounded recovery",
+      "PASS: before_io resumes exactly at the previous confirmed offset",
+      "PASS: after_io retains the token and confirmed progress with bounded recovery",
+      "PASS: after_io resumes exactly at the previous confirmed offset",
+      "PASS: after_ack fixture advanced one URL",
+      "PASS: after_ack retains the token and confirmed progress with bounded recovery",
+      "PASS: after_ack resumes exactly at the previous confirmed offset",
+      "PASS: due retains the token and confirmed progress with bounded recovery",
+      "PASS: due resumes exactly at the previous confirmed offset",
+      "PASS: failed legacy confirmation retains token with bounded ack retry",
+      "PASS: stop repeated ack failures without replaying successful URLs",
+      "PASS: failed ack recovers without additional adapter calls",
+      "OK cache worker verification and post-commit regressions",
+      "OK cache HTML render fencing regressions",
+      "PASS: terminal failure never silently resumes or produces a seventh automatic purge",
+      "PASS: default blog home aliases use the existing public route identity for proof",
+      "OK cache lease, scheduler and shared URL regressions",
+      "OK read-only public probe enqueue regression",
+      "OK read-only gettext enqueue regression",
+      "OK owned index URL extension regression"
+    ],
+    "http_blocked": true
+  },
+  "permanent-redirect": {
+    "exit": 0,
+    "pass_lines": 106,
+    "warnings": 0,
+    "sample": [
+      "OK permanent redirect regression"
+    ],
+    "http_blocked": true
+  },
+  "cross-resource-cache-redirect": {
+    "exit": 0,
+    "pass_lines": 2,
+    "warnings": 0,
+    "sample": [],
+    "http_blocked": true
+  }
+}

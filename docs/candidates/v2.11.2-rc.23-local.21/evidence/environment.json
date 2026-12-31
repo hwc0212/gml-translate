@@ -1,0 +1,22 @@
+{
+  "WP": "7.2",
+  "PHP": "8.3.33",
+  "MariaDB": "10.6.28-MariaDB-ubu2204",
+  "internal": true,
+  "bindings": [
+    "",
+    ""
+  ],
+  "sql_diagnostics": {
+    "phase2c1 version failure": 2,
+    "phase2c1 review insert failure": 2,
+    "phase2c1 audit failure": 2,
+    "phase2c1 review update failure": 2,
+    "GML_TEST_INVENTORY_READ_FAILURE": 1,
+    "GML_TEST_REVIEW_READ_FAILURE": 1,
+    "GML_TEST_SOURCE_METADATA_WRITE_FAILURE": 1,
+    "GML_TEST_SECOND_SOURCE_CHUNK_FAILURE": 1,
+    "test fixture drop absent queue_hash_lang": 1,
+    "GML_TEST_SOURCE_DIAGNOSTIC_READ_FAILURE": 1
+  }
+}

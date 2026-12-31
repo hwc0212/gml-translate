@@ -183,71 +183,106 @@
         });
     }
 
-    // Edit button
+    var impactSequence = 0;
+    function clearImpact(tr) {
+        tr.data('impact-request', ++impactSequence).removeAttr('data-impact-snapshot');
+        tr.find('.gml-impact').remove();
+        tr.find('.gml-del-btn').removeData('confirm-delete').text(i18n.delete).prop('disabled', false);
+        tr.find('.gml-save-btn').prop('disabled', false);
+    }
+    function showImpact(tr, deleting) {
+        clearImpact(tr);
+        var requestId = ++impactSequence;
+        tr.data('impact-request', requestId);
+        tr.find('.gml-save-btn, .gml-del-btn').prop('disabled', true);
+        var panel = $('<div class="gml-impact" style="margin-top:10px;white-space:normal"></div>');
+        panel.append($('<p role="status"></p>').text('Loading shared translation impact…'));
+        tr.find('.gml-tgt-cell').append(panel);
+        $.ajax({url: gmlEditor.ajaxUrl, method: 'POST', timeout: 15000, data: {
+            action: 'gml_translation_impact', nonce: gmlEditor.nonce, id: tr.data('id')
+        }}).done(function(r) {
+            if (!document.documentElement.contains(tr[0]) || tr.data('impact-request') !== requestId) return;
+            if (!r.success || r.data.edit_snapshot !== tr.attr('data-edit-snapshot')) {
+                panel.empty().append($('<p role="alert"></p>').text(r.success ? 'Translation changed. Refresh and review it again.' : (typeof r.data === 'string' ? r.data : 'Impact unavailable. No changes were made.')));
+                return;
+            }
+            var data = r.data;
+            tr.attr('data-impact-snapshot', data.impact_snapshot);
+            panel.empty().append($('<p></p>').text('Shared translation — ' + data.target_lang + ' / ' + data.context_type));
+            panel.append($('<p></p>').text(data.scope));
+            var details = $('<details open></details>').append($('<summary></summary>').text('Current stored references (' + data.resources.length + ')'));
+            var list = $('<ul style="max-height:220px;overflow:auto"></ul>');
+            data.resources.forEach(function(ref) {
+                var item = $('<li></li>');
+                item.append($('<code></code>').text(ref.resource_key));
+                item.append(document.createTextNode(' — ' + ref.context_type + (ref.context_key ? ' / ' + ref.context_key : '') + '; manifest ' + ref.manifest_generation + '; global ' + ref.global_generation + '; ' + ref.discovery_state));
+                list.append(item);
+            });
+            if (!data.resources.length) list.append($('<li></li>').text('No current stored references. The shared asset will still be changed.'));
+            panel.append(details.append(list));
+            var ack = $('<input type="checkbox" class="gml-impact-confirm">');
+            panel.append($('<label></label>').append(ack).append(document.createTextNode(deleting ? ' I reviewed the shared impact and allow deletion and cache side effects.' : ' I reviewed the shared impact and allow saving and cache side effects.')));
+            ack.on('change', function() { tr.find(deleting ? '.gml-del-btn' : '.gml-save-btn').prop('disabled', !this.checked); });
+            if (deleting) tr.find('.gml-del-btn').data('confirm-delete', true).text('Confirm deletion');
+        }).fail(function() {
+            if (tr.data('impact-request') === requestId) panel.empty().append($('<p role="alert"></p>').text('Impact request failed. No changes were made; cancel and try again.'));
+        });
+    }
+
     $(document).on('click', '.gml-edit-btn', function() {
         var tr = $(this).closest('tr');
         tr.find('.gml-tgt-text').hide();
         tr.find('.gml-tgt-input').show().focus();
         tr.find('.gml-edit-btn').hide();
         tr.find('.gml-save-btn, .gml-cancel-btn').show();
+        showImpact(tr, false);
     });
-
-    // Cancel edit — restore original text
     $(document).on('click', '.gml-cancel-btn', function() {
         var tr = $(this).closest('tr');
-        var originalText = tr.find('.gml-tgt-text').text();
-        tr.find('.gml-tgt-input').val(originalText).hide();
+        clearImpact(tr);
+        tr.find('.gml-tgt-input').val(tr.find('.gml-tgt-text').text()).hide();
         tr.find('.gml-tgt-text').show();
         tr.find('.gml-save-btn, .gml-cancel-btn').hide();
         tr.find('.gml-edit-btn').show();
     });
-
-    // Save edit
     $(document).on('click', '.gml-save-btn', function() {
-        var btn = $(this);
-        var tr = btn.closest('tr');
-        var id = tr.data('id');
+        var btn = $(this), tr = btn.closest('tr');
+        if (!tr.find('.gml-impact-confirm').prop('checked')) return;
         var newText = tr.find('.gml-tgt-input').val();
-
         btn.prop('disabled', true).text('...');
-
-        $.post(gmlEditor.ajaxUrl, {
-            action: 'gml_save_translation',
-            nonce: gmlEditor.nonce,
-            id: id,
+        $.ajax({url: gmlEditor.ajaxUrl, method: 'POST', timeout: 15000, data: {
+            action: 'gml_save_translation', nonce: gmlEditor.nonce, id: tr.data('id'),
             edit_snapshot: tr.attr('data-edit-snapshot'),
-            translated_text: newText
-        }, function(r) {
-            if (r.success) {
-                tr.attr('data-edit-snapshot', r.data.edit_snapshot);
-                tr.find('.gml-tgt-text').text(newText).show();
-                tr.find('.gml-tgt-input').hide();
-                tr.find('.gml-save-btn, .gml-cancel-btn').hide();
-                tr.find('.gml-edit-btn').show();
-                // Update status badge to Manual
-                tr.find('td:eq(2)').html('<span style="display:inline-block;padding:2px 8px;background:#e8f0fe;color:#1a73e8;border-radius:10px;font-size:11px;">M</span>');
-            }
-            if (!r.success) window.alert(typeof r.data === 'string' ? r.data : 'Save failed. Refresh and review the current translation.');
-            btn.prop('disabled', false).text(i18n.save);
-        });
+            impact_snapshot: tr.attr('data-impact-snapshot'), shared_confirmation: '1', translated_text: newText
+        }}).done(function(r) {
+            if (!r.success) { window.alert(typeof r.data === 'string' ? r.data : 'Save failed. Refresh and review the current translation.'); return; }
+            tr.attr('data-edit-snapshot', r.data.edit_snapshot);
+            tr.find('.gml-tgt-text').text(newText).show();
+            tr.find('.gml-tgt-input').hide();
+            tr.find('.gml-save-btn, .gml-cancel-btn').hide();
+            tr.find('.gml-edit-btn').show();
+            tr.find('td:eq(2)').html('<span style="display:inline-block;padding:2px 8px;background:#e8f0fe;color:#1a73e8;border-radius:10px;font-size:11px;">M</span>');
+            clearImpact(tr);
+        }).fail(function() { window.alert('Save response unavailable. Refresh to check the stored result before retrying.'); })
+          .always(function() { btn.prop('disabled', false).text(i18n.save); });
     });
-
-    // Delete translation
     $(document).on('click', '.gml-del-btn', function() {
-        if (!confirm(i18n.confirmDelete)) return;
-        var tr = $(this).closest('tr');
-        var id = tr.data('id');
-
-        $.post(gmlEditor.ajaxUrl, {
-            action: 'gml_delete_translation',
-            nonce: gmlEditor.nonce,
-            id: id,
-            edit_snapshot: tr.attr('data-edit-snapshot')
-        }, function(r) {
-            if (r.success) {
-                tr.fadeOut(300, function() { $(this).remove(); });
-            }
-        });
+        var tr = $(this).closest('tr'), btn = $(this);
+        if (!btn.data('confirm-delete')) {
+            tr.find('.gml-cancel-btn').show();
+            showImpact(tr, true); return;
+        }
+        if (!tr.find('.gml-impact-confirm').prop('checked') || !window.confirm(i18n.confirmDelete)) return;
+        btn.prop('disabled', true);
+        $.ajax({url: gmlEditor.ajaxUrl, method: 'POST', timeout: 15000, data: {
+            action: 'gml_delete_translation', nonce: gmlEditor.nonce, id: tr.data('id'),
+            edit_snapshot: tr.attr('data-edit-snapshot'),
+            impact_snapshot: tr.attr('data-impact-snapshot'), shared_confirmation: '1'
+        }}).done(function(r) {
+            if (r.success) tr.remove();
+            else window.alert(typeof r.data === 'string' ? r.data : 'Delete failed. Refresh and review the current translation.');
+        }).fail(function() { window.alert('Delete response unavailable. Refresh to check the stored result before retrying.'); })
+          .always(function() { btn.prop('disabled', false); });
     });
 
     function escHtml(str) {

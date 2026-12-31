@@ -1,0 +1,19 @@
+{
+  "frozen_database_runtime_matches_zip": true,
+  "installed_native_runtime_matches_zip": true,
+  "runtime_files": 96,
+  "core_files": 50,
+  "internal_network": true,
+  "native_published_ports": {},
+  "local_runtime_matches_zip": true,
+  "core_commit_clean": true,
+  "core_commit": "1cab46cf750b0f9dad5a90d8089c824699bd6390",
+  "package_sha256": "9971d6f7566631581ad030b6bc8541de36390c47337bad508a1fccb89cb5d281",
+  "production_access": false,
+  "screens_visually_checked": [
+    "integrity-global-issues.png",
+    "integrity-refresh-result.png",
+    "integrity-review-before.png",
+    "integrity-front-de.png"
+  ]
+}

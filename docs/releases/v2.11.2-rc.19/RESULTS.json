@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-01",
+  "status": "LOCAL_CANDIDATE_NOT_DEPLOYED",
+  "product_version": "2.11.2-rc.19",
+  "core_version": "0.9.28",
+  "core_changed": false,
+  "schema": "3.7.0",
+  "starting_product": "4070638878f50cf5528863c309f93aa7de7c7de4",
+  "core_commit": "1cab46cf750b0f9dad5a90d8089c824699bd6390",
+  "package": {
+    "version": "2.11.2-rc.19",
+    "file": "gml-translate-2.11.2-rc.19.zip",
+    "sha256": "657ca658e364c48e60b9aa1612e6ce5f4982ab2897844bb26bb65c94b29adb6b",
+    "bytes": 463265,
+    "entries": 107,
+    "core_files": 50,
+    "core_version": "0.9.28",
+    "core_commit": "1cab46cf750b0f9dad5a90d8089c824699bd6390"
+  },
+  "acceptance": {
+    "baseline_checks": 7,
+    "native_policy_cases": 11,
+    "native_delivery_checks": 10,
+    "browser_checks": 24,
+    "native_hot_cache_checks": 10,
+    "native_positive_proof_checks": 5,
+    "quiet_guard_checks": 14,
+    "legacy_api_checks": 3,
+    "php_lint_files": 160,
+    "product_integration_scripts": 35,
+    "core_unit_scripts": 2,
+    "runtime_files": 96,
+    "core_files": 50
+  },
+  "production_access": false,
+  "production_108_processed": false,
+  "production_11525_processed": false,
+  "production_tag_279_processed": false,
+  "ai_provider_calls": false,
+  "push_or_pr_update": false,
+  "merge_or_deploy": false,
+  "known_limits": [
+    "Current production PHP bytes, SEO configuration origin and anonymous output were not independently inspected.",
+    "SEOPress noindex pages with no canonical have no signed render proof under the existing Core contract and remain unverified; baseline already had this limit.",
+    "Only new GML-owned URL success messages on compatible LiteSpeed 7.9.4+ APIs are quieted; older APIs and previous stored notices retain native behavior."
+  ]
+}

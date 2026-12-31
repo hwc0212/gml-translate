@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>GML local.3 改进与验收</title><style>body{max-width:1060px;margin:40px auto;padding:0 24px;font:16px/1.65 system-ui;color:#1d2327}section{padding:8px 0;border-bottom:1px solid #ddd}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}img{width:100%;border:1px solid #ddd}figure{margin:30px 0}figcaption{color:#555}</style><h1>GML local.3 改进与验收</h1><p><a href="gml-translate-2.11.2-rc.23-local.3.zip">测试安装包</a> · <a href="TEST-GUIDE.txt">测试步骤</a> · <a href="gml-translation-core.patch">Core 增量 diff</a> · <a href="gml-translate.patch">产品增量 diff</a></p><section><pre>GML 人工发布局部保护：local.3 改进与验收报告
+2026-12-11（Asia/Shanghai）</pre></section><section><pre>结论
+已在现有 GML 内完成本地候选修订，最终 ZIP 经 WordPress 原生安装器新装、rc.22 升级和带活动保护的 local.2 升级验证。32 个专项场景、398 项断言、20 项实际后台浏览器检查全部通过；完整 WordPress/MariaDB 回归 163 个场景通过。没有修改生产、推送、合并或部署。
+这证明本地修复和隔离流程通过，不证明现场具体 SQL/超限分支已取证，也不等于生产问题已验收关闭。</pre></section><section><pre>一、源码、版本和证据身份
+Translate 分支 codex/2.11.2-rc.5-review，基线 ce72a409f6a294a9a1c555d104c2670724fb8992；工作区正式版本仍为 2.11.2-rc.22。
+Core 分支 codex/0.9.17-review，基线 45c18e83d6c92b7c52e3db239c368af3e9dc0545，正式版本 0.9.31；修订尚未提交。
+交付测试安装包：gml-translate-2.11.2-rc.23-local.3.zip
+SHA-256：d3f17342bdb2ce18bd16248af8e0c5a463ee7f2844fadd59b2fd89ecbe0f0dd2
+大小：483730 字节，99 个文件，Core 51 个文件。逐文件 SHA、CRC、反射运行路径与安装后文件比对通过。
+ZIP 内 LOCAL-BUILD.json 记录未提交候选和逐文件哈希，不伪造 Core commit。正式 translation-core.lock.json 与 vendor 没有被本轮重写；本地构建将当前 Core 源码放入 ZIP。已有字幕/就绪候选保持原哈希。
+本轮增量相对于 BASELINE.json 和 baseline/ 保存的 local.2 工作树；不是把所有先前改动混算成此次修改。gml-translation-core.patch 包含 6 个文件（含测试），gml-translate.patch 包含 2 个文件。当前 HEAD 保持不变，PR 没有更新。</pre></section><section><pre>二、已证实的问题与现场证据边界
+1. 旧版预览把整页既有源集合展开为共享引用，旧公共导航在大量资源共用即可阻断一个无关新段落。旧版 SQL 失败与实际引用超过 1000 共用一个错误，不能根据现场那句报错推定是哪一种。
+2. 旧版活动保护在共享引用增长后可能无法继续查看/完成；只读查看与新增共享人工写入不应共用同一拒绝逻辑。
+3. 原生 permanent_redirect 会保留旧代际关系。解除时不限定当前 manifest_generation，可能把历史关系误当 live；普通 save_complete 会原子替换当前成员，不能据此断言所有普通保存都有历史残留。
+4. 本轮双 PHP 进程测试实际发现 REPEATABLE READ 竞态：加锁后再做普通 SELECT，可能仍取事务旧快照，导致漏看刚记录的新身份。修订直接使用 SELECT FOR UPDATE 返回的当前值，并验证晚到解除会冲突保留保护。
+5. 补足只看修改时间的操作确认：源文同秒变化或锁前晚到变化可能不改变既有 source_revision。只为此次人工确认增加标题/正文/摘要的私有摘要，并使用锁定原始 post 行；没有修改全局内容指纹或索引门槛算法。
+现场只读反馈仍无实际引用行数、SQL 错误类别及生产 PHP 字节副本。因此现场根因分支仍未知；本次未重跑生产预览或全站检查。</pre></section><section><pre>三、最小运行时改动
+Core/src/class-manual-publish.php：
+- 显式 new_assets / full_page 范围。新预备默认保护声明文本和新观察到的身份，旧 baseline 按普通 AI 规则运行。已启用 local.2 的 scope-less 状态仍解释为 full_page，不自动迁移/缩小。
+- 仅对本次明确写入的源文本计算共享写入引用及 CAS；使用现有 source_hash 索引和 LIMIT 1001，保留实际声明文本超过 1000 的写入限制，不提高上限。
+- 区分 gml_manual_shared_read_failed 与 gml_manual_shared_limit，界面不泄漏 SQL；活动保护读详情失败时仍显示活动，关闭不安全提交。
+- 在同一既有 guard 选项有界记录新观察身份。之后从页面移除的新身份仍受保护，不能借移除逃逸到旧队列。沿用现有 manifest 事务、worker lease、缺失写入和 CAS，无新表、队列、后台任务或独立锁。
+- Finish 使用当前代际的 live 引用，排除已确认 excluded/permanent_redirect 历史；pending/processing/failed 队列仍须有有效译文。其余不明发现状态保守视为 live。
+- 晚到状态比较直接消费加锁读取结果；同时校验当前源内容摘要。已有人工/自动行只读，不覆盖；输入冲突保留他人数据。
+Core/src/class-translator.php 与 class-resource-manifest-store.php、产品 includes/class-gettext-filter.php：
+- 在原生发现与清单替换边界记录新观察身份；失败不排该次 AI，新记录与清单在同一事务提交/回滚。
+产品 admin/class-manual-publish-admin.php：
+- 显示保护范围、声明文本共享写入引用（明确不是全部受影响 URL）、按语言 live/queued 缺译及前 20 个身份；哈希只作为标识符。
+- 保留现有权限、nonce、共用影响确认及明确 FINISH，不增加强制解除/自动到期入口。</pre></section><section><pre>四、实际隔离验收
+环境：NAS 独立内部网络、无主机映射端口，无生产数据/凭据。WordPress 7.1，PHP 8.3.33，MariaDB 10.6.28-MariaDB-ubu2204。原生安装/浏览器站没有 WooCommerce；完整回归另带 WooCommerce 10.5.3。
+真实 AI/Google/外部 HTTP 拒绝，邮件测试拦截，禁用自动 WP-Cron 以显式控制测试执行；全站 GML AI、多语言、四语配置与普通翻译队列开关保持开启并核对存储字节。
+- 最终 ZIP 原生新装、rc.22 升级、活动 local.2 升级：3 条路径通过，99 文件/51 Core 文件均一致，旧正文、人工译文、设置及队列保留。
+- 32 专项场景/398 断言通过：四语预备→源文保存→清单→人工补齐→解除；未选其他语言时安全阻止解除；旧队列/失败重试/显式单条 AI 保护；在途与过期锁；双进程预备/观察/解除；他人已写人工行；清单/存储失败回滚；源修订、配置变化和同秒内容 CAS；post/term ID 命名空间；旧代际成员；1001 个旧公共源引用；真正声明文本的 1001 限制；引用增长与读失败；新身份保留、超限失败关闭。
+- 真实 Chromium 后台 15 项 + live 三语缺译补充 5 项 = 20 项通过，控制台 JavaScript 异常 0。实际源文已保存、仅法语有译文时显示 de:1 / es:1 / ru:1，Finish 拒绝，法语及输入框保留。
+- 全套数据库回归 163 场景通过；其中包含上述 32 场景，不应再与其相加当作独立场景数。
+- 离线脚本 41 个、PHP 文件 311 个语法检查通过；最终安装包 PHP 80 个文件通过语法检查。
+- 本批最终安装流程/专项/浏览器的真实提供商 HTTP 尝试 0。正常不相关资源及旧 baseline 的 mock 正控制实际运行；不能用全站暂停使测试通过。未来源修改在取消后出现的三语 mock 调用是明确验证正常规则恢复，不是保护期间漏调用。
+原始结果：INSTALLER_TEST_RESULTS.json、LIVE_GAP_BROWSER_RESULT.json、FULL_RESULT.json、STATIC_RESULTS.json、TEST_SUMMARY.json、FINAL_VERIFICATION.json。
+截图：installed-local3.png、manual-preview.png、manual-active.png、protection-read-error.png、live-three-language-gaps.png。
+测试代码：Core/tests/database/manual-publish/protection.php、refinement.php，随本轮增量 diff 保留。
+测试夹具曾出现两次装载问题（静态测试遗漏开发导入器/语言源文件，补充 UI 夹具遗漏挂载）；补齐测试依赖后通过，未因此改生产运行时代码。</pre></section><section><pre>五、业务语义、安全和性能边界
+1. “预备入口不直接创建 AI 任务”与“整段发布期间目标新资产零调用”是不同保证。Prepare 成功前不会保护；已发生的在途请求不可撤销。源文必须在 Prepare 成功、看见活动保护后才保存。
+2. 新默认范围的旧 baseline 缺译仍可能按原有全站 AI 规则处理。若要求整页旧缺项也不得调用，选择 full_page，并接受旧共享资产和缺译可能扩大 Finish 条件。该策略不再被隐藏在共享引用列表里。
+3. 声明文本按源身份在共享翻译库中全局保护，不是资源专属译文；同一身份的新共享引用也受影响。未知文本在未被所选资源观察/登记前，无法撤销它在别处已经启动的请求。当前不是对任意第三方直写/未知新文本的全站事务保证。
+4. 仅法语获准且新源文已 live：其余三语缺译必须继续保护，保持门禁，不自动生成、不 Keep source、不 force index。没有“EN/FR 保存完即可 Finish”的承诺；其他三语人工内容需要另行批准，或先保持保护不解除。
+5. 上限：1–10 资源，1000 个源身份，12 种本地目标语言，12000 条 TM/未完成队列记录，8192 字节单段。真正超限拒绝写入，不把 SQL 错误吞成空结果。身份累计超限会保持有界故障标记并失败关闭，可能阻断不相关 AI 请求，开关仍不变；当前没有自动清除/强制解除恢复路径，应交回定点处理。
+6. 复用现有表和 source_hash 索引；按声明文本查询共享写入范围，避免先把旧公共文本展开到全站并装入 PHP。LIMIT 约束返回规模，不是数据库任意数据量下的耗时 SLA。没有实际生产负载、持久对象缓存、跨多节点或所有数据库版本的覆盖证明。
+7. 权限、nonce、数据校验、共享影响确认仍必须通过；锁异常/存储异常失败关闭。不新增隐藏端点、临时 PHP、MU 插件到产品包；测试用故障注入 MU 文件仅存在隔离站，ZIP 不含测试服务代码。</pre></section><section><pre>六、SEO、缓存和内容影响
+正常人工写入仍通过 GML_Translation_Memory 缺失写入契约，关联资源 readiness/review 失效、内部 gml_page_cache_generation 轮换及外部缓存 outbox 沿用既有行为。源文保存也有原有失效副作用。
+隔离测试明确记录内部代际变化、outbox 非空和缺译 noindex 门禁；不能描述成零缓存副作用、只影响三页，或已确认 LiteSpeed/CDN 公开内容更新。
+四语补齐后原生资格为 eligible；仅 FR 时其余语言未就绪。未降低索引门槛、绕过当前版本校验或改写原站 noindex 政策。
+本轮没有验证真实 LiteSpeed/Cloudflare/Nginx、目标主题/页面构建器、生产匿名 HTTP 页面或真实 AI、400 网络错误、付费请求。原 rc.22 字幕/就绪修复包含在测试 ZIP 中但其历史现场结论未被扩展为本轮生产结论。</pre></section><section><pre>七、安装测试、回退和停止点
+请参见 TEST-GUIDE.txt，先使用独立测试站、提供商替身和正常 WordPress 上传替换入口。此候选尚未批准生产安装。
+有活动保护时保持当前候选，不以停用插件、直接删除 guard、降级或改全站语言/AI 开关作解除办法。先解决合法 live/queued 缺译或安全取消未使用项，通过 FINISH 后再走正常版本回退；已测试安全取消保留人工库、失败 Finish 保持原状态。
+在途/损坏/超限状态没有已验证的通用强制恢复流程，应保留证据并另行设计；不要承诺自动恢复。
+测试站可恢复成套数据库/文件快照；生产正文、共享 TM、各语就绪和外层缓存没有一次性跨系统原子回滚保证，不能直接用整库回滚覆盖并发业务。
+本轮自建 NAS 测试容器与内部网络已关闭并删除，随机测试密码和浏览器 Cookie 文件已移除；源码和证据保留，见 CLEANUP.json。
+当前结论：本地修复通过、隔离原生安装与浏览器通过；现场报错的确切分支未重新取证；生产未部署。后续安装、定点生产 Preview/发布、其他语言人工内容、缓存处理与公开验收均需按用户新授权确定。
+</pre></section><figure><img src="manual-preview.png" alt="独立测试站：预览及保护范围"><figcaption>独立测试站：预览及保护范围</figcaption></figure><figure><img src="live-three-language-gaps.png" alt="独立测试站：FR 已存、DE/ES/RU 缺译时拒绝 Finish"><figcaption>独立测试站：FR 已存、DE/ES/RU 缺译时拒绝 Finish</figcaption></figure><figure><img src="protection-read-error.png" alt="独立测试站：详情读错仍保留 Protection active"><figcaption>独立测试站：详情读错仍保留 Protection active</figcaption></figure></html>

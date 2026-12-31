@@ -1,0 +1,22 @@
+{
+  "name": "gml-translate-2.11.2-rc.23-local.14.zip",
+  "core": "0.9.46",
+  "core_commit": "0a48b3e0dd35ae294f565d513759c1f0891760f8",
+  "product_base": "f6ecf916fe73b1d0439793f8312fc4bd075c70b7",
+  "core_files": 53,
+  "files": 101,
+  "bytes": 522263,
+  "sha256": "20abc5645c0f4ad9bf851feb1cb6384b6ec74d20cb0d239e175af4f3073f5b4c",
+  "changed": [
+    "admin/class-external-cache-admin.php",
+    "gml-translate.php",
+    "includes/class-language-detector.php",
+    "includes/vendor/gml-translation-core/src/class-output-buffer.php",
+    "includes/vendor/gml-translation-core/src/class-page-cache.php",
+    "includes/vendor/gml-translation-core/src/class-resource-cache-worker.php",
+    "includes/vendor/gml-translation-core/src/class-resource-manifest-manager.php",
+    "readme.txt"
+  ],
+  "product_commit": "199a9302cadf64f1d37aaafd5c95ff8d5077652a",
+  "core_tree": "86ba7c26efb1fe035c21583c3c1f330d673ad655"
+}

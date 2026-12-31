@@ -1,0 +1,21 @@
+MARKER wordpress_bootstrap_loaded
+PASS: cache boundary schema
+PASS: cache read baseline
+PASS: cache read version
+PASS: cache read identity
+PASS: cache read status
+PASS: cache read policy
+PASS: withdrawn publication stays protected
+PASS: cache read read-error
+PASS: cache read form
+PASS: cache read authorization
+PASS: cache store version
+PASS: storage faults do not change publication policy
+PASS: cache store status
+PASS: storage faults do not change publication policy
+PASS: cache store identity
+PASS: storage faults do not change publication policy
+PASS: cache store write-error
+PASS: storage faults do not change publication policy
+PASS: cache store normal
+PASS: storage faults do not change publication policy

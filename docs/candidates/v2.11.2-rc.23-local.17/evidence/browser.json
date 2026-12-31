@@ -1,0 +1,12 @@
+{
+  "navigation-links": {
+    "exit": 0,
+    "results": "{\"checks\": 1748, \"failures\": [], \"errors\": []}\n",
+    "errors": ""
+  },
+  "gallery-links": {
+    "exit": 0,
+    "results": "PASS initial and dynamic media and navigation links at root and /staging\n",
+    "errors": ""
+  }
+}

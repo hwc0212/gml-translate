@@ -1,0 +1,185 @@
+{
+  "css": {
+    "summary": {
+      "case": "css",
+      "before": 13,
+      "after": 13,
+      "reason": "",
+      "same_backfill": true,
+      "events": [
+        "WP_Customize_Custom_CSS_Setting"
+      ],
+      "ids": [
+        "custom_css[twentytwentyfive]"
+      ],
+      "note": {
+        "time": 1797996367,
+        "hook": "customize_save_after",
+        "reason": "custom_css_only",
+        "settings": [
+          "custom_css[twentytwentyfive]"
+        ],
+        "truncated": false,
+        "before": 13,
+        "after": 13
+      },
+      "new_css": true,
+      "text_changed": false,
+      "cache_changed": true
+    },
+    "assertions": [
+      "PASS: generation matches classified change",
+      "PASS: backfill follows content changes only",
+      "PASS: page cache invalidation retained",
+      "PASS: custom stylesheet changed",
+      "PASS: CSS cannot stale a permanent redirect or enqueue dirty work",
+      "PASS: changeset cleanup preserves redirects",
+      "PASS: real public save still invalidates redirects and handles overflow"
+    ]
+  },
+  "mixed": {
+    "summary": {
+      "case": "mixed",
+      "before": 13,
+      "after": 14,
+      "reason": "redirect_targets_changed",
+      "same_backfill": false,
+      "events": [
+        "WP_Customize_Custom_CSS_Setting"
+      ],
+      "ids": [
+        "custom_css[twentytwentyfive]",
+        "blogdescription"
+      ],
+      "note": {
+        "time": 1797996386,
+        "hook": "customize_save_after",
+        "reason": "customizer_content_or_unknown",
+        "settings": [
+          "custom_css[twentytwentyfive]",
+          "blogdescription"
+        ],
+        "truncated": false,
+        "before": 13,
+        "after": 14
+      },
+      "new_css": true,
+      "text_changed": true,
+      "cache_changed": true
+    },
+    "assertions": [
+      "PASS: generation matches classified change",
+      "PASS: backfill follows content changes only",
+      "PASS: page cache invalidation retained",
+      "PASS: content or unknown Customizer publishes still invalidate redirect evidence"
+    ]
+  },
+  "unknown": {
+    "summary": {
+      "case": "unknown",
+      "before": 13,
+      "after": 14,
+      "reason": "redirect_targets_changed",
+      "same_backfill": false,
+      "events": [
+        "WP_Customize_Custom_CSS_Setting"
+      ],
+      "ids": [
+        "custom_css[twentytwentyfive]",
+        "unrecognized_style"
+      ],
+      "note": {
+        "time": 1797996406,
+        "hook": "customize_save_after",
+        "reason": "customizer_content_or_unknown",
+        "settings": [
+          "custom_css[twentytwentyfive]",
+          "unrecognized_style"
+        ],
+        "truncated": false,
+        "before": 13,
+        "after": 14
+      },
+      "new_css": true,
+      "text_changed": false,
+      "cache_changed": true
+    },
+    "assertions": [
+      "PASS: generation matches classified change",
+      "PASS: backfill follows content changes only",
+      "PASS: page cache invalidation retained",
+      "PASS: content or unknown Customizer publishes still invalidate redirect evidence"
+    ]
+  },
+  "text": {
+    "summary": {
+      "case": "text",
+      "before": 13,
+      "after": 14,
+      "reason": "redirect_targets_changed",
+      "same_backfill": false,
+      "events": [],
+      "ids": [
+        "blogdescription"
+      ],
+      "note": {
+        "time": 1797996427,
+        "hook": "customize_save_after",
+        "reason": "customizer_content_or_unknown",
+        "settings": [
+          "blogdescription"
+        ],
+        "truncated": false,
+        "before": 13,
+        "after": 14
+      },
+      "new_css": false,
+      "text_changed": true,
+      "cache_changed": true
+    },
+    "assertions": [
+      "PASS: generation matches classified change",
+      "PASS: backfill follows content changes only",
+      "PASS: page cache invalidation retained",
+      "PASS: content or unknown Customizer publishes still invalidate redirect evidence"
+    ]
+  },
+  "second": {
+    "summary": {
+      "case": "second",
+      "before": 13,
+      "after": 13,
+      "reason": "",
+      "same_backfill": true,
+      "events": [
+        "WP_Customize_Custom_CSS_Setting"
+      ],
+      "ids": [
+        "custom_css[twentytwentyfive]"
+      ],
+      "note": {
+        "time": 1797996446,
+        "hook": "customize_save_after",
+        "reason": "custom_css_only",
+        "settings": [
+          "custom_css[twentytwentyfive]"
+        ],
+        "truncated": false,
+        "before": 13,
+        "after": 13
+      },
+      "new_css": true,
+      "text_changed": false,
+      "cache_changed": true
+    },
+    "assertions": [
+      "PASS: generation matches classified change",
+      "PASS: backfill follows content changes only",
+      "PASS: page cache invalidation retained",
+      "PASS: custom stylesheet changed",
+      "PASS: CSS cannot stale a permanent redirect or enqueue dirty work",
+      "PASS: changeset cleanup preserves redirects",
+      "PASS: real public save still invalidates redirects and handles overflow"
+    ]
+  }
+}

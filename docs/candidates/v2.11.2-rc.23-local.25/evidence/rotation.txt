@@ -1,0 +1,131 @@
+MARKER wordpress_bootstrap_loaded
+VERSIONS 2.11.2-rc.23-local.25 / WordPress 7.2 / WC 10.5.3 / 8.3.33 / MariaDB 10.6.28
+PASS: original local.25 and AI on
+PASS: saved WP product 10441
+PASS: real Woo product 10441 editable
+PASS: current inventory 10441
+PASS: saved WP product 12154
+PASS: real Woo product 12154 editable
+PASS: current inventory 12154
+PASS: saved WP product 3644
+PASS: real Woo product 3644 editable
+PASS: current inventory 3644
+PASS: saved WP product 3650
+PASS: real Woo product 3650 editable
+PASS: current inventory 3650
+PASS: saved WP product 4403
+PASS: real Woo product 4403 editable
+PASS: current inventory 4403
+PASS: saved WP product 9916
+PASS: real Woo product 9916 editable
+PASS: current inventory 9916
+PASS: saved WP post 12213
+PASS: saved WP post 12215
+PASS: saved WP page 11695
+PASS: current inventory 11695
+PASS: older preview
+PASS: older batch
+PASS: older term bound
+PASS: current inventory 12213
+PASS: current inventory 12215
+PASS: old four objects
+PASS: seed only synthetic identities on existing batch
+PASS: old 246 hashes held
+PASS: related link attribute extracted
+PASS: manifest term:product_cat:16 1
+PASS: manifest term:product_tag:17 1
+PASS: manifest post:product:3644 1
+PASS: manifest post:product:3650 1
+PASS: manifest post:product:4403 1
+PASS: manifest post:product:9916 1
+PASS: manifest post:product:10441 108
+PASS: manifest post:product:12154 132
+PASS: synthetic baseline cardinalities
+PASS: seed one pre-existing shared failure before activation
+PASS: only the historical failed row
+BASE_A {"es":{"machine":"complete","public":true,"reason":"eligible","required":108,"translated":108},"de":{"machine":"complete","public":true,"reason":"eligible","required":108,"translated":108},"ru":{"machine":"complete","public":true,"reason":"eligible","required":108,"translated":108},"fr":{"machine":"complete","public":true,"reason":"eligible","required":108,"translated":108}}
+BASE_B {"es":{"machine":"complete","public":true,"reason":"eligible","required":132,"translated":132},"de":{"machine":"complete","public":true,"reason":"eligible","required":132,"translated":132},"ru":{"machine":"complete","public":true,"reason":"eligible","required":132,"translated":132},"fr":{"machine":"complete","public":true,"reason":"eligible","required":132,"translated":132}}
+PASS: preview one joint product batch
+PASS: activate paired batch
+PASS: review activated
+PASS: inspect activated
+PHASE {"name":"activated","protected":0,"direct_seeds":0,"gaps":0,"languages":[],"current":[true,true]}
+PASS: both products new assets, empty set
+PASS: shared source outside both product baselines initially unclaimed
+PASS: only requested new markup in description
+PASS: manifest post:product:10441 112
+PASS: review fixed related cards
+PASS: inspect fixed related cards
+PHASE {"name":"fixed related cards","protected":4,"direct_seeds":4,"gaps":16,"languages":{"de":4,"es":4,"fr":4,"ru":4},"current":[true,true]}
+PASS: fixed related selection only four by four
+PASS: exactly 8 related names and attributes replaced
+PASS: manifest post:product:10441 112
+PASS: review rotated
+PASS: inspect rotated
+PHASE {"name":"rotated","protected":12,"direct_seeds":4,"gaps":17,"languages":{"fr":5,"de":4,"es":4,"ru":4},"current":[true,true]}
+ROTATED_ELIGIBILITY {"es":{"machine":"incomplete","public":false,"reason":"below_page_threshold","required":112,"translated":108},"de":{"machine":"incomplete","public":false,"reason":"below_page_threshold","required":112,"translated":108},"ru":{"machine":"incomplete","public":false,"reason":"below_page_threshold","required":112,"translated":108},"fr":{"machine":"incomplete","public":false,"reason":"below_page_threshold","required":112,"translated":107}}
+FR_POLICY_ROTATED {"ready":false,"threshold":98,"diagnostic_reasons":["translation_missing"],"required_count":112,"translated_count":107,"resolved_count":107,"keep_source_count":0,"unresolved_count":5,"auto_count":0,"manual_count":107,"resolved_percent":95.5,"critical_unresolved_count":0,"critical_fields":[],"percent":95.5,"critical_missing_count":0,"held_count":0,"unknown_source_count":0,"source_bytes":6652,"translated_bytes":6450,"resolved_bytes":6450,"reason":"below_page_threshold"}
+PASS: changed inventory rejects stale Finish
+PASS: 16 + 1 shared attribute, 7 references
+PASS: same paired gap with live and failed origins
+SHARED {"origins":["live","queued"],"target_current":true,"source_current":true,"tm":[],"queue":[{"id":1,"status":"failed","context":"attribute","priority":"8","attempts":"3","blocking":true}]}
+PASS: shared hash blocked globally but unrelated asset free
+PASS: sixteen local blank TM, no queue and one reference each
+PASS: no discovery enqueue es
+PASS: no discovery enqueue de
+PASS: no discovery enqueue ru
+PASS: no discovery enqueue fr
+PASS: four translations through front-end lookup, zero new queue rows or retry
+PASS: shared edit sees 7 current references
+PASS: manifest post:product:10441 112
+PASS: review rotated away
+PASS: inspect rotated away
+PHASE {"name":"rotated away","protected":12,"direct_seeds":4,"gaps":17,"languages":{"fr":5,"de":4,"es":4,"ru":4},"current":[true,true]}
+PASS: shared and failed remain blocking after card rotates away
+PASS: stale shared editor denied
+PASS: manifest post:product:10441 112
+PASS: review rotated back
+PASS: inspect rotated back
+PHASE {"name":"rotated back","protected":12,"direct_seeds":4,"gaps":17,"languages":{"fr":5,"de":4,"es":4,"ru":4},"current":[true,true]}
+PASS: paired gap set stable through replacement, prior guard identical
+PASS: fresh save 0 es
+PASS: fresh save 0 de
+PASS: fresh save 0 ru
+CONCURRENT {"ok":"direct1","gml_inventory_conflict":"direct2"}
+PASS: one winner and one stale editor, winner preserved direct
+PASS: fresh save 1 es
+PASS: fresh save 1 de
+PASS: fresh save 1 ru
+PASS: fresh save 1 fr
+PASS: fresh save 2 es
+PASS: fresh save 2 de
+PASS: fresh save 2 ru
+PASS: fresh save 2 fr
+PASS: fresh save 3 es
+PASS: fresh save 3 de
+PASS: fresh save 3 ru
+PASS: fresh save 3 fr
+PASS: review after isolated 16
+PASS: inspect after isolated 16
+PHASE {"name":"after isolated 16","protected":12,"direct_seeds":4,"gaps":1,"languages":{"fr":1},"current":[true,true]}
+AFTER_16 {"es":{"machine":"complete","public":true,"reason":"eligible","required":112,"translated":112},"de":{"machine":"complete","public":true,"reason":"eligible","required":112,"translated":112},"ru":{"machine":"complete","public":true,"reason":"eligible","required":112,"translated":112},"fr":{"machine":"incomplete","public":true,"reason":"eligible_partial","required":112,"translated":111}}
+FR_POLICY_AFTER_16 {"ready":true,"threshold":98,"diagnostic_reasons":["translation_missing"],"required_count":112,"translated_count":111,"resolved_count":111,"keep_source_count":0,"unresolved_count":1,"auto_count":0,"manual_count":111,"resolved_percent":99.1,"critical_unresolved_count":0,"critical_fields":[],"percent":99.1,"critical_missing_count":0,"held_count":0,"unknown_source_count":0,"source_bytes":6652,"translated_bytes":6603,"resolved_bytes":6603,"reason":"ready"}
+PASS: 16 new human rows, no original changed
+PASS: Finish denied even after all direct work
+PASS: six peers and second product inventory, references, readiness and translation versions unchanged from post-save baseline
+PASS: historical queue, other guard and global flags unchanged
+PASS: no shared translation, HTTP or provider invocation in isolated scope
+END_STRICT_SCOPE
+CONCURRENT {"gml_inventory_conflict":"shared1","ok":"shared2"}
+PASS: one winner and one stale editor, winner preserved shared
+SHARED_COUNTERFACTUAL {"status":"completed","attempts":"3","priority":"8"}
+PASS: shared manual save changes failed status while preserving audit details
+PASS: shared resolution has cross-resource effects
+PASS: old Finish token denied after shared edit
+PASS: review counterfactual only
+PASS: inspect counterfactual only
+PHASE {"name":"counterfactual only","protected":12,"direct_seeds":4,"gaps":0,"languages":[],"current":[true,true]}
+PASS: fresh complete review allows paired Finish
+PASS: other batch and AI still on, no additional queue or HTTP
+ROTATION_OK
+[WooCommerce translation-domain timing notice in test bootstrap]

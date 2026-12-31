@@ -1,0 +1,174 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: native thumbnail schema ready
+PASS: native WooCommerce exposes all four thumbnail source labels
+PASS: thumbnail and image reuse four existing source assets without inventing duplicate hashes
+PASS: existing manual es image asset saved
+PASS: existing manual es image asset saved
+PASS: existing manual es image asset saved
+PASS: existing manual es image asset saved
+PASS: existing manual de image asset saved
+PASS: existing manual de image asset saved
+PASS: existing manual de image asset saved
+PASS: existing manual de image asset saved
+PASS: existing manual ru image asset saved
+PASS: existing manual ru image asset saved
+PASS: existing manual ru image asset saved
+PASS: existing manual ru image asset saved
+PASS: es native parent and big-image alt agree for picture 1
+PASS: es native parent and big-image alt agree for picture 2
+PASS: es native parent and big-image alt agree for picture 3
+PASS: es native parent and big-image alt agree for picture 4
+PASS: de native parent and big-image alt agree for picture 1
+PASS: de native parent and big-image alt agree for picture 2
+PASS: de native parent and big-image alt agree for picture 3
+PASS: de native parent and big-image alt agree for picture 4
+PASS: ru native parent and big-image alt agree for picture 1
+PASS: ru native parent and big-image alt agree for picture 2
+PASS: ru native parent and big-image alt agree for picture 3
+PASS: ru native parent and big-image alt agree for picture 4
+PASS: native four-asset manifest saved
+PASS: discovery count remains four assets with both attribute locations
+PASS: missing translation retains meaningful source thumbnail label
+PASS: real missing thumbnail enters inventory
+PASS: missing thumbnail is reported and does not bypass the normal publication gate
+PASS: translation/manifest operations preserve all existing manual TM rows
+PASS: media original remains English for picture 1
+PASS: media original remains English for picture 2
+PASS: media original remains English for picture 3
+PASS: media original remains English for picture 4
+PASS: native thumbnail translation creates no queue, provider request or resume
+OK WooCommerce 10.5.3 native thumbnail alt pipeline
+MARKER wordpress_bootstrap_loaded
+PASS: legacy followup schema ready
+PASS: synthetic 167-item inventory discovered
+PASS: reported language-label identifier matches exact EN bytes
+PASS: synthetic de stored source gap blocks partial readiness despite item ratio
+PASS: synthetic es stored source gap blocks partial readiness despite item ratio
+PASS: synthetic fr stored source gap blocks partial readiness despite item ratio
+PASS: synthetic ru stored source gap blocks partial readiness despite item ratio
+PASS: nullable metadata upgrade succeeds
+PASS: upgrade retains legacy NULL source and does not invent metadata or silently refresh it
+PASS: explicit inventory-only refresh reuses the authoritative synthetic source
+PASS: same members restore source metadata without advancing manifest generation/fingerprint
+PASS: synthetic de real length restores eligible_partial while untranslated EN remains
+PASS: synthetic es real length restores eligible_partial while untranslated EN remains
+PASS: synthetic fr real length restores eligible_partial while untranslated EN remains
+PASS: synthetic ru real length restores eligible_partial while untranslated EN remains
+PASS: metadata repair neither translates EN nor creates any queue entry or overwrites manual text
+PASS: no hash translation, Keep source or fabricated EN translation inserted
+PASS: synthetic inventory refresh makes no external/model request
+PASS: no-adapter worker retains pending resources without claiming verification or purge
+PASS: no-adapter observation does not resume translation or call providers
+OK explicit legacy source refresh and no-adapter boundary
+MARKER wordpress_bootstrap_loaded
+PASS: source fixture installation ready
+PASS: initial complete inventory saved
+PASS: 3.6 source metadata schema upgrade succeeds
+PASS: upgrade does not backfill any existing source text
+PASS: nullable-column upgrade leaves all existing assets, readiness, schedules and cache generation intact
+PASS: old complete page starts ready
+PASS: pure inventory accepts a new untranslated member
+PASS: actual PHP/SQL policy sees 166 of 167
+PASS: inventory refresh changes neither queue/schedules/controls nor any saved translation
+PASS: retained real source makes length measurable without lowering policy
+PASS: Review recovers exact source from inventory without TM or queue
+PASS: Needs Attention lists a real manifest-only item, not a fabricated job
+PASS: existing script/code exclusions remain outside the inventory
+PASS: truly unavailable source remains a length blocker
+PASS: unknown source cannot become a manual or Keep-source guess
+PASS: missing metadata is visible even when AI queue is empty
+PASS: inventory diagnostics use a bounded query batch for 167 members
+PASS: review query count does not grow per source row
+QUERY_COUNTS {"inventory":2,"review10":3,"review50":3}
+PASS: diagnostic SQL failure is not misreported as zero missing items
+PASS: Review SQL failure is explicit rather than an empty source table
+PASS: unchanged authoritative scan repairs only current source metadata
+PASS: metadata repair preserves existing content generation and fingerprint
+PASS: metadata repair honestly records internal cache namespace side effects
+PASS: identical repeated refresh adds no cache invalidation
+PASS: mismatching parsed hash is rejected before a manifest write
+PASS: shared source fixture is current
+PASS: single-resource refresh does not rewrite a shared resource
+PASS: focused manual entry exposes both affected resource snapshots
+PASS: array input cannot become a phantom manual translation
+PASS: anonymous manual write denied
+PASS: manual translation saves a missing inventory asset without a queue row
+PASS: only an actual user translation creates manual TM
+PASS: all previous manual and automatic translations retain their exact bytes
+PASS: manual save creates no translation queue task
+PASS: stale or repeated manual submission cannot overwrite a saved translation
+PASS: explicit fixture deletion advances the existing translation version
+PASS: an old missing-item form cannot resurrect a translation after human deletion
+PASS: a freshly reviewed missing snapshot may be manually translated again
+PASS: source language never becomes a manual target
+PASS: UTF-8 source-only member is retained
+PASS: coverage uses UTF-8 byte length rather than character count
+PASS: known but large missing prose still fails the unchanged 98 percent length threshold
+PASS: critical missing field remains blocked
+PASS: metadata-only failure retains original relation rows
+PASS: failed metadata repair changes no queues or schedules
+PASS: explicit retry repairs metadata without global recovery
+PASS: multi-chunk source fixture saved
+PASS: second-chunk failure rolls back the first metadata chunk and cache writes
+PASS: explicit repeat repairs every chunk without new AI work
+PASS: stale manifest token rejected before a source repair
+PASS: all source metadata and manual operations call no model or HTTP provider
+OK manifest source preservation and diagnosis
+MARKER wordpress_bootstrap_loaded
+PASS: taxonomy source schema ready
+PASS: 36 distinct synthetic product_tag source references constructed
+PASS: legacy unqueued counter includes 108 source-unavailable asset-language pairs
+PASS: legacy unknown original is not fabricated for de
+PASS: source noindex remains effective for de
+PASS: legacy unknown original is not fabricated for es
+PASS: source noindex remains effective for es
+PASS: legacy unknown original is not fabricated for ru
+PASS: source noindex remains effective for ru
+PASS: rc.17 already lists a selected-resource source gap
+PASS: populated taxonomy inventories upgrade from 3.6 without source guesses
+PASS: 36-resource metadata upgrade does not rewrite translations, readiness, jobs or cache
+PASS: 36 unavailable originals are not labelled translatable for de
+PASS: 36 unavailable originals are not labelled translatable for es
+PASS: 36 unavailable originals are not labelled translatable for ru
+PASS: global read-only inventory lookup pages all 108 references
+PASS: global pagination loses no references and never offers unavailable sources as unqueued work
+PASS: source noindex and source/length diagnostic reasons remain separate for de
+PASS: source noindex and source/length diagnostic reasons remain separate for es
+PASS: source noindex and source/length diagnostic reasons remain separate for ru
+PASS: all integrity reads are inert for queues, assets, schedules and cache
+PASS: all-language source classification uses one aggregate query
+PASS: one authorized synthetic inventory refresh retains its real original
+PASS: single-resource refresh leaves all other 35 inventories and readiness untouched
+PASS: one restored source is classified consistently without overriding noindex for de
+PASS: one restored source is classified consistently without overriding noindex for es
+PASS: one restored source is classified consistently without overriding noindex for ru
+PASS: all 36 real originals are available but not falsely translated for de
+PASS: all 36 real originals are available but not falsely translated for es
+PASS: all 36 real originals are available but not falsely translated for ru
+PASS: 36 explicit source refreshes preserve manual/auto TM and all AI queue/schedule controls
+PASS: all 108 taxonomy-language snapshots retain original noindex
+PASS: six unrelated historical failures do not become current inventory gaps
+PASS: only an explicit real-source Keep-source decision resolves the synthetic item
+PASS: pending, explicit Keep-source and held assets do not inflate translatable unqueued counts
+PASS: history is retained and an active explicit source decision is not a missing translation
+PASS: real manual missing-only save succeeds for de
+PASS: real manual missing-only save succeeds for es
+PASS: real manual missing-only save succeeds for ru
+PASS: normal shared source resource discovered
+PASS: authoritative changed manifest replaces a removed source member
+PASS: only obsolete resource reference exits and its real replacement enters
+PASS: removed reference does not delete shared manual translation assets
+PASS: unrelated normal shared resource remains current and public
+PASS: global diagnostic read failure is not a zero-count success
+PASS: hash-verified queue original remains a valid fallback for corrupt relation metadata
+PASS: hash-mismatched original metadata is reported unavailable rather than translated
+PASS: corrupt original cannot become a hash translation or Keep-source guess
+PASS: taxonomy discovery, diagnosis and manual saves call no model or HTTP provider
+INTEGRITY_COUNTS {"resources":36,"languages":3,"legacy_unqueued":108,"classified_source_unknown_before":108,"classified_translatable_after":108,"aggregate_queries":1}
+OK taxonomy inventory integrity candidate
+[07-Dec-2026 03:31:24 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_INVENTORY_READ_FAILURE' at line 1 for query GML_TEST_INVENTORY_READ_FAILURE made by GML_Resource_Manifest_Store::inventory_gaps
+[07-Dec-2026 03:31:24 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_REVIEW_READ_FAILURE' at line 1 for query GML_TEST_REVIEW_READ_FAILURE made by GML_Resource_Approval::get_review_payload
+[07-Dec-2026 03:31:26 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_SOURCE_METADATA_WRITE_FAILURE' at line 1 for query GML_TEST_SOURCE_METADATA_WRITE_FAILURE made by {closure}, GML_Resource_Manifest_Discovery->refresh_inventory, GML_Page_Cache::without_wakeup, GML_Resource_Manifest_Discovery->{closure}, GML_Resource_Manifest_Discovery->discover_resource, GML_Resource_Manifest_Store::save_complete, GML_Resource_Manifest_Store::retain_sources
+[07-Dec-2026 03:31:27 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_SECOND_SOURCE_CHUNK_FAILURE' at line 1 for query GML_TEST_SECOND_SOURCE_CHUNK_FAILURE made by {closure}, GML_Resource_Manifest_Discovery->refresh_inventory, GML_Page_Cache::without_wakeup, GML_Resource_Manifest_Discovery->{closure}, GML_Resource_Manifest_Discovery->discover_resource, GML_Resource_Manifest_Store::save_complete, GML_Resource_Manifest_Store::retain_sources
+[07-Dec-2026 03:32:02 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_SOURCE_DIAGNOSTIC_READ_FAILURE' at line 1 for query GML_TEST_SOURCE_DIAGNOSTIC_READ_FAILURE made by GML_Resource_Manifest_Store::inventory_source_statistics

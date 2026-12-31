@@ -1,0 +1,14 @@
+{
+  "plugin": "2.11.2-rc.23-local.23",
+  "plugin_base": "4091ca1077494ab761ad82190ea06b64357c27e0",
+  "plugin_code": "bc14cb6c44cf158a041089a3f5716ee8c3a6e49e",
+  "core": "0.9.54",
+  "core_base": "4af516d4e6fc954ecf621cf32d08fb31471ad0c0",
+  "core_code": "d77d3416491414a70b292e87e8b314573cccf487",
+  "installer": "gml-translate-2.11.2-rc.23-local.23.zip",
+  "sha256": "1d3d4f66d0d67d9a7f487fb6043d8d2bc9d8aeab0e24fc8e31ff65d169f16ad4",
+  "files_checked": 101,
+  "core_files_checked": 53,
+  "scope": "NAS isolated fixtures only",
+  "production_verified": false
+}

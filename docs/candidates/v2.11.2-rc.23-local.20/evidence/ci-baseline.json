@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "event": "push",
+      "run_id": 51915803968,
+      "job": 160511317680,
+      "name": "database-regression",
+      "conclusion": "success",
+      "markers": [
+        "OK gml-translation-core 0.9.50 (58fa769dfffd)",
+        "MARKER required_scenarios_ran=279",
+        "MARKER state_clarity_scenarios_ran=12",
+        "MARKER state_clarity_extra_scenarios_ran=2"
+      ]
+    },
+    {
+      "event": "push",
+      "run_id": 51915803968,
+      "job": 160511318006,
+      "name": "test (7.4)",
+      "conclusion": "success"
+    },
+    {
+      "event": "push",
+      "run_id": 51915803968,
+      "job": 160511318094,
+      "name": "test (8.3)",
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "run_id": 51915810976,
+      "job": 160511338298,
+      "name": "database-regression",
+      "conclusion": "success",
+      "markers": [
+        "OK gml-translation-core 0.9.50 (58fa769dfffd)",
+        "MARKER required_scenarios_ran=279",
+        "MARKER state_clarity_scenarios_ran=12",
+        "MARKER state_clarity_extra_scenarios_ran=2"
+      ]
+    },
+    {
+      "event": "pull_request",
+      "run_id": 51915810976,
+      "job": 160511339000,
+      "name": "test (7.4)",
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "run_id": 51915810976,
+      "job": 160511339400,
+      "name": "test (8.3)",
+      "conclusion": "success"
+    }
+  ],
+  "review_state": {
+    "gml-translate": {
+      "threads": 0,
+      "unresolved": 0,
+      "reviews": []
+    },
+    "gml-translation-core": {
+      "threads": 0,
+      "unresolved": 0,
+      "reviews": []
+    }
+  }
+}

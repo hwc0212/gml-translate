@@ -1,0 +1,42 @@
+latehuman 0 40 MARKER wordpress_bootstrap_loaded
+PASS: one real caption key
+PASS: saved WP product 10441
+PASS: real Woo product 10441 editable
+PASS: current inventory 10441
+PASS: preview 10441
+PASS: prepare 10441
+PASS: save shared caption 10441
+PASS: saved WP product 12154
+PASS: real Woo product 12154 editable
+PASS: current inventory 12154
+PASS: preview 12154
+PASS: prepare 12154
+PASS: save shared caption 12154
+PASS: es prime both negative and dictionary caches
+PASS: de prime both negative and dictionary caches
+PASS: ru prime both negative and dictionary caches
+PASS: fr prime both negative and dictionary caches
+PASS: two active batches share one protected caption and queue is empty
+PASS: separate PHP process inserted manual translations for four languages
+PASS: confirmed manual es
+PASS: automatic contender es
+PASS: one on-demand lookup for two renders es
+PASS: manual intact in full dictionary and database es
+PASS: same-request gallery output es
+PASS: confirmed manual de
+PASS: automatic contender de
+PASS: one on-demand lookup for two renders de
+PASS: manual intact in full dictionary and database de
+PASS: same-request gallery output de
+PASS: confirmed manual ru
+PASS: automatic contender ru
+PASS: one on-demand lookup for two renders ru
+PASS: manual intact in full dictionary and database ru
+PASS: same-request gallery output ru
+PASS: confirmed manual fr
+PASS: automatic contender fr
+PASS: one on-demand lookup for two renders fr
+PASS: manual intact in full dictionary and database fr
+PASS: same-request gallery output fr
+PASS: two scopes unchanged, AI on, no queue or outbound request
+[WooCommerce translation-domain timing notice in test bootstrap]

@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "setup": "MARKER wordpress_bootstrap_loaded\nUI fixtures ready; global AI on, no WooCommerce required",
+  "stdout": "{\"checks\": [{\"pass\": true, \"label\": \"published FR-only new source explicitly shows three language gaps\"}, {\"pass\": true, \"label\": \"prepared French stays exact and read-only after source publication\"}, {\"pass\": true, \"label\": \"browser Finish refuses to release live missing languages\"}, {\"pass\": true, \"label\": \"failed Finish preserves French and missing language inputs\"}, {\"pass\": true, \"label\": \"live-gap browser has no JavaScript exceptions\"}], \"errors\": []}\n",
+  "stderr": ""
+}

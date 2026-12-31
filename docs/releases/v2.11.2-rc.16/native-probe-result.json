@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "label": "synthetic API configured and unpaused",
+      "passed": true
+    },
+    {
+      "label": "normal public URL returns 200 without crawler bypass",
+      "passed": true
+    },
+    {
+      "label": "actual LS MISS exercises rendering",
+      "passed": true
+    },
+    {
+      "label": "missing body and gettext rendered using existing noindex gate",
+      "passed": true
+    },
+    {
+      "label": "no frontend body/gettext translation tasks created",
+      "passed": true
+    },
+    {
+      "label": "no AI worker schedule created",
+      "passed": true
+    }
+  ],
+  "before": {
+    "ai_available": true,
+    "queue": 0,
+    "next_ai": false
+  },
+  "after": {
+    "ai_available": true,
+    "queue": 0,
+    "next_ai": false
+  },
+  "real_api_credentials": false,
+  "production_access": false
+}

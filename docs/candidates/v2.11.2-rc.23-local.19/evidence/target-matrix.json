@@ -1,0 +1,236 @@
+{
+  "v17": [
+    {
+      "test": "REF",
+      "version": "2.11.2-rc.23-local.17",
+      "engine": "gemini",
+      "returned": [
+        "Pumpe"
+      ],
+      "error": "",
+      "mocked": 1,
+      "intercepted_http_cumulative": 1
+    },
+    {
+      "test": "REF",
+      "version": "2.11.2-rc.23-local.17",
+      "engine": "deepseek",
+      "returned": [
+        "Pumpe"
+      ],
+      "error": "",
+      "mocked": 1,
+      "intercepted_http_cumulative": 2
+    },
+    {
+      "test": "TARGET",
+      "version": "2.11.2-rc.23-local.17",
+      "calls_to_target": 2,
+      "dispatches": [
+        [
+          true,
+          false,
+          1
+        ],
+        [
+          true,
+          false,
+          1
+        ]
+      ],
+      "status": "completed",
+      "job": "failed",
+      "has_translation": true,
+      "http": 0
+    },
+    {
+      "test": "SOLO",
+      "version": "2.11.2-rc.23-local.17",
+      "mock": [
+        [
+          "Ordinary text"
+        ]
+      ],
+      "pause_retained": true,
+      "circuit": true,
+      "sample_unchanged": false,
+      "sample_status": "failed",
+      "attempts": "3",
+      "http": 0
+    },
+    {
+      "test": "TARGET",
+      "version": "2.11.2-rc.23-local.17",
+      "calls_to_target": 2,
+      "dispatches": [
+        [
+          true,
+          false,
+          1
+        ],
+        [
+          true,
+          true,
+          2
+        ]
+      ],
+      "status": "completed",
+      "job": "failed",
+      "has_translation": true,
+      "http": 0
+    }
+  ],
+  "v18": [
+    {
+      "test": "REF",
+      "version": "2.11.2-rc.23-local.18",
+      "engine": "gemini",
+      "returned": [
+        "Pumpe"
+      ],
+      "error": "",
+      "mocked": 1,
+      "intercepted_http_cumulative": 1
+    },
+    {
+      "test": "REF",
+      "version": "2.11.2-rc.23-local.18",
+      "engine": "deepseek",
+      "returned": [
+        "Pumpe"
+      ],
+      "error": "",
+      "mocked": 1,
+      "intercepted_http_cumulative": 2
+    },
+    {
+      "test": "TARGET",
+      "version": "2.11.2-rc.23-local.18",
+      "calls_to_target": 2,
+      "dispatches": [
+        [
+          true,
+          false,
+          1
+        ],
+        [
+          true,
+          false,
+          1
+        ]
+      ],
+      "status": "completed",
+      "job": "failed",
+      "has_translation": true,
+      "http": 0
+    },
+    {
+      "test": "SOLO",
+      "version": "2.11.2-rc.23-local.18",
+      "mock": [
+        [
+          "Ordinary text"
+        ]
+      ],
+      "pause_retained": true,
+      "circuit": true,
+      "sample_unchanged": false,
+      "sample_status": "failed",
+      "attempts": "3",
+      "http": 0
+    },
+    {
+      "test": "TARGET",
+      "version": "2.11.2-rc.23-local.18",
+      "calls_to_target": 2,
+      "dispatches": [
+        [
+          true,
+          false,
+          1
+        ],
+        [
+          true,
+          true,
+          2
+        ]
+      ],
+      "status": "completed",
+      "job": "failed",
+      "has_translation": true,
+      "http": 0
+    }
+  ],
+  "latest19": [
+    {
+      "test": "REF",
+      "version": "2.11.2-rc.23-local.19",
+      "engine": "gemini",
+      "returned": null,
+      "error": "incomplete_response",
+      "mocked": 1,
+      "intercepted_http_cumulative": 1
+    },
+    {
+      "test": "REF",
+      "version": "2.11.2-rc.23-local.19",
+      "engine": "deepseek",
+      "returned": null,
+      "error": "incomplete_response",
+      "mocked": 1,
+      "intercepted_http_cumulative": 2
+    },
+    {
+      "test": "TARGET",
+      "version": "2.11.2-rc.23-local.19",
+      "calls_to_target": 1,
+      "dispatches": [
+        [
+          true,
+          false,
+          1
+        ]
+      ],
+      "status": "failed",
+      "job": "failed",
+      "has_translation": false,
+      "http": 0
+    },
+    {
+      "test": "SOLO",
+      "version": "2.11.2-rc.23-local.19",
+      "mock": [
+        [
+          "Ordinary text"
+        ]
+      ],
+      "pause_retained": true,
+      "circuit": true,
+      "sample_unchanged": true,
+      "sample_status": "pending",
+      "attempts": "0",
+      "http": 0
+    },
+    {
+      "test": "TARGET",
+      "version": "2.11.2-rc.23-local.19",
+      "calls_to_target": 1,
+      "dispatches": [
+        [
+          true,
+          false,
+          1
+        ],
+        [
+          false,
+          true,
+          1
+        ]
+      ],
+      "status": "failed",
+      "job": "failed",
+      "has_translation": false,
+      "http": 0
+    }
+  ]
+}

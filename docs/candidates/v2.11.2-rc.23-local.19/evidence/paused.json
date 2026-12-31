@@ -1,0 +1,1 @@
+[{"version": "2.11.2-rc.23-local.18", "mock": [["Ordinary text"]], "pause_retained": true, "circuit": true, "sample_unchanged": false, "sample_status": "failed", "attempts": "3", "http": 0}, {"version": "2.11.2-rc.23-local.19", "mock": [["Ordinary text"]], "pause_retained": true, "circuit": true, "sample_unchanged": true, "sample_status": "pending", "attempts": "0", "http": 0}]

@@ -1,0 +1,10 @@
+{
+  "plugin": "2.11.2-rc.23-local.24",
+  "core": "0.9.55",
+  "core_commit": "68341743ade30750e9cbfc963ca130af534f40fe",
+  "verified_core_files": 53,
+  "archive_sha256": "d31fb6cc08b9d23486aa1a934651c38dcb6c7434e2c3e6d8ae3654a3350aa8ff",
+  "files": 101,
+  "all_files_match": true,
+  "bytes": 725761
+}

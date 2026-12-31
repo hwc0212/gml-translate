@@ -1,0 +1,19 @@
+{
+  "native_wordpress": "7.1.4",
+  "native_php": "8.3.33",
+  "database": "mariadbd  Ver 10.6.28-MariaDB-ubu2204 for debian-linux-gnu on x86_64 (mariadb.org binary distribution)",
+  "database_suite_wordpress": "7.1",
+  "network_internal": true,
+  "published_ports": [],
+  "production_data": false,
+  "production_access": false,
+  "external_ai": false,
+  "mail_blocked": true,
+  "http_external_blocked": true,
+  "wp_cron_disabled": true,
+  "synthetic_fixtures": true,
+  "woocommerce": "10.5.3",
+  "seopress_free": "9.7.4",
+  "global_corpus_complete": false,
+  "statistics_scope": "current complete stored manifests only"
+}

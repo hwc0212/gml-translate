@@ -1,0 +1,59 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: source fixture installation ready
+PASS: initial complete inventory saved
+PASS: 3.6 source metadata schema upgrade succeeds
+PASS: upgrade does not backfill any existing source text
+PASS: nullable-column upgrade leaves all existing assets, readiness, schedules and cache generation intact
+PASS: old complete page starts ready
+PASS: pure inventory accepts a new untranslated member
+PASS: actual PHP/SQL policy sees 166 of 167
+PASS: inventory refresh changes neither queue/schedules/controls nor any saved translation
+PASS: retained real source makes length measurable without lowering policy
+PASS: Review recovers exact source from inventory without TM or queue
+PASS: Needs Attention lists a real manifest-only item, not a fabricated job
+PASS: existing script/code exclusions remain outside the inventory
+PASS: truly unavailable source remains a length blocker
+PASS: unknown source cannot become a manual or Keep-source guess
+PASS: missing metadata is visible even when AI queue is empty
+PASS: inventory diagnostics use a bounded query batch for 167 members
+PASS: review query count does not grow per source row
+QUERY_COUNTS {"inventory":2,"review10":3,"review50":3}
+PASS: diagnostic SQL failure is not misreported as zero missing items
+PASS: Review SQL failure is explicit rather than an empty source table
+PASS: unchanged authoritative scan repairs only current source metadata
+PASS: metadata repair preserves existing content generation and fingerprint
+PASS: metadata repair honestly records internal cache namespace side effects
+PASS: identical repeated refresh adds no cache invalidation
+PASS: mismatching parsed hash is rejected before a manifest write
+PASS: shared source fixture is current
+PASS: single-resource refresh does not rewrite a shared resource
+PASS: focused manual entry exposes both affected resource snapshots
+PASS: array input cannot become a phantom manual translation
+PASS: anonymous manual write denied
+PASS: manual translation saves a missing inventory asset without a queue row
+PASS: only an actual user translation creates manual TM
+PASS: all previous manual and automatic translations retain their exact bytes
+PASS: manual save creates no translation queue task
+PASS: stale or repeated manual submission cannot overwrite a saved translation
+PASS: explicit fixture deletion advances the existing translation version
+PASS: an old missing-item form cannot resurrect a translation after human deletion
+PASS: a freshly reviewed missing snapshot may be manually translated again
+PASS: source language never becomes a manual target
+PASS: UTF-8 source-only member is retained
+PASS: coverage uses UTF-8 byte length rather than character count
+PASS: known but large missing prose still fails the unchanged 98 percent length threshold
+PASS: critical missing field remains blocked
+PASS: metadata-only failure retains original relation rows
+PASS: failed metadata repair changes no queues or schedules
+PASS: explicit retry repairs metadata without global recovery
+PASS: multi-chunk source fixture saved
+PASS: second-chunk failure rolls back the first metadata chunk and cache writes
+PASS: explicit repeat repairs every chunk without new AI work
+PASS: stale manifest token rejected before a source repair
+PASS: all source metadata and manual operations call no model or HTTP provider
+OK manifest source preservation and diagnosis
+[30-Nov-2026 03:43:17 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_INVENTORY_READ_FAILURE' at line 1 for query GML_TEST_INVENTORY_READ_FAILURE made by GML_Resource_Manifest_Store::inventory_gaps
+[30-Nov-2026 03:43:17 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_REVIEW_READ_FAILURE' at line 1 for query GML_TEST_REVIEW_READ_FAILURE made by GML_Resource_Approval::get_review_payload
+[30-Nov-2026 03:43:19 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_SOURCE_METADATA_WRITE_FAILURE' at line 1 for query GML_TEST_SOURCE_METADATA_WRITE_FAILURE made by {closure}, GML_Resource_Manifest_Discovery->refresh_inventory, GML_Page_Cache::without_wakeup, GML_Resource_Manifest_Discovery->{closure}, GML_Resource_Manifest_Discovery->discover_resource, GML_Resource_Manifest_Store::save_complete, GML_Resource_Manifest_Store::retain_sources
+[30-Nov-2026 03:43:19 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_TEST_SECOND_SOURCE_CHUNK_FAILURE' at line 1 for query GML_TEST_SECOND_SOURCE_CHUNK_FAILURE made by {closure}, GML_Resource_Manifest_Discovery->refresh_inventory, GML_Page_Cache::without_wakeup, GML_Resource_Manifest_Discovery->{closure}, GML_Resource_Manifest_Discovery->discover_resource, GML_Resource_Manifest_Store::save_complete, GML_Resource_Manifest_Store::retain_sources

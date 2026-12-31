@@ -291,3 +291,18 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Manual Publishing: keep the active batch visible when several scopes overlap. */
+.gml-batches { margin: 1em 0 1.5em; }
+.gml-batches-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gml-batches-header h2 { margin: 0; }
+.gml-batches table { table-layout: auto; }
+.gml-batches td { vertical-align: middle; overflow-wrap: anywhere; }
+.gml-batches td code { display: inline-block; margin: 2px 0; }
+.gml-batches .gml-selected-batch td:first-child { box-shadow: inset 3px 0 0 var(--wp-admin-theme-color, #2271b1); }
+.gml-batches .description { margin-top: 8px; }
+@media (max-width: 782px) {
+    .gml-batches thead { display: none; }
+    .gml-batches td { display: block; padding: 5px 12px; }
+    .gml-batches .gml-selected-batch td { box-shadow: inset 3px 0 0 var(--wp-admin-theme-color, #2271b1); }
+}

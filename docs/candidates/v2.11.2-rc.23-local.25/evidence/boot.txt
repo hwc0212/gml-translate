@@ -1,0 +1,8 @@
+MARKER wordpress_bootstrap_loaded
+PASS: batch request avoids schedule repair and purge worker registration read
+MARKER wordpress_bootstrap_loaded
+PASS: batch request avoids schedule repair and purge worker registration resource_preview
+MARKER wordpress_bootstrap_loaded
+PASS: batch request avoids schedule repair and purge worker registration resource_prepare
+MARKER wordpress_bootstrap_loaded
+PASS: batch request avoids schedule repair and purge worker registration finish

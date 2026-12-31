@@ -1,0 +1,1705 @@
+{
+  "matrix": {
+    "intact-off": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    },
+    "intact-on": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": "/fr/"
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "loadcheck": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    },
+    "missing-on": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": true,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "loadcheck": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    },
+    "missing-off": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": true,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    },
+    "missing-restored": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": "/fr/"
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "loadcheck": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    },
+    "locked-on": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": true,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "loadcheck": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 1,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    },
+    "locked-off": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": true,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    },
+    "locked-restored": {
+      "changed": [],
+      "requests": {
+        "home": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "fr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "detect": {
+          "http": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": "/fr/"
+        },
+        "article": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "articlefr": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "admin": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "reader": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "ajax": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "login": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "heartbeat": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "tm": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": true,
+          "manual_rows": 20,
+          "access_denied": false,
+          "redirect": null
+        },
+        "nonce": {
+          "http": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "cap": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": false,
+          "manual_rows": 0,
+          "access_denied": true,
+          "redirect": null
+        },
+        "anontm": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "rest": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": 0,
+          "access_denied": false,
+          "redirect": null
+        },
+        "cron": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": false,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "map": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "mapchild": {
+          "http": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        },
+        "loadcheck": {
+          "http": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "detector": true,
+          "notice": false,
+          "success": null,
+          "manual_rows": null,
+          "access_denied": null,
+          "redirect": null
+        }
+      }
+    }
+  },
+  "request_count": 149,
+  "codes": {
+    "200": 109,
+    "400": 29,
+    "403": 8,
+    "302": 3
+  },
+  "blocks": {
+    "other": 8
+  },
+  "issues": [
+    [
+      "locked-on",
+      "loadcheck",
+      400,
+      1
+    ]
+  ],
+  "package": 101,
+  "restored": 101,
+  "warning_classification": "Forced class loading probe only. Permission denied for unreadable detector in autoloader. No fatal. Regular AJAX does not request this class.",
+  "fixture_setup": "First seeding attempt failed before plugin load. Only test bootstrap, test configuration and theme file read permissions corrected in disposable PHP-FPM. Matrix starts after successful seed."
+}

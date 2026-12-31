@@ -1,0 +1,10 @@
+{
+  "version": "2.11.2-rc.18",
+  "file": "gml-translate-2.11.2-rc.18.zip",
+  "sha256": "9971d6f7566631581ad030b6bc8541de36390c47337bad508a1fccb89cb5d281",
+  "bytes": 461893,
+  "entries": 107,
+  "core_files": 50,
+  "core_version": "0.9.28",
+  "core_commit": "1cab46cf750b0f9dad5a90d8089c824699bd6390"
+}

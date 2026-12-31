@@ -1,0 +1,19 @@
+{
+  "isolated_run": {
+    "c": "d29256567f22b9cabbff4065d7e81d19a526df1a",
+    "g": "d883ae805014287f67ef537d4b13c0a28fe3daeb"
+  },
+  "published_source": {
+    "g": "5df52202feb1b3da5e5acd980d16e69634de1f33",
+    "c": "5908304f82b5a592ee1026e8a637fde74441f1a0"
+  },
+  "same_core_tree": true,
+  "product_delta": [
+    "translation-core.lock.json"
+  ],
+  "only_locked_commit_changed": true,
+  "embedded_core_matched": 53,
+  "runtime_matched": 101,
+  "package_sha256": "5127d7bc82911051014ae7aed6ab4fd832d5b0630f81c63afc1eaeef5dc10fa3",
+  "reverse_apply_check": true
+}

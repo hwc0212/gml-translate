@@ -1,0 +1,22 @@
+{
+  "source_commit": "e9b58538fb5fb100238c5755df130cee3201700e",
+  "core_commit": "b6b601af5c5a9ad4fc2d5eed735a9f657cf18a80",
+  "core_identity_map": [
+    {
+      "tested": "1c7e53be9b86f1f0f9eb4d355611f12326948bc5",
+      "pushed": "2be6dee4dffce9ac74e15e719373bfa7e59f9e3f",
+      "identical_tree": "b6320723da64e18c19303163dc039246235ff391"
+    },
+    {
+      "tested": "9e9026e164dabacf85c0a74e907e31cd89bde5a6",
+      "pushed": "b6b601af5c5a9ad4fc2d5eed735a9f657cf18a80",
+      "identical_tree": "760369f4f93cafe23bd5159e9cf424fc4bdc54bb"
+    }
+  ],
+  "installer_file_count": 101,
+  "core_locked_files": 53,
+  "installer_sha256": "3b963dc959a2922ea3e6abffd390bb64910ebae44ba955355c2cb6543e3a7753",
+  "evidence_sha256": "e96810a5d99f98dc31d4fd230141b705ffc284779ddc934ffa3385e6ef752c18",
+  "product_commit_bytes_match": true,
+  "core_commit_bytes_match": true
+}

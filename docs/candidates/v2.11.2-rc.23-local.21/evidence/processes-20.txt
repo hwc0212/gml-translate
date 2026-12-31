@@ -1,0 +1,57 @@
+MARKER wordpress_bootstrap_loaded
+PASS: dispatch fixture ready
+PASS: current inventory
+PASS: queue item
+MARKER wordpress_bootstrap_loaded
+PASS: other process committed switch-off offline
+FAIL: disabling AI during scheduling retains the paused sample
+PASS: current inventory
+PASS: queue item
+PASS: explicit request accepted
+MARKER wordpress_bootstrap_loaded
+PASS: other process committed generation offline
+OBS generation calls=1 state=saved
+FAIL: outdated global generation blocked generation
+PASS: current inventory
+PASS: queue item
+PASS: human seed
+PASS: explicit request accepted
+MARKER wordpress_bootstrap_loaded
+PASS: other process committed generation offline
+OBS candidate-generation calls=1 state=candidate
+FAIL: outdated global generation blocked candidate-generation
+PASS: current inventory
+PASS: queue item
+PASS: explicit request accepted
+MARKER wordpress_bootstrap_loaded
+PASS: other process committed edit offline
+OBS before-send calls=1 state=failed
+FAIL: manual edit stops next provider call before-send
+PASS: current inventory
+PASS: queue item
+PASS: explicit request accepted
+MARKER wordpress_bootstrap_loaded
+PASS: other process committed edit offline
+OBS fallback calls=2 state=failed
+FAIL: manual edit stops next provider call fallback
+PASS: current inventory
+PASS: queue item
+PASS: human seed
+FAIL: late proposal and its review marker survive earlier cleanup
+PASS: current inventory
+PASS: queue item
+PASS: explicit request accepted
+OBS rollback calls=2 state=saved
+OBS intercepted_second_write=0
+FAIL: failed terminal write must not retry a dispatched request
+PASS: current inventory
+PASS: queue item
+PASS: explicit request accepted
+OBS normal calls=1 state=saved
+PASS: ordinary explicit completion
+PASS: no external HTTP
+[28-Dec-2026 03:55:38 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL: explicit dispatch and review boundaries in /work/gml-translation-core/tests/database/bootstrap.php:10
+Stack trace:
+#0 /harness/processes.php(191): gml_db_assert(false, 'explicit dispat...')
+#1 {main}
+  thrown in /work/gml-translation-core/tests/database/bootstrap.php on line 10

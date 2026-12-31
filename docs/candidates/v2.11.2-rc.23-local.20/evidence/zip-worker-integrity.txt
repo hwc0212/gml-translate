@@ -1,0 +1,38 @@
+MARKER wordpress_bootstrap_loaded
+PASS: worker fixture schema available
+PASS: recover calls=0 status=pending sample=1
+PASS: recover recovers without duplicate request
+PASS: claim calls=0 status=pending sample=1
+PASS: claim recovers without duplicate request
+PASS: changed calls=0 status=failed sample=1
+PASS: human translation seeded
+PASS: tm calls=0 status=pending sample=1
+PASS: tm recovers without duplicate request
+PASS: count calls=1 status=completed sample=1
+PASS: count recovers without duplicate request
+PASS: replaced calls=1 status=completed sample=1
+PASS: mismatch calls=0 status=failed sample=0
+PASS: old_source calls=0 status=pending sample=1
+PASS: old_source recovers without duplicate request
+PASS: partial calls=0 status=pending sample=2
+PASS: partial recovers without duplicate request
+PASS: success calls=1 status=completed sample=0
+PASS: retry fixture inventory
+PASS: failed retry fixture
+PASS: retry fixture inventory
+PASS: failed retry fixture
+PASS: retry fixture inventory
+PASS: candidate has saved human translation
+PASS: failed retry fixture
+PASS: retry fixture inventory
+PASS: failed retry fixture
+PASS: provider lease held by another owner
+PASS: busy worker excludes sample mutation
+PASS: source language cannot be its own retry target
+PASS: failed sample marker cannot turn failed rows into ordinary work
+PASS: worker rereads the paused sample under lease and selects only current-source retries
+PASS: sample reconciliation retains a waiting candidate
+PASS: sample can be resumed explicitly
+PASS: approved current retry completes once and releases the slot
+PASS: no outbound requests
+PASS: worker protects items during

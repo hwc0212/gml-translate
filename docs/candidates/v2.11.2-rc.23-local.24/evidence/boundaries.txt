@@ -1,0 +1,28 @@
+MARKER wordpress_bootstrap_loaded
+PASS: preview post:product:10441
+PASS: activate post:product:10441
+PASS: preview post:product:12154
+PASS: activate post:product:12154
+PASS: adding unrelated batches keeps original review snapshot
+PASS: original resource still protected 11695
+PASS: original resource still protected 511
+PASS: old guard applies globally without blocking unrelated hash
+PASS: overlap with original asset acquired
+PASS: complete or unused product batch can finish when asset also in original guard
+PASS: old protection not rewritten by overlapping addition or release
+PASS: preview post:product:10441
+PASS: activate post:product:10441
+PASS: saved WP page 16161
+PASS: saved WP page 16262
+PASS: preview post:page:16161
+PASS: activate post:page:16161
+PASS: fifth batch refused without evicting any owner
+PASS: unused fourth batch ends safely
+PASS: failed registry update on Finish retains every owner
+Concurrent Finish ["gml_manual_busy",true]
+PASS: one or both concurrent Finish calls committed
+PASS: contending request kept its owner
+PASS: after contention a newly reviewed Finish succeeds
+PASS: committed batch removed exactly once
+PASS: concurrent Finish preserves entire original group
+PASS: no global setting change or HTTP

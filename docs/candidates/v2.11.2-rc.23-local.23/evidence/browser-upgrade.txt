@@ -1,0 +1,6 @@
+Browser 156.0.8078.79
+OK logged into disposable WordPress
+OK WordPress displays existing and uploaded versions
+OK WordPress plugin row active final
+OK legacy resources visible after upgrade
+{"checks": 4, "pageErrors": [], "blockedExternalOrigins": 1}

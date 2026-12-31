@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-27",
+  "version": "2.11.2-rc.15",
+  "base_commit": "612a97c43b3114fadd895560847f1aaaf8443116",
+  "core_commit": "c439cb7f9a38d0e6eb30a953297e86b3319ec006",
+  "core_changed": false,
+  "runtime_sha256": {
+    "gml-translate.php": "46a528547e1f18ad14326e3c9ea86e92f0db63e7f4abd4e47d75358f909f58b9",
+    "includes/class-seo-router.php": "745334905cb081b1ad1ac1686123486b583e10dd659216ad78b4a3813c8dc25c",
+    "includes/class-publication-gate.php": "f2ec21a92c0c15dfdfd4f26203f53c9900ef6631b02c814c7faeca7642e599a2",
+    "includes/class-output-buffer.php": "a61f84ab02351c88ebd3755d4e4efd3c2265d50d98a145287ac832feecbe9837"
+  },
+  "package": {
+    "version": "2.11.2-rc.15",
+    "core": "0.9.25",
+    "core_commit": "c439cb7f9a38d0e6eb30a953297e86b3319ec006",
+    "bytes": 440714,
+    "entries": 104,
+    "sha256": "f0b677b239fe0127af096aeb182c19b74bc3e6f43ff0489b6e51261521489631",
+    "core_files": 49,
+    "crc": true,
+    "runtime_bytes_match": true,
+    "production_deployed": false,
+    "pushed": false
+  },
+  "http": {
+    "routes": 59,
+    "nonpublic_missing_routes": 33,
+    "checks": 305,
+    "data_unchanged": true,
+    "options_unchanged": true,
+    "litespeed_server_cache_tested": false
+  },
+  "browser": {
+    "checks": 63,
+    "pages": 8,
+    "language_transitions": 8,
+    "javascript_errors": [],
+    "bad_script_responses": [],
+    "viewports": [
+      1280,
+      390
+    ],
+    "unpacked_final_zip": true
+  },
+  "database": {
+    "exit": 0,
+    "pass_lines": 2342,
+    "markers": [
+      "MARKER required_scenarios_ran=122"
+    ],
+    "tail": [
+      "PASS: translation cleanup preserves the SEO IndexNow key",
+      "MARKER required_scenarios_ran=122",
+      "OK real WordPress / MariaDB regressions for /work/gml-translate"
+    ]
+  },
+  "static": {
+    "exit": 0,
+    "integration_scripts": 33,
+    "new_cpt_checks": 39,
+    "php_lint": [
+      "PHP_LINT_FILES=145"
+    ]
+  },
+  "preview": [
+    {
+      "role": "admin",
+      "status": 200,
+      "secret_visible": true,
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://gml-cpt.test:8080/product/test-draft-a/\">"
+      ],
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, follow\" data-gml-translation-status=\"incomplete\">"
+      ],
+      "headers": {
+        "Host": "gml-cpt.test:8080",
+        "Date": "Fri, 27 Nov 2026 02:44:56 GMT",
+        "Connection": "close",
+        "X-Powered-By": "PHP/8.3.33",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Expires": "Wed, 11 Jan 1984 05:00:00 GMT",
+        "Cache-Control": "no-cache, must-revalidate, max-age=0, no-store, private",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Link": "<http://gml-cpt.test:8080/?p=17>; rel=shortlink"
+      }
+    },
+    {
+      "role": "subscriber",
+      "status": 404,
+      "secret_visible": false,
+      "canonical": [],
+      "robots": [
+        "<meta name=\"robots\" content=\"follow, noindex\">"
+      ],
+      "headers": {
+        "Host": "gml-cpt.test:8080",
+        "Date": "Fri, 27 Nov 2026 02:44:57 GMT",
+        "Connection": "close",
+        "X-Powered-By": "PHP/8.3.33",
+        "Expires": "Wed, 11 Jan 1984 05:00:00 GMT",
+        "Cache-Control": "no-cache, must-revalidate, max-age=0, no-store, private",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<http://gml-cpt.test:8080/wp-json/>; rel=\"https://api.w.org/\""
+      }
+    }
+  ],
+  "production_touched": false,
+  "committed": false,
+  "pushed": false,
+  "litespeed_server_hit_verified": false
+}

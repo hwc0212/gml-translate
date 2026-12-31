@@ -1,0 +1,15 @@
+MARKER wordpress_bootstrap_loaded
+PASS: fresh WooCommerce fixture
+PASS: product inventory
+PASS: only new product sources
+PASS: product guard active
+PASS: WooCommerce generated technical flags
+PASS: internal flags do not block identical unrelated source text
+PASS: new short description protected
+PASS: review after product save has no unregistered internal flags
+PASS: review and pre-registration agree on technical flags
+PASS: public tag still protected
+PASS: public tag included on review
+PASS: actual new rendered text still protected
+PASS: AI enabled without queue work or outgoing HTTP
+[30-Dec-2026 01:07:36 UTC] PHP Notice:  Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>woocommerce</code> domain was triggered too early. This is usually an indicator for some code in the plugin or theme running too early. Translations should be loaded at the <code>init</code> action or later. Please see <a href="[documentation]">Debugging in WordPress</a> for more information. (This message was added in version 6.7.0.) in [isolated-wp]/wp-includes/functions.php on line 6374

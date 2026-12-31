@@ -1,0 +1,24 @@
+{
+  "gml-translate": {
+    "commit": "a010e563ac82e4bbf373e33765657846acd2a0a7",
+    "before": "6dec5f892b3379e593e6ecb9aadc21f6567e7bf5",
+    "commits": [
+      "a010e563ac82e4bbf373e33765657846acd2a0a7 Recover blocked historical samples without AI and lock Core 0.9.50 (2.11.2-rc.23-local.19)"
+    ],
+    "stat": "11 files changed, 267 insertions(+), 129 deletions(-)",
+    "reverse_apply": true,
+    "branch": "codex/2.11.2-rc.5-review"
+  },
+  "gml-translation-core": {
+    "commit": "58fa769dfffde993c6f6fd7ae2adac78372b8405",
+    "before": "77aa3baeb85dc1114e549325571b3108d57a063e",
+    "commits": [
+      "58fa769dfffde993c6f6fd7ae2adac78372b8405 Exercise CSS diagnostics with retained outbox rows after manifest fixture reset",
+      "4918910e0b7413feccc5071cb9a7051445dcc122 Check CSS tokens independently of the bounded diagnostic window",
+      "11844c92f64c9e5282d93f83d5d6b7f532a2d296 Fence historical retry recovery and in-flight explicit failures, preserve numbered references (0.9.50)"
+    ],
+    "stat": "13 files changed, 395 insertions(+), 124 deletions(-)",
+    "reverse_apply": true,
+    "branch": "codex/0.9.17-review"
+  }
+}

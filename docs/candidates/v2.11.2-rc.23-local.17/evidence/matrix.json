@@ -1,0 +1,3243 @@
+{
+  "matrix": {
+    "m-intact-off": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "m-intact-on": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "loadcheck": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "m-locked-off": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": true,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "m-locked-on": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": true,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "loadcheck": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 1,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "m-locked-restored": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "loadcheck": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "m-missing-off": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": true,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "m-missing-on": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": true,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "loadcheck": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "m-missing-restored": {
+      "before_after_equal": true,
+      "requests": {
+        "home": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "fr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "detect": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "article": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "articlefr": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "admin": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "reader": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "ajax": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "login": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "heartbeat": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "tm": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "nonce": {
+          "status": 403,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "cap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": false,
+          "rows": 0,
+          "access_denied": true,
+          "transport_error": false
+        },
+        "anontm": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "rest": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "cron": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "map": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "mapchild": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "loadcheck": {
+          "status": 400,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    }
+  },
+  "overlap": {
+    "race-before-deny-0-detect": {
+      "barrier": "before",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-before-deny-1-detect": {
+      "barrier": "before",
+      "opcache": 1,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-before-remove-0-detect": {
+      "barrier": "before",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-before-remove-1-detect": {
+      "barrier": "before",
+      "opcache": 1,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-blank-0-detect": {
+      "barrier": "checked",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-blank-1-detect": {
+      "barrier": "checked",
+      "opcache": 1,
+      "requests": {
+        "held": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-remove-0-admin": {
+      "barrier": "checked",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": true,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-remove-0-detect": {
+      "barrier": "checked",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-remove-0-rest": {
+      "barrier": "checked",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-remove-1-detect": {
+      "barrier": "checked",
+      "opcache": 1,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-replace-0-detect": {
+      "barrier": "checked",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-checked-replace-1-detect": {
+      "barrier": "checked",
+      "opcache": 1,
+      "requests": {
+        "held": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-loaded-remove-0-detect": {
+      "barrier": "loaded",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-loaded-remove-1-detect": {
+      "barrier": "loaded",
+      "opcache": 1,
+      "requests": {
+        "held": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-require-blank-0-detect": {
+      "barrier": "require",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-require-deny-0-detect": {
+      "barrier": "require",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 1,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-require-remove-0-admin": {
+      "barrier": "require",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 1,
+          "notice": true,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-require-remove-0-detect": {
+      "barrier": "require",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 1,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-require-remove-0-rest": {
+      "barrier": "require",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 1,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": 0,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    },
+    "race-require-replace-0-detect": {
+      "barrier": "require",
+      "opcache": 0,
+      "requests": {
+        "held": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "overlap": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "concurrent": {
+          "status": 200,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": false,
+          "redirect": false,
+          "success": true,
+          "rows": 20,
+          "access_denied": false,
+          "transport_error": false
+        },
+        "recovered": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        },
+        "warmup": {
+          "status": 302,
+          "fatal": false,
+          "log_lines": 0,
+          "notice": false,
+          "detector": true,
+          "redirect": true,
+          "success": null,
+          "rows": null,
+          "access_denied": null,
+          "transport_error": false
+        }
+      }
+    }
+  },
+  "issues": [],
+  "matrix_totals": {
+    "total": 149,
+    "status": {
+      "200": 109,
+      "400": 29,
+      "403": 8,
+      "302": 3
+    },
+    "fatals": 0,
+    "diagnostic_lines": 1,
+    "warnings": 1
+  },
+  "overlap_totals": {
+    "total": 100,
+    "status": {
+      "200": 51,
+      "302": 49
+    },
+    "fatals": 0,
+    "diagnostic_lines": 4,
+    "warnings": 4
+  },
+  "files_checked": [
+    101,
+    101,
+    101
+  ],
+  "noindex": {
+    "post:post:8": {
+      "es": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ],
+      "de": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ],
+      "ru": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ],
+      "fr": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ]
+    },
+    "role:front_page:11": {
+      "es": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ],
+      "de": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ],
+      "ru": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ],
+      "fr": [
+        "complete",
+        false,
+        "resource_noindex",
+        98
+      ]
+    }
+  },
+  "synthetic_rows": {
+    "test_gml_index": 166,
+    "test_gml_queue": 0,
+    "test_gml_resource_readiness": 60,
+    "test_gml_resource_manifests": 14,
+    "test_gml_resource_strings": 81
+  }
+}

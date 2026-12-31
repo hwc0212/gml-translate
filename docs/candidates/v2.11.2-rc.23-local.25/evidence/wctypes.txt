@@ -1,0 +1,15 @@
+MARKER wordpress_bootstrap_loaded
+PASS: fresh WooCommerce fixture
+PASS: product inventory
+PASS: only new product sources
+PASS: product guard active
+PASS: WooCommerce generated technical flags
+PASS: internal flags do not block identical unrelated source text
+PASS: new short description protected
+PASS: review after product save has no unregistered internal flags
+PASS: review and pre-registration agree on technical flags
+PASS: public tag still protected
+PASS: public tag included on review
+PASS: actual new rendered text still protected
+PASS: AI enabled without queue work or outgoing HTTP
+[WooCommerce translation-domain timing notice in test bootstrap]

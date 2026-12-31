@@ -1,0 +1,21 @@
+{
+  "candidate": "2.11.2-rc.23-local.10",
+  "core": "0.9.39",
+  "sha256": "4d22be3950774355ac8d83c1cc9e1c0ac9295e7c2689fd7214c9dd2d26b52d46",
+  "database_scenarios": 273,
+  "manual_edit_fence_subset": 16,
+  "A123_native_scenarios": 7,
+  "A123_assertions": 181,
+  "native_upgrade_rollback_checks": 16,
+  "browser_assertions": 7,
+  "browser_screens": 4,
+  "php_lint": 319,
+  "offline_scripts": 42,
+  "body_digest_fixed": false,
+  "production_A123_cause_proved": false,
+  "source_overlay_final": false,
+  "pushed": false,
+  "merged": false,
+  "deployed": false,
+  "production_access": false
+}

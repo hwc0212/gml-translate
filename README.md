@@ -1,5 +1,65 @@
 # GML Translate
 
+## 2.11.2-rc.23-local.4 Review Candidate
+
+Bundle Core 0.9.33 to recheck accepted explicit AI jobs directly from storage under the existing provider lease, yield safely during worker/manual handoffs, and reject protected legacy requests without submitting them. Keep missing-only human writes, four-language protection, index gates and global AI configuration unchanged. Failed administrator forms retain bounded escaped recovery copies and the selected context; drafts are never replayed into another editor's row or a different source.
+
+See the [review findings, final ZIP acceptance, screenshots and boundaries](docs/candidates/v2.11.2-rc.23-local.4/README.md). This candidate is for review; no merge or production deployment is included.
+
+## 2.11.2-rc.23-local.3 Review Candidate
+
+Prepare missing human translations before publishing new source text through the native Manual Publishing screen. Keep global AI enabled, explicitly choose declared/new-asset or full-page protection, preserve old active guards, and refuse unsafe or incomplete Finish actions. Shared write review is bounded to the declared text and differentiates storage failures from real limits; current-generation and locked-state checks preserve concurrency safety.
+
+Bundles committed Core 0.9.32 with runtime bytes identical to the accepted local.3 ZIP, including earlier caption/readiness prerequisites. See the [installation package, screenshots, isolated results and safety limits](docs/candidates/v2.11.2-rc.23-local.3/README.md). This is a development-review candidate, not a production deployment.
+
+## 2.11.2-rc.22 Local Candidate
+
+Bundle Core 0.9.31 to translate the WooCommerce gallery's natural-language data-thumb-alt before native thumbnails are created. Scope the attribute to the gallery image div and reuse existing image-alt Translation Memory. Preserve all URL/control attributes and missing-translation fallbacks. Clarify source-integrity blockers without changing readiness policy. Schema 3.7.0 and scheduling stay unchanged; no new full scan, AI work or global purge. See the [isolated acceptance and followup report](docs/releases/v2.11.2-rc.22/REPORT.html).
+
+## 2.11.2-rc.21 Local Candidate
+
+Bundle Core 0.9.30 for shortcode control protection, confirmed shared-edit impact previews and bounded cache verification evidence. Resolve the static-home/unassigned-blog proof alias without weakening signed versions or changing routing. Existing translations and schema remain unchanged. The preview covers current stored resource references (up to 1000); stale inventories cannot describe unknown live/future references. No real AI, production queue, push or deployment. See the [isolated acceptance report](docs/releases/v2.11.2-rc.21/REPORT.html).
+
+## 2.11.2-rc.20 Local Candidate
+
+Bundle Core 0.9.29 to extract cache-proof title and SEO metadata from the real document head. Legitimate SVG icon titles no longer block signing, and SVG-only titles cannot satisfy a missing web-page title. Foreign/body metadata cannot override the head. Preserve SVG bytes, body digest, duplicate-title rejection, signed version/language/robots/canonical checks and the existing token-bound worker. No schema, AI, retry-policy or source-index-policy change. No production queue operation or deployment. See the [isolated SVG/cache acceptance report](docs/releases/v2.11.2-rc.20/REPORT.html).
+
+## 2.11.2-rc.19 Local Candidate
+
+Read active SEOPress inherited taxonomy, global, singular-post-type and archive noindex settings using the resource identity, alongside existing per-object metadata. Diagnostics and publication checks share this read-only policy. No original SEO setting is changed.
+
+GML LiteSpeed requests use the native per-call quiet success path on compatible 7.9.4+ APIs, while preserving unrelated purge listeners, errors, warnings and manual purge notices. One bounded latest-worker-batch summary appears on GML admin pages with expandable paths; submitted requests and submission failures are separate from public verification. Older/unsupported APIs retain their original notice behavior. No global silence constant or CSS hiding is used.
+
+Core remains 0.9.28 / schema 3.7.0. No old inventory backfill, AI work, production change, push or deployment. See the [isolated report and screenshots](docs/releases/v2.11.2-rc.19/REPORT.html).
+
+## 2.11.2-rc.18 Local Candidate
+
+Add explicit global read-only inventory filters and separate verified-but-unqueued assets from references whose original text is unavailable. Queue history and explicit Keep-source decisions remain distinct. Original source index policy and inventory/length/translation subreasons are displayed independently; Public/Private is explained as GML eligibility, not an HTTP status.
+
+Inventory-only refresh returns a read-only post-operation resource snapshot alongside the earlier table view. It reports internal invalidation and stored outbox observations without claiming anonymous cache freshness or invoking adapters. Bundles Core 0.9.28, still schema 3.7.0; no automatic source backfill, threshold change, new queue or AI retry. Existing rc.16 cache-consumer scope and rollback limits remain. Local isolated candidate only; no production processing or GitHub update in this round. See the [acceptance report and screenshots](docs/releases/v2.11.2-rc.18/REPORT.html).
+
+## 2.11.2-rc.17 Local Candidate
+
+Inventory-only discovery now retains the verified original in the existing resource-string relation. Review, conservative byte coverage and resource-scoped inventory diagnostics can use this source even when no Translation Memory or AI queue row exists. Missing originals are reported explicitly; no hash is treated as original text.
+
+A focused manual entry saves only an absent translation after administrator/nonce/snapshot and shared/cache-effect confirmation. It never replaces an existing automatic, manual or held record. The existing persistent render epoch also rejects an old form after a manual create/delete cycle on an unreviewed resource.
+
+Bundles Core 0.9.27, schema 3.7.0. The nullable-column upgrade does not backfill all resources or schedule a global readiness rebuild. Explicit metadata repair retains existing internal cache namespace and resource-outbox effects. The rc.16 cache consumer is still present: production installation can process pre-existing outboxes, so strict single-resource scope needs a separate deployment decision. Read the [isolated acceptance and production limits](docs/releases/v2.11.2-rc.17/REPORT.txt). This candidate has not been pushed or deployed.
+
+## 2.11.2-rc.16 Local Candidate
+
+Adds built-in LiteSpeed cache maintenance to the existing durable resource outbox. Purge submission and normal anonymous URL verification are separate states. Cached HTML carries a signed render version; current policy, language and SEO fields must match before the exact token is acknowledged. Failed work remains durable, automatic attempts stop after six failures, and an explicit cache-only retry requires administrator confirmation.
+
+Bundles Core 0.9.26 and retains the separately delivered rc.15 CPT/404 fix. The cache adapter covers observed anonymous local URLs, public resource tags and GML-owned dynamic sitemap endpoints. It does not establish private-cache, all-CDN-edge or third-party SEO sitemap freshness. Read the [isolated acceptance report](docs/releases/v2.11.2-rc.16/REPORT.txt) before any separately approved deployment. No production cache is cleared by this candidate handoff.
+
+## 2.11.2-rc.14 Candidate
+
+Adds an explicit administrator-only **Refresh inventory only** action for one resource and all configured languages. It reuses stored manual/automatic translations and reports missing items without queueing AI work. Snapshot/nonce checks and a narrow signed render context preserve the existing publication gates and avoid repairing unrelated GML schedules inside this operation.
+
+This is **not a zero-cache action**: internal GML HTML cache generation can change globally, and registered adapters may later consume this resource’s current/historical URL outbox. Manifest and per-language readiness writes are not one atomic rollback. Product-to-aggregate dependency tracking remains a separate gap; no production resource is automatically processed by the new action.
+
+Bundles Core 0.9.25 and retains rc.13’s scoped-schema/protected-content fixes. See [rc.14 acceptance and limitations](docs/releases/v2.11.2-rc.14/INVENTORY_REFRESH_REVIEW.md). No merge, release tag or deployment is included in this candidate delivery.
+
 ## 2.11.1 Stable
 
 This release promotes the accepted rc.35 functionality without changing translation

@@ -1,0 +1,46 @@
+{
+  "files": 101,
+  "old_and_new_match_git": true,
+  "changed": {
+    "includes/class-language-detector.php": {
+      "before": "3a816bf8c9c692f0a84df9071e6084d4de318a6f342a09b4397cff256b0f5e9a",
+      "after": "0dc595202ad586b5aba923a3b61c7abc667cd89f8729db454449ac5f701e6560"
+    },
+    "includes/class-litespeed-cache-adapter.php": {
+      "before": "fc1a8c2a2050b76361e59751a84971842bde456bd93e9dbe7da98d536a748096",
+      "after": "7109473c9fda488f7f223f22b7dd188c9f303035d7fb853e6b95283a515d7e87"
+    },
+    "includes/vendor/gml-translation-core/src/class-url-helper.php": {
+      "before": "d6ed357bba67721e4bd9f908ac34021a734f2938bb2c8a48f69645bd7302c49e",
+      "after": "4f1e3ab1f321e97deb104ac3132e7b70a6ce5279bc07d635413c12244ba35471"
+    },
+    "includes/vendor/gml-translation-core/src/class-translation-ai-client.php": {
+      "before": "84e5ff3302e64120ab149b00d57b8c30d858de436b80b42499d612ad25987087",
+      "after": "cd92921e8eee08dd46e215900bf0e94224f3dd3462d5ea544b82141cb89883eb"
+    },
+    "includes/vendor/gml-translation-core/src/class-translation-queue-processor.php": {
+      "before": "562fb53837ad59a86744bbb7a24c519a048874e9579df0f72f3f75fbbf294dbd",
+      "after": "1c71b7274dcc66c5b9e7f98f6bcd595ae09ce26f5c0bda0df9a35774b2a45aee"
+    },
+    "includes/vendor/gml-translation-core/src/class-resource-cache-worker.php": {
+      "before": "ac83c22d895c5117555c14d3c43265ccd6571a9dc9d513421e01c04b7531ac94",
+      "after": "7a94a3d17924ec2900d672f7e8eab3ca53590c24c09572d5133a45622766404b"
+    },
+    "includes/vendor/gml-translation-core/src/class-manual-translation.php": {
+      "before": "cc45b5460b5b2f624cbdfcedb1c1287b5b39f1717515e6b73a421657711e8cf5",
+      "after": "ce1cb857bac46ebfce96a648e0705cd6d0e9b7226f5f2f6e713e5372a74b1f56"
+    },
+    "assets/js/language-switcher.js": {
+      "before": "28b6557bec856a31294bd1060abd4982041bb42c9c67a051a3b41b0a302d4c50",
+      "after": "021bccbb449ca40c4ca85c58a01a4c8f0b10e6a1845ad24875389f90b38742fc"
+    },
+    "gml-translate.php": {
+      "before": "d32e35f4255da5ab1227abb10e84a15c670092d1d98926bb10667e0b976dd3e1",
+      "after": "2f13ef40913a0030786cb4bced9139d67c7ecc3caa280b891f4264322d407635"
+    },
+    "readme.txt": {
+      "before": "e85b0193d7c369b68c1e6f17060d8bb2d9eddb43ef5f4a15263a2ac480581dff",
+      "after": "9db05518854ba3d9220afffd10cb2fcdd049bb69e79256c652cb2035363413d6"
+    }
+  }
+}

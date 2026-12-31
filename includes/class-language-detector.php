@@ -34,25 +34,24 @@ class GML_Language_Detector {
 
     public function __construct() {
         $this->auto_redirect = (bool) get_option( 'gml_auto_detect_language', false );
-        $this->source_lang   = get_option( 'gml_source_lang', 'en' );
-        $this->enabled_langs = $this->get_enabled_languages();
+        $this->source_lang   = GML_Language_Utils::normalize_code( get_option( 'gml_source_lang', 'en' ) );
+        $this->enabled_langs = GML_Language_Utils::enabled_target_codes();
 
-        // Set cookie when visiting a language-prefixed page
-        add_action( 'template_redirect', [ $this, 'set_language_cookie' ], 0 );
-
-        // Auto-redirect on first visit (before output buffer starts)
+        // Only auto-detection reads the preference. A needless Set-Cookie
+        // makes an otherwise public response unshareable.
         if ( $this->auto_redirect ) {
+            add_action( 'template_redirect', [ $this, 'set_language_cookie' ], 0 );
             add_action( 'template_redirect', [ $this, 'maybe_redirect' ], 0 );
         }
     }
 
     /**
      * Set a cookie recording the user's current language preference.
-     * Fires on every page load so the cookie stays fresh.
+     * Preserve the existing one-year expiry unless the choice changes.
      */
     public function set_language_cookie() {
         $current_lang = $this->get_url_language();
-        if ( $current_lang ) {
+        if ( $current_lang && ( $_COOKIE[ self::COOKIE_NAME ] ?? '' ) !== $current_lang ) {
             $this->set_cookie( $current_lang );
         }
     }
@@ -68,10 +67,14 @@ class GML_Language_Detector {
      *  - Not a bot/crawler (they should see the canonical source page)
      */
     public function maybe_redirect() {
-        // Only redirect on homepage without language prefix
-        $path = strtok( $_SERVER['REQUEST_URI'] ?? '/', '?' );
-        $path = rtrim( $path, '/' );
-        if ( $path !== '' && $path !== '/' ) {
+        // A query can select a different document or carry attribution. Never
+        // discard it, forward it to another origin, or turn a POST into a GET.
+        $uri = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
+        if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'GET' || $uri === '' || strpos( $uri, '?' ) !== false ) {
+            return;
+        }
+        $home_path = GML_URL_Helper::get_home_path();
+        if ( ( $uri !== $home_path && $uri !== $home_path . '/' ) || ! is_front_page() ) {
             return;
         }
 
@@ -98,7 +101,6 @@ class GML_Language_Detector {
         }
 
         // Redirect to detected language homepage
-        $this->set_cookie( $detected );
         $redirect_url = class_exists( 'GML_URL_Helper' )
             ? GML_URL_Helper::get_language_url(
                 home_url( '/' ),
@@ -107,8 +109,8 @@ class GML_Language_Detector {
                 class_exists( 'GML_Language_Utils' ) ? GML_Language_Utils::local_configured_codes( true, false ) : $this->enabled_langs
             )
             : home_url( '/' . $detected . '/' );
-        if ( ! $redirect_url ) return;
-        wp_redirect( $redirect_url, 302 );
+        if ( ! $redirect_url || ! wp_redirect( $redirect_url, 302 ) ) return;
+        $this->set_cookie( $detected );
         exit;
     }
 
@@ -128,15 +130,14 @@ class GML_Language_Detector {
 
         $languages = $this->parse_accept_language( $header );
 
+        // Compare the source as well: an English-first visitor may also
+        // accept French, without preferring it to the current English page.
         foreach ( $languages as $lang_code => $quality ) {
-            // Try exact match first (e.g. "zh" matches "zh")
-            if ( in_array( $lang_code, $this->enabled_langs, true ) ) {
-                return $lang_code;
-            }
-            // Try base language (e.g. "zh-CN" → "zh")
-            $base = substr( $lang_code, 0, 2 );
-            if ( $base !== $lang_code && in_array( $base, $this->enabled_langs, true ) ) {
-                return $base;
+            if ( $quality <= 0 ) continue;
+            $base = explode( '-', $lang_code, 2 )[0];
+            foreach ( array_unique( [ $lang_code, $base ] ) as $code ) {
+                if ( isset( $languages[ $code ] ) && $languages[ $code ] <= 0 ) continue;
+                if ( $code === $this->source_lang || in_array( $code, $this->enabled_langs, true ) ) return $code;
             }
         }
 
@@ -157,15 +158,10 @@ class GML_Language_Detector {
             $part = trim( $part );
             if ( empty( $part ) ) continue;
 
-            $segments = explode( ';', $part );
-            $code     = strtolower( trim( $segments[0] ) );
-            $quality  = 1.0;
-
-            if ( isset( $segments[1] ) && preg_match( '/q\s*=\s*([\d.]+)/', $segments[1], $m ) ) {
-                $quality = (float) $m[1];
-            }
-
-            $languages[ $code ] = $quality;
+            if ( ! preg_match( '/^([a-z]{2,3}(?:-[a-z0-9]{1,8})*)(?:\s*;\s*q\s*=\s*(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?))?$/iD', $part, $match ) ) continue;
+            $code = strtolower( $match[1] );
+            $quality = isset( $match[2] ) ? (float) $match[2] : 1.0;
+            $languages[ $code ] = max( $quality, $languages[ $code ] ?? 0.0 );
         }
 
         arsort( $languages );
@@ -191,16 +187,6 @@ class GML_Language_Detector {
     private function set_cookie( $lang ) {
         if ( headers_sent() ) return;
         setcookie( self::COOKIE_NAME, $lang, time() + self::COOKIE_EXPIRY, '/', '', is_ssl(), false );
-    }
-
-    private function get_enabled_languages() {
-        $codes = [];
-        foreach ( get_option( 'gml_languages', [] ) as $lang ) {
-            if ( $lang['enabled'] ?? true ) {
-                $codes[] = $lang['code'];
-            }
-        }
-        return $codes;
     }
 
     /**

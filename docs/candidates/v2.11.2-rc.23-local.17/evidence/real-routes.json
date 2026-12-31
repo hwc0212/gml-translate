@@ -1,0 +1,97 @@
+{
+  "results": {
+    "fr": [
+      302,
+      "/fr/",
+      true,
+      ""
+    ],
+    "en-first": [
+      200,
+      null,
+      true,
+      "GML test catalog – Sample lab description"
+    ],
+    "zero": [
+      200,
+      null,
+      true,
+      "GML test catalog – Sample lab description"
+    ],
+    "malformed": [
+      302,
+      "/de/",
+      true,
+      ""
+    ],
+    "priority": [
+      302,
+      "/de/",
+      true,
+      ""
+    ],
+    "attribution": [
+      200,
+      null,
+      true,
+      "GML test catalog – Sample lab description"
+    ],
+    "search": [
+      200,
+      null,
+      true,
+      "Search Results for “guide” – GML test catalog"
+    ],
+    "post": [
+      200,
+      null,
+      true,
+      "GML test catalog – Sample lab description"
+    ],
+    "explicit": [
+      200,
+      null,
+      true,
+      "FR GML test catalog – Sample lab description"
+    ],
+    "article": [
+      200,
+      null,
+      true,
+      "Selection guide – GML test catalog"
+    ],
+    "existing": [
+      200,
+      null,
+      true,
+      "GML test catalog – Sample lab description"
+    ],
+    "bot": [
+      200,
+      null,
+      true,
+      "GML test catalog – Sample lab description"
+    ],
+    "de": [
+      200,
+      null,
+      true,
+      "DE GML test catalog – Sample lab description"
+    ],
+    "es": [
+      200,
+      null,
+      true,
+      "ES GML test catalog – Sample lab description"
+    ],
+    "ru": [
+      200,
+      null,
+      true,
+      "RU GML test catalog – Sample lab description"
+    ]
+  },
+  "errors": [],
+  "data_unchanged": true,
+  "package_match": 101
+}

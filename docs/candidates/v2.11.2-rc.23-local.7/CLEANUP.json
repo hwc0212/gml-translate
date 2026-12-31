@@ -1,0 +1,19 @@
+{
+  "removed_owned_containers": [
+    "gmltax1218-php",
+    "gmltax1218-native",
+    "gmltax1218-full",
+    "gmltax1218-db",
+    "gmltax1218-browser-arm",
+    "gmltax1218-browser-pending",
+    "gmltax1218-browser-fr-blocked",
+    "gmltax1218-browser-finish",
+    "gmltax1218-browser-summary"
+  ],
+  "removed_owned_volumes": 3,
+  "removed_internal_network": true,
+  "remaining_owned_containers": [],
+  "synthetic_credentials_removed": true,
+  "shared_images_or_other_projects_removed": false,
+  "report_and_zip_retained": true
+}

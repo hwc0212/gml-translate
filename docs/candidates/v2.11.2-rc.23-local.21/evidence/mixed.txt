@@ -1,0 +1,74 @@
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.20 seed missing
+PASS: activated disposable tables
+PASS: current inventory
+PASS: queue
+PASS: prior version accepts old format
+PASS: pre-upgrade dispatch count
+PASS: no external HTTP
+
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.21 check missing
+PASS: read old format
+PASS: post-upgrade dispatch count after two runs
+PASS: old accepted missing item saved once
+PASS: normal queue remains paused and AI enabled
+PASS: no external HTTP
+
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.20 seed human
+PASS: activated disposable tables
+PASS: current inventory
+PASS: seed manual
+PASS: queue
+PASS: prior version accepts old format
+PASS: pre-upgrade dispatch count
+PASS: no external HTTP
+
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.21 check human
+PASS: read old format
+PASS: post-upgrade dispatch count after two runs
+PASS: human unchanged
+PASS: legacy candidate visible after reload
+PASS: normal queue remains paused and AI enabled
+PASS: no external HTTP
+
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.20 seed ready
+PASS: activated disposable tables
+PASS: current inventory
+PASS: seed manual
+PASS: queue
+PASS: prior version accepts old format
+PASS: pre-upgrade dispatch count
+PASS: no external HTTP
+
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.21 check ready
+PASS: read old format
+PASS: post-upgrade dispatch count after two runs
+PASS: human unchanged
+PASS: legacy candidate visible after reload
+PASS: normal queue remains paused and AI enabled
+PASS: no external HTTP
+
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.20 seed interrupted
+PASS: activated disposable tables
+PASS: current inventory
+PASS: seed manual
+PASS: queue
+PASS: prior version accepts old format
+PASS: legacy dispatch simulated
+PASS: pre-upgrade dispatch count
+PASS: no external HTTP
+
+MARKER wordpress_bootstrap_loaded
+2.11.2-rc.23-local.21 check interrupted
+PASS: read old format
+PASS: post-upgrade dispatch count after two runs
+PASS: human unchanged
+PASS: unknown prior outcome goes to review
+PASS: normal queue remains paused and AI enabled
+PASS: no external HTTP

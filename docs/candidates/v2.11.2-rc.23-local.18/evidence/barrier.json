@@ -1,0 +1,117 @@
+[
+  {
+    "version": "2.11.2-rc.23-local.18",
+    "op": "competitor",
+    "selected": 0,
+    "resume": null,
+    "mock_calls": [],
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "failed",
+        "attempts": "3"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "3"
+      }
+    ],
+    "sample_count": 1,
+    "exit": "locked",
+    "network": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.18",
+    "op": "owner",
+    "selected": 1,
+    "resume": null,
+    "mock_calls": [],
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "pending",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "3"
+      }
+    ],
+    "sample_count": 1,
+    "exit": "locked",
+    "network": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.18",
+    "op": "paused",
+    "selected": null,
+    "resume": null,
+    "mock_calls": [],
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "pending",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "3"
+      }
+    ],
+    "sample_count": 1,
+    "exit": "no_runnable_work",
+    "network": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.18",
+    "op": "resume",
+    "selected": null,
+    "resume": true,
+    "mock_calls": [
+      [
+        "en",
+        "it"
+      ]
+    ],
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "completed",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "3"
+      }
+    ],
+    "sample_count": 0,
+    "exit": "sample_boundary",
+    "network": 0
+  },
+  {
+    "version": "2.11.2-rc.23-local.18",
+    "op": "late",
+    "selected": null,
+    "resume": null,
+    "mock_calls": [],
+    "rows": [
+      {
+        "source_lang": "en",
+        "status": "completed",
+        "attempts": "0"
+      },
+      {
+        "source_lang": "fr",
+        "status": "failed",
+        "attempts": "3"
+      }
+    ],
+    "sample_count": 0,
+    "exit": "no_runnable_work",
+    "network": 0
+  }
+]

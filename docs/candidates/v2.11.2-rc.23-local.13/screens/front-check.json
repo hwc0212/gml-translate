@@ -1,0 +1,26 @@
+[
+  {
+    "color": "rgb(34, 51, 68)",
+    "margin": "8px",
+    "lang": "en-US",
+    "canonical": "http://gml-gap.test:8088/",
+    "robots": "max-image-preview:large",
+    "hreflang": 5,
+    "footerMatches": true,
+    "hrefMatches": true,
+    "path": "/",
+    "http": 200
+  },
+  {
+    "color": "rgb(34, 51, 68)",
+    "margin": "8px",
+    "lang": "de",
+    "canonical": "http://gml-gap.test:8088/de/contact/",
+    "robots": "max-image-preview:large",
+    "hreflang": 5,
+    "footerMatches": true,
+    "hrefMatches": true,
+    "path": "/de/contact/",
+    "http": 200
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "duration": 1040.15,
+  "pass_lines": 2957,
+  "markers": 316,
+  "warnings": 0,
+  "errors": 0,
+  "required": [
+    "278"
+  ]
+}

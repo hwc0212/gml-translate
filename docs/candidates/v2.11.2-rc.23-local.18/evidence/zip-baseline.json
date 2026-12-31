@@ -1,0 +1,55 @@
+{
+  "worker-integrity": {
+    "exit": 255,
+    "checks_before_end": 30,
+    "failed": [
+      "replaced calls=1 status=completed sample=0",
+      "busy worker excludes sample mutation",
+      "failed sample marker cannot turn failed rows into ordinary work",
+      "worker rereads the paused sample under lease and selects only current-source retries",
+      "sample reconciliation retains a waiting candidate",
+      "approved current retry completes once and releases the slot",
+      "worker protects items during replaced, busy worker excludes sample mutation, failed sample marker cannot turn failed rows into ordinary work, worker rereads the paused sample under lease and selects only current-source retries, sample reconciliation retains a "
+    ]
+  },
+  "explicit-integrity": {
+    "exit": 255,
+    "checks_before_end": 37,
+    "failed": [
+      "pre_expired error= calls=1 status=completed state=accepted injected=0",
+      "pre_conflict error= calls=1 status=completed state=failed injected=0",
+      "expiry_storage error= calls=1 status=completed state=accepted injected=1",
+      "candidate_job error= calls=1 status=completed state=waiting injected=1",
+      "candidate_row error= calls=1 status=processing state=candidate injected=1",
+      "explicit request integrity pre_expired, pre_conflict, expiry_storage, candidate_job, candidate_row"
+    ]
+  },
+  "provider-budget": {
+    "exit": 255,
+    "checks_before_end": 23,
+    "failed": [
+      "gemini nbsp_duplicate never returns partial items"
+    ]
+  },
+  "queue-budget": {
+    "exit": 255,
+    "checks_before_end": 12,
+    "failed": [
+      "malformed single fallback never reaches TM"
+    ]
+  },
+  "cache-worker-verification": {
+    "exit": 255,
+    "checks_before_end": 27,
+    "failed": [
+      "before_io retains the token and confirmed progress with bounded recovery"
+    ]
+  },
+  "cross-resource-cache-redirect": {
+    "exit": 255,
+    "checks_before_end": 0,
+    "failed": [
+      "database error cannot verify a current 404 as retired, got anonymous_removed_url"
+    ]
+  }
+}

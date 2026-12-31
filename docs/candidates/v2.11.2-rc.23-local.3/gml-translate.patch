@@ -1,0 +1,110 @@
+--- a/admin/class-manual-publish-admin.php
++++ b/admin/class-manual-publish-admin.php
+@@ -20,8 +20,9 @@
+         $keys = is_string( $post['manual_resources'] ?? null ) ? preg_split( '/\s+/', trim( wp_unslash( $post['manual_resources'] ) ) ) : [];
+         $source = is_string( $post['manual_source'] ?? null ) ? wp_unslash( $post['manual_source'] ) : '';
+         $context = is_string( $post['manual_context'] ?? 'text' ) ? sanitize_key( $post['manual_context'] ?? 'text' ) : '';
+-        if ( $action === 'preview' ) return GML_Manual_Publish::preview( $keys, $source, $translations, $context );
+-        if ( $action === 'prepare' && ( $post['manual_confirmation'] ?? '' ) === '1' ) return GML_Manual_Publish::prepare( $keys, $source, $translations, $context, $expected );
++        $scope = is_string( $post['manual_scope'] ?? 'new_assets' ) ? sanitize_key( $post['manual_scope'] ?? 'new_assets' ) : '';
++        if ( $action === 'preview' ) return GML_Manual_Publish::preview( $keys, $source, $translations, $context, $scope );
++        if ( $action === 'prepare' && ( $post['manual_confirmation'] ?? '' ) === '1' ) return GML_Manual_Publish::prepare( $keys, $source, $translations, $context, $expected, $scope );
+         return new WP_Error( 'confirmation', __( 'Preview and confirm the exact source, manual texts and shared impact first.', 'gml-translate' ) );
+     }
+ 
+@@ -30,13 +31,31 @@
+         echo '<input type="hidden" name="manual_action" value="' . esc_attr( $action ) . '"><input type="hidden" name="manual_snapshot" value="' . esc_attr( $token ) . '">';
+     }
+     private function confirmation() {
+-        echo '<p><label><input type="checkbox" name="manual_confirmation" value="1" required> ' . esc_html__( 'I reviewed shared references, existing translations and cache effects. New references can share these assets; stored translations will not be replaced.', 'gml-translate' ) . '</label></p>';
++        echo '<p><label><input type="checkbox" name="manual_confirmation" value="1" required> ' . esc_html__( 'I accept the displayed protection scope and reviewed shared write references, existing translations and cache effects. New references can share these assets; stored translations will not be replaced.', 'gml-translate' ) . '</label></p>';
++    }
++    private function scope_notice( array $state ) {
++        if ( GML_Manual_Publish::scope( $state ) === 'new_assets' ) echo '<p><strong>' . esc_html__( 'Scope: declared text and newly observed assets, in every configured language.', 'gml-translate' ) . '</strong> ' . esc_html__( 'Existing baseline text continues normal AI processing. Known new assets remain protected if removed from a later render. Protection has no automatic expiry.', 'gml-translate' ) . '</p>';
++        else echo '<p><strong>' . esc_html__( 'Scope: full selected pages, including old shared assets.', 'gml-translate' ) . '</strong> ' . esc_html__( 'This can affect old shared text on other resources. Existing full-page protection is kept; no upgrade silently narrows it.', 'gml-translate' ) . '</p>';
+     }
+     private function impact( array $snapshot ) {
+-        echo '<p>' . esc_html( sprintf( __( '%1$d protected source identities; %2$d stored shared resources. Source or translation changes require a new confirmation.', 'gml-translate' ), count( $snapshot['state']['hashes'] ), count( $snapshot['references'] ) ) ) . '</p>';
+-        echo '<details><summary>' . esc_html__( 'View shared references', 'gml-translate' ) . '</summary><ul>';
++        $this->scope_notice( $snapshot['state'] );
++        echo '<p>' . esc_html( sprintf( __( '%1$d selected resources; %2$d protected source identities; %3$d stored references of the declared text.', 'gml-translate' ), count( $snapshot['state']['keys'] ), count( GML_Manual_Publish::protected_hashes( $snapshot['state'] ) ), count( $snapshot['references'] ) ) ) . '</p>';
++        if ( $snapshot['references_truncated'] ) echo '<p>' . esc_html__( 'The declared text has at least 1001 shared resources. The list below is limited; new manual writes remain blocked by the review limit. Existing protection is active and may be finished only after all current required translations are stored.', 'gml-translate' ) . '</p>';
++        echo '<details><summary>' . esc_html__( 'View declared-text shared write references', 'gml-translate' ) . '</summary><ul>';
+         foreach ( $snapshot['references'] as $ref ) echo '<li><code>' . esc_html( $ref['resource_key'] ) . '</code> — ' . esc_html( $ref['discovery_state'] ) . '</li>';
+-        echo '</ul></details><p>' . esc_html__( 'Manual writes can invalidate related readiness/review, rotate the internal page-cache namespace and record external cache outbox work. They do not force indexability or confirm public cache freshness.', 'gml-translate' ) . '</p>';
++        echo '</ul></details><p>' . esc_html__( 'Other protected identities can be shared by more resources; this is not a list or count of all affected URLs. Manual writes retain the existing readiness/review and cache invalidation mechanisms. They do not force indexability or confirm public cache freshness.', 'gml-translate' ) . '</p>';
++    }
++    private function gaps( array $snapshot ) {
++        $counts = []; foreach ( $snapshot['remaining'] as $gap ) $counts[$gap['target_lang']] = ( $counts[$gap['target_lang']] ?? 0 ) + 1;
++        echo '<p class="gml-manual-gaps"><strong>' . esc_html__( 'Current live / queued missing translations:', 'gml-translate' ) . '</strong> ';
++        if ( ! $counts ) echo esc_html__( 'None at this snapshot. Unused declared text can be cancelled safely.', 'gml-translate' );
++        foreach ( $counts as $lang => $count ) echo esc_html( $lang . ': ' . $count ) . ' ';
++        echo '</p>';
++        if ( $counts ) {
++            echo '<details><summary>' . esc_html__( 'View missing identities (first 20)', 'gml-translate' ) . '</summary><ul>';
++            foreach ( array_slice( $snapshot['remaining'], 0, 20 ) as $gap ) echo '<li>' . esc_html( $gap['source_lang'] . ' → ' . $gap['target_lang'] . ' / ' . $gap['origin'] ) . ' — <code>' . esc_html( $gap['source_hash'] ) . '</code></li>';
++            echo '</ul></details><p>' . esc_html__( 'Hashes identify assets; do not translate them. Use the existing inventory manual editor for extra new strings. Missing languages are not filled automatically. Completing only English/French does not finish a live four-language preparation.', 'gml-translate' ) . '</p>';
++        }
+     }
+     private function translation_fields( array $snapshot, $restore = [] ) {
+         echo '<table class="widefat"><thead><tr><th>' . esc_html__( 'Language', 'gml-translate' ) . '</th><th>' . esc_html__( 'Manual text (blank keeps it missing)', 'gml-translate' ) . '</th></tr></thead><tbody>';
+@@ -52,19 +71,24 @@
+     }
+     public function render() {
+         if ( ! current_user_can( 'manage_options' ) ) return;
+-        echo '<h2>' . esc_html__( 'Prepare manual translations and protect local AI work', 'gml-translate' ) . '</h2><p>' . esc_html__( 'Global AI stays enabled. Protection covers the selected resources and shared source identities in every language, including existing queued/retry work. It has no automatic expiry. This screen does not publish source content.', 'gml-translate' ) . '</p>';
+-        $preview = null;
++        echo '<h2>' . esc_html__( 'Prepare manual translations and protect local AI work', 'gml-translate' ) . '</h2><p>' . esc_html__( 'Global AI stays enabled. Choose the protection scope before confirming. The declared text is protected in every language, including existing queued/retry work. This screen does not publish source content or automatically translate other languages.', 'gml-translate' ) . '</p>';
++        $preview = null; $shown_error = '';
+         if ( isset( $_POST['manual_action'] ) ) {
+             $result = $this->request( $_POST );
+-            if ( is_wp_error( $result ) ) echo '<div class="notice notice-error"><p>' . esc_html( $result->get_error_message() ) . '</p></div>';
++            if ( is_wp_error( $result ) ) { $shown_error = $result->get_error_code(); echo '<div class="notice notice-error"><p><code>' . esc_html( $shown_error ) . '</code>: ' . esc_html( $result->get_error_message() ) . '</p></div>'; }
+             elseif ( ( $_POST['manual_action'] ?? '' ) === 'preview' ) $preview = $result;
+             else echo '<div class="notice notice-success"><p>' . esc_html__( 'Confirmed. No AI was started or retried; existing manual and automatic text was kept. Review current protection and readiness below.', 'gml-translate' ) . '</p></div>';
+         }
+         $review = GML_Manual_Publish::review();
+-        if ( is_wp_error( $review ) ) { echo '<div class="notice notice-error"><p>' . esc_html( $review->get_error_message() ) . '</p></div>'; return; }
++        if ( is_wp_error( $review ) ) {
++            $active = GML_Manual_Publish::state();
++            if ( is_array( $active ) ) { echo '<h3>' . esc_html__( 'Protection active', 'gml-translate' ) . '</h3>'; $this->scope_notice( $active ); echo '<p>' . esc_html__( 'Protection details could not be read. Protection was not removed; no unsafe save or force finish is offered.', 'gml-translate' ) . '</p>'; }
++            if ( $shown_error !== $review->get_error_code() ) echo '<div class="notice notice-error"><p><code>' . esc_html( $review->get_error_code() ) . '</code>: ' . esc_html( $review->get_error_message() ) . '</p></div>';
++            return;
++        }
+         if ( $review ) {
+             echo '<h3>' . esc_html__( 'Protection active', 'gml-translate' ) . '</h3><p><code>' . esc_html( implode( ', ', $review['state']['keys'] ) ) . '</code></p><pre style="white-space:pre-wrap">' . esc_html( $review['state']['source'] ) . '</pre>';
+-            $this->impact( $review );
++            $this->impact( $review ); $this->gaps( $review );
+             $this->start( 'fill', $review['token'] ); $this->translation_fields( $review ); $this->confirmation();
+             submit_button( __( 'Save missing manual translations', 'gml-translate' ) ); echo '</form>';
+             $this->start( 'finish', $review['token'] );
+@@ -75,7 +99,7 @@
+         $values = array_filter( $values, 'is_string' );
+         if ( $preview ) {
+             $this->impact( $preview ); $this->start( 'prepare', $preview['token'] );
+-            echo '<input type="hidden" name="manual_resources" value="' . esc_attr( implode( "\n", $preview['state']['keys'] ) ) . '"><textarea hidden name="manual_source">' . esc_textarea( $preview['state']['source'] ) . '</textarea><input type="hidden" name="manual_context" value="' . esc_attr( $preview['state']['context'] ) . '">';
++            echo '<input type="hidden" name="manual_resources" value="' . esc_attr( implode( "\n", $preview['state']['keys'] ) ) . '"><textarea hidden name="manual_source">' . esc_textarea( $preview['state']['source'] ) . '</textarea><input type="hidden" name="manual_context" value="' . esc_attr( $preview['state']['context'] ) . '"><input type="hidden" name="manual_scope" value="' . esc_attr( GML_Manual_Publish::scope( $preview['state'] ) ) . '">';
+             foreach ( $values as $lang => $text ) if ( is_string( $text ) ) echo '<textarea hidden name="manual_text[' . esc_attr( $lang ) . ']">' . esc_textarea( $text ) . '</textarea>';
+             echo '<pre style="white-space:pre-wrap">' . esc_html( $preview['state']['source'] ) . '</pre>';
+             foreach ( $preview['records'] as $row ) echo '<p><strong>' . esc_html( $row['target_lang'] ) . '</strong>: ' . esc_html( $row['translated_text'] ) . '</p>';
+@@ -87,6 +111,10 @@
+         echo '</select></label></p>';
+         // Reuse configured local language options without writing any settings.
+         foreach ( GML_Language_Utils::enabled_local_target_codes() as $lang ) echo '<p><label>' . esc_html( $lang ) . '<textarea name="manual_text[' . esc_attr( $lang ) . ']" class="large-text" rows="3" maxlength="8192">' . esc_textarea( $values[$lang] ?? '' ) . '</textarea></label></p>';
++        echo '<p><label>' . esc_html__( 'Protection scope', 'gml-translate' ) . ' <select name="manual_scope">';
++        $scope = is_string( $_POST['manual_scope'] ?? null ) ? sanitize_key( $_POST['manual_scope'] ) : 'new_assets';
++        foreach ( [ 'new_assets' => __( 'Declared text and new assets (existing text follows normal AI rules)', 'gml-translate' ), 'full_page' => __( 'Full selected pages (includes old shared assets)', 'gml-translate' ) ] as $value => $label ) echo '<option value="' . esc_attr( $value ) . '" ' . selected( $scope, $value, false ) . '>' . esc_html( $label ) . '</option>';
++        echo '</select></label></p>';
+         submit_button( __( 'Preview source, translations and shared impact', 'gml-translate' ), 'secondary' ); echo '</form>';
+     }
+ }
+--- a/includes/class-gettext-filter.php
++++ b/includes/class-gettext-filter.php
+@@ -285,6 +285,7 @@
+         $queue_table = $wpdb->prefix . 'gml_queue';
+         $source_lang = $this->source_lang;
+         $target_lang = $this->target_lang;
++        if ( is_wp_error( GML_Manual_Publish::observe_resource( GML_Resource_Identity::current_public(), array_keys( $this->pending ) ) ) ) return;
+         $blocked = GML_Manual_Publish::blocked_hashes( array_keys( $this->pending ), GML_Resource_Identity::current_public() );
+         $this->pending = array_diff_key( $this->pending, array_fill_keys( $blocked, true ) );
+         if ( ! $this->pending ) return;

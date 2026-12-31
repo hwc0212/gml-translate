@@ -1,0 +1,16 @@
+MARKER wordpress_bootstrap_loaded
+PASS: installer
+PASS: current
+PASS: local.20 creates valid sample
+2.11.2-rc.23-local.20
+MARKER wordpress_bootstrap_loaded
+PASS: valid local.20 sample remains paused after upgrade
+PASS: disabled target blocks resume without mutation
+PASS: external target blocks resume without mutation
+PASS: removed target blocks resume without mutation
+PASS: option read failure issues no approval and lifts no pause
+PASS: scope replacement during scheduler handoff fenced
+PASS: all rejected operations preserve queue rows
+PASS: reviewed valid sample resumes
+PASS: one mock call and no replay, sample-only run pauses
+2.11.2-rc.23-local.21

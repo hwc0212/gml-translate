@@ -1,0 +1,45 @@
+MARKER wordpress_bootstrap_loaded
+PASS: test schema
+SCOPED {"count":25,"limit":20,"ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"newest":25,"queued":true,"http":0}
+MARKER wordpress_bootstrap_loaded
+PASS: schema installed
+PASS: manifest ready
+PASS: bulk failure observed
+PASS: bulk has deferred registration
+PASS: bulk transaction leaves no partial token
+PASS: bulk early retry skipped
+PASS: delete failure observed
+PASS: delete has deferred registration
+PASS: delete transaction leaves no partial token
+PASS: delete early retry skipped
+PASS: generation failure observed
+PASS: generation has deferred registration
+PASS: generation transaction leaves no partial token
+PASS: generation early retry skipped
+PASS: cache continuation exists
+PASS: new publication supersedes failed registration
+PASS: one current outbox token
+PASS: repeat is a no-op
+PASS: old acknowledgement cannot remove new work
+PASS: caller retains transaction
+PASS: outer rollback retains prior state
+PASS: CSS recovery leaves inventory alone
+PASS: intent + generation fault once
+PASS: fallback cannot publish a partial token
+PASS: transient marker failure retains a deferred job
+PASS: newer save consumed the deferred job
+PASS: intent + generation fault always
+PASS: fallback cannot publish a partial token
+PASS: no false durability claim if both marker writes fail
+PASS: corrupt empty marker is not idle
+PASS: new CSS replaces a damaged marker
+EXIT=255
+MARKER wordpress_bootstrap_loaded
+SCOPED {"count":26,"limit":20,"ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"newest":26,"queued":true,"http":0}
+[26-Dec-2026 03:01:47 UTC] PHP Warning:  Undefined array key 26 in /work/gml-translation-core/tests/database/css-registration.php on line 85
+[26-Dec-2026 03:01:47 UTC] PHP Warning:  Trying to access array offset on null in /work/gml-translation-core/tests/database/css-registration.php on line 86
+[26-Dec-2026 03:01:47 UTC] PHP Fatal error:  Uncaught RuntimeException: FAIL: new token never inherits old diagnostic progress in /work/gml-translation-core/tests/database/bootstrap.php:10
+Stack trace:
+#0 /work/gml-translation-core/tests/database/css-registration.php(86): gml_db_assert(false, 'new token never...')
+#1 {main}
+  thrown in /work/gml-translation-core/tests/database/bootstrap.php on line 10

@@ -1,0 +1,12 @@
+2026-12-07 最新状态及后续最小范围；未执行生产操作。
+
+11525：最新回传优先于旧报告；原文EN，一次获准原生刷新已有效，unknown length归零、99.9%并按原政策eligible_partial。166/167和代际不变不表示失败。本轮不再刷新、不AI补译、不Keep source。现行控件已有translate=no，旧清单曾包含EN的历史原因未证实。
+
+11358：33e9a05d429eaceb720d9ce9bd165d1f对应200-400W PWM Ozone Power Supply；c4e1355c58903f98ffdf7fbba91f6abe对应600-1000W PWM Ozone Power Supply。这来自最新用户DOM匹配报告。本轮未生产复核或刷新，不宣告修复。
+若未来单资源维护获准：先重新核对resource key映射、当前修订/源文哈希，记录TM、队列、语言快照和cache outbox前值；维护后检查成员/长度及各语言政策。不得空保存、临时PHP或重译代替。失败先只读比较实际提交，不能假设清单和所有语言就绪一体原子回滚。
+
+缓存：据回传动态五语和sitemap已恢复，匿名仍旧CF HIT。providers=[]、1093 pending/956 undated为历史信息，不是当前实时数或坏页数。已装Cloudflare4.14.5/Nginx Cache1.0.8不代表GML adapter连通；当前内置仅LiteSpeed。Nginx原生界面仅整区purge不能承诺严格单URL。
+未来候选范围仅该资源源语言+4目标语言及确需的历史URL。先对照动态/匿名body、robots、canonical、hreflang、缓存头及当前token；明确CDN和源站两层工具、权限、精确范围、失败处置后，再申请执行。只清CDN不保证源站新鲜，点击成功不保证匿名已更新。
+本轮不取/写缓存密钥、不接provider、不drain/retry历史outbox。接通provider可能让全局worker消费backlog，不能把接通自动全跑视为单页授权。新增通用adapter须单独审现有协议/锁/签名/范围，不加站点专用插件。
+
+其他待评估项：每次语言Cookie与Set-Cookie安全门禁的内部缓存性能协调、法律文本跨inline节点的语义、旧术语、其他页面缺卡片/摘要来源。均没有被本包冒充已修复。

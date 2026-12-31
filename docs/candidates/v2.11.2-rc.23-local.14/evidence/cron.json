@@ -1,0 +1,733 @@
+[
+  {
+    "at": 1797992494,
+    "end": 1797992494,
+    "due": 1797992496,
+    "ran": false,
+    "registration_before": {
+      "state": "pending",
+      "attempts": 1,
+      "next_due": 1797992496
+    },
+    "registration_after": {
+      "state": "pending",
+      "attempts": 1,
+      "next_due": 1797992496
+    },
+    "bulk_sql": 0,
+    "outbox": 0,
+    "next": 1797992496,
+    "state": "idle",
+    "completed": 0,
+    "resources": [],
+    "http": []
+  },
+  {
+    "at": 1797992497,
+    "end": 1797992497,
+    "due": 1797992496,
+    "ran": true,
+    "registration_before": {
+      "state": "pending",
+      "attempts": 1,
+      "next_due": 1797992496
+    },
+    "registration_after": [],
+    "bulk_sql": 1,
+    "outbox": 10,
+    "next": 1797992502,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992503,
+    "end": 1797992503,
+    "due": 1797992502,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992508,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992509,
+    "end": 1797992510,
+    "due": 1797992508,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992515,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/product/aster-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/product/birch-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/product/cedar-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/product/dune-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/selection-guide/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992518,
+    "end": 1797992519,
+    "due": 1797992515,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992524,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/category/guides/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/excluded-page/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/missing-title/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/studio-archive/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992525,
+    "end": 1797992526,
+    "due": 1797992524,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992531,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/es/product/aster-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/product/birch-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/product/cedar-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/product/dune-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/selection-guide/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992532,
+    "end": 1797992533,
+    "due": 1797992531,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992538,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/es/category/guides/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/excluded-page/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/missing-title/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/es/studio-archive/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992541,
+    "end": 1797992541,
+    "due": 1797992538,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992546,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/de/product/aster-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/product/birch-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/product/cedar-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/product/dune-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/selection-guide/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992547,
+    "end": 1797992548,
+    "due": 1797992546,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992553,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/de/category/guides/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/excluded-page/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/missing-title/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/de/studio-archive/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992554,
+    "end": 1797992555,
+    "due": 1797992553,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992560,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/ru/product/aster-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/product/birch-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/product/cedar-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/product/dune-module/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/selection-guide/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992563,
+    "end": 1797992564,
+    "due": 1797992560,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992569,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/ru/category/guides/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/excluded-page/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/missing-title/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/ru/studio-archive/",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992570,
+    "end": 1797992571,
+    "due": 1797992569,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992576,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992577,
+    "end": 1797992578,
+    "due": 1797992576,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 10,
+    "next": 1797992583,
+    "state": "pending",
+    "completed": 0,
+    "resources": [],
+    "http": [
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ],
+      [
+        "/gml-sitemap.xml",
+        200
+      ],
+      [
+        "/wp-admin/admin-ajax.php",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992585,
+    "end": 1797992586,
+    "due": 1797992583,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 5,
+    "next": 1797992591,
+    "state": "pending",
+    "completed": 5,
+    "resources": [],
+    "http": [
+      [
+        "/gml-sitemap-product.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-product.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-product.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-product.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-post.xml",
+        200
+      ]
+    ]
+  },
+  {
+    "at": 1797992592,
+    "end": 1797992593,
+    "due": 1797992591,
+    "ran": true,
+    "registration_before": [],
+    "registration_after": [],
+    "bulk_sql": 0,
+    "outbox": 0,
+    "next": false,
+    "state": "verified",
+    "completed": 5,
+    "resources": [],
+    "http": [
+      [
+        "/gml-sitemap-tax-category.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-page.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-page.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-page.xml",
+        200
+      ],
+      [
+        "/gml-sitemap-page.xml",
+        200
+      ]
+    ]
+  }
+]

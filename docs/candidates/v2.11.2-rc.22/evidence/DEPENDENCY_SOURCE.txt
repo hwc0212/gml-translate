@@ -1,0 +1,114 @@
+FILE woocommerce.php SHA256 f52452b4ca736ebab0b89e5ce97a9a04f1f275ed7bca7b23d1fabb35b18ef864
+Version: 10.5.3
+FILE includes/wc-template-functions.php SHA256 8b18817f7d9b7445cb5a3646f217282f1f0c895a7cb25b71b9b4ee096bcfa3fc
+1793:		$image_params
+1794:	);
+1795:
+1796:	return '<div data-thumb="' . esc_url( isset( $thumbnail_src[0] ) ? $thumbnail_src[0] : '' ) . '" data-thumb-alt="' . esc_attr( $alt_text ) . '" data-thumb-srcset="' . esc_attr( isset( $thumbnail_srcset ) ? $thumbnail_srcset : '' ) . '"  data-thumb-sizes="' . esc_attr( isset( $thumbnail_sizes ) ? $thumbnail_sizes : '' ) . '" class="woocommerce-product-gallery__image"><a href="' . esc_url( isset( $full_src[0] ) ? $full_src[0] : '' ) . '">' . $image . '</a></div>';
+1797:}
+1798:
+1799:if ( ! function_exists( 'woocommerce_get_alt_from_product_title_and_position' ) ) {
+1800:
+1801:	/**
+FILE assets/js/flexslider/jquery.flexslider.js SHA256 eb03fbd31f774b4432ecae424b67eb4f7498f31703b07337ce5a835a1fa2a49b
+130:        slider.setup("init");
+131:
+132:        // CONTROLNAV:
+133:        if (slider.vars.controlNav) { methods.controlNav.setup(); }
+134:
+135:        // DIRECTIONNAV:
+136:        if (slider.vars.directionNav) { methods.directionNav.setup(); }
+137:
+138:        // KEYBOARD:
+229:      controlNav: {
+230:        setup: function() {
+231:          if (!slider.manualControls) {
+232:            methods.controlNav.setupPaging();
+233:          } else { // MANUALCONTROLS:
+234:            methods.controlNav.setupManual();
+235:          }
+236:        },
+237:        setupPaging: function() {
+231:          if (!slider.manualControls) {
+232:            methods.controlNav.setupPaging();
+233:          } else { // MANUALCONTROLS:
+234:            methods.controlNav.setupManual();
+235:          }
+236:        },
+237:        setupPaging: function() {
+238:          var type = (slider.vars.controlNav === "thumbnails") ? 'control-thumbs' : 'control-paging',
+239:              j = 1,
+246:            for (var i = 0; i < slider.pagingCount; i++) {
+247:              slide = slider.slides.eq(i);
+248:
+249:              if ( undefined === slide.attr( 'data-thumb-alt' ) ) {
+250:                slide.attr( 'data-thumb-alt', '' );
+251:              }
+252:
+253:              item = $( '<a></a>' ).attr( 'href', '#' ).text( j );
+254:              if (slider.vars.controlNav === "thumbnails") {
+247:              slide = slider.slides.eq(i);
+248:
+249:              if ( undefined === slide.attr( 'data-thumb-alt' ) ) {
+250:                slide.attr( 'data-thumb-alt', '' );
+251:              }
+252:
+253:              item = $( '<a></a>' ).attr( 'href', '#' ).text( j );
+254:              if (slider.vars.controlNav === "thumbnails") {
+255:                item = $('<img/>', {
+254:              if (slider.vars.controlNav === "thumbnails") {
+255:                item = $('<img/>', {
+256:                  onload: 'this.width = this.naturalWidth; this.height = this.naturalHeight',
+257:                  src: slide.attr('data-thumb'),
+258:                  srcset: slide.attr('data-thumb-srcset'),
+259:                  sizes: slide.attr('data-thumb-sizes'),
+260:                  alt: slide.attr('alt')
+261:                })
+262:              }
+255:                item = $('<img/>', {
+256:                  onload: 'this.width = this.naturalWidth; this.height = this.naturalHeight',
+257:                  src: slide.attr('data-thumb'),
+258:                  srcset: slide.attr('data-thumb-srcset'),
+259:                  sizes: slide.attr('data-thumb-sizes'),
+260:                  alt: slide.attr('alt')
+261:                })
+262:              }
+263:
+256:                  onload: 'this.width = this.naturalWidth; this.height = this.naturalHeight',
+257:                  src: slide.attr('data-thumb'),
+258:                  srcset: slide.attr('data-thumb-srcset'),
+259:                  sizes: slide.attr('data-thumb-sizes'),
+260:                  alt: slide.attr('alt')
+261:                })
+262:              }
+263:
+264:              if ( '' !== slide.attr( 'data-thumb-alt' ) ) {
+FILE assets/js/frontend/single-product.js SHA256 077015e7f3e6dbe60e2562e58c0f279a8050e2ef704d80f913887718506b9342
+237:		this.initFlexslider       = this.initFlexslider.bind( this );
+238:		this.initZoom             = this.initZoom.bind( this );
+239:		this.initZoomForTarget    = this.initZoomForTarget.bind( this );
+240:		this.initPhotoswipe       = this.initPhotoswipe.bind( this );
+241:		this.onResetSlidePosition = this.onResetSlidePosition.bind( this );
+242:		this.getGalleryItems      = this.getGalleryItems.bind( this );
+243:		this.openPhotoswipe       = this.openPhotoswipe.bind( this );
+244:		this.trapFocusPhotoswipe  = this.trapFocusPhotoswipe.bind( this );
+245:		this.handlePswpTrapFocus  = this.handlePswpTrapFocus.bind( this );
+257:		}
+258:
+259:		if ( this.photoswipe_enabled ) {
+260:			this.initPhotoswipe();
+261:		}
+262:	};
+263:
+264:	/**
+265:	 * Initialize flexSlider.
+367:	/**
+368:	 * Init PhotoSwipe.
+369:	 */
+370:	ProductGallery.prototype.initPhotoswipe = function() {
+371:		if ( this.zoom_enabled && this.$images.length > 0 ) {
+372:			this.$target.prepend(
+373:				'<a href="#" role="button" class="woocommerce-product-gallery__trigger" aria-haspopup="dialog" ' +
+374:				'aria-controls="photoswipe-fullscreen-dialog" aria-label="' +
+375:				wc_single_product_params.i18n_product_gallery_trigger_text + '">' +
+cached theme directories: []

@@ -1,0 +1,16 @@
+{
+  "versions": {
+    "wordpress": "7.1.4",
+    "php": "8.3.37",
+    "mariadb": "10.6.28",
+    "gml": "2.11.2-rc.23-local.9",
+    "litespeed": "7.9.4"
+  },
+  "database_regression_php": "8.3.33",
+  "internal_network": true,
+  "host_ports": {},
+  "db_memory_bytes": 2147483648,
+  "db_oom_killed": false,
+  "production_data": false,
+  "real_provider_transport_blocked": true
+}

@@ -1,0 +1,128 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: real AJAX preview shows a complete zero-reference shared asset
+PASS: AJAX preview is read-only
+PASS: save without shared-impact confirmation rejected
+PASS: bad nonce cannot save
+PASS: non-admin cannot read impact
+PASS: non-admin cannot mutate a shared translation
+PASS: actual AJAX confirmed save succeeds
+PASS: actual AJAX old preview cannot overwrite a later human save
+PASS: delete requires explicit impact confirmation
+PASS: actual AJAX confirmed delete succeeds
+PASS: AJAX delete removes only its selected row
+PASS: AJAX workflow sends no HTTP/model request and preserves pause
+OK impact AJAX guards
+MARKER wordpress_bootstrap_loaded
+PASS: shortcode schema available
+PASS: registered standalone control is not a translation asset
+PASS: empty or self-closing registered syntax is control-only
+PASS: empty or self-closing registered syntax is control-only
+PASS: unrendered attribute shortcode is not translated as an attribute
+PASS: legacy translation of a control cannot alter its machine syntax
+PASS: mixed and nested visible copy is extracted without control delimiters
+PASS: replacement preserves exact shortcode attributes, nesting and surrounding spaces
+PASS: parsing and rebuilding never execute shortcode callbacks
+PASS: native shortcode output is still discovered
+PASS: visible native rendered output is translated
+PASS: literal or unregistered bracket text remains visible: [[gml_fixture]]
+PASS: literal or unregistered bracket text remains visible: [unknown_synthetic_shortcode]
+PASS: literal or unregistered bracket text remains visible: [10–20]
+PASS: literal or unregistered bracket text remains visible: [gml_fixture-other]
+PASS: code, input body and script preserve registered delimiters byte-for-byte
+PASS: inventory-only discovery handles leaked registered shortcode
+PASS: manifest contains actual text and excludes control-only source
+PASS: inventory-only shortcode handling adds no queue or provider request
+OK shortcode control protection
+MARKER wordpress_bootstrap_loaded
+PASS: shared editor schema available
+PASS: current text reference built
+PASS: current attribute reference built
+PASS: shared manual asset created
+PASS: read-only preview lists both text and attribute references
+PASS: preview does not mutate translations, readiness, options, cron or cache outbox
+PASS: reference added after preview rejects save
+PASS: scope rejection rolls back readiness, outbox and translation writes
+PASS: reference added after preview rejects deletion
+PASS: confirmed current shared preview permits manual save
+PASS: reviewed manual text stored once in shared asset
+PASS: normal shared edit retains resource cache outbox side effects
+PASS: old row and impact tokens reject another overwrite
+PASS: manifest version change rejects deletion
+PASS: fresh confirmed scope permits deliberate deletion
+PASS: only selected shared asset deleted
+PASS: anonymous impact reads are denied
+PASS: shared impact and edits do not call AI or resume translation
+OK shared impact preview and version guards
+MARKER wordpress_bootstrap_loaded
+PASS: cache verification schema available
+PASS: transaction does not publish cache wakeup
+PASS: rollback retains prior render epoch and no outbox
+PASS: successful commit publishes short cache wakeup
+PASS: acknowledgement retains stable render epoch
+PASS: older-host dirty token fences a stale persisted render epoch
+PASS: legacy acknowledgement stabilizes the verified epoch without reverting to older metadata
+PASS: failure retains bounded reason, attempts and backoff
+PASS: failed first resource cannot starve later resources
+PASS: not-due failed resource is not retried during fair next pass
+PASS: requested purge is not acknowledged as complete
+PASS: only verified URLs acknowledge the exact token
+PASS: new mutation during callback cannot be consumed by old proof
+PASS: legacy bool true keeps contract without claiming anonymous proof
+PASS: idle recovery retains the last URL observation without claiming new verification
+PASS: diagnostic errors have bounded length
+PASS: worker retains bounded mismatch evidence with the current token and never raw HTML
+PASS: cache retry requires administrator permission
+PASS: diagnostic read does not purge, schedule or acknowledge
+PASS: outbox mutation, mock worker and diagnostics never call a model or HTTP provider
+OK cache worker verification and post-commit regressions
+PASS: fresh render seals and verifies title, description, robots, canonical and body
+PASS: five SVG symbol titles seal and verify without changing SVG bytes
+PASS: SVG accessible text remains covered by the signed body digest
+PASS: signed verification identifies only the changed body field
+PASS: verification records real render/observation times and digests without page text
+PASS: head description mismatch has its own field evidence
+PASS: diagnostic whitelist strips arbitrary keys and raw text
+PASS: SVG titles never allow a title-less document to be sealed
+PASS: two real document titles cannot be sealed
+PASS: foreign SVG/body metadata is preserved but cannot supply document SEO fields
+PASS: SVG-compatible extraction cannot bypass HMAC signature validation
+PASS: signed SVG page still enforces wrong_language
+PASS: signed SVG page still enforces robots_policy_mismatch
+PASS: response-header noindex still participates in signed SVG page policy
+PASS: a second body proof still violates global proof uniqueness
+PASS: head marker insertion preserves closing-head literals inside scripts and comments
+PASS: unclosed head cannot be marked cacheable without an inserted proof
+PASS: fresh rendering never stores nested or duplicate proof markers
+PASS: changed Cache original title cannot reuse a signed marker
+PASS: changed Original description cannot reuse a signed marker
+PASS: changed Original body cannot reuse a signed marker
+PASS: changed index,follow cannot reuse a signed marker
+PASS: changed lang="en-US" cannot reuse a signed marker
+PASS: old cached HTML cannot be stamped with a current version header
+PASS: mutation during render prevents a fresh proof from being attached
+PASS: changed render cannot poison the current GML transient namespace without a valid proof
+OK cache HTML render fencing regressions
+PASS: lost lease cannot acknowledge an outbox token
+PASS: persistent failure remains durable after six attempts with automatic retry stopped
+PASS: terminal failure never silently resumes or produces a seventh automatic purge
+PASS: explicit cache-only retry rearms failed work
+PASS: explicit retry can finish without recreating translation work
+PASS: post-commit scheduling failure never reports committed mutation as rollback
+PASS: default blog home aliases use the existing public route identity for proof
+PASS: mutation of any home alias fences the shared URL proof
+PASS: static front and unassigned blog alias have current manifests
+PASS: static home and unassigned blog alias verify the actual public front-page identity
+PASS: static-home alias mutation still invalidates the shared signed proof
+PASS: explicit separate blog page keeps its independent proof identity
+OK cache lease, scheduler and shared URL regressions
+PASS: public probe MISS with available AI reads stored translations without enqueue
+PASS: ordinary frontend missing-text enqueue behavior is preserved
+PASS: cache read-only guard never invokes a model provider
+OK read-only public probe enqueue regression
+PASS: public probe gettext shutdown cannot enqueue with active AI
+PASS: ordinary gettext shutdown enqueue is preserved
+OK read-only gettext enqueue regression
+PASS: owned index endpoints extend the existing URL plan with deduplication and empty-value protection
+OK owned index URL extension regression
+[03-Dec-2026 06:37:19 UTC] GML cache wakeup failed; durable outbox retained for recovery.

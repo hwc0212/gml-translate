@@ -1,0 +1,90 @@
+{
+  "reason": "GH007 private-email rejection; preserve account privacy",
+  "backup_ref": "refs/heads/backup/rc22-before-noreply-20261207",
+  "repositories": {
+    "gml-translation-core": {
+      "old_head": "e264ba26983d661e82f693f1ebff94e58d7b49f9",
+      "new_head": "45c18e83d6c92b7c52e3db239c368af3e9dc0545",
+      "branch": "codex/0.9.17-review",
+      "remote_ancestor": "47aeb196a5bfb22aa60f97e1e3ec99d8feb6927e",
+      "commits": [
+        {
+          "old": "1cab46cf750b0f9dad5a90d8089c824699bd6390",
+          "new": "1cab46cf750b0f9dad5a90d8089c824699bd6390",
+          "tree_before": "2b1042532a30333107f016dc7313fb74d618cf5f",
+          "tree_after": "2b1042532a30333107f016dc7313fb74d618cf5f"
+        },
+        {
+          "old": "5efec5c979879868119361d3b644dbf08cf27cd3",
+          "new": "4b6fcb4756dd3d92b8604532fed336fa2e00c6ed",
+          "tree_before": "1230cdc2712ba14927c8034b3e1561202ed7c0bd",
+          "tree_after": "1230cdc2712ba14927c8034b3e1561202ed7c0bd"
+        },
+        {
+          "old": "af8649279ab0e5b8f1ce518992cc3ee1afa942a2",
+          "new": "cc0b79d124a64d79492fec11fc4cee670330cc2f",
+          "tree_before": "af50bf9c0722fa511b7cbfabe95771a915756e33",
+          "tree_after": "af50bf9c0722fa511b7cbfabe95771a915756e33"
+        },
+        {
+          "old": "e264ba26983d661e82f693f1ebff94e58d7b49f9",
+          "new": "45c18e83d6c92b7c52e3db239c368af3e9dc0545",
+          "tree_before": "a4561590494b3b6849dc49f44a048c5173dbe89a",
+          "tree_after": "a4561590494b3b6849dc49f44a048c5173dbe89a"
+        }
+      ],
+      "force_push_required": false
+    },
+    "gml-translate": {
+      "old_head": "164cf10b9b6271ed109ad65f805d6cf20eace56b",
+      "new_head": "9716e1fe1acff5a4d7f0388d6edfa12dd6b7c683",
+      "branch": "codex/2.11.2-rc.5-review",
+      "remote_ancestor": "37184033329a177c00d79422e7bdb0edc063ac64",
+      "commits": [
+        {
+          "old": "4070638878f50cf5528863c309f93aa7de7c7de4",
+          "new": "8f2fa02b3ce566844d0997500b7c896c99544aa9",
+          "tree_before": "2e9fbf71eed863852f76c2f259a0e7c5042c7bd1",
+          "tree_after": "2e9fbf71eed863852f76c2f259a0e7c5042c7bd1"
+        },
+        {
+          "old": "0d310ab97b9164f649628583a4b4590dc4ee84c1",
+          "new": "e2a9fa9c065c1cfa4905ff37f306bff7200b40ef",
+          "tree_before": "cbb07b5d460ac5b0bb0726071ac69787f3ad221a",
+          "tree_after": "cbb07b5d460ac5b0bb0726071ac69787f3ad221a"
+        },
+        {
+          "old": "79525c4a910eb9bcbdc2d9231c06a745bb4c1419",
+          "new": "184f81af2cb963078ef4fe811f82e1e38cc92df3",
+          "tree_before": "56f47e7bd355b07af4264e7dcd20fe9db393056e",
+          "tree_after": "1ca69d60691a4985152b54b5c580f4fc150fbf3c"
+        },
+        {
+          "old": "59ec9140cb280767f8032f538565dd23c7bbaf36",
+          "new": "d7434b5428cf1997be1b28e3927a0557c7bc07c7",
+          "tree_before": "8d03381f60d317c34258726e29e847c9166437b6",
+          "tree_after": "250918d0d016c4f084bf15eae3c5f0d0bb3f77de"
+        },
+        {
+          "old": "690a36dab3726e626b93277a53e1908d038ae8a2",
+          "new": "9e4cf76f6da43292a7a75310843012c91d754ca8",
+          "tree_before": "2beac90bd128995a7bef090da901afd137d18f1c",
+          "tree_after": "ba69a277841311f4853a5ea28a6cb38de0b8d465"
+        },
+        {
+          "old": "164cf10b9b6271ed109ad65f805d6cf20eace56b",
+          "new": "9716e1fe1acff5a4d7f0388d6edfa12dd6b7c683",
+          "tree_before": "2935aa5a2eeffcbab07cfa9072481978e001f53b",
+          "tree_after": "38327cd60301260c3af3b182fab35bfcfc7edcc8"
+        }
+      ],
+      "force_push_required": false
+    }
+  },
+  "core_mapping": {
+    "1cab46cf750b0f9dad5a90d8089c824699bd6390": "1cab46cf750b0f9dad5a90d8089c824699bd6390",
+    "5efec5c979879868119361d3b644dbf08cf27cd3": "4b6fcb4756dd3d92b8604532fed336fa2e00c6ed",
+    "af8649279ab0e5b8f1ce518992cc3ee1afa942a2": "cc0b79d124a64d79492fec11fc4cee670330cc2f",
+    "e264ba26983d661e82f693f1ebff94e58d7b49f9": "45c18e83d6c92b7c52e3db239c368af3e9dc0545"
+  }
+}

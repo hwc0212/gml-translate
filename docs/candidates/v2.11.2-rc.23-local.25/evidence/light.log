@@ -1,0 +1,28 @@
+light 0 26 MARKER wordpress_bootstrap_loaded
+PASS: four images and three distinct keys
+PASS: store manual
+PASS: store manual
+PASS: store manual
+PASS: skip conflict
+PASS: skip conflict
+PASS: skip conflict
+PASS: store manual
+PASS: store manual
+PASS: store manual
+PASS: skip conflict
+PASS: skip conflict
+PASS: skip conflict
+PASS: store manual
+PASS: store manual
+PASS: store manual
+PASS: skip conflict
+PASS: skip conflict
+PASS: skip conflict
+PASS: store manual
+PASS: store manual
+PASS: store manual
+PASS: skip conflict
+PASS: skip conflict
+PASS: skip conflict
+PASS: zero queue and transport, AI remains enabled
+[WooCommerce translation-domain timing notice in test bootstrap]

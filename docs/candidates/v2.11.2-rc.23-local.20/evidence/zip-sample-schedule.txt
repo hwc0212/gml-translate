@@ -1,0 +1,6 @@
+MARKER wordpress_bootstrap_loaded
+PASS: initial AJAX sample reports scheduling failure instead of success
+PASS: failed initial scheduling cannot unpause the AI queue
+PASS: initial scheduling failure retains an explicitly resumable sample
+PASS: the retained sample resumes after scheduling recovers
+PASS: sample scheduling and resume never make an immediate paid request

@@ -1,0 +1,58 @@
+WordPress 7.1 / MariaDB 10.6.28-MariaDB-ubu2204 ready
+MARKER wordpress_bootstrap_loaded
+PASS: isolated additive schema installed
+PASS: native WooCommerce product_page renders short description
+PASS: baseline manifest discovered with existing TM
+PASS: baseline manifest discovered with existing TM
+PASS: product save does not change aggregate manifest version
+PASS: product save does not add aggregate to dirty hints
+RENDER_CHECK {"db_excerpt":"<p>New neutral synthetic summary.<\/p>","old_present":false,"new_present":true,"global_post":4,"global_product":4}
+PASS: authoritative fixture renders current product excerpt
+PASS: aggregate manifest retains removed summary before an explicit scan
+OBSERVATION {"event":"product_excerpt_saved","elapsed_ms":251,"aggregate_key":"post:page:5","aggregate_id":"2","diagnostics":{"backfill":{"status":"complete","phase":"complete","cursor":0,"updated_at":1796010390},"dirty_count":1,"resource_pending":false,"manifest_state":"complete","manifest_global_generation":2,"current_global_generation":2,"manifest_updated_at":"2026-11-30 03:46:32","manifest_discovered_at":"2026-11-30 03:46:32","lock_active":false,"lock_expires_at":0,"next_inventory_recovery":1796010690,"next_inventory_page":false,"resource_retry_after":0,"next_dirty_run":1796010422,"next_backfill_run":false,"last_failure":[]}}
+PASS: candidate single-resource inventory refresh succeeds
+PASS: old summary exits and current summary enters exact manifest
+PASS: genuinely missing current text enters inventory
+PASS: all manual and auto translation rows remain byte-for-byte unchanged
+PASS: no queue priority retries scheduling controls or backfill changes
+PASS: existing translations reused and true missing text stays behind SEO gate: de
+PASS: existing translations reused and true missing text stays behind SEO gate: es
+PASS: existing translations reused and true missing text stays behind SEO gate: fr
+PASS: existing translations reused and true missing text stays behind SEO gate: ru
+PASS: unrelated manifest membership and all readiness rows unchanged
+PASS: outbox contains only this resource source plus four local target URLs
+PASS: global internal page cache generation really advances
+CACHE_EFFECT {"before":140912662,"after":140912668,"outbox":[{"option_id":205,"name":"gml_cache_cluster_dirty_2","token":"a46d730f-4f3d-4c91-8528-6d4ef02ea717","resource_id":2,"resource_key":"post:page:5","urls":["http:\/\/gml-inventory.test\/synthetic-aggregate\/","http:\/\/gml-inventory.test\/de\/synthetic-aggregate\/","http:\/\/gml-inventory.test\/es\/synthetic-aggregate\/","http:\/\/gml-inventory.test\/fr\/synthetic-aggregate\/","http:\/\/gml-inventory.test\/ru\/synthetic-aggregate\/"],"blocked":false}],"elapsed_ms":395}
+PASS: repeated explicit refresh succeeds
+PASS: identical refresh preserves manifest version and cache generation
+PASS: stale starting snapshot rejected before rendering
+PASS: concurrent manifest invalidation cannot commit old members
+PASS: manual repeat recovers from conflict without starting a retry
+PASS: cache epoch change during render rejects potentially changed embedded content
+PASS: manual repeat recovers after embedded-change fence
+PASS: late parser invalidation cannot commit a superseded inventory
+PASS: explicit retry recovers a late parser conflict
+PASS: render failure is surfaced
+PASS: render failure retains historical members but fails closed
+PASS: render failure starts no new task or retry
+PASS: manual retry repairs render failure
+PASS: third language write failure is explicitly returned after earlier language commits
+PASS: partial readiness failure leaves whole resource fail closed
+PASS: partial readiness failure preserves translations and creates no retries
+PARTIAL_FAILURE {"manifest":{"id":"2","resource_key":"post:page:5","resource_type":"post","object_id":"5","taxonomy":"","variant":"page","source_url_hash":"d3e9b3f6ec921caa4b2acfdb28e7ceb976de752744c8f890d9ccac3d90539777","source_revision":"821a04246f93d3ecebaa16a7477f27fdc3bc7f323f5b7516257a1876396ac812","manifest_generation":"7","manifest_fingerprint":"ce8128bf16f0174ce6c2a3d83f451d2884572d4685edad30cea2ceaca2846a97","global_generation":"2","required_count":"17","critical_count":"1","discovery_state":"stale","redirect_destination":null,"redirect_chain":null,"created_at":"2026-11-30 03:46:31","updated_at":"2026-11-30 03:46:35","discovered_at":"2026-11-30 03:46:35"},"rows":[{"id":"42","resource_id":"2","target_lang":"de","manifest_generation":"7","global_generation":"2","required_count":"17","translated_count":"15","critical_missing_count":"0","translation_fingerprint":"6b8d65fb12b8b805fc884337ed477bc814ef26d0c1fecf58ea3dc32e38c37a28","status":"incomplete","calculated_at":"2026-11-30 03:46:35"},{"id":"41","resource_id":"2","target_lang":"en","manifest_generation":"7","global_generation":"2","required_count":"17","translated_count":"17","critical_missing_count":"0","translation_fingerprint":"e1f558876383877e66391248b916d9d41fa13db81f24b9a469f10b37f21a9d11","status":"complete","calculated_at":"2026-11-30 03:46:35"},{"id":"43","resource_id":"2","target_lang":"es","manifest_generation":"7","global_generation":"2","required_count":"17","translated_count":"15","critical_missing_count":"0","translation_fingerprint":"c9745ec5591f8e1ce0d010febc3ba607ae098af7d23aca71814a4fae667564c6","status":"incomplete","calculated_at":"2026-11-30 03:46:35"},{"id":"39","resource_id":"2","target_lang":"fr","manifest_generation":"6","global_generation":"2","required_count":"16","translated_count":"15","critical_missing_count":"0","translation_fingerprint":"fc013f8f764d2458c76994109a9931ec93715cee9958634ec1b8326d1ef3bfed","status":"incomplete","calculated_at":"2026-11-30 03:46:35"},{"id":"40","resource_id":"2","target_lang":"ru","manifest_generation":"6","global_generation":"2","required_count":"16","translated_count":"15","critical_missing_count":"0","translation_fingerprint":"6511da6187934d274ac97cfeb2722a648cf9f3ddc6f458a4bc710c8be8664479","status":"incomplete","calculated_at":"2026-11-30 03:46:35"}]}
+PASS: explicit repeat rebuilds all language rows after partial failure
+PASS: failed relation replacement rolls back old membership
+PASS: manifest write failure starts no retry or AI work
+PASS: manual repeat recovers failed relation write
+PASS: invalid nonce prevents rendering or writes
+PASS: valid nonce never bypasses anonymous capability denial
+PASS: ordinary logged-in account cannot refresh inventory
+PASS: cache acknowledgment required before any render
+PASS: tampered snapshot rejected before render
+PASS: authorized nonce-protected administrator endpoint succeeds
+PASS: AJAX entry preserves all queues controls schedules and TM
+PASS: no model provider or other outbound request attempted
+OK inventory refresh candidate
+[30-Nov-2026 03:46:31 UTC] PHP Deprecated:  File Theme without comments.php is <strong>deprecated</strong> since version 3.0.0 with no alternative available. Please include a comments.php template in your theme. in /var/www/html/wp-includes/functions.php on line 6260
+[30-Nov-2026 03:46:35 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_SYNTHETIC_READINESS_WRITE_FAILURE' at line 1 for query GML_SYNTHETIC_READINESS_WRITE_FAILURE made by gml_inventory_refresh, GML_Resource_Manifest_Discovery->refresh_inventory, GML_Page_Cache::without_wakeup, GML_Resource_Manifest_Discovery->{closure}, GML_Resource_Manifest_Discovery->discover_resource, GML_Resource_Manifest_Store::save_complete, GML_Resource_Manifest_Store::refresh_readiness, GML_Resource_Readiness::refresh_manifest_snapshot, GML_Resource_Readiness::recalculate_resources
+[30-Nov-2026 03:46:36 UTC] WordPress database error You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GML_SYNTHETIC_RELATION_WRITE_FAILURE' at line 1 for query GML_SYNTHETIC_RELATION_WRITE_FAILURE made by gml_inventory_refresh, GML_Resource_Manifest_Discovery->refresh_inventory, GML_Page_Cache::without_wakeup, GML_Resource_Manifest_Discovery->{closure}, GML_Resource_Manifest_Discovery->discover_resource, GML_Resource_Manifest_Store::save_complete

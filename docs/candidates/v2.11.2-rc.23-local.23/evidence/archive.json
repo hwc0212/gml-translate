@@ -1,0 +1,26 @@
+{
+  "plugin": "2.11.2-rc.23-local.23",
+  "core": "0.9.54",
+  "core_commit": "d77d3416491414a70b292e87e8b314573cccf487",
+  "verified_core_files": 53,
+  "archive_sha256": "1d3d4f66d0d67d9a7f487fb6043d8d2bc9d8aeab0e24fc8e31ff65d169f16ad4",
+  "files": 101,
+  "all_files_match": true,
+  "bytes": 724591,
+  "js_checked": [
+    "page-workflow.js",
+    "language-switcher.js",
+    "page-demand.js",
+    "translation-editor.js"
+  ],
+  "changed": [
+    "gml-translate.php",
+    "includes/vendor/gml-translation-core/src/class-cache-proof.php",
+    "includes/vendor/gml-translation-core/src/class-html-parser.php",
+    "readme.txt"
+  ],
+  "added": 0,
+  "deleted": 0,
+  "git_core_match": true,
+  "previous_sha256": "cfce99677402ac41528fd04922279dc8ce83ea2f6f1b06a63b59133a08098f3a"
+}

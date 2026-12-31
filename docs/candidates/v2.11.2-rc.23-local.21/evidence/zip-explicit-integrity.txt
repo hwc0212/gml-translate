@@ -1,0 +1,47 @@
+MARKER wordpress_bootstrap_loaded
+PASS: explicit request schema available
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: stale error=manual_busy calls=0 status=failed state=accepted injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: read error=manual_job_read calls=0 status=failed state=none injected=1
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: old_source error=source_conflict calls=0 status=failed state=none injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expired error= calls=1 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expired_row error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: pre_expired error= calls=0 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: pre_conflict error= calls=0 status=failed state=failed injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: expiry_storage error= calls=0 status=pending state=accepted injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_job error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_row error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate_write error= calls=1 status=failed state=failed injected=1
+PASS: current fixture inventory
+PASS: human translation present
+PASS: explicit item snapshot
+PASS: candidate error= calls=1 status=failed state=candidate injected=0
+PASS: current fixture inventory
+PASS: explicit item snapshot
+PASS: missing error= calls=1 status=completed state=saved injected=0
+PASS: no outbound requests
+PASS: explicit request integrity

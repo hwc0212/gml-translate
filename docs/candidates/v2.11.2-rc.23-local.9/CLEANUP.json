@@ -1,0 +1,23 @@
+{
+  "state": "complete",
+  "removed_containers": [
+    "gmlredir1221-browser",
+    "gmlredir1221-a081",
+    "gmlredir1221-full",
+    "gmlredir1221-unit",
+    "gmlredir1221-ols",
+    "gmlredir1221-db"
+  ],
+  "removed_volumes": [
+    "gmlredir1221-full-wp",
+    "gmlredir1221-wp"
+  ],
+  "removed_network": "gmlredir1221",
+  "remaining_owned_containers": [],
+  "remaining_owned_volumes": [],
+  "network_remaining": false,
+  "db_auth_remaining": false,
+  "ui_auth_remaining": false,
+  "shared_images_or_projects_changed": false,
+  "manual_finish_executed": false
+}

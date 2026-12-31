@@ -1,0 +1,2 @@
+<?php if(!defined('ABSPATH')||DB_NAME!=='gml_regression_cache_20261127')exit; ?>
+<!doctype html><html <?php language_attributes(); ?>><head><meta charset="UTF-8"><?php wp_head(); ?><meta name="description" content="Technical motor description"></head><body class="<?php echo (($_GET['layout']??'')==='compact')?'compact':'normal'; ?>"><?php wp_body_open();while(have_posts()):the_post();?><h1><?php the_title();?></h1><?php the_content();endwhile;wp_footer();?></body></html>

@@ -4,7 +4,7 @@ Tags: translate, multilingual, ai, hreflang, language switcher
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.11.1
+Stable tag: 2.11.2-rc.23-local.29
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,29 @@ All data is retained by default, including saved and manual translations, settin
 Valid language URLs remain accessible while translation is incomplete. Missing text uses the source language, and the page shows a translation-in-progress notice. Search publication follows the current page-by-language readiness policy (98 percent by default, with critical content and review protections); incomplete pages remain noindex and outside hreflang/sitemaps until ready.
 
 == Changelog ==
+
+= 2.11.2-rc.23-local.29 =
+* Review and transfer eligible historical queue pairs and external unknown sources. Restore the original guard before downgrading. No automatic handoff, AI, cache maintenance or schema change.
+
+= 2.11.2-rc.23-local.28 =
+* Recheck dynamic inventory membership before ending resource protection. Explain blocked shared sources and inactive language pairs. Verify email links with inline captions against matching address evidence. Bundle Translation Core 0.9.59.
+
+= 2.11.2-rc.23-local.27 =
+* Hold suspected extra trailing words in English-to-Russian inline continuations for review. Keep stored translations untouched. Preserve completed adapter receipts on same-version cache retries and separate stale diagnostics from new attempts. Bundle Translation Core 0.9.58.
+
+= 2.11.2-rc.23-local.26 =
+* Prevent failed translation dictionary reads from being treated as missing text or stored as verified pages. Report output protection reasons without recording page text. Keep the 1 MiB input limit. Bundle Translation Core 0.9.57.
+
+= 2.11.2-rc.23-local.25 =
+* Keep protected manual translations visible throughout the request when a conflicting automatic write is skipped. Preserve existing form-feed translation keys across parser variants. Avoid double encoding plain gallery separators in WooCommerce lightboxes. Bundle Translation Core 0.9.56.
+
+= 2.11.2-rc.23-local.24 =
+* Bind both post-card links to their labels and shared destination in cache verification.
+* Check repeated robots headers and reject ambiguous HTML types. Preserve numeric text separators and block AI when the manual registry is blank. Bundle Translation Core 0.9.55.
+
+= 2.11.2-rc.23-local.23 =
+* Verify supported Oxygen post-card titles and actions separately when HTML indentation changes.
+* Retain encoded whitespace at translated inline text boundaries. Bundle Translation Core 0.9.54.
 
 = 2.11.1-rc.20 =
 * Locks Translation Core 0.9.3 with bounded same-origin permanent redirect discovery and explicit terminal resource relationships.

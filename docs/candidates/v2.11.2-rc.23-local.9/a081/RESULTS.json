@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-21",
+  "version": "2.11.2-rc.23-local.9",
+  "core": "0.9.38",
+  "runtime_changed_for_A081": false,
+  "scenarios": 13,
+  "assertions": 136,
+  "cases": [
+    {
+      "case": "plain",
+      "changed_fields": [],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": true,
+      "controller_result": "manual_saved",
+      "readiness_immediate": "stale",
+      "readiness_after_worker": "incomplete",
+      "assertions": 22,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "unchanged-readiness",
+      "changed_fields": [],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": true,
+      "controller_result": "manual_saved",
+      "assertions": 9,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "other-language",
+      "changed_fields": [
+        "resources.0.render_epoch"
+      ],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": false,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 10,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "delayed-readiness",
+      "changed_fields": [
+        "resources.0.render_epoch"
+      ],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": false,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 10,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "unrelated-resource",
+      "changed_fields": [],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": true,
+      "controller_result": "manual_saved",
+      "assertions": 10,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "same-tuple",
+      "changed_fields": [
+        "resources.0.render_epoch",
+        "tm"
+      ],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": false,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": false,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 10,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "source-change",
+      "changed_fields": [
+        "queue",
+        "resources",
+        "resource_key",
+        "manifest_generation",
+        "source_revision"
+      ],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": null,
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 0,
+      "token_equal": false,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 9,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "new-reference",
+      "changed_fields": [
+        "resources.0.id",
+        "resources.0.resource_key",
+        "resources.0.manifest_generation",
+        "resources.0.manifest_fingerprint",
+        "resources.0.source_revision",
+        "resources.0.render_epoch",
+        "resources.1"
+      ],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 2,
+      "token_equal": false,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 9,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "csrf",
+      "changed_fields": [],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": true,
+      "controller_result": "permission_or_nonce_blocked",
+      "assertions": 9,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "permission",
+      "changed_fields": [],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": true,
+      "controller_result": "permission_or_nonce_blocked",
+      "assertions": 9,
+      "evidence": "TESTS.json"
+    },
+    {
+      "case": "scope-change",
+      "changed_fields": [],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": true,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 9,
+      "evidence": "EXTRA_TESTS.json"
+    },
+    {
+      "case": "type-change",
+      "changed_fields": [
+        "resources.1"
+      ],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 2,
+      "token_equal": false,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 9,
+      "evidence": "EXTRA_TESTS.json"
+    },
+    {
+      "case": "parallel-readiness",
+      "changed_fields": [
+        "resources.0.render_epoch"
+      ],
+      "source_before_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "source_after_sha256": "22bf22a4aed7e702a7d8f8aeaed30d55ce8570efaf2e6681c283d2ef8c7e0203",
+      "target_empty_after": true,
+      "refs_before": 1,
+      "refs_after": 1,
+      "token_equal": false,
+      "controller_result": "gml_inventory_conflict",
+      "assertions": 11,
+      "evidence": "PARALLEL_TESTS.json"
+    }
+  ],
+  "production_root_cause_proved": false,
+  "controller_test_not_browser": true,
+  "global_ai_on": true,
+  "queue_created": 0,
+  "protection_released": false
+}

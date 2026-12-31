@@ -1,0 +1,38 @@
+MARKER wordpress_bootstrap_loaded
+{"completed":30,"groups":[{"type":"seo","items":1},{"type":"seo_title","items":1},{"type":"text","items":28}]}
+PASS: one wake saves all 30 short texts across three contexts
+PASS: three context contracts, no generic prompt merging
+PASS: worker log counts committed inserts, not requested items
+PASS: no paid provider request
+OK bounded worker continuation
+PASS: pause prevents a second provider request
+PASS: pause does not burn retry attempts
+PASS: hard_stop prevents a second provider request
+PASS: hard_stop does not burn retry attempts
+PASS: budget prevents a second provider request
+PASS: budget does not burn retry attempts
+PASS: lease prevents a second provider request
+PASS: lease does not burn retry attempts
+PASS: deterministic protected-term failure has no unchanged single-item fallback
+PASS: only the bad tuple is terminal after one request
+PASS: other valid contexts continue despite one terminal content failure
+PASS: seven failures produce one current AI action
+PASS: duplicate history remains visible
+PASS: one explicit recovery accepted
+PASS: seven old rows generate only once
+PASS: successful asset resolves all exact duplicate failures
+PASS: old failure history is preserved
+PASS: one translation asset inserted
+PASS: inventory-only manifest discovery succeeds
+PASS: discovery without target does not enqueue
+PASS: explicit page language discovers and queues missing text
+PASS: both title and body missing assets queued
+PASS: repeated explicit request does not duplicate assets
+PASS: page enqueue never resumes user pause
+PASS: paused page request does not register continuation
+PASS: all recovery cases used local mock providers only
+PASS: technical application receives intended-use context
+PASS: employment application is not globally rewritten
+PASS: ninth request refused before transport
+PASS: insufficient response time prevents HTTP start
+OK worker recovery and page enqueue

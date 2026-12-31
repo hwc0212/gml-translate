@@ -1,0 +1,46 @@
+{
+  "g": {
+    "url": "https://github.com/hwc0212/gml-translate/pull/3",
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "base": "codex/upgrade-lock-hotfix",
+    "base_sha": "f23a0dfc7a347fe3abe02ceadf7d13a324a7f491",
+    "head": "codex/2.11.2-rc.5-review",
+    "head_sha": "0f8363611e856a6524ae93e3689fc818a9286614",
+    "updated_at": "2026-12-26T01:46:45Z",
+    "commits": 56,
+    "changed_files": 790,
+    "review_threads": 0,
+    "ci_pull_request": [
+      {
+        "id": 51878858537,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "ci_push": [
+      {
+        "id": 51878853993,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "c": {
+    "url": "https://github.com/hwc0212/gml-translation-core/pull/1",
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "base": "codex/upgrade-lock-hotfix",
+    "base_sha": "63efe6bb5f49a7850cf5df9addbc6feb4591a388",
+    "head": "codex/0.9.17-review",
+    "head_sha": "5908304f82b5a592ee1026e8a637fde74441f1a0",
+    "updated_at": "2026-12-26T01:46:41Z",
+    "commits": 48,
+    "changed_files": 86,
+    "review_threads": 0,
+    "ci_pull_request": [],
+    "ci_push": []
+  }
+}

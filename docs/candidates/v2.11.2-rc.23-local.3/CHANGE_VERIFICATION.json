@@ -1,0 +1,31 @@
+{
+  "incremental_changed_files": {
+    "gml-translate": [
+      "admin/class-manual-publish-admin.php",
+      "includes/class-gettext-filter.php"
+    ],
+    "gml-translation-core": [
+      "src/class-manual-publish.php",
+      "src/class-resource-manifest-store.php",
+      "src/class-translator.php",
+      "tests/database/manual-publish/protection.php",
+      "tests/database/manual-publish/refinement.php",
+      "tests/database/run.sh"
+    ]
+  },
+  "unrelated_candidate_files_preserved": {
+    "gml-translation-core/src/class-html-parser.php": true,
+    "gml-translation-core/src/class-resource-readiness.php": true,
+    "gml-translation-core/tests/database/readiness-durable.php": true,
+    "gml-translate/tests/integration/test-gallery-caption.php": true
+  },
+  "formal_core_lock_unchanged": true,
+  "heads_unchanged": {
+    "gml-translate": true,
+    "gml-translation-core": true
+  },
+  "incremental_patches_apply_to_saved_baseline": {
+    "gml-translate": true,
+    "gml-translation-core": true
+  }
+}

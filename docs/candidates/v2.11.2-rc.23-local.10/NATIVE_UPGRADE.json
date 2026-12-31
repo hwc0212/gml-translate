@@ -1,0 +1,51 @@
+{
+  "results": {
+    "before": {
+      "exit": 0,
+      "stdout": "PASS native old9 readable empty inventory target\nPASS active protection and AI ON before upgrade\n",
+      "stderr": ""
+    },
+    "install10": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.10\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "after": {
+      "exit": 0,
+      "stdout": "PASS business source TM queue AI languages and protection retained\nPASS native final10 active\nPASS old9 form rejected after snapshot shape upgrade\nPASS fresh10 form reads legacy epoch\nPASS derived-only maintenance recorded\nPASS legacy-to-new metadata preserves edit token and updates render token\nPASS derived maintenance retains business and active protection\n",
+      "stderr": ""
+    },
+    "identity10": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.10\",\"verified_package_files\":99,\"verified_core_files\":52,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Manual_Resource_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-resource-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\",\"GML_Cache_Proof\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-cache-proof.php\",\"GML_LiteSpeed_Cache_Adapter\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-litespeed-cache-adapter.php\"},\"upgrade_retained_data\":false,\"woocommerce_installed\":false}\n",
+      "stderr": ""
+    },
+    "rollback9": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.9\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "rollback-check": {
+      "exit": 0,
+      "stdout": "PASS business source TM queue AI languages and protection retained\nPASS normal native rollback to9\nPASS old9 can read new metadata conservatively\nPASS render first and timestamp last remain compatible\n",
+      "stderr": ""
+    },
+    "restore10": {
+      "exit": 0,
+      "stdout": "{\"native_plugin_upgrader\":true,\"phase\":\"candidate\",\"header_version\":\"2.11.2-rc.23-local.10\",\"active\":true}\n",
+      "stderr": ""
+    },
+    "final": {
+      "exit": 0,
+      "stdout": "PASS business source TM queue AI languages and protection retained\nPASS candidate restored after rollback exercise\nPASS protection Active AI ON without Finish\n",
+      "stderr": ""
+    },
+    "identity-final": {
+      "exit": 0,
+      "stdout": "MARKER wordpress_bootstrap_loaded\n{\"version\":\"2.11.2-rc.23-local.10\",\"verified_package_files\":99,\"verified_core_files\":52,\"classes_from_installed_zip\":{\"GML_Manual_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-publish.php\",\"GML_Manual_Resource_Publish\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-manual-resource-publish.php\",\"GML_Queue_Processor\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-queue-processor.php\",\"GML_HTML_Parser\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-html-parser.php\",\"GML_Manual_Publish_Admin\":\"wp-content\\/plugins\\/gml-translate\\/admin\\/class-manual-publish-admin.php\",\"GML_Cache_Proof\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/vendor\\/gml-translation-core\\/src\\/class-cache-proof.php\",\"GML_LiteSpeed_Cache_Adapter\":\"wp-content\\/plugins\\/gml-translate\\/includes\\/class-litespeed-cache-adapter.php\"},\"upgrade_retained_data\":false,\"woocommerce_installed\":false}\n",
+      "stderr": ""
+    }
+  },
+  "runtime_source_overlay": false,
+  "production_access": false
+}
